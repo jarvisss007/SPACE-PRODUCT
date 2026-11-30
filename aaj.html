@@ -92,7 +92,7 @@ let place=null;try{place=JSON.parse(localStorage.getItem('golapada-place')||'nul
   const ec=(TODAY.eclipses||[]).map(([iso])=>{const [a,b,c]=iso.split('-').map(Number);return new Date(a,b-1,c).getTime()}).find(t=>t>now);if(ec)out.push([ec,'अगला पूर्ण सूर्य ग्रहण']);
   $('sky').innerHTML=out.sort((a,b)=>a[0]-b[0]).map(([t,x])=>`<a class="it"><strong>${hi(new Date(t),{day:'numeric',month:'short',...(t-now>200*864e5?{year:'numeric'}:{})})}</strong> ${x}</a>`).join('')})();
 // question of the day (from the Hindi lab quizzes)
-(()=>{const Q=QHI||[];if(!Q.length){$('quiz').closest('.td').hidden=true;return}const n=new Date(),day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),q=Q[(day*7919)%Q.length];
+(()=>{const n=new Date(),day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),q=(QHI||{})[day];if(!q){$('quiz').closest('.td').hidden=true;return}
   $('quiz').innerHTML=`<span class="tq">${q[0]}</span><details><summary>उत्तर देखें</summary><span>${q[1]}</span></details><a class="more" href="${q[2]}">प्रयोगशाला में खुद देखें →</a>`})();
 // the space station over you
 (()=>{if(!TODAY.iss){$('iss').closest('.td').hidden=true;return}const IN='Asia/Kolkata',CITY=[['दिल्ली',28.61,77.21],['मुंबई',19.08,72.88],['बेंगलुरु',12.97,77.59],['चेन्नई',13.08,80.27],['कोलकाता',22.57,88.36],['हैदराबाद',17.39,78.49],['अहमदाबाद',23.02,72.57],['पुणे',18.52,73.86],['जयपुर',26.91,75.79],['लखनऊ',26.85,80.95],['पटना',25.59,85.14],['भोपाल',23.26,77.41],['गुवाहाटी',26.14,91.74],['हुबली',15.36,75.12]];

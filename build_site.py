@@ -495,6 +495,10 @@ def build() -> None:
             for f in sorted((HERE / "quizzes").glob("*.hi.json")):
                 for q in json.loads(f.read_text(encoding="utf-8")).get("questions", []):
                     quiz_hi.append([q["q"], q["a"], f"{f.stem}.html"])
+            # only the questions for the days this build can be live (it is rebuilt daily), not the whole pool
+            import time as _time
+            _d0 = int(_time.time() // 86400)
+            qhi_days = {str(d): quiz_hi[(d * 7919) % len(quiz_hi)] for d in range(_d0 - 2, _d0 + 9)} if quiz_hi else {}
             _t = (HERE / "tonight.html").read_text(encoding="utf-8")
             _p0 = _t.index("const EL={mercury:")
             planets_js = _t[_p0:_t.index("// ---- Sun and Moon ----", _p0)]
@@ -502,7 +506,7 @@ def build() -> None:
             planets_js += _t[_g0:_t.index("\n", _t.index("function altaz(", _g0))]
             _aj = json.dumps({k: v for k, v in tdata.items() if k not in ("quiz", "onthis")}, ensure_ascii=False, separators=(",", ":"))
             src = (src.replace("/*golapada-today*/null", _aj, 1).replace("/*golapada-moon*/", moon_js, 1)
-                   .replace("/*golapada-quizhi*/null", json.dumps(quiz_hi, ensure_ascii=False, separators=(",", ":")), 1)
+                   .replace("/*golapada-quizhi*/null", json.dumps(qhi_days, ensure_ascii=False, separators=(",", ":")), 1)
                    .replace("/*golapada-planets*/", planets_js, 1))
         elif fname in RELATED:  # English labs: the Today line goes just under the simple-words card (or the header)
             block = day_block(fname, tdata, moon_js)
