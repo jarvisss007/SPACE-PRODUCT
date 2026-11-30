@@ -1,0 +1,9 @@
+{
+ "lead": "Aditya-L1 is India's first space observatory for the Sun. Since January 2024 it has been looping around a balance point called L1, about 1.5 million km from Earth towards the Sun. From there the Sun never sets, and it feels the Sun's wind of particles before that wind reaches us.",
+ "try": "Under <b>Why park at L1?</b> press <b>Low Earth orbit</b>, then <b>At L1</b>. Then under <b>An early warning of solar storms</b> press <b>Fast wind 800</b> and <b>Send a gust</b>, and under <b>The halo orbit, drawn to scale</b> press <b>From Earth</b>.",
+ "points": [
+  "At L1 Earth is always behind the spacecraft, so it can watch the Sun 100% of the time. A satellite 500 km up spends about 38% of every lap in Earth's shadow.",
+  "Warning time = distance ÷ speed. Solar wind at 400 to 800 km/s takes about 31 to 62 minutes to cross the last 1.5 million km from L1 to Earth.",
+  "Seven instruments, built by Indian labs and ISRO centres, look at the Sun or feel the wind at L1. More than 37 TB of their data is free for anyone on ISRO's PRADAN portal."
+ ]
+}

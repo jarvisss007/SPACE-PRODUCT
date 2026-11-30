@@ -1,0 +1,410 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Aditya-L1: Watching the Sun</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: why L1 (never-dark view vs low orbit), storm warning race (solar wind speed buttons), the halo orbit to scale (two views, play), the seven instruments (tap one), data released, then and now, trust checks, what is left out. Everything is computed in the browser; no live data. Single dark look. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--acc:#ff9933;--blue:#74c7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--sun:#ffb347;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--sun)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 10px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 6px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:74ch;color:#c3ccd6}a{color:var(--blue)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}@media (max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:4px;padding:8px 10px;border-top:3px solid var(--line);min-width:0}.stat span{display:block;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}.stat b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}.stat i{display:block;font-style:normal;font-size:12px;color:#aeb9c6}
+.stat.a{border-top-color:var(--acc)}.stat.g{border-top-color:var(--gold)}.stat.o{border-top-color:var(--ok)}.stat.b{border-top-color:var(--blue)}.stat.x{border-top-color:var(--bad)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--sun);min-height:32px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);margin-bottom:10px}label.f output{font-family:var(--display);font-size:20px;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{background:#0b1017;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-height:34px;font:inherit;font-size:13.5px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--sun);color:var(--sun)}
+canvas{display:block;width:100%;background:#02030a;border-radius:4px}#view{aspect-ratio:16/9}#wind{aspect-ratio:3/1}#halo{aspect-ratio:1/1;max-width:560px;margin:0 auto}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--panel2);font-size:14.5px}
+.inst{background:var(--panel2);border-radius:6px;padding:12px;border-left:4px solid var(--sun)}.inst .tag{display:inline-block;font:600 11px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;border-radius:3px;padding:3px 6px;margin:0 6px 6px 0;background:#1a2433;color:var(--blue)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;min-width:0;background:linear-gradient(180deg,var(--sun),#a8601f);border-radius:3px 3px 0 0;position:relative}
+.bars div b{position:absolute;top:-20px;left:0;right:0;text-align:center;font:700 15px var(--display)}
+.blab{display:flex;gap:10px;padding:4px 4px 0}.blab span{flex:1;min-width:0;text-align:center;font-size:11.5px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.mid{color:var(--gold)}td.bad{color:var(--bad)}
+.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--dim)}
+details.gx>summary{cursor:pointer;font:700 19px var(--display);text-transform:uppercase;color:var(--blue);list-style:none;min-height:32px}
+details.gx>summary::before{content:"▸ ";color:var(--gold)}details.gx[open]>summary::before{content:"▾ "}
+footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html" aria-current="page">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html" aria-current="page">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+  <header>
+    <div class="eyebrow">India's Sun mission · worked out in your browser</div>
+    <h1>Aditya-L1: Watching the Sun</h1>
+    <p><b>Aditya-L1</b> is India's first space observatory for the Sun. ISRO launched it on a PSLV rocket on <b>2 September 2023</b>, and on <b>6 January 2024</b> it settled into a looping "halo" orbit around a special place called <b>L1</b>, about <b>1.5 million km</b> from Earth towards the Sun. From there it watches the Sun all day, every day, with seven instruments, and it feels the wind of particles from the Sun before that wind reaches us. ("Aditya" is a Sanskrit name for the Sun.) This page works out why L1 is such a good spot, how much warning it gives of a solar storm, and what its orbit really looks like.</p>
+  </header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Aditya-L1 is India's first space observatory for the Sun. Since January 2024 it has been looping around a balance point called L1, about 1.5 million km from Earth towards the Sun. From there the Sun never sets, and it feels the Sun's wind of particles before that wind reaches us.</p><p class="gs-try"><b>Try this first:</b> Under <b>Why park at L1?</b> press <b>Low Earth orbit</b>, then <b>At L1</b>. Then under <b>An early warning of solar storms</b> press <b>Fast wind 800</b> and <b>Send a gust</b>, and under <b>The halo orbit, drawn to scale</b> press <b>From Earth</b>.</p><ul><li>At L1 Earth is always behind the spacecraft, so it can watch the Sun 100% of the time. A satellite 500 km up spends about 38% of every lap in Earth's shadow.</li><li>Warning time = distance ÷ speed. Solar wind at 400 to 800 km/s takes about 31 to 62 minutes to cross the last 1.5 million km from L1 to Earth.</li><li>Seven instruments, built by Indian labs and ISRO centres, look at the Sun or feel the wind at L1. More than 37 TB of their data is free for anyone on ISRO's PRADAN portal.</li></ul></section>
+<!-- golapada-simple:end -->
+<style>.gday{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid #74c7ff;border-radius:8px;padding:9px 14px;font:400 14px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#c3ccd6;min-width:0}.gday[hidden]{display:none}.gday .gd-k{font:700 12.5px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#74c7ff}.gday .gd-i{min-width:0}.gday b{color:#e7edf3;font-weight:600}@media print{.gday{display:none}}</style><div class="gday" id="gday" hidden aria-live="polite"></div>
+<script>
+// "Today" line at the top of a lab: one or two things that change every day, from data the site already has.
+// build_site.py writes DAY (this lab's own data) and, for Moon labs, the Moon code shared with the Kundli Lab.
+(()=>{'use strict';
+const DAY={"hist":[["02-14","2025","Data opens to the public"],["11-20","1978","ISEE-3, the first visitor to L1"],["08-12","1978","ISEE-3, the first visitor to L1"],["09-02","2023","Aditya-L1 launches"],["01-06","2024","Arrival in halo orbit"],["01-06","2025","Data opens to the public"],["12-02","1995","SOHO"],["09-01","1859","The Carrington storm"],["04-01","1899","Kodaikanal Solar Observatory"],["02-11","2015","DSCOVR, the storm lookout"],["07-02","2024","Arrival in halo orbit"],["10-16","2026","Warning signs before flares; 37 TB public"]]};if(!DAY)return;
+const box=document.getElementById('gday');if(!box)return;
+const pad=n=>String(n).padStart(2,'0'),now=Date.now(),items=[];
+const dshort=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const inDays=t=>{const a=new Date();a.setHours(0,0,0,0);const b=new Date(t);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)};
+const when=n=>n===0?'today':n===1?'tomorrow':`in ${n} days`;
+
+// this lab's own history: today's anniversary, or the next one coming up
+if(DAY.hist&&DAY.hist.length){const t=new Date(),y=t.getFullYear();let best=null;
+  for(const [md,yr,title] of DAY.hist){const [m,d]=md.split('-').map(Number);for(const yy of [y,y+1]){const at=new Date(yy,m-1,d).getTime(),n=inDays(at);if(n>=0&&n<=60&&(!best||n<best.n)){best={n,yr,title,at,ago:yy-+yr}}}}
+  if(best)items.push(best.n===0?`<b>On this day</b> in ${best.yr}: ${best.title}${best.ago>0?` (${best.ago} year${best.ago>1?'s':''} ago)`:''}`:`<b>Coming up ${dshort(best.at)}</b>: ${best.title} (${best.yr}${best.ago>0?`, ${best.ago} year${best.ago>1?'s':''} ago`:''})`)}
+// tonight's Moon and nakshatra
+if(DAY.moon&&typeof moonApparent==='function'){const ev=new Date();ev.setHours(21,0,0,0);const jd=ev.getTime()/864e5+2440587.5,T=(jd-2451545)/36525;
+  const L=nrm(280.46646+36000.76983*T),M=nrm(357.52911+35999.05029*T)*D2R,sun=nrm(L+(1.914602-0.004817*T)*Math.sin(M)+0.019993*Math.sin(2*M));
+  const m=moonApparent(jd).lon,el=nrm(m-sun),lit=Math.round((1-Math.cos(el*D2R))/2*100),sid=nrm(m-(23.853+(jd-2451545)/365.25*50.29/3600));
+  const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishtha','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+  items.push(`<b>Tonight's Moon</b>: ${lit}% lit, in ${NAK[Math.floor(sid/(360/27))]}${DAY.moon==='glare'?(lit>60?'. Bright moonlight will hide faint meteors.':'. A dark sky for faint meteors.'):''}`)}
+// next meteor shower peak
+if(DAY.showers){const y=new Date().getFullYear();let sh=null;for(const [n,m,d,z] of DAY.showers)for(const yy of [y,y+1]){const at=new Date(yy,m-1,d,23).getTime(),k=inDays(at);if(k>=0&&(!sh||k<sh.k))sh={k,n,z}}
+  if(sh)items.push(`<b>Next shower</b>: the ${sh.n} peak ${when(sh.k)}${sh.z?`, up to about ${sh.z} an hour`:''}`)}
+// next total solar eclipse
+if(DAY.eclipses){const e=DAY.eclipses.map(([iso,l])=>{const [y,m,d]=iso.split('-').map(Number);return [new Date(y,m-1,d).getTime(),l]}).find(e=>e[0]>now);
+  if(e){const n=inDays(e[0]);items.push(`<b>Next total solar eclipse</b>: ${dshort(e[0])} ${new Date(e[0]).getFullYear()}, ${e[1].split(' · ').pop()} (${n} days to go)`)}}
+// this week's closest asteroid
+if(DAY.neo){const r=DAY.neo.filter(r=>Date.parse(r[1])>now-864e5).sort((a,b)=>a[2]-b[2])[0];
+  if(r)items.push(`<b>Asteroid this week</b>: ${r[0]} passes ${new Date(r[1]).toLocaleDateString(undefined,{weekday:'long'})} at ${r[2]<1?'less than the Moon’s distance':r[2].toFixed(1)+' times the Moon’s distance'}, and will miss`)}
+const draw=()=>{box.innerHTML=items.length?`<span class="gd-k">Today</span>${items.map(i=>`<span class="gd-i">${i}</span>`).join('')}`:'';box.hidden=!items.length};
+// next launch (and next from India), from the launch list Launch Watch and the home page already keep for 30 minutes
+if(DAY.launch){(async()=>{let d=null;try{const c=JSON.parse(localStorage.getItem('gp-ll-upcoming')||'null');if(c&&now-c.t<30*60e3)d=c.d}catch(e){}
+  if(!d){try{const r=await fetch('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=25&mode=normal&hide_recent_previous=true');if(!r.ok)throw 0;const j=await r.json();
+    d=j.results.map(L=>({name:L.name,net:Date.parse(L.net),prec:(L.net_precision||{}).abbrev||'',status:(L.status||{}).abbrev||'',rocket:((L.rocket||{}).configuration||{}).full_name||'',prov:(L.launch_service_provider||{}).name||'',pad:(L.pad||{}).name||'',site:((L.pad||{}).location||{}).name||'',lat:+(L.pad||{}).latitude,lon:+(L.pad||{}).longitude,cc:(((L.pad||{}).country)||{}).alpha_3_code||'',orbit:(((L.mission||{}).orbit)||{}).name||'',desc:((L.mission||{}).description||'').slice(0,240)}));
+    try{localStorage.setItem('gp-ll-upcoming',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){return}}
+  const nm=x=>x.name.split(' | ')[1]||x.name,L=d.find(x=>x.net>now),I=d.find(x=>x.cc==='IND'&&x.net>now);
+  if(DAY.launch==='india'&&I)items.unshift(`<b>Next from India</b>: ${nm(I)} on ${I.rocket}, ${dshort(I.net)}`);
+  else if(L)items.unshift(`<b>Next launch</b>: ${nm(L)} on ${L.rocket}, ${dshort(L.net)}${I&&I!==L?` · next from India: ${nm(I)}, ${dshort(I.net)}`:''}`);
+  draw()})()}
+draw();
+})();
+</script>
+
+
+
+  <section class="card">
+    <h2>Why park at L1?</h2>
+    <p>A satellite close to Earth goes round Earth every hour and a half, and for part of every lap Earth gets in the way and the Sun disappears. At <b>L1</b>, the pull of the Sun and the pull of Earth balance with the swing of the orbit, so a spacecraft there goes round the Sun in step with Earth, always sitting between the two. Earth is always behind it, never in front, so the Sun never sets. Press a button to compare. (This picture is not to scale; the halo orbit picture further down is.)</p>
+    <div class="seg" id="vmode"><button type="button" data-m="leo" aria-pressed="false">Low Earth orbit</button><button type="button" data-m="l1" aria-pressed="true">At L1</button><button type="button" id="vplay" aria-pressed="false">Pause</button></div>
+    <canvas id="view" role="img" aria-label="Sun on the left, Earth on the right with its shadow. A spacecraft either circles close to Earth and enters the shadow, or sits at L1 between Sun and Earth and is never shadowed."></canvas>
+    <div class="stats" id="vstats"></div>
+    <div class="verdict" id="vverd" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>An early warning of solar storms</h2>
+    <p>The Sun blows out a thin, fast wind of charged particles, the <b>solar wind</b>. Usually it moves at about <b>400 km every second</b>; streams from dark patches on the Sun called coronal holes go at <b>500 to 800 km/s</b>; and the giant clouds thrown out in a solar storm (coronal mass ejections) can go faster still. Aditya-L1's particle and magnetic instruments taste this wind at L1. The wind then still has to cross the last <span id="dl1t">1.5 million km</span> to Earth, so the time it takes is our <b>warning time</b>: <b>time = distance ÷ speed</b>. Pick a speed and press <b>Send a gust</b>.</p>
+    <div class="seg" id="wbtn"><button type="button" data-v="400" aria-pressed="true">Slow wind 400</button><button type="button" data-v="800" aria-pressed="false">Fast wind 800</button><button type="button" data-v="1700" aria-pressed="false">Storm shock 1,700</button><button type="button" data-v="2361" aria-pressed="false">Carrington 1859</button><button type="button" id="gust" aria-pressed="false">Send a gust</button></div>
+    <label class="f">Solar wind speed, km/s <output id="vO"></output><input type="range" id="vel" min="250" max="2500" step="10" value="400"></label>
+    <canvas id="wind" role="img" aria-label="The line from the Sun to Earth drawn to scale, with L1 marked very close to Earth. A gust of solar wind travels along it."></canvas>
+    <div class="stats" id="wstats"></div>
+    <div class="verdict" id="wverd" aria-live="polite"></div>
+    <p class="note" style="margin-top:10px">The line is drawn to scale: L1 is only 1% of the way from Earth to the Sun, so the warning is short. A light or radio signal from L1 reaches Earth in about 5 seconds, so the warning itself arrives almost at once. The 1,700 km/s "storm shock" was measured close to the Sun on 27 May 2024; storm clouds usually slow down on the way, so the real warning is longer. The "Carrington 1859" speed is the average needed to cross from the Sun to Earth in the 17.6 hours that storm is estimated to have taken.</p>
+  </section>
+
+  <section class="card">
+    <h2>The halo orbit, drawn to scale</h2>
+    <p>Aditya-L1 does not sit exactly on the L1 point. It loops around it in a big three-dimensional ring called a <b>halo orbit</b>, which ISRO chose so that little fuel is needed to stay there. ISRO's target halo stretches <b>209,200 km</b> towards and away from the Sun, <b>663,200 km</b> sideways and <b>120,000 km</b> up and down from L1. One lap takes about <b>178 days</b>, so it goes round about twice a year. For scale, the Moon's orbit around Earth is drawn too.</p>
+    <div class="seg" id="hview"><button type="button" data-h="top" aria-pressed="true">From above</button><button type="button" data-h="earth" aria-pressed="false">From Earth</button><button type="button" id="hplay" aria-pressed="false">Pause</button></div>
+    <div class="two">
+      <canvas id="halo" role="img" aria-label="The halo orbit of Aditya-L1 around L1 drawn to scale, with Earth and the Moon's orbit for comparison"></canvas>
+      <div><div class="stats" id="hstats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0"></div><div class="verdict" id="hverd" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Seven instruments</h2>
+    <p>Four instruments <b>look at</b> the Sun from afar (remote sensing). Three <b>feel</b> the wind and magnetism right where the spacecraft is (in situ). They were built by Indian labs and ISRO centres. Tap one.</p>
+    <div class="seg" id="ibtn"></div>
+    <div class="inst" id="ibox" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>Data for everyone</h2>
+    <p>ISRO first released Aditya-L1's science data to the public on <b>6 January 2025</b>, one year after the spacecraft reached its halo orbit, and a second set on <b>14 February 2025</b>. Anyone can register and download it from the <b>PRADAN</b> portal of the Indian Space Science Data Centre (ISSDC). Each time ISRO invites scientists to propose observations, it says how much data is public. One terabyte (TB) is a million megabytes.</p>
+    <div class="bars" id="bars"></div><div class="blab" id="blab"></div>
+    <div class="stats" id="dstats"></div>
+    <p class="note" style="margin-top:8px">Bar heights are ISRO's "more than" figures from its four calls for proposals in 2026. The growth rate is this page's own sum from them, not an ISRO number.</p>
+  </section>
+
+  <section class="card"><h2>Then and now</h2>
+<style>
+.tn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}
+.tn{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line)}
+.tn li{position:relative;margin:0 0 4px}
+.tn li::before{content:"";position:absolute;left:-24px;top:11px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--gold)}
+.tn li.in::before{border-color:var(--ok);background:var(--ok)}
+.tn summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:4px;min-width:0;min-height:32px}
+.tn summary::-webkit-details-marker{display:none}
+.tn summary:hover,.tn details[open]>summary{background:var(--panel2)}
+.tn summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tn .y{flex:none;width:4.6em;font-family:var(--display);font-weight:700;font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}
+.tn summary b{flex:1;min-width:0;font-weight:600;color:var(--ink)}
+.tn summary::after{content:"+";flex:none;color:var(--dim);font-family:var(--display);font-size:18px;line-height:1}
+.tn details[open]>summary::after{content:"\2212"}
+.tn details p{margin:6px 0 10px;padding:0 8px;font-size:14.5px}
+.tn .tag{display:inline-block;margin-left:6px;font:600 10.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#04160d;background:var(--ok);border-radius:3px;padding:3px 5px;vertical-align:2px}
+.tn .tag.plan{background:var(--gold);color:#1b1404}
+</style>
+    <p class="tn-sub">From a maths puzzle to India's own Sun observatory. Tap a year to open it; green dots mark India's part.</p>
+    <ol class="tn">
+      <li><details><summary><span class="y">1772</span><b>Lagrange finds the balance points</b></summary><p>French-Italian mathematician Joseph-Louis Lagrange worked out that near two big bodies, like the Sun and Earth, there are five spots where a small object can keep its place. L1 is the one between them. Our <a href="lagrange-lab.html">Lagrange Point Lab</a> finds all five.</p></details></li>
+      <li><details><summary><span class="y">1859</span><b>The Carrington storm</b></summary><p>On 1 September 1859 Richard Carrington and Richard Hodgson saw a brilliant flare on the Sun. The storm cloud reached Earth in an estimated 17.6 hours; telegraph systems across Europe and North America failed and some operators got electric shocks. There was no warning at all.</p></details></li>
+      <li class="in"><details><summary><span class="y">1899</span><b>Kodaikanal Solar Observatory</b><span class="tag">India</span></summary><p>On 1 April 1899 a solar observatory was founded in the hills at Kodaikanal, in today's Tamil Nadu. It has photographed the Sun for more than a century. It is now run by the Indian Institute of Astrophysics, the institute that built Aditya-L1's coronagraph, VELC.</p></details></li>
+      <li class="in"><details><summary><span class="y">1909</span><b>The Evershed effect</b><span class="tag">India</span></summary><p>In January 1909, working at Kodaikanal, John Evershed found that gas flows outward across the edges of sunspots. It is still called the Evershed effect, one of the best-known discoveries made from India about the Sun.</p></details></li>
+      <li><details><summary><span class="y">1978</span><b>ISEE-3, the first visitor to L1</b></summary><p>NASA's ISEE-3, launched 12 August 1978, entered a halo orbit around L1 on 20 November 1978. It was the first spacecraft ever placed at a Lagrange point.</p></details></li>
+      <li><details><summary><span class="y">1995</span><b>SOHO</b></summary><p>The European and American Solar and Heliospheric Observatory launched on 2 December 1995 and reached its halo orbit around L1 on 14 February 1996. It has watched the Sun from there for about three decades.</p></details></li>
+      <li><details><summary><span class="y">2015</span><b>DSCOVR, the storm lookout</b></summary><p>Launched on 11 February 2015, NOAA's DSCOVR became the main real-time solar wind monitor at L1 for the US Space Weather Prediction Center, which says such monitors give 15 to 60 minutes of warning.</p></details></li>
+      <li class="in"><details><summary><span class="y">2023</span><b>Aditya-L1 launches</b><span class="tag">India</span></summary><p>On 2 September 2023 PSLV-C57 lifted off from Sriharikota and put Aditya-L1 into an oval orbit around Earth of about 235 km by 19,500 km. Four engine burns raised that orbit, and a fifth, on 19 September, sent it out of Earth's neighbourhood towards L1.</p></details></li>
+      <li class="in"><details><summary><span class="y">2024</span><b>Arrival in halo orbit</b><span class="tag">India</span></summary><p>On 6 January 2024, at about 4 pm Indian time, a short firing of its engines put Aditya-L1 into its halo orbit. It finished its first lap on 2 July 2024, after 178 days. That May, it also watched the strongest solar storm to hit Earth in more than 20 years with its particle, X-ray and magnetic instruments.</p></details></li>
+      <li class="in"><details><summary><span class="y">2025</span><b>Data opens to the public</b><span class="tag">India</span></summary><p>On 6 January 2025, ISRO released the first set of Aditya-L1 science data on the PRADAN portal; a second set followed on 14 February 2025.</p></details></li>
+      <li class="in"><details><summary><span class="y">2026</span><b>Warning signs before flares; 37 TB public</b><span class="tag">India</span></summary><p>In August 2026 ISRO reported that SUIT, SoLEXS and HEL1OS had seen many small, short brightenings in the hours before big flares, clustered where the flare later burst out (published in Monthly Notices of the Royal Astronomical Society). On 16 October 2026 ISRO said more than 37 TB of Aditya-L1 data was public.</p></details></li>
+      <li class="in"><details><summary><span class="y">~2029</span><b>End of the planned mission</b><span class="tag plan">Plan</span></summary><p>ISRO planned a mission life of 5 years in the halo orbit, which counted from January 2024 runs to about 2029. This is a plan, not a promise; spacecraft often work longer if their fuel and instruments last.</p></details></li>
+    </ol>
+  </section>
+
+  <details class="card gx"><summary>For experts: How far to trust it</summary>
+    <p>The page does its own maths, so we test it against numbers that ISRO, NOAA and others have published. Everything in the "This page" column is calculated right now by the same code that draws the pictures above.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="checks"></table></div>
+    <p class="note" style="margin-top:8px">L1's distance is found by solving the balance of the Sun's pull, Earth's pull (with the Moon's mass added) and the swing of a circular orbit, the "restricted three-body problem". The halo period and shape come from the simplest straight-line (linear) version of the motion near L1; a real halo as big as Aditya-L1's moves a little more slowly, which is why the period comes out about 3 days short. Green: within 3%. Gold: close, but not inside the range or off by up to 10%. Red: further off.</p>
+  </details>
+
+  <details class="card gx"><summary>For experts: What the page leaves out</summary>
+    <p>The halo orbit here is a smooth, repeating ellipse built from ISRO's three target sizes. The real path is not a perfect repeat: it is nudged by the Moon and the planets, and ISRO fires small thrusters every few months (station-keeping burns, for example on 22 February, 7 June and 2 July 2024) to keep it on track. The page does not use live data, so it cannot show where Aditya-L1 is today or what it is seeing.</p>
+    <p>The warning time assumes the wind travels in a straight line at a steady speed. Real storm clouds speed up or slow down on the way, and because Aditya-L1 loops up to about 660,000 km to the side of the Sun–Earth line, the bit of wind it tastes is not always the bit that later hits Earth. Arrival time is also not the same as harm: how bad a storm is depends a lot on the direction of its magnetic field. This page does not say whether any warning service uses Aditya-L1's data in real time; the 15 to 60 minute figure is NOAA's, for its own L1 monitors.</p>
+    <p>The "Why park at L1?" picture is not to scale, and its low orbit is a circle about 500 km up lying in the plane of Earth's orbit; real satellite orbits are tilted, and some (dawn-dusk orbits) stay in sunlight almost all the time. The instrument summaries leave out most of the detail of how each one works. Data volumes are ISRO's rounded "more than" figures.</p>
+  </details>
+
+  <p class="note">More: <a href="lagrange-lab.html">Lagrange Point Lab</a> (find all five balance points) · <a href="touch-the-sun.html">Touch the Sun</a> · <a href="space-weather.html">Space Weather Now</a>.</p>
+
+  <!-- golapada-quiz:start -->
+<style>
+.gq{background:#0b1017;border:1px solid #1f2a38;border-radius:6px;padding:16px;min-width:0}
+.gq h2{font-family:"Saira Condensed","Noto Sans Devanagari","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase;color:#e7edf3}
+.gq .gq-sub{font-size:13px;color:#8a97a8;margin:0 0 12px;max-width:76ch}
+.gq ol{list-style:none;margin:0;padding:0;counter-reset:gq}
+.gq li{counter-increment:gq;border-top:1px solid #1f2a38;padding:12px 0 10px 40px;position:relative}
+.gq li::before{content:counter(gq);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#121a25;border:1px solid #2c3a4d;color:#e8c46a;font:700 15px/26px "Saira Condensed",sans-serif;text-align:center}
+.gq .gq-q{font-size:15px;color:#e7edf3;margin:0 0 4px}
+.gq .gq-do{font-size:13px;color:#8a97a8;margin:0 0 6px}.gq .gq-do b{color:#c3ccd6;font-weight:500}
+.gq .gq-h{display:inline-block;font:600 11px/1 "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1b1404;background:#e8c46a;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.gq details summary{cursor:pointer;font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#74c7ff;width:max-content}
+.gq details summary:focus-visible,.gq button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.gq details p{margin:6px 0 0;padding:8px 10px;background:#121a25;border-left:3px solid #5fd6a0;border-radius:3px;font-size:14px;color:#d5dde6;max-width:76ch}
+.gq .gq-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gq button{font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #1f2a38;border-radius:4px;padding:6px 10px;cursor:pointer}
+@media print{.gq{background:#fff;border-color:#bbb}.gq h2,.gq .gq-q,.gq details p{color:#000}.gq .gq-sub,.gq .gq-do{color:#333}.gq details p{background:#fff}.gq .gq-bar{display:none}}
+</style>
+<section class="gq" aria-labelledby="gq-title"><h2 id="gq-title">Quiz: five questions</h2><p class="gq-sub">Answer each one by using the lab above, then check. Good for a class: pairs work through them, the teacher reveals the answers.</p><ol><li><p class="gq-q">Why can a spacecraft at L1 watch the Sun nonstop, when a satellite in low orbit cannot?</p><p class="gq-do"><b>Use the lab:</b> Under <b>Why park at L1?</b> press <b>Low Earth orbit</b>, read the boxes, then press <b>At L1</b>.</p><details><summary>Show answer</summary><p>A satellite 500 km up spends about <b>38%</b> of every 94-minute lap in Earth's shadow, so the Sun sets for it about 15 times a day. At L1 the spacecraft sits between the Sun and Earth, with Earth always behind it, so the Sun is in view <b>100%</b> of the time.</p></details></li><li><p class="gq-q">How much warning does Aditya-L1 give before slow and fast solar wind reaches Earth?</p><p class="gq-do"><b>Use the lab:</b> Under <b>An early warning of solar storms</b> press <b>Slow wind 400</b>, then <b>Fast wind 800</b>, and read <b>Warning after L1</b>.</p><details><summary>Show answer</summary><p>About <b>62 minutes</b> at 400 km/s and about <b>31 minutes</b> at 800 km/s. Warning time = distance ÷ speed: about 1.5 million km from L1 to Earth, divided by the wind's speed. NOAA says L1 monitors give 15 to 60 minutes.</p></details></li><li><p class="gq-q">Which instrument makes its own eclipse of the Sun every day, and who built it?</p><p class="gq-do"><b>Use the lab:</b> Under <b>Seven instruments</b> press <b>VELC</b>.</p><details><summary>Show answer</summary><p><b>VELC</b>, the Visible Emission Line Coronagraph, built by the <b>Indian Institute of Astrophysics, Bengaluru</b>. A disk inside blocks the bright Sun so it can see the faint corona, the Sun's outer atmosphere.</p></details></li><li><p class="gq-q"><span class="gq-h">History</span>When did Aditya-L1 launch, when did it reach its halo orbit, and how long did its first lap take?</p><p class="gq-do"><b>Use the lab:</b> Read the opening lines of the page, then open <b>2023</b> and <b>2024</b> under <b>Then and now</b>.</p><details><summary>Show answer</summary><p>It launched on a PSLV on <b>2 September 2023</b>, entered its halo orbit around L1 on <b>6 January 2024</b>, and finished its first lap on 2 July 2024, after <b>178 days</b>.</p></details></li><li><p class="gq-q"><span class="gq-h">History</span>In 1859 the Carrington storm reached Earth with no warning at all. How long did it take, and how much warning would an L1 spacecraft give for a storm that fast?</p><p class="gq-do"><b>Use the lab:</b> Open <b>1859</b> under <b>Then and now</b>, then press <b>Carrington 1859</b> and read <b>Warning after L1</b>.</p><details><summary>Show answer</summary><p>The storm cloud took an estimated <b>17.6 hours</b> to cross from the Sun, an average of about 2,361 km/s. At that speed, wind measured at L1 would reach Earth only about <b>10 and a half minutes</b> later.</p></details></li></ol><div class="gq-bar"><button type="button" class="gq-all">Show all answers</button></div><script>
+(()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'Hide all answers':'Show all answers'})})();
+</script></section>
+<!-- golapada-quiz:end -->
+  <style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="lagrange-lab.html" style="--k:#ffc24a"><b>Lagrange Point Lab</b><span>The five balance points of the Sun and Earth, which ones hold a spacecraft, and Aditya-L1&#x27;s halo orbit computed to its real period.</span></a><a href="space-weather.html" style="--k:#ffb347"><b>Space Weather Now</b><span>Live from NOAA and NASA: the Sun right now, solar flares, the solar wind and storm levels, plus a storm launcher that predicts when a solar cloud hits Earth.</span></a><a href="touch-the-sun.html" style="--k:#ffb347"><b>Touch the Sun</b><span>Why the Sun is the hardest place to reach, and Parker Solar Probe&#x27;s seven Venus flybys down to 191 km/s.</span></a></div></section>
+<footer>Sources (checked November 2026): Mission, launch on PSLV-C57 on 2 Sep 2023, parking orbit about 235 × 19,500 km, four Earth-bound burns, halo orbit insertion about 16:00 IST on 6 Jan 2024, target halo semi-axes Ax 209,200 km, Ay 663,200 km, Az 120,000 km, period about 177.86 days, about 1.5 million km from Earth, 5-year mission life, cruise about 110 days: ISRO, "Aditya-L1 Halo Orbit Insertion" (6 Jan 2024) and ISRO Aditya-L1 mission page (seven payloads and what each measures). First halo orbit completed in 178 days on 2 Jul 2024, station-keeping burns 22 Feb, 7 Jun and 2 Jul 2024: ISRO, "Aditya-L1 Mission: Completion of First Halo Orbit" (2 Jul 2024). Instrument builders and ranges (VELC by IIA; SUIT by IUCAA with ISRO, 200–400 nm, 11 filters; SoLEXS 2–22 keV and HEL1OS 10–150 keV by URSC; ASPEX by PRL; PAPA by SPL, VSSC; magnetometers by LEOS), launch 11:50 IST, trans-Lagrangian injection 19 Sep 2023, 126 days to L1, May 2024 storm, 27 May 2024 shock at about 1,700 km/s: Wikipedia "Aditya-L1" (citing ISRO and the payload teams). Data releases 6 Jan 2025 and 14 Feb 2025 on PRADAN (pradan.issdc.gov.in/al1): ISRO, "Release of the Second Set of Aditya-L1 Science Data" (25 Feb 2025) and "National Meet on Aditya L1 Data Release" (7 Jan 2025). Public data more than 23 TB (6 Jan 2026), 27 TB (2 Apr 2026), 30 TB (16 Jul 2026) and 37 TB (16 Oct 2026): ISRO, Aditya-L1 Announcements of Opportunity for the first to fourth AO cycles. Pre-flare brightenings seen by SUIT, SoLEXS and HEL1OS: ISRO, "Aditya-L1 Catches the Sun's Early Warning Signs" (28 Aug 2026), on Adithya H.N., Padinhatteeri et al., MNRAS (2026). Solar wind about 400 km/s slow and 500–800 km/s from coronal holes: NOAA SWPC "Solar Wind"; NASA SVS "Fast and Slow Solar Wind". L1 monitors give 15–60 minutes lead time; DSCOVR the primary real-time monitor: NOAA SWPC, "Real-Time Solar Wind and NOAA's DSCOVR Satellite"; NOAA NESDIS. Carrington event 1 Sep 1859, 17.6 hours, telegraph failures: Wikipedia "Carrington Event". Kodaikanal Solar Observatory founded 1 Apr 1899; Evershed effect, January 1909: Wikipedia "Kodaikanal Solar Observatory", "Evershed effect", and Hasan et al., "Solar physics at the Kodaikanal Observatory: A Historical Perspective" (arXiv:0906.0144). ISEE-3 launched 12 Aug 1978, halo orbit 20 Nov 1978: Wikipedia "International Cometary Explorer". SOHO launched 2 Dec 1995, halo orbit 14 Feb 1996: NASA and ESA SOHO pages. DSCOVR launch 11 Feb 2015: Eos, "Changing of the guard". Lagrange 1772: Wikipedia "Lagrange point". Constants: astronomical unit 149,597,870.7 km (IAU 2012); masses of Sun 1.98847×10³⁰ kg, Earth 5.9722×10²⁴ kg, Moon 7.342×10²² kg (IAU / NASA fact sheets); Moon's mean distance 384,400 km; Sun's radius 695,700 km (IAU); speed of light 299,792.458 km/s. Our derivations, marked on the page: the L1 distance, the linear halo period and shape, the warning times, the low-orbit sunlight share, the Sun's apparent size at L1 and the data growth rate. Part of the <a href="index.html">Golapada</a>.</footer>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const AU=149597870.7,MS=1.98847e30,ME=5.9722e24,MM=7.342e22,RE=6371,RSUN=695700,C=299792.458,MOON=384400,YR=365.25636;
+const AX=209200,AY=663200,AZ=120000,PER=177.86;
+const fmt=(x,d=0)=>x.toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:d});
+const mmss=s=>{const m=Math.floor(s/60),r=Math.round(s-m*60);return r===60?(m+1)+' min 0 s':m+' min '+r+' s'};
+const hm=s=>{const h=Math.floor(s/3600),m=Math.round((s-h*3600)/60);return h+' h '+m+' min'};
+// --- physics: L1 distance (restricted three-body problem), linear halo theory
+const mu=(ME+MM)/(MS+ME+MM);
+function solveL1(){const f=g=>{const x=1-mu-g;return x-(1-mu)/((x+mu)**2)+mu/(g*g)};let lo=1e-5,hi=0.1;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}return(lo+hi)/2}
+const gam=solveL1(),DL1=gam*AU;
+const c2=(mu+(1-mu)*gam**3/(1-gam)**3)/gam**3;
+const wp=Math.sqrt((2-c2+Math.sqrt(9*c2*c2-8*c2))/2);
+const linPer=YR/wp,kRatio=(wp*wp+1+2*c2)/(2*wp);
+const leoH=500,leoDark=Math.asin(RE/(RE+leoH))/Math.PI;
+const leoPer=2*Math.PI*Math.sqrt((RE+leoH)**3/398600.4418)/60;
+const sunAtL1=RSUN*DL1/(AU-DL1);
+const days=(a,b)=>Math.round((Date.UTC(...b)-Date.UTC(...a))/864e5);
+const dTrip=days([2023,8,2],[2024,0,6]),dCruise=days([2023,8,19],[2024,0,6]),dLap=days([2024,0,6],[2024,6,2]);
+const warn=v=>DL1/v;
+window.__aditya={DL1,linPer,kRatio,leoDark,warn,dTrip,dCruise,dLap,sunAtL1};
+if(!$('view'))return;
+const stat=(c,k,v,i)=>`<div class="stat ${c}"><span>${k}</span><b>${v}</b>${i?`<i>${i}</i>`:''}</div>`;
+const fit=cv=>{const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);return{x,w,h,s:dpr}};
+const press=(box,btn)=>box.querySelectorAll('button[data-m],button[data-v],button[data-h],button[data-i]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));
+$('dl1t').textContent=fmt(DL1/1e6,2)+' million km';
+
+// ===== 1. Why L1
+let vm='l1',vplay=true,vt=0,vsun=0,vtot=0;
+function drawView(){const {x,w,h,s}=fit($('view'));x.fillStyle='#02030a';x.fillRect(0,0,w,h);
+  const sy=h/2,sx=w*0.1,ex=w*0.72,er=h*0.11;
+  // sun
+  const g=x.createRadialGradient(sx,sy,0,sx,sy,h*0.3);g.addColorStop(0,'#fff3c4');g.addColorStop(.35,'#ffb347');g.addColorStop(1,'rgba(255,140,40,0)');x.fillStyle=g;x.beginPath();x.arc(sx,sy,h*0.3,0,7);x.fill();
+  // sunlight rays
+  x.strokeStyle='rgba(255,200,110,.12)';x.lineWidth=s;for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(sx,sy+k*h*0.04);x.lineTo(w,sy+k*h*0.04);x.stroke()}
+  // earth shadow
+  x.fillStyle='rgba(0,0,0,.75)';x.fillRect(ex,sy-er,w-ex,2*er);
+  x.fillStyle='#2f7fd1';x.beginPath();x.arc(ex,sy,er,0,7);x.fill();x.fillStyle='#02030a';x.beginPath();x.arc(ex,sy,er,-Math.PI/2,Math.PI/2);x.fill();x.strokeStyle='#2f7fd1';x.lineWidth=1.5*s;x.beginPath();x.arc(ex,sy,er,0,7);x.stroke();
+  x.font=`${12*s}px IBM Plex Sans,sans-serif`;x.fillStyle='#8a97a8';x.textAlign='center';x.fillText('Sun',sx,sy+h*0.36);x.fillText('Earth',ex,sy+er+16*s);x.fillText("Earth's shadow",Math.min(w-50*s,ex+er+55*s),sy-er-6*s);
+  let px,py,lit;
+  if(vm==='leo'){const a=vt*2*Math.PI,r=er*(RE+leoH)/RE;px=ex+r*Math.cos(a);py=sy+r*Math.sin(a);x.strokeStyle='#33445a';x.setLineDash([4*s,4*s]);x.beginPath();x.arc(ex,sy,r,0,7);x.stroke();x.setLineDash([]);
+    const ang=Math.atan2(py-sy,px-ex);lit=!(Math.cos(ang)>0&&Math.abs(Math.sin(ang))*(RE+leoH)<RE);}
+  else{const lx=ex-w*0.16;px=lx+Math.cos(vt*2*Math.PI)*4*s;py=sy+Math.sin(vt*2*Math.PI)*h*0.12;lit=true;x.fillStyle='#8a97a8';x.fillText('L1',lx,sy+h*0.2+12*s);x.strokeStyle='#33445a';x.setLineDash([4*s,4*s]);x.beginPath();x.ellipse(lx,sy,4*s,h*0.12,0,0,7);x.stroke();x.setLineDash([])}
+  if(lit){x.strokeStyle='rgba(255,200,110,.7)';x.lineWidth=1.2*s;x.beginPath();x.moveTo(px,py);x.lineTo(sx+h*0.08,sy);x.stroke()}
+  const z=vm==='leo'?0.6:1;x.fillStyle=lit?'#ffd27a':'#ff6b5e';x.fillRect(px-5*z*s,py-4*z*s,10*z*s,8*z*s);x.fillStyle='#74c7ff';x.fillRect(px-11*z*s,py-2*z*s,5*z*s,4*z*s);x.fillRect(px+6*z*s,py-2*z*s,5*z*s,4*z*s);
+  return lit}
+function viewStats(){const vis=vm==='leo'?(1-leoDark)*100:100;
+  $('vstats').innerHTML=vm==='leo'?stat('b','One lap takes',fmt(leoPer)+' min','circle '+leoH+' km up')+stat('x','In shadow',fmt(leoDark*100)+'%','of every lap')+stat('o','Sun in view',fmt(vis)+'%','worked out from Earth\'s size')+stat('g','Sunsets a day',fmt(1440/leoPer,1),'one every lap')
+  :stat('b','Distance from Earth',fmt(DL1/1e6,2)+' M km','solved on this page')+stat('o','Sun in view','100%','Earth is always behind')+stat('g','Goes round the Sun in','1 year','in step with Earth')+stat('a','Laps round L1',fmt(PER,0)+' days','ISRO');
+  $('vverd').innerHTML=vm==='leo'?`A satellite ${leoH} km up spends about <b>${fmt(leoDark*100)}%</b> of each lap in Earth's shadow, so its view of the Sun is cut about ${fmt(1440/leoPer)} times a day. Good for looking at Earth, bad for watching the Sun nonstop.`:`At L1 the Sun is <b>always in view</b>: no nights, no eclipses by Earth or the Moon. That is why SOHO, DSCOVR and Aditya-L1 all went there. It is also <b>upwind</b> of Earth, so it meets the solar wind first.`}
+$('vmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='vplay'){vplay=!vplay;b.textContent=vplay?'Pause':'Play';b.setAttribute('aria-pressed',vplay?'false':'true');return}vm=b.dataset.m;press($('vmode'),b);viewStats();drawView()});
+
+// ===== 2. Warning race
+let v=400,gt=-1;
+function windStats(){const t=warn(v),trip=AU/v;$('vO').textContent=fmt(v)+' km/s';
+  $('wstats').innerHTML=stat('a','Sun to Earth',trip>86400?fmt(trip/86400,1)+' days':hm(trip),'whole trip')+stat('o','Warning after L1',mmss(t),fmt(DL1/1e6,2)+' M km ÷ '+fmt(v)+' km/s')+stat('b','Signal L1 to Earth',fmt(DL1/C,1)+' s','at the speed of light')+stat('g','NOAA says','15–60 min','for L1 monitors');
+  $('wverd').innerHTML=`At <b>${fmt(v)} km/s</b>, wind measured at L1 reaches Earth about <b>${mmss(t)}</b> later. `+(t>4500?'A very slow wind gives more than an hour.':t>3300?'A slow wind gives about an hour.':t>1500?'Faster wind means a shorter warning.':'A fast storm cloud gives only a few minutes, a short time for satellite and power-grid operators to get ready.')}
+function drawWind(){const {x,w,h,s}=fit($('wind'));x.fillStyle='#02030a';x.fillRect(0,0,w,h);const y=h*0.55,x0=w*0.05,x1=w*0.95,X=d=>x0+(x1-x0)*d/AU;
+  x.strokeStyle='#1f2a38';x.lineWidth=2*s;x.beginPath();x.moveTo(x0,y);x.lineTo(x1,y);x.stroke();
+  x.fillStyle='#ffb347';x.beginPath();x.arc(x0,y,9*s,0,7);x.fill();x.fillStyle='#2f7fd1';x.beginPath();x.arc(x1,y,5*s,0,7);x.fill();
+  const lx=X(AU-DL1);x.fillStyle='#e8c46a';x.beginPath();x.moveTo(lx,y-7*s);x.lineTo(lx+4*s,y);x.lineTo(lx,y+7*s);x.lineTo(lx-4*s,y);x.fill();
+  x.font=`${12*s}px IBM Plex Sans,sans-serif`;x.fillStyle='#8a97a8';x.textAlign='left';x.fillText('Sun',x0,y+26*s);x.textAlign='right';x.fillText('Earth',x1,y+26*s);x.fillStyle='#e8c46a';x.fillText('L1',lx-6*s,y-12*s);
+  x.textAlign='center';x.fillStyle='#8a97a8';x.fillText('150 million km, to scale',(x0+x1)/2,h*0.18);
+  if(gt>=0){const trip=AU/v,simT=gt*trip,d=Math.min(AU,v*simT),gx=X(d);x.fillStyle='rgba(255,179,71,.85)';for(let k=0;k<14;k++){const yy=y+(Math.sin(k*1.7)*h*0.18);x.beginPath();x.arc(gx-k*1.2*s,yy,2*s,0,7);x.fill()}
+    x.fillStyle='#e7edf3';x.textAlign='center';const left=trip-simT;x.fillText(d<AU-DL1?'gust on its way… arrives at L1 in '+(((AU-DL1)/v-simT)>86400?fmt(((AU-DL1)/v-simT)/86400,1)+' days':hm((AU-DL1)/v-simT)):d<AU?'L1 has felt it! Earth hit in '+mmss(left):'Arrived at Earth',(x0+x1)/2,h*0.9)}}
+$('wbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='gust'){gt=0;return}v=+b.dataset.v;$('vel').value=v;press($('wbtn'),b);gt=-1;windStats();drawWind()});
+$('vel').addEventListener('input',e=>{v=+e.target.value;press($('wbtn'),null);gt=-1;windStats();drawWind()});
+
+// ===== 3. Halo orbit
+let hv='top',hplay=true,ht=0;
+const halo=th=>({x:-AX*Math.cos(th),y:AY*Math.sin(th),z:AZ*Math.cos(th)});
+function drawHalo(){const {x,w,h,s}=fit($('halo'));x.fillStyle='#02030a';x.fillRect(0,0,w,h);x.font=`${12*s}px IBM Plex Sans,sans-serif`;x.textAlign='center';
+  const th=ht*2*Math.PI,p=halo(th);
+  if(hv==='top'){const span=DL1+MOON+150000,sc=w*0.9/span,ox=w*0.05+150000*sc,oy=h/2,P=(a,b)=>[ox+a*sc,oy-b*sc];
+    // Earth and Moon orbit (x axis: from L1 towards Earth = +)
+    const [exx,eyy]=P(DL1,0);x.strokeStyle='#33445a';x.setLineDash([4*s,4*s]);x.beginPath();x.arc(exx,eyy,MOON*sc,0,7);x.stroke();x.setLineDash([]);x.fillStyle='#2f7fd1';x.beginPath();x.arc(exx,eyy,4*s,0,7);x.fill();x.fillStyle='#8a97a8';x.fillText('Earth',exx,eyy+18*s);x.fillText("Moon's orbit",exx,eyy-MOON*sc-6*s);
+    x.strokeStyle='#ffb347';x.lineWidth=1.6*s;x.beginPath();for(let i=0;i<=200;i++){const q=halo(i/200*2*Math.PI),[a,b]=P(q.x,q.y);i?x.lineTo(a,b):x.moveTo(a,b)}x.stroke();
+    const [l1x,l1y]=P(0,0);x.fillStyle='#e8c46a';x.fillRect(l1x-3*s,l1y-3*s,6*s,6*s);x.fillText('L1',l1x,l1y+18*s);
+    x.fillStyle='#8a97a8';x.textAlign='left';x.fillText('← to the Sun (150 million km)',8*s,16*s);
+    const [sx2,sy2]=P(p.x,p.y);x.fillStyle='#fff';x.beginPath();x.arc(sx2,sy2,4*s,0,7);x.fill();
+    const bar=500000*sc;x.strokeStyle='#8a97a8';x.lineWidth=s;x.beginPath();x.moveTo(8*s,h-14*s);x.lineTo(8*s+bar,h-14*s);x.stroke();x.textAlign='left';x.fillText('500,000 km',8*s,h-20*s)}
+  else{const span=2*(AY+150000),sc=Math.min(w,h)*0.92/span,ox=w/2,oy=h/2,P=(a,b)=>[ox+a*sc,oy-b*sc];
+    x.strokeStyle='#33445a';x.setLineDash([4*s,4*s]);x.beginPath();x.arc(ox,oy,MOON*sc,0,7);x.stroke();x.setLineDash([]);x.fillStyle='#8a97a8';x.fillText("Moon's orbit size, for scale",ox,oy-MOON*sc-6*s);
+    x.strokeStyle='#ffb347';x.lineWidth=1.6*s;x.beginPath();for(let i=0;i<=200;i++){const q=halo(i/200*2*Math.PI),[a,b]=P(q.y,q.z);i?x.lineTo(a,b):x.moveTo(a,b)}x.stroke();
+    x.fillStyle='#ffb347';x.beginPath();x.arc(ox,oy,Math.max(1.5*s,sunAtL1*sc),0,7);x.fill();x.fillStyle='#8a97a8';x.fillText('Sun, behind L1 (its disk to scale is this dot)',ox,oy+22*s);
+    const [sx2,sy2]=P(p.y,p.z);x.fillStyle='#fff';x.beginPath();x.arc(sx2,sy2,4*s,0,7);x.fill();
+    const bar=500000*sc;x.strokeStyle='#8a97a8';x.lineWidth=s;x.beginPath();x.moveTo(8*s,h-14*s);x.lineTo(8*s+bar,h-14*s);x.stroke();x.textAlign='left';x.fillText('500,000 km',8*s,h-20*s)}
+  const off=Math.hypot(p.y,p.z),ang=Math.atan(off/(DL1-p.x))*180/Math.PI;
+  return {day:ht*PER,off,ang,dE:Math.hypot(DL1-p.x,p.y,p.z)}}
+function haloStats(r){$('hstats').innerHTML=stat('a','Day of the lap',fmt(r.day)+' / '+fmt(PER),'one lap ≈ 178 days')+stat('b','From Earth',fmt(r.dE/1e6,2)+' M km','right now in the loop')+stat('g','Off the Sun–Earth line',fmt(r.off)+' km','sideways and up')+stat('o','Angle from the Sun',fmt(r.ang,1)+'°','seen from Earth')}
+function haloVerd(){$('hverd').innerHTML=hv==='top'?'Seen from above, the loop is a long thin oval across the Sun–Earth line. It is wider than the Moon\'s whole orbit around Earth.':`Seen from Earth, the loop circles around the Sun's position. The Sun's disk, drawn to scale at L1's distance, has a radius of only about ${fmt(Math.round(sunAtL1/100)*100)} km: a dot. One reason for looping well to the side: Earth's dishes then never have to point straight at the Sun, whose own radio noise would drown the spacecraft's signal.`}
+$('hview').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='hplay'){hplay=!hplay;b.textContent=hplay?'Pause':'Play';b.setAttribute('aria-pressed',hplay?'false':'true');return}hv=b.dataset.h;press($('hview'),b);haloVerd();haloStats(drawHalo())});
+
+// ===== 4. Instruments
+const INST=[
+ ['VELC','Visible Emission Line Coronagraph','Looks','Indian Institute of Astrophysics, Bengaluru','The Sun\'s outer atmosphere, the corona, is a million times fainter than its face, so normally we only see it during a total eclipse. VELC carries its own "Moon": a disk that blocks the bright Sun, making an eclipse every day. It takes pictures and splits the corona\'s light into colours to measure its heat, speed and magnetism, and to catch storm clouds as they leave.'],
+ ['SUIT','Solar Ultraviolet Imaging Telescope','Looks','IUCAA, Pune, with ISRO','A camera for ultraviolet light, 200 to 400 nanometres, the kind that gives you sunburn, using 11 different filters. It photographs the Sun\'s glowing surface and the layer just above it, and even before reaching L1 it caught a solar flare in near-ultraviolet light, a view its team called a first.'],
+ ['SoLEXS','Solar Low Energy X-ray Spectrometer','Looks','U R Rao Satellite Centre, Bengaluru','Measures the "soft" X-rays from the whole Sun at once, 2 to 22 keV (a keV is a unit for how much energy each bit of X-ray light carries). When a flare goes off, the X-rays shoot up, so SoLEXS keeps a second-by-second record of flares and how hot they get.'],
+ ['HEL1OS','High Energy L1 Orbiting X-ray Spectrometer','Looks','U R Rao Satellite Centre, Bengaluru','Like SoLEXS, but for "hard", more energetic X-rays, 10 to 150 keV. These come from particles sped up to huge energies in the first moments of a flare.'],
+ ['ASPEX','Aditya Solar wind Particle Experiment','Feels','Physical Research Laboratory, Ahmedabad','Catches particles of the solar wind as they fly past: protons and heavier ions. It measures how many, how fast and from which direction, the numbers that tell us a storm is coming.'],
+ ['PAPA','Plasma Analyser Package for Aditya','Feels','Space Physics Laboratory, VSSC, Thiruvananthapuram','Also samples the solar wind, but mainly its electrons, plus heavier ions. It measures their temperature, spread and speed.'],
+ ['MAG','Advanced Tri-axial High Resolution Digital Magnetometers','Feels','Laboratory for Electro-Optics Systems, Bengaluru','Measures the magnetic field carried by the solar wind, in all three directions. It sits on a boom that unfolded in about 9 seconds on 11 January 2024, to keep it away from the spacecraft\'s own magnetism. A storm whose field points south is the kind that shakes Earth hardest.']];
+let ii=0;
+$('ibtn').innerHTML=INST.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${n[0]}</button>`).join('');
+function inst(){const n=INST[ii];$('ibox').innerHTML=`<h3>${n[0]}: ${n[1]}</h3><span class="tag">${n[2]==='Looks'?'Looks at the Sun':'Feels the wind at L1'}</span><span class="tag">${n[3]}</span><p style="margin:6px 0 0">${n[4]}</p>`}
+$('ibtn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ii=+b.dataset.i;press($('ibtn'),b);inst()});
+
+// ===== 5. Data
+const DATA=[['6 Jan 2026',23,[2026,0,6]],['2 Apr 2026',27,[2026,3,2]],['16 Jul 2026',30,[2026,6,16]],['16 Oct 2026',37,[2026,9,16]]];
+$('bars').innerHTML=DATA.map(d=>`<div style="height:${d[1]/46*100}%"><b>${d[1]}</b></div>`).join('');
+$('blab').innerHTML=DATA.map(d=>`<span>${d[0]}</span>`).join('');
+const dd=days(DATA[0][2],DATA[3][2]),rate=(DATA[3][1]-DATA[0][1])/(dd/30.44);
+$('dstats').innerHTML=stat('a','Public now','37+ TB','ISRO, 16 Oct 2026')+stat('g','First release','6 Jan 2025','PRADAN, ISSDC')+stat('o','Growth, 2026',fmt(rate,1)+' TB/month','this page\'s sum')+stat('b','Proposal calls','4 in 2026','ISRO, cycles 1 to 4');
+
+// ===== checks
+const rel=(a,b)=>Math.abs(a-b)/Math.abs(b),cls=r=>r<=0.03?'ok':r<=0.10?'mid':'bad',yes={ok:'Yes',mid:'Close',bad:'No'};
+const t400=warn(400)/60,t800=warn(800)/60,t1700=warn(1700)/60;
+const inRange=(a,lo,hi)=>a>=lo&&a<=hi;
+const rows=[
+ ['Distance from Earth to L1',fmt(DL1/1e6,3)+' million km','about 1.5 million km','ISRO',cls(rel(DL1,1.5e6))],
+ ['Launch to halo orbit',dTrip+' days','about 126 days','Wikipedia (ISRO dates)',cls(rel(dTrip,126))],
+ ['Cruise from Earth to L1 (19 Sep 2023 to 6 Jan 2024)',dCruise+' days','about 110 days','ISRO',cls(rel(dCruise,110))],
+ ['First halo lap (6 Jan to 2 Jul 2024)',dLap+' days','178 days','ISRO',cls(rel(dLap,178))],
+ ['Halo period, simple linear theory',fmt(linPer,1)+' days','about 177.86 days','ISRO',cls(rel(linPer,177.86))],
+ ['Halo shape: sideways ÷ to-and-fro size',fmt(kRatio,2),fmt(AY/AX,2)+' (663,200 ÷ 209,200 km)','ISRO target',cls(rel(kRatio,AY/AX))],
+ ['Warning for 400 to 800 km/s wind',fmt(t800)+' to '+fmt(t400)+' min','15 to 60 min','NOAA SWPC',(inRange(t400,15,60)&&inRange(t800,15,60))?'ok':'mid'],
+ ['Warning for a 1,700 km/s storm shock',fmt(t1700,1)+' min','15 to 60 min (all L1 monitors)','NOAA SWPC; shock speed: Wikipedia',inRange(t1700,15,60)?'ok':'mid']];
+$('checks').innerHTML='<tr><th>What</th><th>This page</th><th>Published</th><th>Source</th><th>Agrees?</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="${r[4]}">${yes[r[4]]}</td></tr>`).join('');
+
+// ===== loop
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){vplay=false;hplay=false;$('vplay').textContent='Play';$('hplay').textContent='Play'}
+let last=0,fc=0;
+function frame(ts){const dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;
+  if(vplay)vt=(vt+dt/(vm==='leo'?6:10))%1;drawView();
+  if(gt>=0&&gt<1)gt=Math.min(1,gt+dt/8);drawWind();
+  if(hplay)ht=(ht+dt/20)%1;const hr=drawHalo();if(++fc%8===0)haloStats(hr);
+  requestAnimationFrame(frame)}
+viewStats();windStats();inst();haloVerd();haloStats(drawHalo());requestAnimationFrame(frame);
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=aditya-l1.html&amp;title=Mistake%20on%20aditya-l1.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

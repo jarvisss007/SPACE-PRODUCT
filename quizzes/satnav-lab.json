@@ -1,0 +1,34 @@
+{
+"questions": [
+{
+"q": "What do you learn from your distance to one satellite, to two, and to three?",
+"do": "Press <b>1 satellite</b>, <b>2 satellites</b> and <b>3 satellites</b> under <b>Step by step</b>, and read the words beside the picture each time.",
+"a": "One distance puts you somewhere on a <b>sphere</b> around the satellite. Two spheres meet in a <b>circle</b>. A third sphere cuts that circle at <b>two points</b>; one is on the ground where you are, and the other is out in space, so the phone throws it away.",
+"history": false
+},
+{
+"q": "If your phone's clock is off by 1 microsecond, how wrong is each distance it works out? Why?",
+"do": "Press <b>The clock problem</b> and drag the <b>Phone clock error</b> slider to +1.00 µs. Then read the first box under <b>Why a microsecond is 300 metres</b>.",
+"a": "About <b>300 m</b> (the page works out 299.8 m). Distance comes from travel time × the speed of light, and light covers almost 300,000 km a second, so one millionth of a second is almost 300 m. That is why a <b>4th satellite</b> is needed: to solve for the clock error as well as east, north and height.",
+"history": false
+},
+{
+"q": "In Delhi, what is the best and the worst PDOP during the day with NavIC's four working satellites? What does PDOP mean?",
+"do": "Under <b>Find me</b>, press <b>Delhi</b>, then <b>Best time today</b>, then <b>Worst time today</b>, and read the <b>PDOP</b> box each time.",
+"a": "Best about <b>6.5</b> (at 12:45 IST in this model), worst about <b>720</b> (at 19:00 IST). PDOP, the dilution of precision, is how much the shape of the satellites in your sky multiplies the small error in each distance. Below 4 is good, above 10 is poor. The exact times depend on where the page assumes each satellite is along its daily loop.",
+"history": false
+},
+{
+"q": "What would happen if the phone simply trusted its own clock and solved only for its place?",
+"do": "Press <b>Delhi</b> with the time at 09:00 IST and the phone clock error at +250 µs. Read the box <b>If it trusted its own clock</b>, and compare it with <b>Error on the ground</b>.",
+"a": "The answer would be about <b>100 km</b> wrong (the page shows about 102 km). Solving for the clock as a 4th unknown brings the error down to a few metres, and the page also finds the clock error itself, about +250 µs.",
+"history": false
+},
+{
+"q": "Why did India build its own navigation system, and when did its first satellite go up?",
+"do": "Read <b>Why India built its own</b> under <b>GPS and NavIC</b>, then open <b>1999</b> and <b>2013</b> in <b>Then and now</b>.",
+"a": "In <b>1999</b>, during the Kargil conflict, the United States turned down India's request for GPS data for the region. India approved its own system in <b>May 2006</b>, and the first satellite, <b>IRNSS-1A</b>, was launched on <b>1 July 2013</b>.",
+"history": true
+}
+]
+}

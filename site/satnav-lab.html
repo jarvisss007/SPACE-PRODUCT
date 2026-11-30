@@ -1,0 +1,448 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>How NavIC Finds You</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a five-step picture of how distances to satellites pin down a place (and why the clock needs a fourth satellite), then "Find me": drag a phone over India while the page works out its position from the four working NavIC satellites by least squares, then the 300 m rule, dilution of precision, GPS vs NavIC, expert checks, what is left out, then and now. Everything is computed in the browser; no live data. Single dark look. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--acc:#ff9933;--blue:#74c7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--nav:#ff9933;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--acc)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 10px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 6px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:74ch;color:#c3ccd6}a{color:var(--blue)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}@media (max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:4px;padding:8px 10px;border-top:3px solid var(--line);min-width:0}.stat span{display:block;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}.stat b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stat i{display:block;font-style:normal;font-size:12px;color:#aeb9c6}
+.stat.a{border-top-color:var(--acc)}.stat.g{border-top-color:var(--gold)}.stat.o{border-top-color:var(--ok)}.stat.b{border-top-color:var(--blue)}.stat.x{border-top-color:var(--bad)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-height:36px;cursor:pointer;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+button[aria-pressed="true"],button.primary{background:var(--nav);border-color:var(--nav);color:#1c0e02}
+button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--nav);min-height:32px}
+label.f{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--dim);margin-bottom:8px}label.f output{font-family:var(--display);font-size:20px;color:var(--ink)}
+canvas{display:block;width:100%;background:#02030a;border-radius:4px}#steps{aspect-ratio:16/10}#map{aspect-ratio:1/1;max-width:600px;margin:0 auto;touch-action:none;cursor:grab}#zoom{aspect-ratio:1/1;max-width:260px}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--panel2);font-size:14.5px}
+.big{font-family:var(--display);font-weight:700;font-size:clamp(30px,6vw,44px);color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.ok{color:var(--ok)}td.mid{color:var(--gold)}.bad{color:var(--bad)}
+.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--dim)}
+.zrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start;margin-top:10px}@media (max-width:520px){.zrow{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html" aria-current="page">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html" aria-current="page">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+  <header>
+    <div class="eyebrow">Satellite navigation · worked out in your browser</div>
+    <h1>How NavIC Finds You</h1>
+    <p>When your phone shows a blue dot on a map, nobody told it where it is. It worked that out itself, by listening to radio signals from satellites about 36,000 km up and timing how long each one took to arrive. India's own system for this is <b>NavIC</b> (it means "sailor" or "navigator"). This page shows the idea one step at a time, then lets you drag a phone across India while the page finds it, using the same kind of maths a real receiver uses, from the four NavIC satellites working in November 2026. For the story of the whole constellation, see the <a href="navic-lab.html">NavIC Lab</a>.</p>
+  </header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Your phone finds where it is by timing radio signals from satellites. This page shows how, step by step, then lets you move a phone across India and watch the maths find it again.</p><p class="gs-try"><b>Try this first:</b> Press <b>1 satellite</b>, <b>2 satellites</b>, <b>3 satellites</b>, <b>The clock problem</b> and <b>Add a 4th satellite</b> in order. Then drag the phone on the map, or press <b>Delhi</b>, then <b>Best time today</b> and <b>Worst time today</b>.</p><ul><li>Signal travel time × speed of light = distance. Each distance puts you on a giant sphere around one satellite.</li><li>A phone clock that is off by just one millionth of a second makes every distance wrong by about 300 m, so a 4th satellite is needed to work out the clock error too.</li><li>Where the satellites sit in your sky matters: bunched together, they turn small errors into big ones. NavIC has exactly four working satellites, so some hours are much worse than others.</li></ul></section>
+<!-- golapada-simple:end -->
+<style>.gday{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid #74c7ff;border-radius:8px;padding:9px 14px;font:400 14px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#c3ccd6;min-width:0}.gday[hidden]{display:none}.gday .gd-k{font:700 12.5px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#74c7ff}.gday .gd-i{min-width:0}.gday b{color:#e7edf3;font-weight:600}@media print{.gday{display:none}}</style><div class="gday" id="gday" hidden aria-live="polite"></div>
+<script>
+// "Today" line at the top of a lab: one or two things that change every day, from data the site already has.
+// build_site.py writes DAY (this lab's own data) and, for Moon labs, the Moon code shared with the Kundli Lab.
+(()=>{'use strict';
+const DAY={"hist":[["05-29","2023","NVS-01 and an Indian atomic clock"],["04-28","2016","Seven satellites up"]],"launch":"india"};if(!DAY)return;
+const box=document.getElementById('gday');if(!box)return;
+const pad=n=>String(n).padStart(2,'0'),now=Date.now(),items=[];
+const dshort=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const inDays=t=>{const a=new Date();a.setHours(0,0,0,0);const b=new Date(t);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)};
+const when=n=>n===0?'today':n===1?'tomorrow':`in ${n} days`;
+
+// this lab's own history: today's anniversary, or the next one coming up
+if(DAY.hist&&DAY.hist.length){const t=new Date(),y=t.getFullYear();let best=null;
+  for(const [md,yr,title] of DAY.hist){const [m,d]=md.split('-').map(Number);for(const yy of [y,y+1]){const at=new Date(yy,m-1,d).getTime(),n=inDays(at);if(n>=0&&n<=60&&(!best||n<best.n)){best={n,yr,title,at,ago:yy-+yr}}}}
+  if(best)items.push(best.n===0?`<b>On this day</b> in ${best.yr}: ${best.title}${best.ago>0?` (${best.ago} year${best.ago>1?'s':''} ago)`:''}`:`<b>Coming up ${dshort(best.at)}</b>: ${best.title} (${best.yr}${best.ago>0?`, ${best.ago} year${best.ago>1?'s':''} ago`:''})`)}
+// tonight's Moon and nakshatra
+if(DAY.moon&&typeof moonApparent==='function'){const ev=new Date();ev.setHours(21,0,0,0);const jd=ev.getTime()/864e5+2440587.5,T=(jd-2451545)/36525;
+  const L=nrm(280.46646+36000.76983*T),M=nrm(357.52911+35999.05029*T)*D2R,sun=nrm(L+(1.914602-0.004817*T)*Math.sin(M)+0.019993*Math.sin(2*M));
+  const m=moonApparent(jd).lon,el=nrm(m-sun),lit=Math.round((1-Math.cos(el*D2R))/2*100),sid=nrm(m-(23.853+(jd-2451545)/365.25*50.29/3600));
+  const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishtha','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+  items.push(`<b>Tonight's Moon</b>: ${lit}% lit, in ${NAK[Math.floor(sid/(360/27))]}${DAY.moon==='glare'?(lit>60?'. Bright moonlight will hide faint meteors.':'. A dark sky for faint meteors.'):''}`)}
+// next meteor shower peak
+if(DAY.showers){const y=new Date().getFullYear();let sh=null;for(const [n,m,d,z] of DAY.showers)for(const yy of [y,y+1]){const at=new Date(yy,m-1,d,23).getTime(),k=inDays(at);if(k>=0&&(!sh||k<sh.k))sh={k,n,z}}
+  if(sh)items.push(`<b>Next shower</b>: the ${sh.n} peak ${when(sh.k)}${sh.z?`, up to about ${sh.z} an hour`:''}`)}
+// next total solar eclipse
+if(DAY.eclipses){const e=DAY.eclipses.map(([iso,l])=>{const [y,m,d]=iso.split('-').map(Number);return [new Date(y,m-1,d).getTime(),l]}).find(e=>e[0]>now);
+  if(e){const n=inDays(e[0]);items.push(`<b>Next total solar eclipse</b>: ${dshort(e[0])} ${new Date(e[0]).getFullYear()}, ${e[1].split(' · ').pop()} (${n} days to go)`)}}
+// this week's closest asteroid
+if(DAY.neo){const r=DAY.neo.filter(r=>Date.parse(r[1])>now-864e5).sort((a,b)=>a[2]-b[2])[0];
+  if(r)items.push(`<b>Asteroid this week</b>: ${r[0]} passes ${new Date(r[1]).toLocaleDateString(undefined,{weekday:'long'})} at ${r[2]<1?'less than the Moon’s distance':r[2].toFixed(1)+' times the Moon’s distance'}, and will miss`)}
+const draw=()=>{box.innerHTML=items.length?`<span class="gd-k">Today</span>${items.map(i=>`<span class="gd-i">${i}</span>`).join('')}`:'';box.hidden=!items.length};
+// next launch (and next from India), from the launch list Launch Watch and the home page already keep for 30 minutes
+if(DAY.launch){(async()=>{let d=null;try{const c=JSON.parse(localStorage.getItem('gp-ll-upcoming')||'null');if(c&&now-c.t<30*60e3)d=c.d}catch(e){}
+  if(!d){try{const r=await fetch('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=25&mode=normal&hide_recent_previous=true');if(!r.ok)throw 0;const j=await r.json();
+    d=j.results.map(L=>({name:L.name,net:Date.parse(L.net),prec:(L.net_precision||{}).abbrev||'',status:(L.status||{}).abbrev||'',rocket:((L.rocket||{}).configuration||{}).full_name||'',prov:(L.launch_service_provider||{}).name||'',pad:(L.pad||{}).name||'',site:((L.pad||{}).location||{}).name||'',lat:+(L.pad||{}).latitude,lon:+(L.pad||{}).longitude,cc:(((L.pad||{}).country)||{}).alpha_3_code||'',orbit:(((L.mission||{}).orbit)||{}).name||'',desc:((L.mission||{}).description||'').slice(0,240)}));
+    try{localStorage.setItem('gp-ll-upcoming',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){return}}
+  const nm=x=>x.name.split(' | ')[1]||x.name,L=d.find(x=>x.net>now),I=d.find(x=>x.cc==='IND'&&x.net>now);
+  if(DAY.launch==='india'&&I)items.unshift(`<b>Next from India</b>: ${nm(I)} on ${I.rocket}, ${dshort(I.net)}`);
+  else if(L)items.unshift(`<b>Next launch</b>: ${nm(L)} on ${L.rocket}, ${dshort(L.net)}${I&&I!==L?` · next from India: ${nm(I)}, ${dshort(I.net)}`:''}`);
+  draw()})()}
+draw();
+})();
+</script>
+
+
+
+  <section class="card">
+    <h2>Step by step: from one satellite to four</h2>
+    <p>Each satellite sends out its exact time again and again. Your phone notes when each signal arrives. Radio travels at the speed of light, so <b>travel time × speed of light = distance</b>. Knowing your distance from one satellite already tells you a lot. Press the steps in order.</p>
+    <div class="seg" id="stepBtns">
+      <button type="button" data-step="1" aria-pressed="true">1 satellite</button>
+      <button type="button" data-step="2" aria-pressed="false">2 satellites</button>
+      <button type="button" data-step="3" aria-pressed="false">3 satellites</button>
+      <button type="button" data-step="4" aria-pressed="false">The clock problem</button>
+      <button type="button" data-step="5" aria-pressed="false">Add a 4th satellite</button>
+    </div>
+    <div class="two">
+      <canvas id="steps" role="img" aria-label="Diagram of satellites, the distance spheres around them, and where they meet"></canvas>
+      <div>
+        <div class="verdict" id="stepText" aria-live="polite" style="margin-top:0"></div>
+        <div id="clockBox" hidden>
+          <label class="f" style="margin-top:10px">Phone clock error <output id="ceO"></output><input type="range" id="ce" min="-1" max="1" step="0.05" value="0.6"></label>
+          <p class="note">The drawing is not to scale: real NavIC satellites are about 36,000 km away and a 1 microsecond slip moves each circle by only 300 m, so we have stretched the slip to make it visible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Find me</h2>
+    <p>Drag the phone (or tap anywhere on the map; on a keyboard, use the arrow keys). The page works out the real distance from that spot to each of the four working NavIC satellites, adds the phone's clock error and, if you choose, a little random noise. Then it forgets where the phone is and solves for it from those four numbers alone, by <b>least squares</b>: start from a guess in the middle of India, see how badly the guess fits the measured distances, nudge it, and repeat until it fits.</p>
+    <div class="seg" id="cities">
+      <button type="button" data-c="0">Delhi</button><button type="button" data-c="1">Mumbai</button><button type="button" data-c="2">Chennai</button><button type="button" data-c="3">Guwahati</button><button type="button" data-c="4">Port Blair</button>
+    </div>
+    <div class="two">
+      <canvas id="map" tabindex="0" role="img" aria-label="Rough map of India with a phone you can drag; markers at the edges point toward the four NavIC satellites"></canvas>
+      <div>
+        <div class="seg" id="noise">
+          <button type="button" data-n="0" aria-pressed="false">Perfect ranges</button>
+          <button type="button" data-n="5" aria-pressed="true">5 m noise</button>
+          <button type="button" data-n="20" aria-pressed="false">20 m noise</button>
+          <button type="button" id="reroll">New noise</button>
+        </div>
+        <label class="f">Time of day <output id="tO"></output><input type="range" id="t" min="0" max="23.75" step="0.25" value="9"></label>
+        <div class="seg"><button type="button" id="best">Best time today</button><button type="button" id="worst">Worst time today</button></div>
+        <label class="f">Phone clock error <output id="pcO"></output><input type="range" id="pc" min="-1000" max="1000" step="10" value="250"></label>
+        <div class="stats" id="fstats" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+        <div class="zrow">
+          <canvas id="zoom" role="img" aria-label="Close-up around the phone's true spot, with the page's answer marked"></canvas>
+          <div class="verdict" id="fverd" aria-live="polite" style="margin-top:0"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)" style="margin-top:12px"><table id="ranges"></table></div>
+    <p class="note" style="margin-top:8px">Noise of 5 or 20 m per distance is our illustrative choice, standing in for the air, the clocks and the receiver. The satellites follow simple circular orbits at their published slots; where each one is along its daily figure-eight is assumed (the same choice as the NavIC Lab), so the exact best and worst times are not a forecast.</p>
+  </section>
+
+  <section class="card">
+    <h2>Why a microsecond is 300 metres</h2>
+    <p>A microsecond is one millionth of a second. Light covers almost 300,000 km every second, so in one millionth of a second it covers almost 300 m. If your phone's clock is off by just that much, every distance it works out is off by that much too. Ordinary phone clocks drift by far more than this, which is why the receiver treats its own clock error as an unknown and solves for it, like a fourth coordinate. The satellites carry atomic clocks; NVS-01 was the first to carry one made in India.</p>
+    <div class="stats" id="cstats"></div>
+  </section>
+
+  <section class="card">
+    <h2>Dilution of precision: why the shape of the sky matters</h2>
+    <p>Every measured distance has a small error. How much those small errors spoil your position depends on <b>where the satellites sit in your sky</b>. If they are spread out (some high, some low, in different directions), the spheres cross at sharp angles and the crossing point is crisp. If they are bunched together, the spheres cross at shallow angles, and a tiny error slides the crossing point a long way. That multiplier is called the <b>dilution of precision</b>, or <b>DOP</b>. Roughly: <b>position error ≈ distance error × PDOP</b>. Below about 4 is good; above 10 is poor.</p>
+    <p>NavIC's satellites never leave the part of the sky between Africa and Indonesia, none ever passes straight over India the way GPS satellites do, and today only four work. So in the "Find me" map, try <b>Best time today</b> and <b>Worst time today</b>, and watch the PDOP and the error jump. The full design had seven satellites; with seven, PDOP over India stays low all day (see the NavIC Lab).</p>
+  </section>
+
+  <section class="card">
+    <h2>GPS and NavIC</h2>
+    <p>America's <b>GPS</b> covers the whole world with about 31 working satellites that race round the Earth twice a day, about 20,200 km up. <b>NavIC</b> covers India and about 1,500 km around it with a few satellites parked much higher, at about 36,000 km, where they keep pace with the turning Earth and never leave our part of the sky. That is why so few can do the job, and why they are useless over, say, Brazil.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table>
+      <tr><th></th><th>GPS (USA)</th><th>NavIC (India)</th></tr>
+      <tr><td>Covers</td><td>The whole Earth</td><td>India and up to 1,500 km beyond its borders</td></tr>
+      <tr><td>Satellites</td><td>31 working (April 2026)</td><td>7 designed; 4 working since November 2026</td></tr>
+      <tr><td>Orbit</td><td>About 20,200 km up, one lap every 11 h 58 min</td><td>About 35,786 km up, one lap per day: 3 slots fixed over the equator (32.5°E, 83°E, 129.5°E), 4 in figure-eights tilted 29° (crossing at 55°E and 111.75°E)</td></tr>
+      <tr><td>Civil signals</td><td>L1 (1575.42 MHz), L2, L5 (1176.45 MHz)</td><td>L5 (1176.45 MHz) and S band (2492.028 MHz); NVS satellites add L1 (1575.42 MHz)</td></tr>
+      <tr><td>Promised accuracy</td><td>Signal error under 2.0 m (95%) promised; 0.643 m measured on 20 April 2021</td><td>Position better than 20 m (95%, ISRO), timing better than 50 ns</td></tr>
+    </table></div>
+    <h3 style="margin-top:14px">Why two bands, L5 and S?</h3>
+    <p>About 60 to 1,000 km up, the <b>ionosphere</b> is a layer of charged gas that slows radio signals, more on some days than others. It slows lower frequencies more: the delay goes as one over the frequency squared. NavIC sends the same timing on two very different frequencies, L5 and S. By comparing when the two arrive, a receiver can measure the delay and remove it. Phones that can use NavIC listen on L5 only, not S band. L5 is the same frequency as GPS L5, so one radio can hear both systems.</p>
+    <div class="stats" id="istats"></div>
+    <h3 style="margin-top:14px">Why India built its own</h3>
+    <p>In 1999, during the Kargil conflict, the United States turned down India's request for GPS data for the Kargil region. A country that depends on someone else's navigation can be switched off, or given a less accurate service, at the worst moment. India approved its own system in May 2006 and launched the first satellite, IRNSS-1A, on 1 July 2013. Today NavIC serves ships, fishing boats, trucks, disaster warnings and phones with NavIC-capable chips.</p>
+  </section>
+
+  <details class="card gx"><summary>For experts: How far to trust it</summary>
+    <p>The page does its own maths, so we test it against numbers other people worked out and published. Everything in the "This page" column is calculated live by the same code that runs the lab above.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="checks"></table></div>
+    <p class="note" style="margin-top:8px">The last row is the honest one. ISRO's "better than 20 m" is for the full seven-satellite design. With only four satellites, and our assumed 5 m error per distance, the page's error at Delhi is larger than 20 m at every hour of the day, even the best one, because the four sit in a poor shape in the sky. (The S band row is amber only because two ISRO pages print different numbers.)</p>
+  </details>
+
+  <details class="card gx"><summary>For experts: What the page leaves out</summary>
+    <p>The Earth here is a perfect ball, not the slightly squashed shape real receivers use, and the phone always sits at sea level. Each satellite follows a perfect circle at its published slot; real orbits wobble a little, and real receivers read each satellite's exact position from data it broadcasts. Where each satellite is along its daily loop is our assumption, as in the NavIC Lab. The noise is simple random scatter. It is not the real air, which bends and slows signals (the ionosphere and the wet lower air), nor signals bouncing off buildings, nor satellite clock errors. The page also ignores two effects real receivers must correct: the Earth turns a little during the 0.12 s the signal travels, and satellite clocks tick at a slightly different rate because of relativity. Real phones combine NavIC with GPS and other systems, use many more satellites, and smooth their answer over time; this page uses exactly four, so there is nothing to spare. The map of India is a rough outline for finding your way around the page, not an official map.</p>
+  </details>
+
+  <section class="card"><h2>Then and now</h2>
+<style>
+.tn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}
+.tn{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line)}
+.tn li{position:relative;margin:0 0 4px}
+.tn li::before{content:"";position:absolute;left:-24px;top:11px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--gold)}
+.tn li.in::before{border-color:var(--ok);background:var(--ok)}
+.tn summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:4px;min-width:0;min-height:32px}
+.tn summary::-webkit-details-marker{display:none}
+.tn summary:hover,.tn details[open]>summary{background:var(--panel2)}
+.tn summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tn .y{flex:none;width:4.6em;font-family:var(--display);font-weight:700;font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}
+.tn summary b{flex:1;min-width:0;font-weight:600;color:var(--ink)}
+.tn summary::after{content:"+";flex:none;color:var(--dim);font-family:var(--display);font-size:18px;line-height:1}
+.tn details[open]>summary::after{content:"\2212"}
+.tn details p{margin:6px 0 10px;padding:0 8px;font-size:14.5px}
+.tn .tag{display:inline-block;margin-left:6px;font:600 10.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#04160d;background:var(--ok);border-radius:3px;padding:3px 5px;vertical-align:2px}
+</style>
+    <p class="tn-sub">From timing radio pulses on ships to a phone that finds itself. Tap a year to open it; green dots mark India's part.</p>
+    <ol class="tn">
+      <li><details><summary><span class="y">1942</span><b>LORAN: finding your way by radio timing</b></summary><p>During the Second World War, American engineers built LORAN. Ships timed radio pulses from pairs of coastal stations and worked out their position from the difference. The first chain went live in June 1942. Satellite navigation uses the same idea: timing signals.</p></details></li>
+      <li><details><summary><span class="y">1960</span><b>Transit, the first navigation satellites</b></summary><p>The US Navy launched Transit 1B on 13 April 1960. Ships measured how the satellite's radio tone shifted as it passed overhead. Transit was in service from 1964 until 1996.</p></details></li>
+      <li><details><summary><span class="y">1978</span><b>The first GPS satellite</b></summary><p>Navstar 1, the first GPS satellite, was launched on 22 February 1978. GPS reached full operation in April 1995.</p></details></li>
+      <li class="in"><details><summary><span class="y">1999</span><b>Kargil: GPS data refused</b><span class="tag">India</span></summary><p>During the Kargil conflict the United States turned down India's request for GPS data for the region. It showed India why it needed a system of its own.</p></details></li>
+      <li class="in"><details><summary><span class="y">2006</span><b>India approves its own system</b><span class="tag">India</span></summary><p>The Indian government approved the Indian Regional Navigation Satellite System (IRNSS) in May 2006.</p></details></li>
+      <li class="in"><details><summary><span class="y">2013</span><b>IRNSS-1A, the first satellite</b><span class="tag">India</span></summary><p>A PSLV launched IRNSS-1A on 1 July 2013. Its atomic clocks later failed, the first sign of a clock problem that would trouble the system for years.</p></details></li>
+      <li class="in"><details><summary><span class="y">2016</span><b>Seven satellites up</b><span class="tag">India</span></summary><p>IRNSS-1G, the seventh of the first set, was launched on 28 April 2016, completing the designed constellation. The system is known as NavIC.</p></details></li>
+      <li class="in"><details><summary><span class="y">2020</span><b>NavIC in phone chips</b><span class="tag">India</span></summary><p>In 2020 Qualcomm launched Snapdragon chipsets for phones that can receive NavIC, bringing it to ordinary handsets.</p></details></li>
+      <li class="in"><details><summary><span class="y">2023</span><b>NVS-01 and an Indian atomic clock</b><span class="tag">India</span></summary><p>On 29 May 2023 a GSLV launched NVS-01, the first second-generation NavIC satellite, carrying a rubidium atomic clock made in India.</p></details></li>
+      <li class="in"><details><summary><span class="y">2026</span><b>NVS-03: back to four</b><span class="tag">India</span></summary><p>After clock failures, by March 2026 only three NavIC satellites could still give positions: one too few. On 30 October 2026 GSLV-F18 launched NVS-03, which reached its orbit in early November, bringing NavIC back to the minimum of four used on this page. NVS-04 and NVS-05 are planned to follow; they have not launched yet.</p></details></li>
+    </ol>
+  </section>
+
+  <!-- golapada-quiz:start -->
+<style>
+.gq{background:#0b1017;border:1px solid #1f2a38;border-radius:6px;padding:16px;min-width:0}
+.gq h2{font-family:"Saira Condensed","Noto Sans Devanagari","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase;color:#e7edf3}
+.gq .gq-sub{font-size:13px;color:#8a97a8;margin:0 0 12px;max-width:76ch}
+.gq ol{list-style:none;margin:0;padding:0;counter-reset:gq}
+.gq li{counter-increment:gq;border-top:1px solid #1f2a38;padding:12px 0 10px 40px;position:relative}
+.gq li::before{content:counter(gq);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#121a25;border:1px solid #2c3a4d;color:#e8c46a;font:700 15px/26px "Saira Condensed",sans-serif;text-align:center}
+.gq .gq-q{font-size:15px;color:#e7edf3;margin:0 0 4px}
+.gq .gq-do{font-size:13px;color:#8a97a8;margin:0 0 6px}.gq .gq-do b{color:#c3ccd6;font-weight:500}
+.gq .gq-h{display:inline-block;font:600 11px/1 "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1b1404;background:#e8c46a;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.gq details summary{cursor:pointer;font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#74c7ff;width:max-content}
+.gq details summary:focus-visible,.gq button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.gq details p{margin:6px 0 0;padding:8px 10px;background:#121a25;border-left:3px solid #5fd6a0;border-radius:3px;font-size:14px;color:#d5dde6;max-width:76ch}
+.gq .gq-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gq button{font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #1f2a38;border-radius:4px;padding:6px 10px;cursor:pointer}
+@media print{.gq{background:#fff;border-color:#bbb}.gq h2,.gq .gq-q,.gq details p{color:#000}.gq .gq-sub,.gq .gq-do{color:#333}.gq details p{background:#fff}.gq .gq-bar{display:none}}
+</style>
+<section class="gq" aria-labelledby="gq-title"><h2 id="gq-title">Quiz: five questions</h2><p class="gq-sub">Answer each one by using the lab above, then check. Good for a class: pairs work through them, the teacher reveals the answers.</p><ol><li><p class="gq-q">What do you learn from your distance to one satellite, to two, and to three?</p><p class="gq-do"><b>Use the lab:</b> Press <b>1 satellite</b>, <b>2 satellites</b> and <b>3 satellites</b> under <b>Step by step</b>, and read the words beside the picture each time.</p><details><summary>Show answer</summary><p>One distance puts you somewhere on a <b>sphere</b> around the satellite. Two spheres meet in a <b>circle</b>. A third sphere cuts that circle at <b>two points</b>; one is on the ground where you are, and the other is out in space, so the phone throws it away.</p></details></li><li><p class="gq-q">If your phone's clock is off by 1 microsecond, how wrong is each distance it works out? Why?</p><p class="gq-do"><b>Use the lab:</b> Press <b>The clock problem</b> and drag the <b>Phone clock error</b> slider to +1.00 µs. Then read the first box under <b>Why a microsecond is 300 metres</b>.</p><details><summary>Show answer</summary><p>About <b>300 m</b> (the page works out 299.8 m). Distance comes from travel time × the speed of light, and light covers almost 300,000 km a second, so one millionth of a second is almost 300 m. That is why a <b>4th satellite</b> is needed: to solve for the clock error as well as east, north and height.</p></details></li><li><p class="gq-q">In Delhi, what is the best and the worst PDOP during the day with NavIC's four working satellites? What does PDOP mean?</p><p class="gq-do"><b>Use the lab:</b> Under <b>Find me</b>, press <b>Delhi</b>, then <b>Best time today</b>, then <b>Worst time today</b>, and read the <b>PDOP</b> box each time.</p><details><summary>Show answer</summary><p>Best about <b>6.5</b> (at 12:45 IST in this model), worst about <b>720</b> (at 19:00 IST). PDOP, the dilution of precision, is how much the shape of the satellites in your sky multiplies the small error in each distance. Below 4 is good, above 10 is poor. The exact times depend on where the page assumes each satellite is along its daily loop.</p></details></li><li><p class="gq-q">What would happen if the phone simply trusted its own clock and solved only for its place?</p><p class="gq-do"><b>Use the lab:</b> Press <b>Delhi</b> with the time at 09:00 IST and the phone clock error at +250 µs. Read the box <b>If it trusted its own clock</b>, and compare it with <b>Error on the ground</b>.</p><details><summary>Show answer</summary><p>The answer would be about <b>100 km</b> wrong (the page shows about 102 km). Solving for the clock as a 4th unknown brings the error down to a few metres, and the page also finds the clock error itself, about +250 µs.</p></details></li><li><p class="gq-q"><span class="gq-h">History</span>Why did India build its own navigation system, and when did its first satellite go up?</p><p class="gq-do"><b>Use the lab:</b> Read <b>Why India built its own</b> under <b>GPS and NavIC</b>, then open <b>1999</b> and <b>2013</b> in <b>Then and now</b>.</p><details><summary>Show answer</summary><p>In <b>1999</b>, during the Kargil conflict, the United States turned down India's request for GPS data for the region. India approved its own system in <b>May 2006</b>, and the first satellite, <b>IRNSS-1A</b>, was launched on <b>1 July 2013</b>.</p></details></li></ol><div class="gq-bar"><button type="button" class="gq-all">Show all answers</button></div><script>
+(()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'Hide all answers':'Show all answers'})})();
+</script></section>
+<!-- golapada-quiz:end -->
+  <style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="navic-lab.html" style="--k:#ff9933"><b>NavIC Lab</b><span>India&#x27;s own GPS: how a receiver finds its position, the quality map across the region, and why three working satellites meant no fix.</span></a><a href="satellite-watch.html" style="--k:#7ee0c8"><b>Satellite Watch</b><span>The space stations, Hubble, NavIC and the brightest satellites live on a world map, and when each one passes over your city.</span></a><a href="space-startups.html" style="--k:#ff9933"><b>India&#x27;s Space Startups</b><span>Skyroot, Agnikul, Pixxel, Digantara, GalaxEye and more: who builds, launches and watches, what has really flown, the money going in, and the road to $44 billion by 2033.</span></a></div></section>
+<footer>Sources (checked November 2026): Satellite slots, inclinations and status (IRNSS-1B and IRNSS-1I at 55°E, 29°; NVS-01 at 129.5°E, 5.1°; NVS-03 at 111.75°E, 29.98°, operational since November 2026), service area of India plus 1,500 km, the 1999 Kargil GPS request, approval in May 2006, IRNSS-1A on 1 July 2013, IRNSS-1G on 28 April 2016, the meaning "sailor or navigator", the 2020 Qualcomm chipsets, and the measurement of delay from the difference between S and L bands: Wikipedia, "NavIC". Constellation of 7, slots at 32.5°E, 83°E, 129.5°E and 55°E/111.75°E at 29°, position accuracy better than 20 m (2σ), timing better than 50 ns, L5 at 1176.45 MHz and the new L1 at 1575.42 MHz: ISRO, "Satellite Navigation Services" (which prints the S band as 2498.028 MHz). S band at 2492.028 MHz: ESA Navipedia, "IRNSS Signal Plan"; ISRO FAQ; ICG-14 presentation. Both NavIC carriers as multiples of 10.23 MHz (115 and 243.6): Navigation (ION) journal, vol. 70 no. 2. GPS L1 1575.42 MHz, L2 1227.60 MHz, L5 1176.45 MHz: ESA Navipedia, "GPS Signal Plan". GPS altitude about 20,200 km (infobox 20,180 km), 31 operational satellites (table of 25 April 2026), period half a sidereal day, first launch 22 February 1978, full operational capability April 1995, four satellites for four unknowns: Wikipedia, "Global Positioning System". GPS signal-in-space promise of 2.0 m and measured 0.643 m (95%) on 20 April 2021: gps.gov, "GPS Accuracy". Geostationary altitude 35,786 km: NASA Earthdata, "Orbits". NVS-03 on GSLV-F18 on 30 October 2026, first orbit manoeuvre 31 October: ISRO, "GSLV-F18/NVS-03 Mission", and press reports. NVS-01 and its Indian rubidium clock: ISRO, GSLV-F12/NVS-01 mission page. Only three satellites giving positions in March 2026: Wikipedia, "NavIC". LORAN (June 1942): IEEE Milestone "Loran, 1940–1946". Transit 1B (13 April 1960), in service 1964–1996: Britannica, "Transit satellite". Speed of light 299,792.458 km/s (exact, SI definition, BIPM). Earth's GM 398,600.4418 km³/s² and radius 6,378.137 km (WGS-84); sidereal day 86,164.0905 s. An independent model, not affiliated with ISRO.</footer>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),D=Math.PI/180,C=299792.458,GM=398600.4418,RE=6378.137,SID=86164.0905;
+const RS=Math.cbrt(GM*(SID/(2*Math.PI))**2); // geosynchronous radius, km
+const fmt=(x,d=0)=>x.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dist=a=>a<1000?fmt(a,a<10?1:0)+' m':fmt(a/1000,a<1e4?2:a<1e5?1:0)+' km';
+// ---- the four working NavIC satellites (Nov 2026). Phase along the daily loop at 00:00 UTC is assumed, as in navic-lab.html.
+const SATS=[{n:'IRNSS-1B',type:'IGSO',lon:55,inc:29,ph:0},{n:'IRNSS-1I',type:'IGSO',lon:55,inc:29,ph:90},
+ {n:'NVS-01',type:'GEO',lon:129.5,inc:5.1,ph:0},{n:'NVS-03',type:'IGSO',lon:111.75,inc:29.98,ph:270}];
+function satPos(s,tMin){const u=(s.ph+360*tMin*60/SID)*D,i=s.inc*D,x=Math.cos(u),y=Math.cos(i)*Math.sin(u),z=Math.sin(i)*Math.sin(u);
+  const lon=s.lon*D+Math.atan2(y,x)-u,lat=Math.asin(z);return {p:[RS*Math.cos(lat)*Math.cos(lon),RS*Math.cos(lat)*Math.sin(lon),RS*Math.sin(lat)],lat:lat/D,lon:((lon/D+540)%360)-180}}
+const ecef=(la,lo,r=RE)=>[r*Math.cos(la*D)*Math.cos(lo*D),r*Math.cos(la*D)*Math.sin(lo*D),r*Math.sin(la*D)];
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),norm=a=>Math.hypot(...a);
+function enu(la,lo){la*=D;lo*=D;return [[-Math.sin(lo),Math.cos(lo),0],[-Math.sin(la)*Math.cos(lo),-Math.sin(la)*Math.sin(lo),Math.cos(la)],[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]]}
+function solveLin(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;if(Math.abs(M[p][c])<1e-14)return null;[M[c],M[p]]=[M[p],M[c]];
+  for(let r=0;r<n;r++)if(r!==c){const f=M[r][c]/M[c][c];for(let j=c;j<=n;j++)M[r][j]-=f*M[c][j]}}return M.map((r,i)=>r[n]/r[i])}
+function inv(A){const n=A.length,out=[];for(let j=0;j<n;j++){const e=A.map((_,i)=>i===j?1:0),x=solveLin(A,e);if(!x)return null;out.push(x)}return out[0].map((_,i)=>out.map(c=>c[i]))}
+// least squares (Gauss-Newton). withClock=false: the phone trusts its own clock (3 unknowns).
+function solve(sats,rho,withClock=true){let x=[...ecef(20,80),0];const k=withClock?4:3;
+  for(let it=0;it<20;it++){const H=[],r=[];sats.forEach((s,i)=>{const d=sub(x.slice(0,3),s),R=norm(d);H.push(withClock?[...d.map(v=>v/R),1]:d.map(v=>v/R));r.push(rho[i]-(R+(withClock?x[3]:0)))});
+    const N=[...Array(k)].map((_,a)=>[...Array(k)].map((_,b)=>H.reduce((s,h)=>s+h[a]*h[b],0))),v=[...Array(k)].map((_,a)=>H.reduce((s,h,i)=>s+h[a]*r[i],0)),dx=solveLin(N,v);
+    if(!dx)return null;for(let j=0;j<k;j++)x[j]+=dx[j];if(norm(dx)<1e-9)break}return x}
+function dop(la,lo,sats,mask=5){const o=ecef(la,lo),[e,n,u]=enu(la,lo),G=[],el=[];for(const s of sats){const d=sub(s,o),R=norm(d),uv=d.map(v=>v/R),a=Math.asin(dot(uv,u));el.push(a/D);if(a>mask*D)G.push([dot(uv,e),dot(uv,n),dot(uv,u),1])}
+  if(G.length<4)return {n:G.length,el,P:Infinity,H:Infinity};const Q=inv([0,1,2,3].map(a=>[0,1,2,3].map(b=>G.reduce((s,g)=>s+g[a]*g[b],0))));
+  if(!Q)return {n:G.length,el,P:Infinity,H:Infinity};return {n:G.length,el,P:Math.sqrt(Q[0][0]+Q[1][1]+Q[2][2]),H:Math.sqrt(Q[0][0]+Q[1][1])}}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+// one full fix: true spot -> measured ranges -> solved spot
+function fix(la,lo,tMin,clockUs,sigmaM,seed){const S=SATS.map(s=>satPos(s,tMin).p),o=ecef(la,lo),R=S.map(s=>norm(sub(s,o))),r=rng(seed),b=C*clockUs*1e-6;
+  const rho=R.map(v=>v+b+gauss(r)*sigmaM/1000),x=solve(S,rho),x3=solve(S,rho,false),[e,n,u]=enu(la,lo);
+  const off=x?sub(x.slice(0,3),o).map(v=>v*1000):null;return {S,R,dop:dop(la,lo,S),x,
+   dE:off?dot(off,e):NaN,dN:off?dot(off,n):NaN,dU:off?dot(off,u):NaN,hErr:off?Math.hypot(dot(off,e),dot(off,n)):NaN,clk:x?x[3]/C*1e6:NaN,
+   err3:x3?norm(sub(x3.slice(0,3),o))*1000:NaN}}
+
+// ================= step-through picture =================
+const sc=$('steps'),sg=sc.getContext('2d');let step=1,bias=0.6,anim=null;
+function sizeCv(c){const r=window.devicePixelRatio||1,w=c.clientWidth||600,h=c.clientHeight||w*.625;if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);return [w,h]}
+const STEPTXT={1:'<b>One satellite.</b> The signal took a certain time, so you are a certain distance from this satellite. That puts you somewhere on the surface of a giant <b>sphere</b> around it. Somewhere on that huge ball: not much help yet.',
+ 2:'<b>Two satellites.</b> Two spheres cut each other in a <b>circle</b> (the ring drawn sideways here). You are somewhere on that ring.',
+ 3:'<b>Three satellites.</b> A third sphere slices the ring at just <b>two points</b>. One is on the ground, where you are. The other is far out in space or deep inside the Earth, so the phone throws it away. Done? Not quite.',
+ 4:'<b>The clock problem.</b> Distances come from timing, and your phone\'s clock is not perfect. If it runs a little fast or slow, <b>every</b> distance is wrong by the same amount, and the circles no longer meet at one point. Here is a flat slice through space, where three circles should meet exactly where you are. Move the slider.',
+ 5:'<b>A 4th satellite fixes it.</b> The clock error is the same for every satellite, so it is just one more unknown. Four unknowns (east, north, height, clock) need four measurements. The phone tries clock corrections until all four spheres meet at a single point, and that gives both <b>where you are</b> and <b>the right time</b>. (On this flat slice three would do; in real 3D space you need four.)'};
+function drawSteps(){const [w,h]=sizeCv(sc),g=sg;g.fillStyle='#02030a';g.fillRect(0,0,w,h);
+  // stars
+  g.fillStyle='#2a3646';for(let i=0;i<40;i++){g.fillRect((i*97.3)%w,(i*53.7)%(h*.6),1.5,1.5)}
+  const cx=w*.5,cy=h*3,ER=h*2.3,px=w*.56,py=cy-Math.sqrt(ER*ER-(px-cx)**2),P=[px,py];
+  g.fillStyle='#0f2a3a';g.beginPath();g.arc(cx,cy,ER,0,2*Math.PI);g.fill();g.strokeStyle='#2f6f8f';g.lineWidth=2;g.stroke();
+  const S=[[w*.1,h*.45],[w*.9,h*.4],[w*.3,h*.1],[w*.72,h*.08]],col=['#ff9933','#74c7ff','#e8c46a','#5fd6a0'];
+  const nSat=step===1?1:step===2?2:step===5?4:3,bpx=(step>=4?bias:0)*h*.09,R=S.map(s=>Math.hypot(s[0]-P[0],s[1]-P[1]));
+  for(let i=0;i<nSat;i++){const r=R[i]+bpx;if(step===1){const gr=g.createRadialGradient(S[i][0],S[i][1],r*.2,S[i][0],S[i][1],r);gr.addColorStop(0,'rgba(255,153,51,.02)');gr.addColorStop(1,'rgba(255,153,51,.22)');g.fillStyle=gr;g.beginPath();g.arc(S[i][0],S[i][1],r,0,2*Math.PI);g.fill()}
+    g.strokeStyle=col[i];g.lineWidth=2;g.setLineDash(step>=4&&Math.abs(bias)>.01?[6,4]:[]);g.beginPath();g.arc(S[i][0],S[i][1],r,0,2*Math.PI);g.stroke();g.setLineDash([])}
+  if(step===2||step===3){// the two crossing points of circles 1 and 2, and the ring through them
+    const [a,b]=S,d=Math.hypot(b[0]-a[0],b[1]-a[1]),l=(R[0]**2-R[1]**2+d*d)/(2*d),hh=Math.sqrt(Math.max(0,R[0]**2-l*l)),ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d,mx=a[0]+l*ux,my=a[1]+l*uy;
+    const Q=[mx+hh*uy,my-hh*ux];g.strokeStyle='#ffffff';g.lineWidth=2.5;g.beginPath();g.ellipse(mx,my,hh,hh*.18,Math.atan2(P[1]-my,P[0]-mx),0,2*Math.PI);g.stroke();
+    if(step===3){g.strokeStyle='#ff6b5e';g.lineWidth=2.5;g.beginPath();g.moveTo(Q[0]-6,Q[1]-6);g.lineTo(Q[0]+6,Q[1]+6);g.moveTo(Q[0]+6,Q[1]-6);g.lineTo(Q[0]-6,Q[1]+6);g.stroke();
+      g.fillStyle='#ff6b5e';g.font='12px "IBM Plex Sans",sans-serif';g.fillText('other point: out in space',Math.min(Q[0]+10,w-150),Q[1]+4)}}
+  if(step>=4&&Math.abs(bias)>.01){g.fillStyle='rgba(255,107,94,.9)';g.font='13px "IBM Plex Sans",sans-serif';g.fillText('circles miss: no single answer',8,h-10)}
+  // satellites
+  for(let i=0;i<nSat;i++){g.fillStyle=col[i];g.fillRect(S[i][0]-6,S[i][1]-4,12,8);g.fillRect(S[i][0]-14,S[i][1]-2,6,4);g.fillRect(S[i][0]+8,S[i][1]-2,6,4)}
+  // you
+  const good=step===3||step<=2||Math.abs(bias)<=.01;g.fillStyle=good?'#5fd6a0':'#8a97a8';g.beginPath();g.arc(P[0],P[1],5,0,2*Math.PI);g.fill();g.fillStyle='#e7edf3';g.font='12px "IBM Plex Sans",sans-serif';g.fillText('you',P[0]+8,P[1]+14)}
+function setStep(n){step=n;if(anim){cancelAnimationFrame(anim);anim=null}
+  document.querySelectorAll('#stepBtns button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===n)));$('clockBox').hidden=n<4;
+  if(n===5){const b0=Math.abs(bias)<.01?.6:bias,t0=performance.now();const tick=t=>{const f=Math.min(1,(t-t0)/1200);bias=b0*(1-f);showBias();drawSteps();anim=f<1?requestAnimationFrame(tick):null;if(f>=1){bias=0;showBias();$('stepText').innerHTML=STEPTXT[5]+` <b class="ok">Found it: the clock was off by ${fmt(b0,2)} µs.</b>`}};anim=requestAnimationFrame(tick)}
+  else if(n===4&&Math.abs(bias)<.01){bias=+$('ce').value||.6;showBias()}
+  $('stepText').innerHTML=STEPTXT[n];drawSteps()}
+function showBias(){$('ceO').textContent=`${bias>=0?'+':''}${fmt(bias,2)} µs → every distance ${bias>=0?'too long':'too short'} by ${fmt(Math.abs(bias)*C*1e-3,0)} m`;$('ce').value=bias}
+document.querySelectorAll('#stepBtns button').forEach(b=>b.addEventListener('click',()=>setStep(+b.dataset.step)));
+$('ce').addEventListener('input',()=>{bias=+$('ce').value;if(step===5){step=4;document.querySelectorAll('#stepBtns button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===4)));$('stepText').innerHTML=STEPTXT[4]}showBias();drawSteps()});
+
+// ================= Find me =================
+const CITIES=[['Delhi',28.61,77.21],['Mumbai',19.08,72.88],['Chennai',13.08,80.27],['Guwahati',26.14,91.74],['Port Blair',11.62,92.73]];
+// rough outline of mainland India (lon, lat), for orientation only
+const IND=[[68.2,23.6],[69.9,24.3],[71.1,24.6],[70.3,25.8],[69.6,27],[70.6,28],[72.2,28.9],[73.4,29.9],[74.5,30.9],[74.6,32.8],[73.8,33.8],[74,36.4],[75,37],[77,35.8],[78.3,35.6],[80.1,35.5],[79.6,34],[78.8,33],[78.6,31.6],[79.7,30.9],[81.1,30.1],[80.1,28.8],[81.9,27.9],[83.4,27.4],[84.7,27.2],[86,26.6],[88.1,26.5],[88.2,27.9],[88.9,27.3],[89.9,26.8],[92,26.9],[92.6,27.9],[94,28.5],[95.4,29.2],[96.6,28.9],[97.4,28],[96.2,27.3],[95.4,26.5],[94.7,25.4],[94.2,23.9],[93.4,23.9],[93.2,22.3],[92.6,21.9],[92.3,23.6],[91.9,24.2],[91.6,23],[91.2,23.5],[91.4,24.4],[92.2,24.9],[90,25.2],[89.8,25.9],[88.6,26.1],[88.1,25.4],[88.7,24.3],[88.8,22.9],[89,21.7],[87.5,21.6],[86.9,20.8],[85.7,19.8],[84.8,19.2],[83.3,17.6],[82.3,16.6],[81.3,16.3],[80.3,15.6],[80.3,13.4],[79.9,12],[79.8,10.3],[79.2,9.3],[78.2,8.9],[77.5,8.1],[76.6,8.9],[76.2,10.2],[75.7,11.8],[74.8,13],[74.4,14.6],[73.6,16],[73,18],[72.8,19],[72.9,20.7],[72.6,21.4],[72.2,21.2],[70.9,20.8],[69,22.3],[70.4,22.9],[68.9,23]];
+const LO0=62,LO1=102,LA0=3,LA1=40,KX=Math.cos(22*D);
+const st={la:28.61,lo:77.21,t:9,clk:250,sig:5,seed:1};
+const tUTC=h=>((h-5.5)*60+1440)%1440,hhmm=h=>{const m=Math.round(h*60)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')} IST`};
+const mc=$('map'),mg=mc.getContext('2d');let MP=null;
+function proj(w,h){const s=Math.min(w/((LO1-LO0)*KX),h/(LA1-LA0)),ox=(w-(LO1-LO0)*KX*s)/2,oy=(h-(LA1-LA0)*s)/2;return {X:lo=>ox+(lo-LO0)*KX*s,Y:la=>oy+(LA1-la)*s,LO:x=>LO0+(x-ox)/(KX*s),LA:y=>LA1-(y-oy)/s}}
+function drawMap(F){const [w,h]=sizeCv(mc),g=mg,P=MP=proj(w,h);g.fillStyle='#02030a';g.fillRect(0,0,w,h);
+  g.strokeStyle='#121a25';g.lineWidth=1;g.font='10px "IBM Plex Sans",sans-serif';g.fillStyle='#4a5768';
+  for(let lo=65;lo<=100;lo+=5){g.beginPath();g.moveTo(P.X(lo),P.Y(LA1));g.lineTo(P.X(lo),P.Y(LA0));g.stroke();g.fillText(lo+'°E',P.X(lo)+2,P.Y(LA0)-3)}
+  for(let la=5;la<=40;la+=5){g.beginPath();g.moveTo(P.X(LO0),P.Y(la));g.lineTo(P.X(LO1),P.Y(la));g.stroke();g.fillText(la+'°N',P.X(LO0)+2,P.Y(la)-2)}
+  g.beginPath();IND.forEach(([lo,la],i)=>i?g.lineTo(P.X(lo),P.Y(la)):g.moveTo(P.X(lo),P.Y(la)));g.closePath();g.fillStyle='#152434';g.fill();g.strokeStyle='#3d5a78';g.lineWidth=1.5;g.stroke();
+  g.fillStyle='#3d5a78';[[92.7,11.6],[92.8,12.5],[93,13.3],[93.8,7.0]].forEach(([lo,la])=>{g.beginPath();g.arc(P.X(lo),P.Y(la),2,0,7);g.fill()});
+  CITIES.forEach(c=>{g.fillStyle='#8a97a8';g.beginPath();g.arc(P.X(c[2]),P.Y(c[1]),2.5,0,7);g.fill();g.fillText(c[0],P.X(c[2])+4,P.Y(c[1])-4)});
+  // satellites: sub-satellite point, clamped to the map edge
+  const t=tUTC(st.t),col=['#ff9933','#ffb870','#74c7ff','#5fd6a0'];
+  SATS.forEach((s,i)=>{const q=satPos(s,t),inside=q.lon>=LO0&&q.lon<=LO1&&q.lat>=LA0&&q.lat<=LA1,lo=Math.min(LO1,Math.max(LO0,q.lon)),la=Math.min(LA1,Math.max(LA0,q.lat)),x=P.X(lo),y=P.Y(la);
+    g.strokeStyle=col[i];g.globalAlpha=.35;g.setLineDash([3,4]);g.beginPath();g.moveTo(P.X(st.lo),P.Y(st.la));g.lineTo(x,y);g.stroke();g.setLineDash([]);g.globalAlpha=1;
+    g.fillStyle=col[i];g.beginPath();g.moveTo(x,y-7);g.lineTo(x+6,y+5);g.lineTo(x-6,y+5);g.closePath();g.fill();
+    const lab=`${s.n}: above ${fmt(q.lon,1)}°E, ${fmt(Math.abs(q.lat),1)}°${q.lat<0?'S':'N'}${inside?'':' (off map)'}`,ly=h-20-16*(3-i);g.font='11px "IBM Plex Sans",sans-serif';
+    g.fillStyle='rgba(2,3,10,.85)';g.fillRect(2,ly-12,Math.min(w-4,g.measureText(lab).width+24),16);g.fillStyle=col[i];g.beginPath();g.moveTo(10,ly-9);g.lineTo(15,ly);g.lineTo(5,ly);g.closePath();g.fill();g.fillText(lab,20,ly)});
+  // phone
+  const x=P.X(st.lo),y=P.Y(st.la);g.fillStyle='#e7edf3';g.strokeStyle='#02030a';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(x-7,y-12,14,24,3):g.rect(x-7,y-12,14,24);g.fill();g.stroke();g.fillStyle='#ff9933';g.fillRect(x-4,y-8,8,13);
+  if(F&&F.x){const la=Math.asin(F.x[2]/norm(F.x.slice(0,3)))/D,lo=Math.atan2(F.x[1],F.x[0])/D;if(F.hErr>20000){g.strokeStyle='#ff6b5e';g.lineWidth=2;g.beginPath();g.arc(P.X(lo),P.Y(la),6,0,7);g.stroke()}}}
+function drawZoom(F){const z=$('zoom'),[w,h]=sizeCv(z),g=z.getContext('2d');g.fillStyle='#02030a';g.fillRect(0,0,w,h);
+  const e=isFinite(F.hErr)?Math.max(F.hErr,Math.abs(F.dE),Math.abs(F.dN)):0,steps=[10,25,50,100,250,500,1000,2500,5000,1e4,2.5e4,1e5,1e6,1e7],half=steps.find(v=>v>=e*1.25)||1e7,s=w/2/half,grid=half/2;
+  g.strokeStyle='#1f2a38';g.lineWidth=1;for(let k=-2;k<=2;k++){g.beginPath();g.moveTo(w/2+k*grid*s,0);g.lineTo(w/2+k*grid*s,h);g.stroke();g.beginPath();g.moveTo(0,h/2+k*grid*s);g.lineTo(w,h/2+k*grid*s);g.stroke()}
+  g.strokeStyle='#5fd6a0';g.lineWidth=2;g.beginPath();g.moveTo(w/2-8,h/2);g.lineTo(w/2+8,h/2);g.moveTo(w/2,h/2-8);g.lineTo(w/2,h/2+8);g.stroke();
+  if(isFinite(F.dE)){g.fillStyle='#ff9933';g.beginPath();g.arc(w/2+F.dE*s,h/2-F.dN*s,5,0,7);g.fill()}
+  g.fillStyle='#8a97a8';g.font='11px "IBM Plex Sans",sans-serif';g.fillText(`grid ${dist(grid)} · N up`,6,14);g.fillStyle='#5fd6a0';g.fillText('+ true spot',6,h-22);g.fillStyle='#ff9933';g.fillText('● page\'s answer',6,h-8)}
+let lastF=null;
+function update(){const t=tUTC(st.t),F=lastF=fix(st.la,st.lo,t,st.clk,st.sig,st.seed),d=F.dop,vis=d.n>=4;
+  $('tO').textContent=hhmm(st.t);$('pcO').textContent=`${st.clk>=0?'+':''}${fmt(st.clk)} µs = ${dist(Math.abs(st.clk)*C*1e-3)} on every distance`;
+  const sla=F.x?Math.asin(F.x[2]/norm(F.x.slice(0,3)))/D:NaN,slo=F.x?Math.atan2(F.x[1],F.x[0])/D:NaN;
+  $('fstats').innerHTML=[['b','True spot',`${fmt(st.la,3)}°N ${fmt(st.lo,3)}°E`,''],['a',"Page's answer",F.x?`${fmt(sla,3)}°N ${fmt(slo,3)}°E`:'no answer',''],
+   [F.hErr<25?'o':F.hErr<100?'g':'x','Error on the ground',dist(F.hErr),`height off by ${dist(Math.abs(F.dU))}`],[isFinite(d.P)&&d.P<4?'o':d.P<10?'g':'x','PDOP',isFinite(d.P)?fmt(d.P,1):'no fix',`${d.n} of 4 above 5°`],
+   ['g','Phone clock: found',isFinite(F.clk)?`${F.clk>=0?'+':''}${fmt(F.clk,3)} µs`:'—',`really ${st.clk>=0?'+':''}${fmt(st.clk)} µs`],['x','If it trusted its own clock',dist(F.err3),'error with only 3 unknowns']]
+   .map(([c,k,v,i])=>`<div class="stat ${c}"><span>${k}</span><b>${v}</b>${i?`<i>${i}</i>`:''}</div>`).join('');
+  $('fverd').innerHTML=!vis?`<b class="bad">No fix here.</b> Only ${d.n} of the four satellites are more than 5° above the horizon at ${hhmm(st.t)}, and a phone needs four. With only four satellites, losing one ends the fix.`
+   :`With ${st.sig?st.sig+' m of noise on each distance':'perfect distances'}, the answer lands <b>${dist(F.hErr)}</b> from the truth. ${st.sig?`The sky's shape multiplies the noise: across the ground by about ${fmt(d.H,1)} (HDOP), so expect roughly ${dist(st.sig*d.H)}; in 3D, height and clock included, by ${fmt(d.P,1)} (PDOP).`:'The only error left is rounding in the maths.'} ${d.P>10?' The satellites are badly placed in the sky right now.':''}`;
+  $('ranges').innerHTML='<tr><th>Satellite</th><th>Above the spot</th><th>Height in your sky</th><th>Distance</th><th>Signal takes</th></tr>'+SATS.map((s,i)=>{const q=satPos(s,t);return `<tr><td>${s.n}</td><td>${fmt(q.lon,1)}°E, ${fmt(Math.abs(q.lat),1)}°${q.lat<0?'S':'N'}</td><td class="${d.el[i]>5?'':'bad'}">${fmt(d.el[i],1)}°</td><td>${fmt(F.R[i],1)} km</td><td>${fmt(F.R[i]/C*1000,2)} ms</td></tr>`}).join('');
+  drawMap(F);drawZoom(F)}
+function movePhone(ev){const r=mc.getBoundingClientRect(),P=MP;if(!P)return;st.lo=Math.min(LO1-.5,Math.max(LO0+.5,P.LO(ev.clientX-r.left)));st.la=Math.min(LA1-.5,Math.max(LA0+.5,P.LA(ev.clientY-r.top)));clearCity();update()}
+let drag=false;mc.addEventListener('pointerdown',e=>{drag=true;mc.setPointerCapture&&mc.setPointerCapture(e.pointerId);movePhone(e)});mc.addEventListener('pointermove',e=>{if(drag)movePhone(e)});
+['pointerup','pointercancel'].forEach(k=>mc.addEventListener(k,()=>{drag=false}));
+mc.addEventListener('keydown',e=>{const m={ArrowLeft:[0,-.5],ArrowRight:[0,.5],ArrowUp:[.5,0],ArrowDown:[-.5,0]}[e.key];if(!m)return;e.preventDefault();st.la=Math.min(LA1-.5,Math.max(LA0+.5,st.la+m[0]));st.lo=Math.min(LO1-.5,Math.max(LO0+.5,st.lo+m[1]));clearCity();update()});
+function clearCity(){document.querySelectorAll('#cities button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+document.querySelectorAll('#cities button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.c==='0'));b.addEventListener('click',()=>{const c=CITIES[+b.dataset.c];st.la=c[1];st.lo=c[2];clearCity();b.setAttribute('aria-pressed','true');update()})});
+document.querySelectorAll('#noise [data-n]').forEach(b=>b.addEventListener('click',()=>{st.sig=+b.dataset.n;document.querySelectorAll('#noise [data-n]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()}));
+$('reroll').addEventListener('click',()=>{st.seed++;update()});
+$('t').addEventListener('input',()=>{st.t=+$('t').value;update()});$('pc').addEventListener('input',()=>{st.clk=+$('pc').value;update()});
+function scanDay(la,lo){let best=null,worst=null;for(let h=0;h<24;h+=.25){const S=SATS.map(s=>satPos(s,tUTC(h)).p),p=dop(la,lo,S).P;if(!best||p<best.p)best={h,p};if(!worst||p>worst.p)worst={h,p}}return {best,worst}}
+$('best').addEventListener('click',()=>{st.t=scanDay(st.la,st.lo).best.h;$('t').value=st.t;update()});
+$('worst').addEventListener('click',()=>{st.t=scanDay(st.la,st.lo).worst.h;$('t').value=st.t;update()});
+
+// ================= numbers for the explainer cards =================
+const c1us=C*1e-6*1000;
+$('cstats').innerHTML=[['a','1 microsecond',fmt(c1us,1)+' m','how far light goes'],['g','1 nanosecond',fmt(c1us/10,1)+' cm','a billionth of a second'],['b','50 ns (ISRO timing)',fmt(c1us*.05,1)+' m','NavIC\'s timing promise as distance'],
+ ['o','1 millisecond',fmt(c1us,0)+' km','a cheap clock slips this easily'],['x','Signal from NavIC',fmt((RS-RE)/C*1000,0)+' ms','travel time from straight overhead, at least']].map(([c,k,v,i])=>`<div class="stat ${c}"><span>${k}</span><b>${v}</b><i>${i}</i></div>`).join('');
+const fL5=115*10.23,fS=243.6*10.23,ion=(fS/fL5)**2;
+$('istats').innerHTML=[['a','L5',fmt(fL5,2)+' MHz','115 × 10.23 MHz'],['b','S band',fmt(fS,3)+' MHz','243.6 × 10.23 MHz'],['g','Delay on L5 vs S',fmt(ion,2)+' ×','L5 is slowed this many times more']].map(([c,k,v,i])=>`<div class="stat ${c}"><span>${k}</span><b>${v}</b><i>${i}</i></div>`).join('');
+
+// ================= checks =================
+(()=>{const geoAlt=RS-RE,gpsR=Math.cbrt(GM*(SID/2/(2*Math.PI))**2),gpsAlt=gpsR-RE;
+  const self=fix(28.61,77.21,tUTC(9),250,0,1);
+  let igMax=0;for(let m=0;m<1440;m+=2)igMax=Math.max(igMax,satPos(SATS[0],m).lat);
+  // typical (median over the day) 95% horizontal error at Delhi with 5 m noise
+  const per=[];for(let h=0;h<24;h+=1){const hs=[];for(let k=0;k<200;k++){const F=fix(28.61,77.21,tUTC(h),0,5,1000+k+h*977);hs.push(F.hErr)}hs.sort((a,b)=>a-b);per.push(hs[189])}per.sort((a,b)=>a-b);
+  const med=per[12],bestH=per[0];
+  const rows=[['Distance light goes in 1 microsecond',`${fmt(c1us,2)} m`,'about 300 m (c = 299,792,458 m/s exactly)','SI definition (BIPM)',Math.abs(c1us-300)<1?'ok':'bad'],
+   ['Height of a one-lap-a-day orbit',`${fmt(geoAlt,0)} km`,'35,786 km','NASA Earthdata',Math.abs(geoAlt-35786)<2?'ok':'bad'],
+   ['Height of a GPS orbit (half a sidereal day)',`${fmt(gpsAlt,0)} km`,'20,180 km','Wikipedia, GPS',Math.abs(gpsAlt-20180)<30?'ok':'bad'],
+   ['NavIC L5 carrier, 115 × 10.23 MHz',`${fmt(fL5,2)} MHz`,'1176.45 MHz','ISRO; Navipedia',Math.abs(fL5-1176.45)<.005?'ok':'bad'],
+   ['NavIC S carrier, 243.6 × 10.23 MHz',`${fmt(fS,3)} MHz`,'2492.028 MHz (ISRO\'s navigation page prints 2498.028)','Navipedia; ISRO FAQ; ISRO',Math.abs(fS-2492.028)<.001?'mid':'bad'],
+   ['Figure-eight satellites reach north to',`${fmt(igMax,1)}°`,'29° tilt','ISRO; Wikipedia, NavIC',Math.abs(igMax-29)<.2?'ok':'bad'],
+   ['Solver with perfect distances (Delhi, 09:00 IST, clock off 250 µs)',`${dist(self.hErr)} off; clock found ${fmt(self.clk,4)} µs`,'0 m and 250 µs','exact answer, by construction',self.hErr<.01&&Math.abs(self.clk-250)<.001?'ok':'bad'],
+   ['Typical 95% error at Delhi, 4 satellites, 5 m noise (median hour; best hour)',`${dist(med)}; ${dist(bestH)}`,'better than 20 m (2σ), 7-satellite design','ISRO',med<=20?'ok':'mid']];
+  $('checks').innerHTML='<tr><th>What</th><th>This page</th><th>Published</th><th>Source</th><th>Agrees?</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="${r[4]}">${r[4]==='ok'?'Yes':r[4]==='mid'?'Partly':'No'}</td></tr>`).join('')})();
+
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawSteps();update()},120)});
+showBias();setStep(1);$('t').value=st.t;$('pc').value=st.clk;update();
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=satnav-lab.html&amp;title=Mistake%20on%20satnav-lab.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

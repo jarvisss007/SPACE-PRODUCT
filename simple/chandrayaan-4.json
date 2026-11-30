@@ -1,0 +1,9 @@
+{
+ "lead": "Chandrayaan-4 is ISRO's plan to land near the Moon's south pole, scoop up a few kilograms of Moon soil, and fly it back to Earth. It needs two rockets, five parts that join up in space, and a capsule that hits our air at about 11 km per second. ISRO is aiming for about 2028; it is still a plan.",
+ "try": "Under <b>Where should it land?</b> press <b>MM-4</b>, then <b>Zoom to Mons Mouton</b>. Under <b>The plan, step by step</b> press <b>Play</b>. Then, in the fuel budget, press <b>Low round orbit</b> and see what breaks.",
+ "points": [
+  "One LVM3 rocket cannot lift the whole 9,200 kg spacecraft, so two launches carry its five modules, which dock together in Earth orbit.",
+  "After landing, a small ascender lifts the samples back up and docks with a module waiting in Moon orbit, the second docking of the trip.",
+  "Robots have brought back far less Moon than Apollo's 382 kg: Luna 16 got 101 grams, Chang'e 5 and 6 almost 2 kg each. Chandrayaan-4 aims for about 2 to 3 kg."
+ ]
+}

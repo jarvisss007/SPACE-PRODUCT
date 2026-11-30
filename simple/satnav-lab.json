@@ -1,0 +1,9 @@
+{
+ "lead": "Your phone finds where it is by timing radio signals from satellites. This page shows how, step by step, then lets you move a phone across India and watch the maths find it again.",
+ "try": "Press <b>1 satellite</b>, <b>2 satellites</b>, <b>3 satellites</b>, <b>The clock problem</b> and <b>Add a 4th satellite</b> in order. Then drag the phone on the map, or press <b>Delhi</b>, then <b>Best time today</b> and <b>Worst time today</b>.",
+ "points": [
+  "Signal travel time × speed of light = distance. Each distance puts you on a giant sphere around one satellite.",
+  "A phone clock that is off by just one millionth of a second makes every distance wrong by about 300 m, so a 4th satellite is needed to work out the clock error too.",
+  "Where the satellites sit in your sky matters: bunched together, they turn small errors into big ones. NavIC has exactly four working satellites, so some hours are much worse than others."
+ ]
+}
