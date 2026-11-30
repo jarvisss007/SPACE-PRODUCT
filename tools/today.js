@@ -83,7 +83,7 @@ const TI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Sap
     box.innerHTML=head+`<span>The day you were born the Moon was ${ph}, ${lit}% lit, in <strong>${nk}</strong> (rashi ${moonR}); the Sun was in ${sunR}. The Moon moves to a new nakshatra about once a day, so for your exact birth time open the <a href="kundli.html">Kundli Lab</a>.</span>
       <span>You are <strong>${mars.toFixed(1)}</strong> in Mars years, you have seen about <strong>${fmt(fulls)}</strong> full Moons, and riding on Earth you have travelled about <strong>${fmt(km/1e9)} billion km</strong> around the Sun.</span>
       ${hist.length?`<span>Also on ${d} ${born.toLocaleDateString(undefined,{month:'long'})}: ${hist.slice(0,2).map(e=>`<a href="${e[2]}">${e[0]}, ${e[1]}</a>`).join('; ')}</span>`:''}
-      <button type="button" id="bdForget" class="bd-x">Forget my birthday</button>`;
+      <a href="born.html" class="bd-x" style="margin-right:8px">See your whole space birthday</a><button type="button" id="bdForget" class="bd-x">Forget my birthday</button>`;
     $('bdForget').onclick=()=>{put(null);form()}};
   const v=get();v?show(v):form()})();
 // share today's sky: draws a picture of today's cards on the phone itself and hands it to WhatsApp or any app
