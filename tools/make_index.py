@@ -238,16 +238,21 @@ h2{{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,34px);
 .td .tq b,.td details b,.td .tq i{{display:inline;font-family:inherit;font-size:inherit;text-transform:none;line-height:inherit;margin:0;color:var(--ink)}}
 footer{{color:var(--dim);font-size:12.5px;max-width:100ch;line-height:1.6}}
 @media (max-width:560px){{.hero{{min-height:72vh;padding-top:36px}}}}
+.astro{{display:flex;flex-direction:column;gap:2px;margin:14px 0 0;padding:12px 16px;border-radius:8px;text-decoration:none;background:linear-gradient(90deg,#2a1f45,#1b2433);border:1px solid #b6a4ff;color:#e7edf3;position:relative;z-index:2}}
+.astro b{{font:700 19px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#e8d9ff}}
+.astro span{{font-size:13.5px;color:#c3ccd6}}
+.astro:hover,.astro:focus-visible{{border-color:#e8c46a;outline:none}}
 </style>
 
 <div class="wrap">
+  <a class="astro" href="born.html"><b>✦ Your birthday: astrology, numerology and your life in space</b><span>Type a date of birth (and a name) for the Moon sign, nakshatra, dasha periods, numbers and more →</span></a>
   <header class="hero">
     <canvas id="sky" aria-hidden="true"></canvas>
     <p class="deva" lang="sa">गोलपाद</p>
     <h1>Golapada</h1>
     <p class="lede">Space science you can play with. {len(LABS)} interactive labs built on real mission data, from tonight’s sky to the edge of the galaxy.</p>
     <p class="meaning"><i>Golapada</i>, “the chapter on the sphere”, is the part of Aryabhata’s <i>Aryabhatiya</i> (499 CE) where he explained the turning Earth, the sky and eclipses.</p>
-    <div class="ctas"><a class="cta main" href="tonight.html">What’s in my sky tonight?</a><a class="cta alt" href="#paths">Start a guided path</a><a class="cta alt" href="#labs">Explore all {len(LABS)} labs</a><a class="cta alt" href="schools.html">For schools</a></div>
+    <div class="ctas"><a class="cta main" href="born.html">Astrology and numerology</a><a class="cta main" href="tonight.html">What’s in my sky tonight?</a><a class="cta alt" href="#paths">Start a guided path</a><a class="cta alt" href="#labs">Explore all {len(LABS)} labs</a><a class="cta alt" href="schools.html">For schools</a></div>
   </header>
 
   <section id="today">

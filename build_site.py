@@ -16,6 +16,7 @@ OUT = HERE / "site"
 # page file -> (nav label, published artifact id that other pages link to)
 PAGES = [
     ("index.html", "Home", "VEHMzzQ5FUTWq6JxoK3tf3"),
+    ("born.html", "Astrology", None),
     ("tonight.html", "Tonight", "3aUGRPdpk6vgQBkzKSAZWb"),
     ("earth-from-above.html", "Earth", "DgLUJmgCAWUQ5pQsEG9Afj"),
     ("satellite-watch.html", "Live satellites", "HRrym68cV7YcEbuycixy2p"),
@@ -71,7 +72,6 @@ PAGES = [
     ("clues-in-old-books.html", "Old books", "RHr7yep3A95fUrPY78nS57"),
     ("weekly.html", "This week", "9ac5wSwHMBS4HUMmdwtM4a"),
     ("facts.html", "Numbers", None),
-    ("born.html", "Birthday", None),
     ("aaj.html", "आज (हिन्दी)", "LrvZuvG39fRqjNq3PPjPiw"),
     ("about.html", "About", "Sr4HjpkwPpx5d1mojsoH2v"),
 ]
@@ -875,7 +875,14 @@ def write_app() -> None:
         "background_color": "#04060b", "theme_color": "#04060b", "lang": "en",
         "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-                  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+                  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+        # long-press the app icon: straight to the most-used pages
+        "shortcuts": [{"name": "Birthday, astrology and numerology", "short_name": "Astrology", "url": "born.html",
+                       "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+                      {"name": "What's in my sky tonight", "short_name": "Tonight", "url": "tonight.html",
+                       "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+                      {"name": "Space in Numbers", "short_name": "Numbers", "url": "facts.html",
+                       "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}]}
     (WEB / "manifest.webmanifest").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     pages = sorted(p.name for p in WEB.glob("*.html") if p.name != "404.html")
     h = hashlib.sha256()
