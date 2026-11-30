@@ -29,6 +29,8 @@ jobs:
         run: python tools/refresh_neo.py
       - name: Download this year's launch log
         run: python tools/refresh_launches.py
+      - name: Count what is in orbit (CelesTrak catalogue)
+        run: python tools/refresh_satcat.py
       - name: Join today's EPIC photographs into the globe
         run: |
           pip install --quiet numpy pillow

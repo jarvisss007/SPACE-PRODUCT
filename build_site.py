@@ -531,6 +531,8 @@ def build() -> None:
         if fname == "facts.html":  # Space in Numbers: counts from the labs' data, plus this week's asteroid passes
             _f = facts_data()
             _f["neo"] = tdata.get("neo") or []
+            _sc = HERE / "data" / "satcat.json"
+            _f["sat"] = json.loads(_sc.read_text(encoding="utf-8")) if _sc.exists() else None
             src = src.replace("/*golapada-facts*/null", json.dumps(_f, ensure_ascii=False, separators=(",", ":")), 1)
         if fname == "index.html":
             # the home page needs only the coming days' question of the day, not all of them (keeps the page light)
