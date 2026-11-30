@@ -1,0 +1,34 @@
+{
+ "lab": "satnav-lab.html",
+ "ncert": [
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "1 · Locating Places on the Earth"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "4 · Describing Motion Around Us (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"},
+  {"class": "12", "subject": "Physics", "chapter": "8 · Electromagnetic Waves (extension)"}
+ ],
+ "objectives": [
+  "Students can explain how one, two, three and four distances to satellites narrow down a position (sphere, circle, two points, one point), and why the fourth satellite is needed to find the phone's clock error.",
+  "Students can use distance = speed of light × time to show that a clock error of one microsecond spoils every distance by about 300 m.",
+  "Students can use Best time today and Worst time today to show that the spread of satellites in the sky (PDOP) decides how good a position is, and estimate the position error as distance error × PDOP."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask who has seen the blue dot on a phone map. Did anyone tell the phone where it is? Tell the class nobody did: the phone worked it out from radio signals sent by satellites about 36,000 km up. Today they will find out how, using India's own system, NavIC."},
+  {"min": 15, "do": "Lab exploration in pairs: in Step by step: from one satellite to four, press 1 satellite, 2 satellites, 3 satellites, The clock problem and Add a 4th satellite in order, reading the words beside the picture each time; on The clock problem, move the Phone clock error slider. In Find me, press Delhi and drag the phone across the map. Press Best time today, then Worst time today, and read the PDOP and Error on the ground boxes. Try Perfect ranges, 5 m noise and 20 m noise, and press New noise. Finally read the boxes under Why a microsecond is 300 metres."},
+  {"min": 7, "do": "Discussion: Why does a third distance still leave two possible points, and why can the phone throw one away? Why is the clock error treated as a fourth unknown? Why is the error so much bigger at the Worst time today, with the same four satellites? (Teacher note: PDOP depends only on where the satellites sit in the sky. Position error ≈ distance error × PDOP; below about 4 is good, above 10 is poor.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions; questions 3 and 4 use the lab. Work question 2 on the board first if students have not met the speed of light."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "A phone knows its distance from one satellite, then from two, then from three. Where can the phone be in each case?", "a": "One distance: anywhere on a giant sphere around that satellite. Two distances: on the circle where the two spheres meet. Three distances: at one of just two points; one is on the ground where the phone is, the other is far out in space, so the phone throws it away."},
+  {"q": "Radio signals travel at about 300,000 km/s. NavIC's satellites are about 35,786 km above the ground. At least how long does a signal take to come straight down to a phone?", "a": "Time = distance ÷ speed = 35,786 ÷ 300,000 ≈ 0.119 s, about 119 milliseconds. The page's Signal from NavIC box shows 119 ms. The phone must time this to within a tiny fraction of a millionth of a second."},
+  {"q": "Use the lab: press The clock problem and set the Phone clock error slider to +1.00 µs. How much is every distance wrong by? Check it by hand: light covers about 299,792 km in one second.", "a": "About 300 m (the page shows 300 m; its box 1 microsecond shows 299.8 m). By hand: 299,792 km ÷ 1,000,000 = 0.2998 km ≈ 300 m. Every distance is too long by the same amount, so the circles no longer meet at one point."},
+  {"q": "Use the lab: in Find me, press Delhi, then Best time today, then Worst time today. Read the PDOP box each time. With 5 m noise on each distance, estimate the position error at each time using position error ≈ distance error × PDOP.", "a": "Best time (12:45 IST): PDOP about 6.5, so error ≈ 5 × 6.5 = 32.5 m. Worst time (19:00 IST): PDOP about 722, so error ≈ 5 × 722 = 3,610 m, about 3.6 km. Same satellites, same noise: only their places in the sky changed."},
+  {"q": "In Find me the phone clock error starts at +250 µs. Each microsecond adds about 299.8 m to every distance. How much does this add to every distance? What does the If it trusted its own clock box show for Delhi at 09:00 IST?", "a": "250 × 299.8 m = 74,950 m, about 75 km (the page shows 74.9 km on every distance). If the phone trusted its clock and solved only for its place, its answer would be about 102 km wrong. Solving for the clock as a fourth unknown brings the error down to a few metres."},
+  {"q": "ISRO promises NavIC timing better than 50 nanoseconds (50 billionths of a second). How large a distance error is 50 ns? (Use 299.8 m for 1 microsecond; 1 microsecond = 1,000 nanoseconds.)", "a": "50 ns = 0.05 microsecond. Distance = 0.05 × 299.8 m ≈ 15.0 m. The page's box 50 ns (ISRO timing) shows the same 15.0 m."}
+ ],
+ "exit": {"q": "Why does a phone need four satellites, not three, to find where it is?", "a": "It has four unknowns: east, north, height and the error in its own clock. Each satellite gives one measured distance, so it needs four. A clock error of just one microsecond would make every distance about 300 m wrong."},
+ "misconceptions": [
+  "The phone sends a signal up to the satellites and they tell it where it is. In fact the satellites only send out their time; the phone listens, times each signal and works out its own position. In Find me the page forgets where the phone is and solves for it from the four measured distances alone.",
+  "The same satellites always give the same accuracy. In Find me, Delhi gets a PDOP of about 6.5 at the Best time today and about 722 at the Worst time today, with the same four satellites, because their places in the sky change through the day."
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "lab": "aditya-l1.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth (extension)"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "4 · Describing Motion Around Us (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"},
+  {"class": "12", "subject": "Physics", "chapter": "8 · Electromagnetic Waves (extension)"}
+ ],
+ "objectives": [
+  "Students can explain why Aditya-L1 watches the Sun from L1, about 1.5 million km from Earth, and not from a low orbit around Earth.",
+  "Students can use time = distance ÷ speed to work out how much warning Aditya-L1 gives before solar wind of different speeds reaches Earth.",
+  "Students can name at least two of Aditya-L1's seven instruments, say whether each looks at the Sun or feels the wind at L1, and name the Indian lab that built it."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: tell the story of 1 September 1859, when a storm from the Sun reached Earth in about 17.6 hours and telegraph systems failed, with no warning at all. Ask: if we put a lookout between the Sun and Earth, how much warning could it give? Introduce Aditya-L1, India's first space observatory for the Sun."},
+  {"min": 15, "do": "Lab exploration in pairs: in Why park at L1?, press Low Earth orbit and read the boxes, then press At L1. In An early warning of solar storms, press Slow wind 400, Fast wind 800, Storm shock 1,700 and Carrington 1859 in turn, pressing Send a gust each time and reading Warning after L1 and Sun to Earth. In The halo orbit, drawn to scale, press From above, then From Earth. In Seven instruments, tap each button, starting with VELC. Finish by reading Data for everyone."},
+  {"min": 7, "do": "Discussion: Why does the Sun never set for Aditya-L1? Why is the warning time short, even though the wind travels from the Sun for days? Why is the 1,700 km/s storm shock warning below NOAA's 15 to 60 minutes? Which instruments look at the Sun and which feel the wind? (Teacher note: L1 is only about 1% of the way from Earth to the Sun, so the wind crosses the last part quickly.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions; questions 1, 2 and 4 use the lab."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "Use the lab: in Why park at L1?, press Low Earth orbit. How long is one lap, what share of each lap is in Earth's shadow, and how many sunsets does the satellite see each day? What changes when you press At L1?", "a": "One lap takes about 94 minutes, about 38% of each lap is in Earth's shadow, and there are about 15 sunsets a day (1,440 minutes ÷ 94 minutes ≈ 15.3; the page shows 15.2 from the unrounded lap time). At L1 Earth is always behind the spacecraft, so the Sun is in view 100% of the time."},
+  {"q": "Use the lab: press Slow wind 400 and read Warning after L1. Then check it by hand: solar wind at 400 km/s must cross about 1,500,000 km from L1 to Earth. How long does it take?", "a": "Time = distance ÷ speed = 1,500,000 ÷ 400 = 3,750 s = 62.5 minutes. The lab shows 62 min 24 s, because it uses its own worked-out distance of 1.50 million km (about 1,497,600 km). That is about an hour of warning."},
+  {"q": "Fast wind at 800 km/s is twice as fast as slow wind at 400 km/s. Without a calculator, what warning does it give? Check with Fast wind 800.", "a": "Twice the speed means half the time: 62.5 ÷ 2 ≈ 31 minutes. The lab shows 31 min 12 s."},
+  {"q": "Use the lab: press Storm shock 1,700 and read Warning after L1. Is it inside NOAA's 15 to 60 minutes? Why might the real warning be longer?", "a": "About 14 min 41 s, just under 15 minutes (1,500,000 ÷ 1,700 ≈ 882 s ≈ 14.7 minutes). The 1,700 km/s was measured close to the Sun on 27 May 2024; storm clouds usually slow down on the way, so the real warning is longer."},
+  {"q": "Radio signals travel at about 300,000 km/s. How long does a message from Aditya-L1, about 1,500,000 km away, take to reach Earth? Why does this matter for the warning?", "a": "Time = 1,500,000 ÷ 300,000 = 5 seconds. The lab's Signal L1 to Earth box shows 5.0 s. The warning reaches Earth almost at once, while the wind itself takes about 31 to 62 minutes."},
+  {"q": "Use the lab: in Data for everyone, ISRO said more than 23 TB of Aditya-L1 data was public on 6 January 2026 and more than 37 TB on 16 October 2026, 283 days later. About how many terabytes were added each month? (Take a month as about 30.44 days.)", "a": "Added: 37 − 23 = 14 TB. Months: 283 ÷ 30.44 ≈ 9.3. Rate: 14 ÷ 9.3 ≈ 1.5 TB per month, the same as the Growth, 2026 box. This is the page's own sum, not an ISRO number."}
+ ],
+ "exit": {"q": "Give two reasons why ISRO placed Aditya-L1 at L1 and not in a low orbit around Earth.", "a": "At L1 Earth is always behind the spacecraft, so the Sun never sets and it can watch the Sun 100% of the time. It is also upwind of Earth, so it meets the solar wind first and gives about 31 to 62 minutes of warning before ordinary wind reaches us."},
+ "misconceptions": [
+  "Aditya-L1 is close to the Sun. In fact L1 is only about 1% of the way from Earth to the Sun: about 1.5 million km from Earth and about 148 million km from the Sun. The to-scale line under An early warning of solar storms shows L1 almost touching Earth.",
+  "Aditya-L1 sits still at the L1 point. The halo orbit, drawn to scale shows it looping around L1 in a big ring that reaches about 663,200 km out to each side (ISRO's target), one lap about every 178 days. Seen From above, the loop is wider than the Moon's whole orbit around Earth."
+ ]
+}

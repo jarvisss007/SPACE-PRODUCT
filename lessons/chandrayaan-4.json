@@ -1,0 +1,34 @@
+{
+ "lab": "chandrayaan-4.html",
+ "ncert": [
+  {"class": "7", "subject": "Science · Curiosity", "chapter": "12 · Earth, Moon, and the Sun (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation"},
+  {"class": "11", "subject": "Physics", "chapter": "5 · Work, Energy and Power"},
+  {"class": "11", "subject": "Physics", "chapter": "4 · Laws of Motion (extension)"}
+ ],
+ "objectives": [
+  "Students can describe the Chandrayaan-4 plan in order: two launches, five modules, docking in Earth orbit, landing, lift-off, docking in Moon orbit and return, and say why two launches are needed.",
+  "Students can use Fuel budget: does it close? to explain why most of the spacecraft's mass is propellant, and why starting from a stretched orbit saves so much fuel.",
+  "Students can calculate the kinetic energy per kilogram of a capsule returning from the Moon and compare it with one returning from low Earth orbit."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: write on the board, Apollo brought back 382 kg of Moon rock; the robot Luna 16 brought back 101 grams. Ask: why do robots bring back so little? Tell the class India plans to bring back about 2 to 3 kg with Chandrayaan-4, around 2028, and that it is still a plan."},
+  {"min": 15, "do": "Lab exploration in pairs: in Where should it land?, press MM-4, then Shiv Shakti (2024 idea), and read the From the south pole box; press Zoom to Mons Mouton and Whole south pole. In The plan, step by step, press Play (or Step and Back) and watch which modules stay, wait or are left behind; press Reset at the end. In Fuel budget: does it close?, press Reset masses, read the table with Stretched orbit, like Chandrayaan-3, then press Low round orbit and read the verdict. Under Coming home at 11 km/s, press Home from the Moon, then Home from low orbit. Finish with Robots only and Include Apollo in How much Moon has come home?."},
+  {"min": 7, "do": "Discussion: Why does the spacecraft need to dock twice? Why does starting from a low round orbit break the fuel budget? Of everything that leaves Earth orbit, how much comes home? Why does the re-entry capsule need a stronger heat shield than one coming down from low orbit? (Teacher note: the module masses on the page are its own guesses adding to 9,200 kg; ISRO has not published them.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions; questions 2, 3 and 4 use the lab. Remind students that 1 km/s = 1,000 m/s for question 5."},
+  {"min": 4, "do": "Exit ticket: one question on a slip of paper."}
+ ],
+ "worksheet": [
+  {"q": "Why does Chandrayaan-4 need two rocket launches, and how many times must its parts dock (join together) in space?", "a": "The whole spacecraft is about 9,200 kg, more than one LVM3 rocket can lift. One launch carries the descender and ascender; the other carries the propulsion, transfer and re-entry modules. They dock twice: once in Earth orbit to make one spacecraft, and again in Moon orbit when the ascender brings the samples up to the transfer module."},
+  {"q": "Use the lab: in Where should it land?, press MM-4, then Shiv Shakti (2024 idea), and read From the south pole. How far is each from the pole, and about how many times closer is MM-4?", "a": "MM-4 is about 173 km from the south pole; Shiv Shakti point is about 625 km. 625 ÷ 173 ≈ 3.6, so MM-4 is about 3.6 times closer. MM-4 also had the least hazardous ground (9.89%) and the most safe 24 m squares (568) of the four Mons Mouton sites."},
+  {"q": "Use the lab: in Fuel budget: does it close?, press Reset masses (keep +10%). Read the row Leave Earth orbit for the Moon for Stretched orbit, like Chandrayaan-3 and for Low round orbit. What Δv and how much propellant does each need, and what goes wrong?", "a": "Stretched orbit: about 0.73 km/s, needing about 1,937 kg of the 3,820 kg the propulsion module carries, so it is enough. Low round orbit: about 3.45 km/s, needing about 6,191 kg, so it is short by about 2,371 kg and the budget does not close. That is why the LVM3 first throws the spacecraft into a stretched orbit."},
+  {"q": "Use the lab: under Coming home at 11 km/s, press Home from the Moon. The capsule hits the air at about 11.0 km/s. How long would it take at that speed to cover the 1,150 km from Mumbai to Delhi? Check with the Mumbai to Delhi box.", "a": "Time = distance ÷ speed = 1,150 ÷ 11.0 ≈ 105 s, about 1.7 minutes. The box shows 1.7 min. In km per hour that is about 39,500 km/h."},
+  {"q": "Kinetic energy per kilogram = ½ × speed². Find it for a capsule at 11.0 km/s (from the Moon) and at 7.9 km/s (from low orbit). About how many times more heat must the Moon capsule's shield handle per kilogram?", "a": "From the Moon: ½ × 11,000² = 60,500,000 J ≈ 60.5 MJ per kg (the page shows 60 MJ, using 10.98 km/s). From low orbit: ½ × 7,900² ≈ 31,200,000 J ≈ 31 MJ per kg. 60 ÷ 31 ≈ 1.9 times as much energy to turn into heat."},
+  {"q": "With the page's starting masses, 9,200 kg leaves Earth orbit, but only the 250 kg re-entry module comes home, carrying about 3 kg of Moon. What percentage of the starting mass is the Moon sample? What percentage is the whole capsule with its sample?", "a": "Sample: 3 ÷ 9,200 × 100 ≈ 0.03% (the verdict under the table says 0.03%). Capsule with sample: 253 ÷ 9,200 × 100 ≈ 2.75%. Almost all the rest is propellant burned on the way or modules left behind, which is the rocket equation at work."}
+ ],
+ "exit": {"q": "Why does a capsule coming back from the Moon hit Earth's air much faster than one coming down from low Earth orbit?", "a": "It has fallen all the way from the Moon's distance, gaining speed the whole way under Earth's pull, so it arrives at about 11 km/s instead of about 7.9 km/s. It carries about 1.9 times as much energy per kilogram, which the heat shield must turn into heat."},
+ "misconceptions": [
+  "A bigger spacecraft just needs a little more fuel. The Fuel budget: does it close? table shows that every burn must also push all the propellant still on board, so the need grows very fast: starting from a low round orbit, the first burn alone needs about 6,191 kg, far more than the 3,820 kg carried.",
+  "The whole spacecraft comes back to Earth. In The plan, step by step the propulsion module, the descender, the ascender and the transfer module are all left behind one by one; only the small re-entry module, about 250 kg on the page, comes home with about 3 kg of Moon."
+ ]
+}
