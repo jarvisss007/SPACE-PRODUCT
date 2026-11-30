@@ -107,7 +107,7 @@ details.adv{margin-top:10px}details.adv>summary{cursor:pointer;font-size:13px;co
   <details class="card more">
     <summary>For experts: how accurate is this?</summary>
     <div class="scroll" style="margin-top:10px"><table id="check"></table></div>
-    <p class="note" style="margin-top:10px">The Moon uses the lunar theory in Jean Meeus’s <i>Astronomical Algorithms</i> (chapter 47, from ELP-2000/82) with nutation. The Sun and planets use JPL’s approximate orbital elements: good to about a hundredth of a degree for the inner planets, a quarter of a degree for Saturn. The ayanamsa is Lahiri’s, 23°51′11″ at the start of 2000, moving 50.29″ a year; other ayanamsas differ by up to a degree or so. City coordinates are approximate; for an exact lagna, choose “My own coordinates”. Local time uses your browser’s time-zone history, which for India before 1947 may differ from records of the day. The weekday follows the traditional day, from one sunrise to the next. The page works out positions, panchang and periods only. It makes no predictions.</p>
+    <p class="note" style="margin-top:10px">The Moon uses the lunar theory in Jean Meeus’s <i>Astronomical Algorithms</i> (chapter 47, from ELP-2000/82) with nutation. The Sun and planets use JPL’s approximate orbital elements: good to about a hundredth of a degree for the inner planets, a quarter of a degree for Saturn. The ayanamsa is Lahiri’s, 23°51′25.5″ at the start of 2000, moving about 50.29″ a year, with the day's nutation added ("true" Lahiri, as drikpanchang.com and the Swiss Ephemeris use; the same in My Space and Your Space Birthday); other ayanamsas differ by up to a degree or so. City coordinates are approximate; for an exact lagna, choose “My own coordinates”. Local time uses your browser’s time-zone history, which for India before 1947 may differ from records of the day. The weekday follows the traditional day, from one sunrise to the next. The page works out positions, panchang and periods only. It makes no predictions.</p>
   </details>
 
   <!-- golapada-quiz:start -->
@@ -200,7 +200,7 @@ function localToUTC(y,mo,d,h,mi,tz){let g=Date.UTC(y,mo-1,d,h,mi);let u=g-tzOffs
 const JDu=ms=>ms/864e5+2440587.5;
 const dT=y=>{const T=[[1900,-2.8],[1920,21.2],[1940,24.3],[1950,29.1],[1960,33.2],[1970,40.2],[1980,50.5],[1990,56.9],[2000,63.8],[2010,66.1],[2020,69.4],[2030,71]];if(y<=1900){const u=(y-1820)/100;return -20+32*u*u}if(y>=2030)return 71+0.3*(y-2030);let i=0;while(T[i+1][0]<y)i++;const [a,va]=T[i],[b,vb]=T[i+1];return va+(vb-va)*(y-a)/(b-a)};
 const gmst=jdu=>norm(280.46061837+360.98564736629*(jdu-2451545))*D;
-const ayan=jd=>23.853+50.29/3600*(jd-2451545)/365.25;
+const ayan=jd=>((T_)=>{const r=Math.PI/180,O=(125.04452-1934.136261*T_)*r;return 23.857092+(5029.0966*T_+1.11113*T_*T_)/3600+(-17.20*Math.sin(O)-1.32*Math.sin(2*(280.4665+36000.7698*T_)*r)-0.23*Math.sin(2*(218.3165+481267.8813*T_)*r)+0.21*Math.sin(2*O))/3600})((jd-2451545)/36525);
 // ---- positions (tropical, of date) ----
 function tropical(jdu){const yr=2000+(jdu-2451545)/365.25,jd=jdu+dT(yr)/86400,T=(jd-2451545)/36525,pre=1.396971*T;const m=moonApparent(jd);
   const s=sun(jd),out={Sun:norm(s.lam/D),Moon:m.lon,_node:m};
@@ -258,7 +258,7 @@ function make(){const dob=$('dob').value,tob=$('tob').value;if(!dob||!tob){alert
   for(let k=0;k<9;k++){const L=(li+k)%9,len=DY[L]*YR,end=start+len;rows.push([DL[L],start,end]);start=end}
   const now=Date.now(),fy=t=>new Date(t).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
   let anth='';const cur=rows.find(r=>now>=r[1]&&now<r[2]);if(cur){const L0=DL.indexOf(cur[0]);let s0=cur[1];anth='<tr><td colspan="3" class="note">Sub-periods (antardasha) of '+cur[0]+':</td></tr>';for(let k=0;k<9;k++){const L=(L0+k)%9,len=(cur[2]-cur[1])*DY[L]/120,e=s0+len;anth+=`<tr class="${now>=s0&&now<e?'now':''}"><td>&nbsp;&nbsp;${cur[0]}–${DL[L]}</td><td>${fy(s0)}</td><td>${fy(e)}</td></tr>`;s0=e}}
-  $('dasha').innerHTML=`<tr><th>Mahadasha</th><th>From</th><th>To</th></tr><tr><td colspan="3" class="note">At birth: ${DL[li]} period with ${Math.floor(bal)} years ${Math.round((bal%1)*12)} months left.</td></tr>`+rows.map(r=>`<tr class="${now>=r[1]&&now<r[2]?'now':''}"><td>${r[0]}</td><td>${r[1]<ms?'(before birth)':fy(r[1])}</td><td>${fy(r[2])}</td></tr>`).join('')+anth;
+  $('dasha').innerHTML=`<tr><th>Mahadasha</th><th>From</th><th>To</th></tr><tr><td colspan="3" class="note">At birth: ${DL[li]} period with ${Math.floor(Math.round(bal*12)/12)} years ${Math.round(bal*12)%12} months left.</td></tr>`+rows.map(r=>`<tr class="${now>=r[1]&&now<r[2]?'now':''}"><td>${r[0]}</td><td>${r[1]<ms?'(before birth)':fy(r[1])}</td><td>${fy(r[2])}</td></tr>`).join('')+anth;
   // navamsa chart
   const h9=Array.from({length:12},()=>[]);h9[navamsa(asc)].push('La');G.forEach(g=>h9[navamsa(O[g[0]])].push(g[3]));south($('d9'),h9,navamsa(asc));
   const vg=G.filter(g=>navamsa(O[g[0]])===rashiOf(O[g[0]])).map(g=>g[1]);$('varg').textContent=vg.length?`Vargottama (same rashi in D1 and D9): ${vg.join(', ')}.`:'No graha is vargottama.';

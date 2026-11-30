@@ -6,7 +6,7 @@ name: Site checks
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "tools/check_site.mjs", ".github/workflows/site-checks.yml"]
+    paths: ["docs/**", "tools/check_site.mjs", "tools/check_build.mjs", "tools/test_panchang.mjs", "tools/panchang_core.js", "tests/**", ".github/workflows/site-checks.yml"]
   schedule:
     - cron: "40 3 * * *"   # daily, after the 02:17 data refresh has published
   workflow_dispatch:
@@ -23,6 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Quick checks (scripts parse, links resolve, data files are valid)
+        run: node tools/check_build.mjs
+      - name: Panchang against the reference table
+        run: node tools/test_panchang.mjs
       - name: Install a headless browser (on GitHub's machine only)
         run: |
           npm i --no-save --no-package-lock playwright@1.49.1 axe-core@4.10.2

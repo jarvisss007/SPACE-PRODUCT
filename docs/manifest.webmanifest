@@ -28,6 +28,18 @@
  ],
  "shortcuts": [
   {
+   "name": "My Space: today for my city and birthday",
+   "short_name": "My Space",
+   "url": "me.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "Birthday, astrology and numerology",
    "short_name": "Astrology",
    "url": "born.html",

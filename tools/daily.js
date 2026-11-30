@@ -16,7 +16,7 @@ if(DAY.hist&&DAY.hist.length){const t=new Date(),y=t.getFullYear();let best=null
 // tonight's Moon and nakshatra
 if(DAY.moon&&typeof moonApparent==='function'){const ev=new Date();ev.setHours(21,0,0,0);const jd=ev.getTime()/864e5+2440587.5,T=(jd-2451545)/36525;
   const L=nrm(280.46646+36000.76983*T),M=nrm(357.52911+35999.05029*T)*D2R,sun=nrm(L+(1.914602-0.004817*T)*Math.sin(M)+0.019993*Math.sin(2*M));
-  const m=moonApparent(jd).lon,el=nrm(m-sun),lit=Math.round((1-Math.cos(el*D2R))/2*100),sid=nrm(m-(23.853+(jd-2451545)/365.25*50.29/3600));
+  const m=moonApparent(jd).lon,el=nrm(m-sun),lit=Math.round((1-Math.cos(el*D2R))/2*100),sid=nrm(m-(((T_)=>{const r=Math.PI/180,O=(125.04452-1934.136261*T_)*r;return 23.857092+(5029.0966*T_+1.11113*T_*T_)/3600+(-17.20*Math.sin(O)-1.32*Math.sin(2*(280.4665+36000.7698*T_)*r)-0.23*Math.sin(2*(218.3165+481267.8813*T_)*r)+0.21*Math.sin(2*O))/3600})((jd-2451545)/36525)));
   const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishtha','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
   items.push(`<b>Tonight's Moon</b>: ${lit}% lit, in ${NAK[Math.floor(sid/(360/27))]}${DAY.moon==='glare'?(lit>60?'. Bright moonlight will hide faint meteors.':'. A dark sky for faint meteors.'):''}`)}
 // next meteor shower peak

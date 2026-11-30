@@ -44,6 +44,7 @@ LABS = [
  ("exoplanet-explorer.html","Exoplanet Explorer","All of the confirmed planets around other stars, a transit you can watch, and the rocky worlds with Earth-like light.","explore","light",'#5fd6c4'),
  ("black-hole-lab.html","Black Hole and Wormhole Lab","A black hole drawn from general relativity, the real ones we know, and what a wormhole would need.","explore","gravity light",'#ffb347'),
  ("spacecraft-archive.html","Spacecraft Archive","Every solar system mission since Sputnik on a clickable timeline, with the firsts and NASA's own pictures.","explore india","",'#e8c46a'),
+ ("me.html","My Space","Your own daily space page: sunrise and sunset for your city, the Moon, tonight's planets, today's panchang and Rahu kaal, your numerology day and dasha, and what's coming up for you.","tonight explore india","",'#74c7ff'),
  ("born.html","Your Space Birthday","Type in a date of birth and get a whole life in space terms: distance travelled round the Sun, age on every planet, the Moon and birthday star, satellites and planets known then and now, every ISRO launch and space first since, that date in space history, and what numerology and astrology traditionally say.","explore india","",'#e8c46a'),
  ("facts.html","Space in Numbers","The facts, counted fresh every day: this year's rocket launches by country and rocket, every ISRO launch since 1979, the planets found around other stars, and this week's asteroid passes.","explore india","",'#74c7ff'),
  ("space-day.html","National Space Day Kit","A ready-to-run 90-minute event for 23 August: run sheet, full-screen show mode with labs and quiz rounds, team scores and printable certificates.","learn india","",'#ff9933'),
@@ -245,6 +246,7 @@ footer{{color:var(--dim);font-size:12.5px;max-width:100ch;line-height:1.6}}
 </style>
 
 <div class="wrap">
+  <a class="astro" href="me.html" style="border-color:#74c7ff;background:linear-gradient(90deg,#14304a,#1b2433)"><b style="color:#cfeaff">☀ My Space: your day in space</b><span>Sunrise, Moon, tonight's planets, panchang, Rahu kaal and what's coming up, for your city and birthday →</span></a>
   <a class="astro" href="born.html"><b>✦ Your birthday: astrology, numerology and your life in space</b><span>Type a date of birth (and a name) for the Moon sign, nakshatra, dasha periods, numbers and more →</span></a>
   <header class="hero">
     <canvas id="sky" aria-hidden="true"></canvas>
@@ -252,7 +254,7 @@ footer{{color:var(--dim);font-size:12.5px;max-width:100ch;line-height:1.6}}
     <h1>Golapada</h1>
     <p class="lede">Space science you can play with. {len(LABS)} interactive labs built on real mission data, from tonight’s sky to the edge of the galaxy.</p>
     <p class="meaning"><i>Golapada</i>, “the chapter on the sphere”, is the part of Aryabhata’s <i>Aryabhatiya</i> (499 CE) where he explained the turning Earth, the sky and eclipses.</p>
-    <div class="ctas"><a class="cta main" href="born.html">Astrology and numerology</a><a class="cta main" href="tonight.html">What’s in my sky tonight?</a><a class="cta alt" href="#paths">Start a guided path</a><a class="cta alt" href="#labs">Explore all {len(LABS)} labs</a><a class="cta alt" href="schools.html">For schools</a></div>
+    <div class="ctas"><a class="cta main" href="me.html">My Space today</a><a class="cta main" href="born.html">Astrology and numerology</a><a class="cta main" href="tonight.html">What’s in my sky tonight?</a><a class="cta alt" href="#paths">Start a guided path</a><a class="cta alt" href="#labs">Explore all {len(LABS)} labs</a><a class="cta alt" href="schools.html">For schools</a></div>
   </header>
 
   <section id="today">

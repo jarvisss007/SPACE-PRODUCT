@@ -16,6 +16,7 @@ OUT = HERE / "site"
 # page file -> (nav label, published artifact id that other pages link to)
 PAGES = [
     ("index.html", "Home", "VEHMzzQ5FUTWq6JxoK3tf3"),
+    ("me.html", "My Space", None),
     ("born.html", "Astrology", None),
     ("tonight.html", "Tonight", "3aUGRPdpk6vgQBkzKSAZWb"),
     ("earth-from-above.html", "Earth", "DgLUJmgCAWUQ5pQsEG9Afj"),
@@ -529,6 +530,16 @@ def build() -> None:
         src = src.replace(marker, NAV_CSS + TOUCH_CSS + nav_html(fname) + marker, 1)
         if fname in RELATED:  # labs: the Classroom view button sits just under the navigation
             src = src.replace(marker, CLASS_CSS + '<div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div>' + CLASS_JS + marker, 1)
+        if fname == "me.html":  # My Space: the Moon and planet maths, plus meteor peaks and eclipses
+            _t = (HERE / "tonight.html").read_text(encoding="utf-8")
+            _p0 = _t.index("const EL={mercury:")
+            _pl = _t[_p0:_t.index("// ---- Sun and Moon ----", _p0)]
+            _g0 = _t.index("function gmst(jd)")
+            _pl += _t[_g0:_t.index("\n", _t.index("function altaz(", _g0))]
+            _me = {"showers": tdata.get("showers") or [], "eclipses": tdata.get("eclipses") or []}
+            src = (src.replace("/*golapada-me*/null", json.dumps(_me, ensure_ascii=False, separators=(",", ":")), 1)
+                   .replace("/*golapada-moon*/", moon_js, 1).replace("/*golapada-planets*/", _pl, 1)
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
         if fname == "born.html":  # Your Space Birthday: history by date, plus the counts it compares a lifetime against
             _il = (HERE / "isro-launches.html").read_text(encoding="utf-8")
             _rows = json.loads(re.search(r"^const L=(\[.*?\])\.map", _il, re.M).group(1))
@@ -542,7 +553,7 @@ def build() -> None:
                   "sat": _sat.get("payAll") or [], "satAt": _sat.get("at", ""),
                   # each nakshatra's meaning, ruling planet, deity and symbol, as listed in the Kundli Lab
                   "nakt": json.loads(re.search(r"^const NAKT=(\[.*?\]);", (HERE / "kundli.html").read_text(encoding="utf-8"), re.M).group(1))}
-            src = src.replace("/*golapada-born*/null", json.dumps(_b, ensure_ascii=False, separators=(",", ":")), 1).replace("/*golapada-moon*/", moon_js, 1)
+            src = src.replace("/*golapada-born*/null", json.dumps(_b, ensure_ascii=False, separators=(",", ":")), 1).replace("/*golapada-moon*/", moon_js, 1).replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1)
         if fname == "facts.html":  # Space in Numbers: counts from the labs' data, plus this week's asteroid passes
             _f = facts_data()
             _f["neo"] = tdata.get("neo") or []
@@ -807,10 +818,15 @@ def write_seo() -> None:
 
 # ---- installable app: manifest, icons, offline service worker ----
 APP_JS = """
-<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}@media print{.ga-install{display:none}}</style>
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
 <button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
 <script>
-(()=>{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
 let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
 b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
 </script>"""
@@ -877,7 +893,9 @@ def write_app() -> None:
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
         # long-press the app icon: straight to the most-used pages
-        "shortcuts": [{"name": "Birthday, astrology and numerology", "short_name": "Astrology", "url": "born.html",
+        "shortcuts": [{"name": "My Space: today for my city and birthday", "short_name": "My Space", "url": "me.html",
+                       "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+                      {"name": "Birthday, astrology and numerology", "short_name": "Astrology", "url": "born.html",
                        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
                       {"name": "What's in my sky tonight", "short_name": "Tonight", "url": "tonight.html",
                        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},

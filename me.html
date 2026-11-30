@@ -1,0 +1,194 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>My Space</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one personal screen for every day. Your city and birthday (kept on the phone), then today in your city, tonight's sky, your traditional day, and what is coming up for you. Single dark look. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--acc:#e8c46a;--blue:#74c7ff;--ok:#5fd6a0;--warn:#ffb347;--vio:#b6a4ff;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1040px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--acc)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,6.5vw,60px);line-height:.95;margin:4px 0 6px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(21px,3vw,27px);margin:0 0 8px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:74ch;color:#c9d2dc}a{color:var(--blue)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.set{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.set label{display:flex;flex-direction:column;gap:4px;font:600 13px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.set select,.set input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:500 16px var(--body);padding:9px 10px;min-height:44px;color-scheme:dark}
+.btn{background:var(--acc);color:#1b1404;border:0;border-radius:6px;font:700 16px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:#aeb9c6;border:1px solid var(--line);font-weight:600}
+.set select:focus-visible,.set input:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.note{font-size:13px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tile{background:var(--panel2);border-radius:6px;padding:12px 14px;border-top:3px solid var(--k,var(--blue));min-width:0}
+.tile .k{display:block;font:600 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.tile .v{display:block;font-family:var(--display);font-weight:700;font-size:clamp(24px,4vw,32px);line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .l{display:block;font-size:13.5px;color:#c3ccd6;margin-top:4px}
+.big{font-family:var(--display);font-size:clamp(21px,3.2vw,28px);font-weight:600;line-height:1.2;color:var(--ink);max-width:44ch;margin:0 0 12px}
+.list{list-style:none;margin:0;padding:0}.list li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);color:#c9d2dc;min-width:0}
+.list li b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px}.links a{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:9px 12px;text-decoration:none;color:var(--ink);font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;min-height:40px}
+.links a:hover{border-color:var(--acc)}
+.trad{border-top:3px solid var(--vio)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}td.ok{color:var(--ok)}td.mid{color:var(--warn)}
+details.gx summary{cursor:pointer;font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);min-height:32px}
+footer{color:var(--dim);font-size:12.5px;max-width:110ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Your own space page · changes every day</div>
+    <h1>My Space</h1>
+    <p id="hello">Everything in space that matters to you today, for your city and your birthday.</p>
+    <div class="card">
+      <div class="set">
+        <label>My city <select id="city"></select></label>
+        <label>My birthday <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span><input type="date" id="bd" min="1900-01-01"></label>
+        <button type="button" class="btn" id="save">Show my day</button>
+      </div>
+      <p class="note" style="margin:10px 0 0">Kept on this phone only, and shared with the home page's cards. Nothing is sent anywhere. <a href="#" id="forget">Forget my details</a>.</p>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="h-today"><h2 id="h-today">Today in <span id="cityName"></span></h2><p class="big" id="todayLine"></p><div class="tiles" id="today"></div><p class="note" id="srcToday" style="margin-top:10px"></p></section>
+  <section class="card" aria-labelledby="h-tonight"><h2 id="h-tonight">Tonight's sky from <span class="cn"></span></h2><p class="big" id="tonightLine"></p><div class="tiles" id="tonight"></div>
+    <p class="note" style="margin-top:10px">For star names, constellations and the space station's passes, open <a href="tonight.html">Tonight's Sky</a> and <a href="satellite-watch.html">Satellite Watch</a>.</p></section>
+  <section class="card trad" aria-labelledby="h-trad"><h2 id="h-trad">Your day in the traditions</h2><p class="note">Panchang, Rahu kaal, dasha and numerology are traditions, not measurements, and are shown as they are traditionally worked out. Tests have found them no better than chance; see <a href="born.html">Your Space Birthday</a> for the details.</p><div class="tiles" id="trad"></div><p class="note" id="srcTrad" style="margin-top:10px"></p></section>
+  <section class="card" aria-labelledby="h-next"><h2 id="h-next">Coming up for you</h2><ul class="list" id="next"></ul><p class="note" id="srcNext" style="margin-top:10px"></p></section>
+  <section class="card" aria-labelledby="h-go"><h2 id="h-go">Go deeper</h2><div class="links">
+    <a href="born.html">Astrology and numerology</a><a href="tonight.html">Tonight's sky</a><a href="launch-watch.html">Launches</a><a href="facts.html">Space in numbers</a><a href="kundli.html">Full kundli</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html">Eclipses</a></div></section>
+  <section class="card" aria-labelledby="h-trust"><h2 id="h-trust">How far to trust it</h2>
+    <p>Sunrise and sunset are worked out for your city and are good to a minute or two; hills and buildings change what you see. Planet positions and the Moon are good to a fraction of a degree. Rahu kaal splits the daylight from sunrise to sunset into eight parts, so it moves with the seasons and differs from city to city, which is why printed tables for another city do not match.</p>
+    <details class="gx"><summary>For experts: checks against published numbers</summary><div style="overflow-x:auto"><table id="check"></table></div></details></section>
+
+  <footer>Sources: Sun position from Meeus, <i>Astronomical Algorithms</i> ch. 25, with sunrise and sunset when the Sun's centre is 0.833° below a flat horizon (the top of the disc, with average refraction), as drikpanchang.com and timeanddate.com use; the panchang day runs from sunrise to sunrise; lunar months are amanta and named by the solar sign the Sun enters during them, an adhika month being one it enters none in; time zones and daylight saving from your phone's own time-zone database; Moon from the ELP/Chapront series as in the Kundli Lab; planets from JPL's Keplerian elements (Standish) as in Tonight's Sky; tithi, nakshatra, yoga, Lahiri ayanamsa and Vimshottari dasha as in the Kundli Lab; Rahu kaal from the traditional eighth-part rule (Monday 2nd, Saturday 3rd, Friday 4th, Wednesday 5th, Thursday 6th, Tuesday 7th, Sunday 8th); meteor shower peaks from the IMO calendar as in Meteor Showers; total eclipses from NASA's eclipse catalogue as in the Eclipse Lab; launches from The Space Devs Launch Library 2 (the list the home page keeps for 30 minutes). Last reviewed November 2026.</footer>
+</div>
+
+<script>
+(()=>{'use strict';
+const ME=/*golapada-me*/null;
+/*golapada-moon*/
+/*golapada-panchang*/
+const D=Math.PI/180,EPS=23.4393*D,norm=a=>((a%360)+360)%360;
+/*golapada-planets*/
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IN='Asia/Kolkata',CITY=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Patna',25.59,85.14,IN],['Bhopal',23.26,77.41,IN],['Guwahati',26.14,91.74,IN],['Thiruvananthapuram',8.52,76.94,IN],['Hubballi',15.36,75.12,IN],['Mysuru',12.30,76.64,IN],['Chandigarh',30.73,76.78,IN],['Bhubaneswar',20.30,85.82,IN],['Srinagar',34.08,74.80,IN],['Sriharikota',13.72,80.23,IN],
+  ['New York',40.71,-74.01,'America/New_York'],['Chicago',41.88,-87.63,'America/Chicago'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Toronto',43.65,-79.38,'America/Toronto'],['London',51.51,-0.13,'Europe/London'],['Dubai',25.20,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Kathmandu',27.72,85.32,'Asia/Kathmandu'],['Dhaka',23.81,90.41,'Asia/Dhaka']];
+const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},getS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],VARA=['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'];
+const tile=(k,v,l,c)=>`<div class="tile"${c?` style="--k:${c}"`:''}><span class="k">${k}</span><span class="v">${v}</span><span class="l">${l}</span></div>`;
+const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+const TITHI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi'];
+const tithiName=i=>(i<15?'Shukla ':'Krishna ')+(i===14?'Purnima':i===29?'Amavasya':TITHI[i%15]);
+const YOGA=['Vishkumbha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
+const dsum=n=>String(n).split('').reduce((a,c)=>a+Number(c),0),one=n=>{while(n>9)n=dsum(n);return n};
+const PYT={1:'new beginnings',2:'patience and partnership',3:'creativity and friends',4:'hard work and foundations',5:'change and freedom',6:'home and family',7:'reflection and study',8:'ambition and achievement',9:'endings and completion'};
+const DL=['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'],DY=[7,20,6,10,7,18,16,19,17];
+const DTH={Ketu:'letting go and the inner life',Venus:'comfort, art and friendship',Sun:'confidence and recognition',Moon:'feelings, home and care',Mars:'energy, courage and bold decisions',Rahu:'big ambitions and sudden change',Jupiter:'learning, wisdom and growth',Saturn:'hard work, patience and duty',Mercury:'study, business and speaking'};
+
+$('city').innerHTML='<optgroup label="India">'+CITY.map((c,i)=>c[3]===IN?`<option value="${i}">${c[0]}</option>`:'').join('')+'</optgroup><optgroup label="Elsewhere">'+CITY.map((c,i)=>c[3]!==IN?`<option value="${i}">${c[0]}</option>`:'').join('')+'</optgroup>';
+const load=()=>{const p=getJ('golapada-place'),b=getS('golapada-bday');let i=p?CITY.findIndex(c=>c[0]===p.n):-1;if(i<0&&p)i=CITY.findIndex(c=>Math.abs(c[1]-p.lat)<0.05&&Math.abs(c[2]-p.lon)<0.05);
+  $('city').value=String(i<0?0:i);if(b&&/^\d{4}-\d{2}-\d{2}$/.test(b))$('bd').value=b;$('bd').max=new Date().toISOString().slice(0,10)};
+$('save').addEventListener('click',()=>{const c=CITY[+$('city').value];put('golapada-place',JSON.stringify({n:c[0],lat:c[1],lon:c[2],tz:c[3]}));const b=$('bd').value;put('golapada-bday',/^\d{4}-\d{2}-\d{2}$/.test(b)?b:null);draw()});
+$('city').addEventListener('change',()=>$('save').click());
+$('forget').addEventListener('click',e=>{e.preventDefault();put('golapada-place',null);put('golapada-bday',null);$('bd').value='';$('city').value='0';draw()});
+
+// rise and set of a body (altitude function in degrees) between a and b; h0 is the altitude of "rising"
+const riseSet=(alt,a,b,h0)=>{let r=null,s=null,p=alt(a);for(let t=a+6e5;t<=b;t+=6e5){const q=alt(t);if(r==null&&p<h0&&q>=h0)r=t-6e5+6e5*(h0-p)/(q-p);if(s==null&&p>=h0&&q<h0)s=t-6e5+6e5*(p-h0)/(p-q);p=q}return [r,s]};
+const moonRaDec=t=>{const m=moonApparent(GP.jdTT(t)),la=m.lon*D,be=(m.lat||0)*D,v=[Math.cos(be)*Math.cos(la),Math.cos(be)*Math.sin(la)*Math.cos(EPS)-Math.sin(be)*Math.sin(EPS),Math.cos(be)*Math.sin(la)*Math.sin(EPS)+Math.sin(be)*Math.cos(EPS)];return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2])}};
+
+function draw(){
+  const c=CITY[+$('city').value]||CITY[0],[cn,lat,lon,tz]=c,now=Date.now(),bIso=$('bd').value;
+  const fT=t=>t==null?'–':new Date(t).toLocaleTimeString('en-IN',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true});
+  const P=t=>GP.parts(tz,t),fD=t=>{const p=P(t);return `${WD[p.wd].slice(0,3)} ${p.d} ${MON[p.m-1].slice(0,3)}`};
+  const L=P(now),Y=L.y,M=L.m,Dd=L.d;
+  // a time with its day, when it falls on another day than the reference
+  const fTD=(t,ref)=>{const a=P(t),b=P(ref);return (a.d!==b.d?WD[a.wd].slice(0,3)+' ':'')+fT(t)};
+  document.querySelectorAll('.cn').forEach(e=>e.textContent=cn);$('cityName').textContent=cn;
+  $('hello').textContent=`${WD[L.wd]}, ${Dd} ${MON[M-1]} ${Y} in ${cn}. Everything in space that matters to you today${bIso?', for your city and your birthday':', for your city'}.`;
+  /* ---- today (the civil day in the chosen city) ---- */
+  const td=GP.day(lat,lon,tz,Y,M,Dd),yP=P(GP.fromLocal(tz,Y,M,Dd,0,0)-12*36e5),yd={rise:GP.cross(GP.fromLocal(tz,yP.y,yP.m,yP.d),GP.fromLocal(tz,Y,M,Dd),lat,lon,true)};
+  yd.set=yd.rise&&GP.cross(yd.rise,GP.fromLocal(tz,Y,M,Dd,6),lat,lon,false);
+  const rise=td.rise,set=td.set,dayLen=rise&&set?(set-rise)/6e4:null,chg=yd.rise&&yd.set&&dayLen?dayLen-(yd.set-yd.rise)/6e4:null;
+  const el=GP.elong(now),lit=Math.round((1-Math.cos(el*D))/2*100),ph=el<12||el>348?'New Moon':el<85?'Waxing crescent':el<95?'First quarter':el<168?'Waxing gibbous':el<192?'Full Moon':el<265?'Waning gibbous':el<275?'Last quarter':'Waning crescent';
+  const north=lat>=0,longer=north?'summer solstice on 21 June':'summer solstice on 21 December',shorter=north?'winter solstice on 21 December':'winter solstice on 21 June';
+  $('todayLine').textContent=`The Sun rises at ${fT(rise)} and sets at ${fT(set)}: ${dayLen?Math.floor(dayLen/60)+' h '+Math.round(dayLen%60)+' min':'–'} of daylight. The Moon is ${lit}% lit (${ph.toLowerCase()}).`;
+  const noonT=rise&&set?(rise+set)/2:null,noonAlt=noonT?GP.sunAlt(noonT,lat,lon):null;
+  $('today').innerHTML=tile('Sunrise',fT(rise),`Tomorrow ${fT(td.next)}. The top of the Sun clears a flat horizon; hills and buildings make it later.`,'#ffb347')+
+    tile('Sunset',fT(set),'The sky is fully dark about 75 minutes later.','#ff9f6b')+
+    tile('Daylight',dayLen?`${Math.floor(dayLen/60)} h ${Math.round(dayLen%60)} m`:'–',chg==null?'':(Math.abs(chg)<0.5?'About the same as yesterday':`${Math.abs(chg)<1?'Under a minute':Math.round(Math.abs(chg))+' min'} ${chg>0?'more':'less'} than yesterday`)+(chg<0?`: days get shorter until the ${shorter}.`:`: days get longer until the ${longer}.`),'#e8c46a')+
+    tile('Moon',`${lit}%`,`${ph}, ${Math.round(el)}° from the Sun.`,'#c9c9cc')+
+    (noonAlt!=null?tile('Sun at noon',`${Math.round(noonAlt)}°`,`highest at ${fT(noonT)}. ${noonAlt>66?'Very strong sun: shade and water at midday.':noonAlt>45?'Strong midday sun.':'A low sun: long shadows all day.'} Your shadow is ${(1/Math.tan(noonAlt*D)).toFixed(1)} times your height.`,'#74c7ff'):'');
+  $('srcToday').textContent=`Worked out on this phone for ${cn} (${lat.toFixed(2)}°, ${lon.toFixed(2)}°), ${tz.replace('_',' ')} time, at ${fT(now)}.`;
+  /* ---- tonight: planets and the Moon, with rise and set times ---- */
+  const NM={mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn'},dirs=['north','north-east','east','south-east','south','south-west','west','north-west'],dir=a=>dirs[Math.round(norm(a)/45)%8];
+  const hg=h=>h<20?'low':h<50?'halfway up':'high';
+  const eve=(set||GP.fromLocal(tz,Y,M,Dd,18))+75*6e4,dawn=(td.next||GP.fromLocal(tz,Y,M,Dd+1,6))-75*6e4,w0=GP.fromLocal(tz,Y,M,Dd,12),w1=w0+24*36e5;
+  const pAlt=k=>t=>{const jd=t/864e5+2440587.5;return altaz(planet(k,jd),jd,lat,lon).alt},mAlt=t=>{const jd=t/864e5+2440587.5;return altaz(moonRaDec(t),jd,lat,lon).alt};
+  const look=t=>{const jd=t/864e5+2440587.5;return Object.keys(NM).map(k=>{const o=planet(k,jd),h=altaz(o,jd,lat,lon);return {k,alt:h.alt,az:h.az,mag:o.mag}}).filter(p=>p.alt>10).sort((a,b)=>a.mag-b.mag)};
+  const ev=look(eve),dw=look(dawn).filter(p=>!ev.some(e=>e.k===p.k));
+  const rs=k=>{const [r,s]=riseSet(pAlt(k),w0,w1,-0.5667);return `rises ${r?fTD(r,w0):'–'}, sets ${s?fTD(s,w0):'–'}`};
+  const mp=altaz(moonRaDec(eve),eve/864e5+2440587.5,lat,lon),[mr,ms]=riseSet(mAlt,w0,w1,0.125);
+  const best=ev[0];
+  $('tonightLine').textContent=best?`Look ${dir(best.az)} after ${fT(eve)}: the brightest planet is ${NM[best.k]}, ${hg(best.alt)} in the sky.`:mp.alt>10?`The Moon is the star of tonight's sky, ${hg(mp.alt)} in the ${dir(mp.az)} after ${fT(eve)}.`:`No bright planets in the evening sky tonight.${dw.length?` Early risers can see ${dw.map(p=>NM[p.k]).join(' and ')} before dawn.`:''}`;
+  $('tonight').innerHTML=tile('Evening, '+fT(eve),ev.length?ev.map(p=>NM[p.k]).join(', '):'No planets',ev.length?ev.map(p=>`${NM[p.k]} ${hg(p.alt)} in the ${dir(p.az)} (${rs(p.k)})`).join('; ')+'.':'None of the five bright planets is up.','#74c7ff')+
+    tile('Before dawn, '+fTD(dawn,eve),dw.length?dw.map(p=>NM[p.k]).join(', '):'Nothing new',dw.length?dw.map(p=>`${NM[p.k]} ${hg(p.alt)} in the ${dir(p.az)} (${rs(p.k)})`).join('; ')+'.':'The morning sky shows the same planets, or none.','#9db8ff')+
+    tile('The Moon',mp.alt>0?`${hg(mp.alt)[0].toUpperCase()+hg(mp.alt).slice(1)}, ${dir(mp.az)}`:'Not up yet',`${lit}% lit; moonrise ${mr?fTD(mr,w0):'–'}, moonset ${ms?fTD(ms,w0):'–'}. ${lit>70?'Bright moonlight hides faint stars and meteors.':lit<25?'A dark sky: good for stars.':''}`,'#c9c9cc');
+  /* ---- traditions: the panchang day runs from sunrise to sunrise ---- */
+  let pd=td,pdDate=[Y,M,Dd];if(rise&&now<rise){const q=P(rise-12*36e5);pd=GP.day(lat,lon,tz,q.y,q.m,q.d);pdDate=[q.y,q.m,q.d]}
+  const ref=pd.rise,mo=pd.month,ayS=pd.ayan;
+  const list=(arr,nm)=>arr.map((x,i)=>`<b>${nm(x[0])}</b> until ${x[1]?fTD(x[1],ref):'–'}`).join(', then ');
+  const pur=mo?(pd.tithi[0][0]>=15&&!mo.adhika?GP.MONTH[(GP.MONTH.indexOf(mo.name)+1)%12]:mo.name):'';
+  let tradHTML=tile('Panchang day',`${VARA[pd.wd]}`,`${WD[pd.wd]}, from sunrise at ${fTD(pd.rise,now)} to sunrise at ${fTD(pd.next,now)}. ${now<rise?'It is before today’s sunrise, so this is still yesterday’s panchang day.':''}`,'#ff9933')+
+    tile('Tithi',tithiName(pd.tithi[0][0]),`at sunrise: ${list(pd.tithi,tithiName)}.${pd.kshaya.length?` <b>${pd.kshaya.map(tithiName).join(', ')}</b> is a kshaya tithi: it begins and ends between two sunrises.`:''}`,'#ff9933')+
+    tile('Nakshatra',NAK[pd.nak[0][0]],list(pd.nak,i=>NAK[i])+'.','#ff9933')+
+    tile('Yoga',YOGA[pd.yoga[0][0]],list(pd.yoga,i=>YOGA[i])+'.','#ff9933')+
+    (mo?tile('Lunar month',`${mo.adhika?'Adhika ':''}${mo.name}`,`amanta (new Moon to new Moon), as in South and West India${pur&&pur!==mo.name?`; purnimanta (North India): ${pur}`:''}.${mo.adhika?' An adhika (extra) month has no solar sign change in it, so it repeats the next month’s name.':''}`,'#ff9933'):'')+
+    tile('Rahu kaal today',`${fT(td.rahu[0])}–${fT(td.rahu[1])}`,`For ${cn}: the ${['','1st','2nd','3rd','4th','5th','6th','7th','8th'][GP.RAHU[td.wd]]} eighth of daylight on ${WD[td.wd]}s. Tradition avoids starting new work in it.`,'#b6a4ff');
+  if(bIso){const [by,bm,bd]=bIso.split('-').map(Number);const py=one(dsum(bm)+dsum(bd)+dsum(Y)),pm=one(py+M),pdN=one(pm+Dd);
+    const bu=GP.fromLocal(IN,by,bm,bd,12),bj=GP.jdTT(bu),bm_=norm(moonApparent(bj).lon-GP.ayan(bj)),ni=Math.floor(bm_/(40/3)),li=ni%9,fr=(bm_%(40/3))/(40/3),YR=365.25*864e5;
+    let st=bu-DY[li]*fr*YR,cur=null,nxt=null;for(let k=0;k<18;k++){const Lx=(li+k)%9,e=st+DY[Lx]*YR;if(now>=st&&now<e){cur=[DL[Lx],st,e];nxt=[DL[(Lx+1)%9],e]}st=e}
+    let sb=null;if(cur){const L0=DL.indexOf(cur[0]);let s0=cur[1];for(let k=0;k<9;k++){const Lx=(L0+k)%9,e=s0+(cur[2]-cur[1])*DY[Lx]/120;if(now>=s0&&now<e)sb=[DL[Lx],e];s0=e}}
+    tradHTML+=tile('Your personal day',pdN,`Numerology: personal year ${py} (${PYT[py]}), month ${pm}, day ${pdN}: a day for ${PYT[pdN]}.`,'#e8c46a')+
+      (cur?tile('Your dasha now',`${cur[0]}${sb?'–'+sb[0]:''}`,`Vedic tradition: the ${cur[0]} period, a time of ${DTH[cur[0]]}${sb?`; ${sb[0]} sub-period until ${MON[P(sb[1]).m-1].slice(0,3)} ${P(sb[1]).y}`:''}. Worked out for midday on your birthday, India time; for a birth time or a birth outside India use <a href="born.html">Your Space Birthday</a>.`,'#ff6b5e'):'');
+    window.__next={cur,nxt,py,by,bm,bd}}
+  else{tradHTML+=tile('Your personal day','?','Add your birthday above to see your numerology day and your dasha period.','#e8c46a');window.__next=null}
+  $('trad').innerHTML=tradHTML;
+  $('srcTrad').textContent=`Ayanamsa: Lahiri (Chitrapaksha), ${Math.floor(ayS)}°${String(Math.round((ayS%1)*60)).padStart(2,'0')}′ today, the same as the Kundli Lab and Your Space Birthday. Panchang day from sunrise to sunrise in ${cn}.`;
+  /* ---- coming up ---- */
+  const items=[];const add=(t,txt)=>items.push([t,txt]);
+  let fm=null,nm=null;for(let t=now;t<now+31*864e5&&(!fm||!nm);t+=36e5){const a=GP.elong(t),b=GP.elong(t+36e5);if(!fm&&a<180&&b>=180)fm=t+36e5;if(!nm&&a>300&&b<60)nm=t+36e5}
+  if(fm)add(fm,`<b>Full Moon (Purnima)</b> · ${fT(fm)}`);if(nm)add(nm,`<b>New Moon (Amavasya)</b> · darkest nights for stars`);
+  if(ME&&ME.showers){ME.showers.forEach(s=>{let t=GP.fromLocal(tz,Y,s[1],s[2]);if(t<now-864e5)t=GP.fromLocal(tz,Y+1,s[1],s[2]);if(t-now<120*864e5){const e2=GP.elong(t+20*36e5),l2=Math.round((1-Math.cos(e2*D))/2*100);add(t,`<b>${esc(s[0])} meteor shower</b> peaks${s[3]?` (up to ${s[3]} an hour in a dark sky)`:''} · Moon ${l2}% lit${l2>60?', so fewer will show':l2<30?', a good year to watch':''}`)}})}
+  if(ME&&ME.eclipses){const e=ME.eclipses.find(x=>Date.parse(x[0])>now);if(e)add(Date.parse(e[0]),`<b>Next total solar eclipse</b> · ${esc(e[1].split('·').slice(2).join('·').trim()||e[1])}`)}
+  const ll=getJ('gp-ll-upcoming'),llOk=!!(ll&&ll.d&&ll.d.results);
+  if(llOk)ll.d.results.filter(r=>Date.parse(r.net)>now).slice(0,3).forEach(r=>add(Date.parse(r.net),`<b>Launch:</b> ${esc(r.name)}${r.pad&&r.pad.location?' · '+esc(r.pad.location.name):''}`));
+  const N=window.__next;if(N){let b=GP.fromLocal(tz,Y,N.bm,N.bd);if(b<GP.fromLocal(tz,Y,M,Dd))b=GP.fromLocal(tz,Y+1,N.bm,N.bd);add(b,`<b>Your birthday</b> · ${P(b).y-N.by} trips round the Sun`);
+    const bu=Date.UTC(N.by,N.bm-1,N.bd),days=(now-bu)/864e5,mb=bu+Math.ceil(days/686.98)*686.98*864e5;if(mb-now<400*864e5)add(mb,`<b>Your Mars birthday</b> · you turn ${Math.ceil(days/686.98)} in Mars years`);
+    if(N.nxt&&N.nxt[1]-now<5*365*864e5)add(N.nxt[1],`<b>Your next dasha</b> · ${N.nxt[0]} period begins (tradition)`);
+    add(GP.fromLocal(tz,Y+1,1,1),`<b>Personal year ${one(dsum(N.bm)+dsum(N.bd)+dsum(Y+1))}</b> begins (numerology)`)}
+  items.sort((a,b)=>a[0]-b[0]);
+  $('next').innerHTML=items.slice(0,12).map(([t,txt])=>{const dd=Math.round((t-now)/864e5);return `<li><b>${fD(t)}${dd>1?`<br><span class="note">in ${dd} days</span>`:''}</b><span>${txt}</span></li>`}).join('')+
+    (llOk?'':'<li><b>Launches</b><span>Open <a href="launch-watch.html">Launch Watch</a> or the home page once, and the next rocket launches show here too.</span></li>');
+  const llAge=llOk&&ll.t?Math.round((now-ll.t)/6e4):null;
+  $('srcNext').innerHTML=`Moon phases worked out on this phone. Meteor peaks: International Meteor Organization calendar (<a href="meteor-showers.html">Meteor Showers</a>). Eclipses: NASA catalogue (<a href="eclipse-lab.html">Eclipse Lab</a>). Launches: The Space Devs Launch Library 2${llOk?(llAge!=null?`, fetched ${llAge<60?llAge+' min':Math.round(llAge/60)+' h'} ago on this phone`:', from this phone’s saved list'):', not fetched yet on this phone'}.`;
+}
+/* ---- checks (fixed dates, so the same every day) ---- */
+(()=>{const ck=[],c=(n,p,g,ok)=>ck.push([n,p,g,ok?'ok':'mid']);
+  const fI=t=>new Date(t).toLocaleTimeString('en-IN',{timeZone:IN,hour:'numeric',minute:'2-digit',hour12:true});
+  const d=GP.day(28.61,77.21,IN,2026,6,21),m0=GP.fromLocal(IN,2026,6,21);
+  c('Delhi sunrise, 21 June 2026','5:24 am IST (timeanddate.com)',fI(d.rise),Math.abs((d.rise-m0)/6e4-324)<=2);
+  c('Delhi sunset, 21 June 2026','7:22 pm IST (timeanddate.com)',fI(d.set),Math.abs((d.set-m0)/6e4-1162)<=2);
+  const ny=GP.day(40.71,-74.01,'America/New_York',2026,6,21),fN=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+  c('New York sunrise, 21 June 2026 (daylight saving)','5:25 am EDT (timeanddate.com)',fN(ny.rise),fN(ny.rise)==='5:25 AM');
+  const a=GP.day(28.61,77.21,IN,2026,5,25).month;c('Lunar month on 25 May 2026','Adhika Jyeshtha (drikpanchang.com)',(a.adhika?'Adhika ':'')+a.name,a.adhika&&a.name==='Jyeshtha');
+  const eF=GP.elong(Date.UTC(2023,7,31,1,36));c('Full Moon of 31 August 2023, 01:36 UTC','180° from the Sun (NASA)',eF.toFixed(1)+'°',Math.abs(eF-180)<1.5);
+  const hm=h=>`${Math.floor(h)}:${String(Math.round((h%1)*60)).padStart(2,'0')}`,rk=GP.RAHU.map(p=>hm(6+(p-1)*1.5)).join(', ');
+  c('Rahu kaal start, Sunday to Saturday, with 6 am–6 pm daylight','16:30, 7:30, 15:00, 12:00, 13:30, 10:30, 9:00 (traditional tables)',rk,rk==='16:30, 7:30, 15:00, 12:00, 13:30, 10:30, 9:00');
+  $('check').innerHTML='<tr><th>Check</th><th>Published</th><th>This page</th></tr>'+ck.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[3]}">${r[2]}</td></tr>`).join('')})();
+load();draw();setInterval(draw,5*60e3);
+})();
+</script>

@@ -8,7 +8,7 @@ const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarva
 const TI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi'];
 (()=>{const ev=new Date();ev.setHours(21,0,0,0);const jd=ev.getTime()/864e5+2440587.5,T=(jd-2451545)/36525;
   const L=nrm(280.46646+36000.76983*T),M=nrm(357.52911+35999.05029*T)*D2R,sun=nrm(L+(1.914602-0.004817*T)*Math.sin(M)+0.019993*Math.sin(2*M));
-  const m=moonApparent(jd).lon,el=nrm(m-sun),lit=Math.round((1-Math.cos(el*D2R))/2*100),ay=23.853+(jd-2451545)/365.25*50.29/3600,sid=nrm(m-ay),k=Math.floor(sid/(360/27)),t=Math.floor(el/12);
+  const m=moonApparent(jd).lon,el=nrm(m-sun),lit=Math.round((1-Math.cos(el*D2R))/2*100),ay=((T_)=>{const r=Math.PI/180,O=(125.04452-1934.136261*T_)*r;return 23.857092+(5029.0966*T_+1.11113*T_*T_)/3600+(-17.20*Math.sin(O)-1.32*Math.sin(2*(280.4665+36000.7698*T_)*r)-0.23*Math.sin(2*(218.3165+481267.8813*T_)*r)+0.21*Math.sin(2*O))/3600})((jd-2451545)/36525),sid=nrm(m-ay),k=Math.floor(sid/(360/27)),t=Math.floor(el/12);
   const ph=el<12?'New Moon':el<84?'Crescent, growing':el<96?'Half Moon, growing':el<168?'Gibbous, growing':el<192?'Full Moon':el<264?'Gibbous, shrinking':el<276?'Half Moon, shrinking':el<348?'Crescent, shrinking':'New Moon';
   const tn=t===14?'Purnima':t===29?'Amavasya':(t<15?'Shukla ':'Krishna ')+TI[t%15];
   $('tdMoon').innerHTML=`<b>${ph}, ${lit}% lit</b><span>At 9 pm tonight the Moon is in <strong>${NAK[k]}</strong>, ${tn}.</span>`})();
@@ -73,7 +73,7 @@ const TI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Sap
     let next=new Date(now.getFullYear(),m-1,d);if(next<today)next=new Date(now.getFullYear()+1,m-1,d);const until=Math.round((next-today)/864e5);
     // the Moon on the day you were born (noon); the nakshatra can change during the day
     const jd=born.getTime()/864e5+2440587.5,T=(jd-2451545)/36525,L=nrm(280.46646+36000.76983*T),M=nrm(357.52911+35999.05029*T)*D2R,sun=nrm(L+(1.914602-0.004817*T)*Math.sin(M)+0.019993*Math.sin(2*M));
-    const mo=moonApparent(jd).lon,el=nrm(mo-sun),lit=Math.round((1-Math.cos(el*D2R))/2*100),ay=23.853+(jd-2451545)/365.25*50.29/3600,nk=NAK[Math.floor(nrm(mo-ay)/(360/27))];
+    const mo=moonApparent(jd).lon,el=nrm(mo-sun),lit=Math.round((1-Math.cos(el*D2R))/2*100),ay=((T_)=>{const r=Math.PI/180,O=(125.04452-1934.136261*T_)*r;return 23.857092+(5029.0966*T_+1.11113*T_*T_)/3600+(-17.20*Math.sin(O)-1.32*Math.sin(2*(280.4665+36000.7698*T_)*r)-0.23*Math.sin(2*(218.3165+481267.8813*T_)*r)+0.21*Math.sin(2*O))/3600})((jd-2451545)/36525),nk=NAK[Math.floor(nrm(mo-ay)/(360/27))];
     const RASHI=['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrishchika','Dhanu','Makara','Kumbha','Meena'],sunR=RASHI[Math.floor(nrm(sun-ay)/30)],moonR=RASHI[Math.floor(nrm(mo-ay)/30)];
     const ph=el<12||el>348?'a new Moon':el<168?'a growing Moon':el<192?'a full Moon':'a shrinking Moon';
     const mars=years*365.2422/686.98,km=years*940e6,fulls=Math.floor(days/29.5306);
