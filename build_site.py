@@ -539,7 +539,9 @@ def build() -> None:
             _b = {"onthis": tdata.get("onthis") or {},
                   "isro": [[r[2], f"{r[0]}-{r[1]}" if not r[1].startswith(r[0]) else r[1], r[3][:60], r[6]] for r in _rows if r[6] != "Planned" and len(r[2]) == 10],
                   "exo": sorted(_co.Counter(p[10] for p in _ex if p[10]).items()), "exoAt": "",
-                  "sat": _sat.get("payAll") or [], "satAt": _sat.get("at", "")}
+                  "sat": _sat.get("payAll") or [], "satAt": _sat.get("at", ""),
+                  # each nakshatra's meaning, ruling planet, deity and symbol, as listed in the Kundli Lab
+                  "nakt": json.loads(re.search(r"^const NAKT=(\[.*?\]);", (HERE / "kundli.html").read_text(encoding="utf-8"), re.M).group(1))}
             src = src.replace("/*golapada-born*/null", json.dumps(_b, ensure_ascii=False, separators=(",", ":")), 1).replace("/*golapada-moon*/", moon_js, 1)
         if fname == "facts.html":  # Space in Numbers: counts from the labs' data, plus this week's asteroid passes
             _f = facts_data()

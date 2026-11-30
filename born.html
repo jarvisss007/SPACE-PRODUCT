@@ -48,7 +48,7 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
   <header>
     <div class="eyebrow">Your life, measured in space</div>
     <h1>Your Space Birthday</h1>
-    <p>Type in a date of birth. You get that person's whole life in space terms: how far they have travelled round the Sun, their age on every planet, the Moon and the stars the day they were born, how many satellites and planets were known then and now, every ISRO launch and space first in their lifetime, and what happened in space on their birthday in history.</p>
+    <p>Type in a date of birth. You get that person's whole life in space terms: how far they have travelled round the Sun, their age on every planet, the Moon and the stars the day they were born, how many satellites and planets were known then and now, every ISRO launch and space first in their lifetime, what happened in space on their birthday in history, and what numerology, Western and Vedic astrology and the Chinese zodiac traditionally say about the date.</p>
     <div class="card">
       <form class="ask" id="ask">
         <label>Date of birth <input type="date" id="dob" min="1900-01-01" required></label>
@@ -63,6 +63,20 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
     <section class="card" aria-labelledby="h-you"><h2 id="h-you">Your life so far</h2><p class="big" id="headline"></p><div class="tiles" id="life"></div></section>
     <section class="card" aria-labelledby="h-pl"><h2 id="h-pl">Your age on other worlds</h2><p>A year is one trip round the Sun, so every planet has its own. A Mercury year is 88 days; a Neptune year is 165 Earth years.</p><div class="scroll"><table id="planets"></table></div></section>
     <section class="card" aria-labelledby="h-sky"><h2 id="h-sky">The sky the day you were born</h2><div class="tiles" id="sky"></div><p class="note" style="margin-top:10px">Worked out for midday, India time. The Moon moves through a nakshatra in about a day, so near the edge it depends on the hour. For a full birth chart with the time and place, use the <a href="kundli.html">Kundli Lab</a>.</p></section>
+    <section class="card" aria-labelledby="h-trad" style="border-top:3px solid #b6a4ff"><h2 id="h-trad">What the traditions say</h2>
+      <p>People have read meaning into birth dates for thousands of years. Here is what four traditions say about this date, worked out the way each one does it. These are cultural meanings, not measurements: the astronomy above is fact, the meanings below are tradition, and none of them is a forecast.</p>
+      <div class="tiles" id="trad"></div>
+      <div class="scroll" style="margin-top:12px"><table id="nakt"></table></div>
+      <details class="gx" style="margin-top:12px"><summary>Does it work? What tests found</summary>
+        <p style="margin-top:8px">Astrology and numerology have been tested carefully, and the results are clear:</p>
+        <ul style="margin:0 0 10px;padding-left:20px;color:#c9d2dc">
+          <li><b>In India, 2009:</b> scientists in Pune gave the birth charts of 200 schoolchildren to astrologers: 100 children doing well at school and 100 with intellectual disabilities. The astrologers had to say which was which. They did no better than tossing a coin (Narlikar and others, "An Indian test of Indian astrology", <i>Current Science</i>, 2009).</li>
+          <li><b>In the USA, 1985:</b> astrologers were given a person's chart and three personality profiles, one of them that person's. They picked the right one about one time in three, the same as guessing (Carlson, <i>Nature</i>, 1985).</li>
+          <li><b>Why it still feels right:</b> descriptions like "you are caring but can be stubborn" fit almost everyone. Psychologists call this the Barnum effect. Try it on yourself in the <a href="reading-test.html">Reading Test</a>.</li>
+        </ul>
+        <p class="note">Enjoy the traditions as culture and history. The Kundli Lab shows how the Indian chart is calculated, and the Reading Test shows why readings feel personal.</p>
+      </details>
+    </section>
     <section class="card" aria-labelledby="h-then"><h2 id="h-then">Space then and now</h2><div class="tiles" id="then"></div></section>
     <section class="card" aria-labelledby="h-firsts"><h2 id="h-firsts">Space firsts, and where you fit</h2><p id="firstsLead"></p><ul class="tl" id="firsts"></ul></section>
     <section class="card" aria-labelledby="h-isro"><h2 id="h-isro">ISRO in your lifetime</h2><p id="isroLead"></p><div class="scroll"><table id="isro"></table></div></section>
@@ -75,7 +89,7 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
     </section>
   </div>
 
-  <footer>Sources: planet orbital periods, NASA planetary fact sheets (Mercury 87.969 d, Venus 224.701 d, Mars 686.980 d, Jupiter 4,332.59 d, Saturn 10,759.22 d, Uranus 30,688.5 d, Neptune 60,182 d); Earth's orbit 149.6 million km from the Sun, so about 940 million km a year; the Sun's speed round the Galaxy, about 230 km/s (NASA, from Gaia); Moon position from the ELP/Chapront lunar series as in the Kundli Lab, with the Lahiri ayanamsa; star distances from Wikipedia star articles (Hipparcos and Gaia parallaxes) and, for stars within 20 light-years, the Milky Way Atlas; satellites launched each year from CelesTrak's public satellite catalogue (US Space Force tracking); exoplanets by year of discovery from the NASA Exoplanet Archive; ISRO launches from the ISRO Launches lab (Wikipedia's launch lists, checked against ISRO); on-this-day events from the dated entries across the Golapada labs; Halley's Comet's next closest approach to the Sun on 28 July 2061 (NASA/JPL); space firsts from NASA, ISRO, ESA and Roscosmos histories. Last reviewed November 2026.</footer>
+  <footer>Sources: planet orbital periods, NASA planetary fact sheets (Mercury 87.969 d, Venus 224.701 d, Mars 686.980 d, Jupiter 4,332.59 d, Saturn 10,759.22 d, Uranus 30,688.5 d, Neptune 60,182 d); Earth's orbit 149.6 million km from the Sun, so about 940 million km a year; the Sun's speed round the Galaxy, about 230 km/s (NASA, from Gaia); Moon position from the ELP/Chapront lunar series as in the Kundli Lab, with the Lahiri ayanamsa; star distances from Wikipedia star articles (Hipparcos and Gaia parallaxes) and, for stars within 20 light-years, the Milky Way Atlas; satellites launched each year from CelesTrak's public satellite catalogue (US Space Force tracking); exoplanets by year of discovery from the NASA Exoplanet Archive; ISRO launches from the ISRO Launches lab (Wikipedia's launch lists, checked against ISRO); on-this-day events from the dated entries across the Golapada labs; Halley's Comet's next closest approach to the Sun on 28 July 2061 (NASA/JPL); traditions: Pythagorean numerology (life path from the digits of the date), tropical Western zodiac with traditional rulers, Jyotish janma rashi and nakshatra details as in the Kundli Lab (Lahiri ayanamsa), Chinese zodiac animal and element by lunar year; tests: J. V. Narlikar, S. Kunte, N. Dabholkar and P. Ghatpande, Current Science 96 (2009) 641–643, and S. Carlson, Nature 318 (1985) 419–425; space firsts from NASA, ISRO, ESA and Roscosmos histories. Last reviewed November 2026.</footer>
 </div>
 
 <script>
@@ -100,7 +114,11 @@ const FIRSTS=[['1957-10-04','Sputnik 1, the first satellite'],['1961-04-12','Yur
 const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
 const RASHI=['Mesha (Aries)','Vrishabha (Taurus)','Mithuna (Gemini)','Karka (Cancer)','Simha (Leo)','Kanya (Virgo)','Tula (Libra)','Vrishchika (Scorpio)','Dhanu (Sagittarius)','Makara (Capricorn)','Kumbha (Aquarius)','Meena (Pisces)'];
 const V1={t0:Date.UTC(2012,7,25),r0:121,v:17.043};
-let summary='';
+let summary='',trad='';
+// Moon's angle ahead of the Sun at a moment (0 at new Moon, 180 at full Moon)
+const elongAt=t=>{const j=t/864e5+2440587.5,T2=(j-2451545)/36525,L2=nrm(280.46646+36000.76983*T2),M2=nrm(357.52911+35999.05029*T2)*D2R;return nrm(moonApparent(j).lon-nrm(L2+(1.914602-0.004817*T2)*Math.sin(M2)+0.019993*Math.sin(2*M2)))};
+// Chinese New Year: the day (Beijing time) of the new Moon between 21 January and 20 February; returns that day as UTC midnight ms
+const chineseNewYear=Y=>{for(let t=Date.UTC(Y,0,20,16);t<Date.UTC(Y,1,20,16);t+=36e5){if(elongAt(t)>300&&elongAt(t+36e5)<60){const b=new Date(t+36e5+8*36e5);return Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate())}}return null};
 
 function show(iso){
   const [y,m,d]=iso.split('-').map(Number),born=new Date(y,m-1,d),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -134,6 +152,27 @@ function show(iso){
     tile(`${paksha} ${tn===15&&paksha==='Krishna'?'Amavasya':tn===15?'Purnima':tn}`,'','the tithi, the lunar day: 12° of the Moon gaining on the Sun','#e8c46a')+
     tile(esc(sunR.split(' ')[0]),'',`the Sun’s sidereal sign (${esc((sunR.split(' ')[1]||'').replace(/[()]/g,''))}), as Indian astronomy reckons it`,'#ffb347')+
     tile(esc(star[0]),'',`is your birthday star: ${star[1]} light-years away, so the light from it reaching Earth now left it about when you were born. ${esc(star[2])}.`,'#9db8ff');
+  /* the traditions: numerology, Western (tropical) sign, Vedic rashi and nakshatra, Chinese year animal */
+  const dsum=n=>String(n).split('').reduce((a,c)=>a+Number(c),0),reduce=n=>{while(n>9&&n!==11&&n!==22&&n!==33)n=dsum(n);return n};
+  const lp=reduce(dsum(y)+dsum(m)+dsum(d)),bn=reduce(d);
+  const NUM={1:'the leader: independent, driven, a starter of things',2:'the peacemaker: gentle, cooperative, good at bringing people together',3:'the communicator: creative, expressive, cheerful',4:'the builder: steady, practical, hard-working',5:'the adventurer: curious, restless, loves change and freedom',6:'the carer: responsible, loving, protective of family',7:'the seeker: thoughtful, studious, looks for hidden truths',8:'the achiever: ambitious, organised, good with money and power',9:'the humanitarian: generous, idealistic, cares about the world',11:'a "master number": intuitive, inspiring, sensitive',22:'a "master number", the master builder: big plans made real',33:'a "master number", the master teacher: devoted to helping others'};
+  const WS=[['Aries','Fire','Mars','bold, energetic, competitive'],['Taurus','Earth','Venus','patient, steady, loves comfort'],['Gemini','Air','Mercury','curious, talkative, quick'],['Cancer','Water','the Moon','caring, protective, emotional'],['Leo','Fire','the Sun','confident, generous, likes the spotlight'],['Virgo','Earth','Mercury','careful, practical, helpful'],['Libra','Air','Venus','fair, sociable, seeks balance'],['Scorpio','Water','Mars (and Pluto, in modern astrology)','intense, determined, private'],['Sagittarius','Fire','Jupiter','adventurous, optimistic, honest'],['Capricorn','Earth','Saturn','disciplined, ambitious, patient'],['Aquarius','Air','Saturn (and Uranus, in modern astrology)','independent, inventive, idealistic'],['Pisces','Water','Jupiter (and Neptune, in modern astrology)','imaginative, gentle, dreamy']];
+  const LORD=['Mangal (Mars)','Shukra (Venus)','Budh (Mercury)','Chandra (the Moon)','Surya (the Sun)','Budh (Mercury)','Shukra (Venus)','Mangal (Mars)','Guru (Jupiter)','Shani (Saturn)','Shani (Saturn)','Guru (Jupiter)'];
+  const ws=WS[Math.floor(sun/30)],moonIdx=Math.floor(nrm(mo-ay)/30),nIdx=Math.floor(nrm(mo-ay)/(360/27)),pada=Math.floor((nrm(mo-ay)%(360/27))/(360/108))+1;
+  // Chinese year: it starts at the new moon (Beijing time) between 21 January and 20 February, so early-year birthdays may belong to the year before
+  let cy=y;if(m<=2){const ny=chineseNewYear(y);if(ny&&Date.UTC(y,m-1,d)<ny)cy=y-1}
+  const ANI=[['Rat','clever, quick-witted, resourceful'],['Ox','diligent, dependable, strong'],['Tiger','brave, confident, competitive'],['Rabbit','gentle, quiet, kind'],['Dragon','confident, energetic, ambitious'],['Snake','wise, thoughtful, calm'],['Horse','lively, free-spirited, hard-working'],['Goat','calm, gentle, creative'],['Monkey','sharp, playful, curious'],['Rooster','observant, hard-working, brave'],['Dog','loyal, honest, kind'],['Pig','generous, easygoing, warm']];
+  const ELE=['Wood','Fire','Earth','Metal','Water'],ai=((cy-4)%12+12)%12,an=ANI[ai],el5=ELE[Math.floor((((cy-4)%10)+10)%10/2)];
+  const NK=(B&&B.nakt&&B.nakt[nIdx])||[nk,'','','',''];
+  $('trad').innerHTML=
+    tile(lp,'life path',`<b>Numerology</b> (adding the digits of the date until one digit is left: ${dsum(y)+dsum(m)+dsum(d)} → ${lp}). Numerology calls ${lp} ${NUM[lp]}. Birthday number: ${bn}.`,'#b6a4ff')+
+    tile(esc(ws[0]),ws[1],`<b>Western astrology</b> (the Sun's place among the stars as the seasons divide it). Ruled by ${ws[2]}; the tradition calls ${ws[0]} ${ws[3]}.`,'#ff9f6b')+
+    tile(esc(RASHI[moonIdx].split(' ')[0]),'Moon sign',`<b>Vedic astrology</b> (Jyotish) uses the Moon sign, the janma rashi, measured against the stars themselves. Its lord is ${LORD[moonIdx]}. The Sun was in ${esc(sunR.split(' ')[0])}.`,'#ff9933')+
+    tile(`${esc(an[0])}`,`${el5}`,`<b>Chinese zodiac</b>: the year of the ${el5} ${an[0]}${cy!==y?` (born before Chinese New Year, so it counts as ${cy})`:''}. The tradition calls the ${an[0]} ${an[1]}.`,'#ff6b5e');
+  $('nakt').innerHTML=`<tr><th colspan="2">Your nakshatra in the Jyotish tradition</th></tr><tr><td>Nakshatra</td><td><b>${esc(NK[0])}</b>, pada (quarter) ${pada}${NK[1]?' · "'+esc(NK[1])+'"':''}</td></tr>`+
+    (NK[2]?`<tr><td>Ruling planet</td><td>${esc(NK[2])}</td></tr>`:'')+(NK[3]?`<tr><td>Deity</td><td>${esc(NK[3])}</td></tr>`:'')+(NK[4]?`<tr><td>Symbol</td><td>${esc(NK[4])}</td></tr>`:'')+
+    `<tr><td>Why Western and Indian signs differ</td><td>Western astrology fixed its signs to the seasons about 2,000 years ago; Indian astrology keeps them fixed to the stars. Earth's slow wobble has since moved the two apart by about ${Math.round(ay)}°, almost a whole sign, so most people have a different sign in each.</td></tr>`;
+  trad=`Numerology life path ${lp}; Western sign ${ws[0]}; Vedic Moon sign ${RASHI[moonIdx].split(' ')[0]}, nakshatra ${NK[0]}; Chinese year of the ${el5} ${an[0]}.`;
   /* then and now */
   const tiles=[];
   if(B&&B.sat&&B.sat.length){const before=B.sat.filter(r=>r[0]<y).reduce((a,r)=>a+r[1],0)+Math.round((B.sat.find(r=>r[0]===y)||[0,0])[1]*(born-new Date(y,0,1))/(365.25*864e5)),all=B.sat.reduce((a,r)=>a+r[1],0);
@@ -170,11 +209,11 @@ function show(iso){
     tile(fd(marsNext).replace(/ \d{4}$/,''),String(marsNext.getFullYear()),`your next Mars birthday, when you turn ${Math.ceil(marsA+1e-9)} in Mars years`,'#ff6b5e')+
     tile(at(halley),'years old',`when Halley’s Comet next comes closest to the Sun, on 28 July 2061.${born<new Date(1986,1,9)?' You were also alive for its last visit, in 1986.':''}`,'#9fd2ff')+
     tile(nf.format(roundD),'days old',`on ${fd(new Date(born.getTime()+roundD*864e5))}, a round number worth a party`,'#5fd6a0');
-  summary=`My space birthday (${fd(born)}): ${nf.format(days)} days old, ${nf.format(Math.round(sunKm/1e9))} billion km round the Sun. On Mars I am ${marsA.toFixed(1)}; on Jupiter ${(days/4332.59).toFixed(2)}. The Moon was in ${nk}, ${litP}% lit. My birthday star is ${star[0]}, ${star[1]} light-years away. Made with Golapada.`;
+  summary=`My space birthday (${fd(born)}): ${nf.format(days)} days old, ${nf.format(Math.round(sunKm/1e9))} billion km round the Sun. On Mars I am ${marsA.toFixed(1)}; on Jupiter ${(days/4332.59).toFixed(2)}. The Moon was in ${nk}, ${litP}% lit. My birthday star is ${star[0]}, ${star[1]} light-years away. In tradition: ${trad} Made with Golapada.`;
   /* checks */
   const ck=[];const c=(n,p,g,ok)=>ck.push([n,p,g,ok?'ok':'mid']);
-  const elong=t=>{const j=t/864e5+2440587.5,T2=(j-2451545)/36525,L2=nrm(280.46646+36000.76983*T2),M2=nrm(357.52911+35999.05029*T2)*D2R;return nrm(moonApparent(j).lon-nrm(L2+(1.914602-0.004817*T2)*Math.sin(M2)+0.019993*Math.sin(2*M2)))};
-  const eF=elong(Date.UTC(2023,7,31,1,36));
+  const eF=elongAt(Date.UTC(2023,7,31,1,36));
+  [[1990,0,27],[2000,1,5],[2023,0,22],[2024,1,10]].forEach(([Y,M,D])=>{const g=chineseNewYear(Y),ok=g===Date.UTC(Y,M,D);c(`Chinese New Year ${Y}`,`${D} ${MON[M]} ${Y}`,g?fd(new Date(g+12*36e5)):'not found',ok)});
   c('Full Moon of 31 August 2023, 01:36 UTC','Moon opposite the Sun: 180° (NASA moon phases)',eF.toFixed(1)+'°',Math.abs(eF-180)<1.5);
   c('One Earth year','365.2422 days (tropical year)',YEAR+' days',true);
   c('Mars years in 10 Earth years','5.32 (10 × 365.2422 ÷ 686.98)',(10*YEAR/686.98).toFixed(2),Math.abs(10*YEAR/686.98-5.32)<0.01);
