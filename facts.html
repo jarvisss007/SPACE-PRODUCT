@@ -1,0 +1,212 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Space in Numbers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a fact sheet, not a lesson. Live counters first, then this year's launches, India's rockets since 1979, planets around other stars and this week's asteroids. Every block names its source and how old its data is. Single dark look. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--acc:#e8c46a;--blue:#74c7ff;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--saff:#ff9933;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1080px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--acc)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,6.5vw,62px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(21px,3vw,27px);margin:0 0 4px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+p{margin:0 0 10px;max-width:74ch;color:#c9d2dc}a{color:var(--blue)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.src{font-size:12.5px;color:var(--dim);margin:0 0 12px}.src b{color:#aeb9c6;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.tile{background:var(--panel2);border-radius:6px;padding:12px 14px;border-top:3px solid var(--k,var(--blue));min-width:0}
+.tile .v{display:block;font-family:var(--display);font-weight:700;font-size:clamp(28px,4.4vw,38px);line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .u{font-size:14px;color:#aeb9c6;font-family:var(--body);font-weight:400}
+.tile .l{display:block;font-size:13.5px;color:#c3ccd6;margin-top:4px}
+.bars{display:flex;flex-direction:column;gap:6px;margin:4px 0 6px}
+.bar{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:10px;align-items:center;font-size:14px;min-width:0}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9d2dc}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--k,var(--blue));min-width:2px}
+.bar b{font-variant-numeric:tabular-nums;font-weight:600;min-width:3ch;text-align:right}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:120px;margin:6px 0 2px}
+.months div{background:var(--blue);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.months div.now{background:repeating-linear-gradient(45deg,var(--blue) 0 4px,#2b4a63 4px 8px)}
+.mlab{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:11px;color:var(--dim);text-align:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 24px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.ok{color:var(--ok)}td.mid{color:var(--warn)}td.bad{color:var(--bad)}
+.st-Success{color:var(--ok)}.st-Failure{color:var(--bad)}.st-Partial{color:var(--warn)}
+.copy{background:transparent;border:1px solid var(--line);color:#aeb9c6;border-radius:6px;font:500 12.5px var(--body);padding:6px 10px;min-height:32px;cursor:pointer;margin-top:8px}
+.copy:hover,.copy:focus-visible{border-color:var(--blue);color:var(--ink);outline:none}
+details.gx summary{cursor:pointer;font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);min-height:32px}
+footer{color:var(--dim);font-size:12.5px;max-width:110ch}
+@media (max-width:520px){.bar{grid-template-columns:minmax(80px,40%) 1fr auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Facts · counted fresh every day</div>
+    <h1>Space in Numbers</h1>
+    <p>The numbers behind space right now, from the same data the Golapada labs keep up to date: every rocket launched this year, every ISRO launch since 1979, every planet found around another star, and the asteroids passing Earth this week. Each block says where its numbers come from and how old they are.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-now">
+    <h2 id="h-now">Right now</h2>
+    <p class="src">Ticking live in your browser. Voyager distances from NASA/JPL's published speed and position (see <a href="voyager-now.html">Voyager Now</a>).</p>
+    <div class="tiles" id="now"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-year">
+    <h2 id="h-year">Rocket launches in <span id="yr"></span></h2>
+    <p class="src" id="yrSrc"></p>
+    <div class="tiles" id="yrTiles"></div>
+    <div class="two">
+      <div><h3>Where they launched from</h3><div class="bars" id="yrCountry"></div></div>
+      <div><h3>Who launched them</h3><div class="bars" id="yrProv"></div></div>
+      <div><h3>The busiest rockets</h3><div class="bars" id="yrRocket"></div></div>
+      <div><h3>Where they were going</h3><div class="bars" id="yrOrbit"></div></div>
+    </div>
+    <h3>Launches each month</h3>
+    <div class="months" id="yrMonths" role="img"></div>
+    <div class="mlab" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+    <h3>India's launches this year</h3>
+    <div class="scroll"><table id="yrIndia"></table></div>
+    <button type="button" class="copy" data-copy="year">Copy these facts</button>
+  </section>
+
+  <section class="card" aria-labelledby="h-isro">
+    <h2 id="h-isro">India's rockets since 1979</h2>
+    <p class="src">Counted from every flight in the <a href="isro-launches.html">ISRO Launches</a> table (Wikipedia's launch lists for each rocket, checked against ISRO). Partial failure means the rocket reached space but left its satellite in the wrong orbit.</p>
+    <div class="tiles" id="isroTiles"></div>
+    <div class="scroll"><table id="isroTable"></table></div>
+    <h3>Next on ISRO's list</h3>
+    <div class="scroll"><table id="isroNext"></table></div>
+    <button type="button" class="copy" data-copy="isro">Copy these facts</button>
+  </section>
+
+  <section class="card" aria-labelledby="h-exo">
+    <h2 id="h-exo">Planets around other stars</h2>
+    <p class="src" id="exoSrc"></p>
+    <div class="tiles" id="exoTiles"></div>
+    <div class="two">
+      <div><h3>How they were found</h3><div class="bars" id="exoMeth"></div></div>
+      <div><h3>Stars with the most known planets</h3><div class="bars" id="exoMost"></div></div>
+    </div>
+    <p style="margin-top:8px">Explore every one of them in <a href="exoplanet-explorer.html">Exoplanet Explorer</a>.</p>
+    <button type="button" class="copy" data-copy="exo">Copy these facts</button>
+  </section>
+
+  <section class="card" aria-labelledby="h-neo">
+    <h2 id="h-neo">Asteroids passing Earth this week</h2>
+    <p class="src">From NASA/JPL's close-approach list, refreshed daily for <a href="asteroid-watch.html">Asteroid Watch</a>. One lunar distance is about 384,400 km, the distance to the Moon.</p>
+    <div class="tiles" id="neoTiles"></div>
+    <div class="scroll"><table id="neoTable"></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-trust">
+    <h2 id="h-trust">How far to trust these numbers</h2>
+    <p>These are counts, not estimates: each number above is counted from a list that is published, and the page shows the date of that list. They change as the lists change. Launch sites are counted by the country they are in, so a European rocket from French Guiana counts as French Guiana, and Rocket Lab's launches from New Zealand count as New Zealand.</p>
+    <details class="gx"><summary>For experts: checks against published numbers</summary>
+      <div class="scroll"><table id="check"></table></div>
+    </details>
+  </section>
+
+  <footer>Sources: The Space Devs Launch Library 2 (every orbital launch attempt this year, refreshed daily); Wikipedia “List of PSLV launches”, “List of GSLV launches”, “List of LVM3 launches”, “List of SSLV launches”, “Satellite Launch Vehicle” and “Augmented Satellite Launch Vehicle”; NASA Exoplanet Archive, Planetary Systems Composite table (confirmed planets); NASA/JPL Center for Near-Earth Object Studies close-approach data; NASA/JPL Voyager mission status and Wikipedia “Voyager 1” and “Voyager 2” (heliopause crossings 25 August 2012 at 121 AU and 5 November 2018 at 119.7 AU; speeds 17.043 and 15.341 km/s); ISRO for the Chandrayaan-3 landing (23 August 2023), Aditya-L1's arrival at L1 (6 January 2024) and the Mars Orbiter Mission's arrival at Mars (24 September 2014). Earth-sized here means 0.8 to 1.25 times Earth's width. Last reviewed November 2026.</footer>
+</div>
+
+<script>
+(()=>{'use strict';
+const F=/*golapada-facts*/null;
+const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('en-US'),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return d?`${d} ${MON[m-1]} ${y}`:m?`${MON[m-1]} ${y}`:String(y)};
+const tile=(v,u,l,k)=>`<div class="tile"${k?` style="--k:${k}"`:''}><span class="v">${v}${u?` <span class="u">${u}</span>`:''}</span><span class="l">${l}</span></div>`;
+const bars=(rows,k)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="bar"><span title="${esc(r[0])}">${esc(r[0])}</span><i style="width:${(100*r[1]/mx).toFixed(1)}%;--k:${k}"></i><b>${nf.format(r[1])}</b></div>`).join('')};
+const ago=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;return h<1?'less than an hour ago':h<48?Math.round(h)+' hours ago':Math.round(h/24)+' days ago'};
+
+/* ---- right now: live counters ---- */
+const AU=149597870.7,C=299792.458,V1={t0:Date.UTC(2012,7,25),r0:121,v:17.043},V2={t0:Date.UTC(2018,10,5),r0:119.7,v:15.341};
+const rSun=(V,t)=>V.r0+V.v*(t-V.t0)/1000/AU;
+const since=(y,m,d)=>{const n=new Date(),a=Date.UTC(y,m-1,d),b=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return Math.floor((b-a)/864e5)};
+const drawNow=()=>{const t=Date.now(),r1=rSun(V1,t),r2=rSun(V2,t);
+  $('now').innerHTML=
+   tile(nf.format(Math.round(r1*AU)),'km','Voyager 1 from the Sun, the farthest thing people have built. '+(r1*AU/C/3600).toFixed(2)+' hours for light to cross it.','#9db8ff')+
+   tile(nf.format(Math.round(r2*AU)),'km','Voyager 2 from the Sun, '+r2.toFixed(1)+' AU. Both left the Sun’s bubble of wind and are in interstellar space.','#9db8ff')+
+   tile(nf.format(since(2023,8,23)),'days','since Chandrayaan-3’s Vikram lander touched down near the Moon’s south pole.','#ff9933')+
+   tile(nf.format(since(2024,1,6)),'days','that Aditya-L1 has been watching the Sun nonstop from L1, 1.5 million km away.','#ffb347')+
+   tile(nf.format(since(2014,9,24)),'days','since India reached Mars orbit on its first try, the first Asian country to get there.','#ff6b5e')};
+drawNow();setInterval(drawNow,1000);
+
+if(!F){document.querySelectorAll('section.card').forEach((s,i)=>{if(i)s.hidden=true});const p=document.createElement('p');p.textContent='The counts are filled in when the website is built. Open this page on the Golapada website to see them.';$('now').after(p);return}
+
+/* ---- this year's launches ---- */
+const Y=F.year,CN={USA:'USA',CHN:'China',NZL:'New Zealand',RUS:'Russia',KAZ:'Kazakhstan (Baikonur)',GUF:'French Guiana',IND:'India',JPN:'Japan',IRN:'Iran',PRK:'North Korea',KOR:'South Korea',ISR:'Israel',AUS:'Australia',FRA:'France',GBR:'UK',ESP:'Spain',SWE:'Sweden',NOR:'Norway',BRA:'Brazil',MHL:'Marshall Islands'};
+const ORB={LEO:'Low Earth orbit',SSO:'Sun-synchronous',PO:'Polar',GTO:'Geostationary transfer',GEO:'Geostationary',MEO:'Medium Earth orbit',Sub:'Suborbital',HEO:'Highly elliptical',TLI:'To the Moon','?':'Not stated'};
+const st=Object.fromEntries(Y.status),ok=st.Success||0,fail=(st.Failure||0),part=(st['Partial Failure']||0);
+$('yr').textContent=Y.year;
+$('yrSrc').innerHTML=`Every orbital launch attempt from 1 January to ${esc(day(Y.at))}, from The Space Devs Launch Library 2. Data fetched ${esc(ago(Y.at))}. Live countdowns are in <a href="launch-watch.html">Launch Watch</a>.`;
+const top=Y.country[0],perWeek=Y.n/((Date.parse(Y.at)-Date.UTC(Y.year,0,1))/(7*864e5));
+$('yrTiles').innerHTML=tile(nf.format(Y.n),'','launches so far this year','#74c7ff')+
+  tile((100*ok/Y.n).toFixed(1),'%',`reached orbit: ${nf.format(ok)} successes, ${nf.format(fail)} failures${part?`, ${part} partial`:''}`,'#5fd6a0')+
+  tile(perWeek.toFixed(1),'a week',`on average, about one every ${(168/perWeek).toFixed(0)} hours`,'#e8c46a')+
+  tile(nf.format(Y.rocket[0][1]),'',`flights of ${esc(Y.rocket[0][0])}, ${Math.round(100*Y.rocket[0][1]/Y.n)}% of every launch on Earth`,'#9db8ff');
+$('yrCountry').innerHTML=bars(Y.country.map(r=>[CN[r[0]]||r[0],r[1]]),'#74c7ff');
+$('yrProv').innerHTML=bars(Y.provider,'#e8c46a');
+$('yrRocket').innerHTML=bars(Y.rocket,'#9db8ff');
+$('yrOrbit').innerHTML=bars(Y.orbit.map(r=>[ORB[r[0]]||r[0],r[1]]),'#5fd6c4');
+const mNow=new Date(Y.at).getUTCMonth(),mx=Math.max(...Y.month);
+$('yrMonths').innerHTML=Y.month.map((c,i)=>`<div class="${i===mNow?'now':''}" style="height:${(100*c/mx).toFixed(1)}%" title="${MON[i]}: ${c}"></div>`).join('');
+$('yrMonths').setAttribute('aria-label','Launches each month: '+Y.month.map((c,i)=>MON[i]+' '+c).join(', ')+(mNow<11?'. The striped month is still going.':''));
+$('yrIndia').innerHTML='<tr><th>Date</th><th>Rocket</th><th>Carrying</th><th>Outcome</th></tr>'+(Y.india.length?Y.india.map(r=>`<tr><td>${esc(day(r[0]))}</td><td>${esc(r[2])}<br><span class="src">${esc(r[1])}</span></td><td>${esc(r[3])}</td><td class="st-${esc(String(r[4]).split(' ')[0])}">${esc(r[4])}</td></tr>`).join(''):'<tr><td colspan="4">No launches from India yet this year.</td></tr>');
+
+/* ---- ISRO since 1979 ---- */
+const I=F.isro,VE=Object.entries(I.veh),okAll=VE.reduce((a,[,v])=>a+v.ok,0),failAll=VE.reduce((a,[,v])=>a+v.fail,0);
+$('isroTiles').innerHTML=tile(nf.format(I.n),'','ISRO rocket launches since the first, on 10 August 1979','#ff9933')+
+  tile((100*okAll/I.n).toFixed(0),'%',`complete successes: ${okAll} of ${I.n}. ${failAll} failed outright`,'#5fd6a0')+
+  tile(nf.format(I.veh.LVM3.n),'for '+I.veh.LVM3.n,'LVM3, India’s heaviest rocket, has never failed','#e8c46a')+
+  tile('104','satellites','carried by one rocket, PSLV-C37, on 15 February 2017','#9db8ff');
+$('isroTable').innerHTML='<tr><th>Rocket</th><th class="n">Flights</th><th class="n">Success</th><th class="n">Partial</th><th class="n">Failed</th><th>First flight</th><th>Latest</th></tr>'+
+  VE.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td class="n">${v.n}</td><td class="n">${v.ok} <span class="src">(${Math.round(100*v.ok/v.n)}%)</span></td><td class="n">${v.part}</td><td class="n">${v.fail}</td><td>${esc(day(v.first))}</td><td>${esc(day(v.last))}</td></tr>`).join('');
+$('isroNext').innerHTML='<tr><th>When (planned)</th><th>Rocket</th><th>Carrying</th></tr>'+I.next.map(r=>[r,r[2].length===4?r[2]+'-12-31':r[2].length===7?r[2]+'-31':r[2]]).filter(x=>x[1]>=new Date().toISOString().slice(0,7)).sort((a,b)=>a[1]<b[1]?-1:1).slice(0,4).map(x=>x[0]).map(r=>`<tr><td>${esc(day(r[2]))}</td><td>${esc(r[0])} ${esc(r[1])}</td><td>${esc(r[3])}</td></tr>`).join('')+'<tr><td colspan="3" class="src">Plans, not promises: dates move. ISRO announces each launch a few weeks ahead.</td></tr>';
+
+/* ---- exoplanets ---- */
+const E=F.exo;
+$('exoSrc').innerHTML=`Confirmed planets in the NASA Exoplanet Archive, copy of ${esc(day(E.at||''))}. New planets are confirmed most weeks.`;
+$('exoTiles').innerHTML=tile(nf.format(E.n),'','planets confirmed around other stars','#b6a4ff')+
+  tile(nf.format(E.stars),'stars','known to have planets; '+nf.format(E.multi)+' of them have more than one','#9fd2ff')+
+  tile(nf.format(E.earthsize),'','are about Earth’s size, 0.8 to 1.25 times as wide (most are much bigger, because big planets are easier to find)','#5fd6a0')+
+  tile(E.nearest[1].toFixed(2),'parsecs',`to the nearest, ${esc(E.nearest[0])}: ${(E.nearest[1]*3.2616).toFixed(2)} light-years`,'#e8c46a')+
+  tile(E.first,'','first planet found around another star (around a dead star, a pulsar)','#ff9f6b')+
+  tile(nf.format(E.peak[1]),'in '+E.peak[0],'the record year, when the Kepler telescope’s finds were confirmed in bulk','#9db8ff');
+$('exoMeth').innerHTML=bars(E.method,'#b6a4ff');
+$('exoMost').innerHTML=bars(E.most.map(r=>[r[0]==='KOI-351'?'Kepler-90 (KOI-351)':r[0],r[1]]),'#9fd2ff');
+
+/* ---- asteroids this week ---- */
+const t0=Date.now()-864e5,t1=Date.now()+7*864e5,N=(F.neo||[]).filter(r=>{const t=Date.parse(r[1]);return t>=t0&&t<=t1}).sort((a,b)=>a[2]-b[2]);
+if(N.length){const c=N[0],big=N.filter(r=>r[3]).sort((a,b)=>b[3]-a[3])[0];
+  $('neoTiles').innerHTML=tile(N.length,'','asteroid close passes between yesterday and a week from now','#ff6b5e')+
+   tile(c[2].toFixed(2),'lunar distances',`the closest: ${esc(c[0])} on ${esc(day(c[1]))}, ${nf.format(Math.round(c[2]*384400))} km away`,'#e8c46a')+
+   (big?tile(big[3]>=1?big[3].toFixed(1):Math.round(big[3]*1000),big[3]>=1?'km':'metres',`across, the biggest: ${esc(big[0])}, passing at ${big[2].toFixed(1)} lunar distances`,'#9db8ff'):'');
+  $('neoTable').innerHTML='<tr><th>Asteroid</th><th>Closest (UTC)</th><th class="n">Lunar distances</th><th class="n">Size</th></tr>'+N.slice(0,8).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(day(r[1]))} ${esc(r[1].slice(11,16))}</td><td class="n">${r[2].toFixed(2)}</td><td class="n">${r[3]?(r[3]>=1?r[3].toFixed(1)+' km':Math.round(r[3]*1000)+' m'):'–'}</td></tr>`).join('');
+}else $('h-neo').closest('section').hidden=true;
+
+/* ---- checks ---- */
+const PUB={PSLV:[64,59,4,1],GSLV:[20,14,4,2],LVM3:[9,9,0,0],SSLV:[3,2,1,0]};
+const rows=Object.entries(PUB).map(([k,p])=>{const v=I.veh[k]||{n:0,ok:0,fail:0,part:0},m=[v.n,v.ok,v.fail,v.part];return [`${k}: flights / successes / failures / partial`,p.join(' / ')+' (Wikipedia launch list)',m.join(' / '),m.join()===p.join()?'ok':'mid']});
+const nov=rSun(V1,Date.UTC(2026,10,15));
+rows.push(['Voyager 1 from Earth, mid-November 2026','173.02 AU (NASA/JPL)',nov.toFixed(2)+' AU from the Sun; Earth adds up to ±1 AU',Math.abs(nov-173.02)<=1.05?'ok':'mid']);
+rows.push(['This year’s launches add up','every launch is a success or a failure',`${ok} + ${fail}${part?' + '+part:''} = ${ok+fail+part} of ${Y.n}`,ok+fail+part===Y.n?'ok':'mid']);
+rows.push(['First exoplanets confirmed','1992, around pulsar PSR B1257+12 (NASA)',String(E.first),E.first===1992?'ok':'mid']);
+rows.push(['Nearest known exoplanet system','Proxima Centauri, 4.24 light-years (NASA)',`${esc(E.nearest[0])}, ${(E.nearest[1]*3.2616).toFixed(2)} light-years`,Math.abs(E.nearest[1]*3.2616-4.24)<0.03?'ok':'mid']);
+$('check').innerHTML='<tr><th>Check</th><th>Published</th><th>This page</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[3]}">${r[2]}</td></tr>`).join('');
+
+/* ---- copy a block of facts as plain text (for a class board or a message) ---- */
+const TXT={
+ year:()=>`Rocket launches in ${Y.year} (to ${day(Y.at)}): ${Y.n}, of which ${ok} reached orbit (${(100*ok/Y.n).toFixed(1)}%). Busiest rocket: ${Y.rocket[0][0]} with ${Y.rocket[0][1]}. Most launches from: ${Y.country.slice(0,3).map(r=>(CN[r[0]]||r[0])+' '+r[1]).join(', ')}. India: ${Y.india.length}. Source: Launch Library 2, via Golapada.`,
+ isro:()=>`ISRO rocket launches since 1979: ${I.n}, ${okAll} complete successes. `+VE.map(([k,v])=>`${k} ${v.ok}/${v.n}`).join(', ')+`. LVM3 has never failed. Source: Golapada, from Wikipedia's ISRO launch lists.`,
+ exo:()=>`Confirmed planets around other stars: ${nf.format(E.n)}, around ${nf.format(E.stars)} stars. About Earth-sized: ${E.earthsize}. Nearest: ${E.nearest[0]}, ${(E.nearest[1]*3.2616).toFixed(2)} light-years. Source: NASA Exoplanet Archive (${day(E.at||'')}), via Golapada.`};
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=TXT[b.dataset.copy]();const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy these facts',1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>prompt('Copy this:',t));else prompt('Copy this:',t)}));
+})();
+</script>

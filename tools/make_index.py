@@ -44,6 +44,7 @@ LABS = [
  ("exoplanet-explorer.html","Exoplanet Explorer","All of the confirmed planets around other stars, a transit you can watch, and the rocky worlds with Earth-like light.","explore","light",'#5fd6c4'),
  ("black-hole-lab.html","Black Hole and Wormhole Lab","A black hole drawn from general relativity, the real ones we know, and what a wormhole would need.","explore","gravity light",'#ffb347'),
  ("spacecraft-archive.html","Spacecraft Archive","Every solar system mission since Sputnik on a clickable timeline, with the firsts and NASA's own pictures.","explore india","",'#e8c46a'),
+ ("facts.html","Space in Numbers","The facts, counted fresh every day: this year's rocket launches by country and rocket, every ISRO launch since 1979, the planets found around other stars, and this week's asteroid passes.","explore india","",'#74c7ff'),
  ("space-day.html","National Space Day Kit","A ready-to-run 90-minute event for 23 August: run sheet, full-screen show mode with labs and quiz rounds, team scores and printable certificates.","learn india","",'#ff9933'),
  ("schools.html","Golapada for Schools","For teachers: which lab fits which NCERT chapter, eight ready 40-minute lesson plans with answers, and an offline download.","learn","",'#5fd6a0'),
  ("worksheets.html","Worksheets","Printable worksheets for school physics topics, each question tied to a lab, with a teacher answer key.","learn","",'#a8e6a1'),
@@ -250,7 +251,7 @@ footer{{color:var(--dim);font-size:12.5px;max-width:100ch;line-height:1.6}}
 
   <section id="today">
     <h2>Today in space</h2>
-    <p class="sub">Changes every day, from the same live data the labs use. <a href="aaj.html" lang="hi">हिन्दी में पढ़ें: आज अंतरिक्ष में</a></p>
+    <p class="sub">Changes every day, from the same live data the labs use. <a href="aaj.html" lang="hi">हिन्दी में पढ़ें: आज अंतरिक्ष में</a> · <a href="facts.html">Space in Numbers</a></p>
     <p class="since" id="tdSince" hidden></p>
     <p class="shr"><button type="button" id="tdShare" class="shb">Share today’s sky</button> <span class="note" id="tdShareNote">Makes a picture on your phone for WhatsApp or any app. Nothing is uploaded.</span></p>
     <div class="today">

@@ -70,6 +70,7 @@ PAGES = [
     ("starship-through-time.html", "Through time", "4jbD63EEZBxcEbE7WXseMN"),
     ("clues-in-old-books.html", "Old books", "RHr7yep3A95fUrPY78nS57"),
     ("weekly.html", "This week", "9ac5wSwHMBS4HUMmdwtM4a"),
+    ("facts.html", "Numbers", None),
     ("aaj.html", "आज (हिन्दी)", "LrvZuvG39fRqjNq3PPjPiw"),
     ("about.html", "About", "Sr4HjpkwPpx5d1mojsoH2v"),
 ]
@@ -246,6 +247,58 @@ def trust_strip(fname: str) -> str:
 
 MONTHS = {m: i + 1 for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July",
                                            "August", "September", "October", "November", "December"])}
+
+
+def facts_data() -> dict:
+    """Numbers for Space in Numbers (facts.html), counted at build time from data the labs already keep fresh."""
+    import collections
+    out = {}
+    # 1. this year's launches, from Launch Watch's daily log
+    lw = (HERE / "launch-watch.html").read_text(encoding="utf-8")
+    Y = json.loads(re.search(r"^const YEAR=(\{.*?\});$", lw, re.M).group(1))
+    L = Y["launches"]
+    st = collections.Counter(r[4] for r in L)
+    out["year"] = {
+        "at": Y["at"], "year": Y["year"], "n": len(L),
+        "status": st.most_common(),
+        "country": collections.Counter(r[1] for r in L).most_common(8),
+        "provider": collections.Counter(r[2] for r in L).most_common(6),
+        "rocket": collections.Counter(r[3] for r in L).most_common(5),
+        "month": [sum(1 for r in L if r[0][5:7] == f"{m:02d}") for m in range(1, 13)],
+        "orbit": collections.Counter(r[7] or "?" for r in L).most_common(6),
+        "india": [[r[0][:10], r[2], r[3], r[8], r[4]] for r in L if r[1] == "IND"],
+        "last": L[-1][:5] + [L[-1][8]],
+    }
+    # 2. ISRO's rockets, all time, from ISRO Launches' table
+    il = (HERE / "isro-launches.html").read_text(encoding="utf-8")
+    rows = json.loads(re.search(r"^const L=(\[.*?\])\.map", il, re.M).group(1))
+    flown = [r for r in rows if r[6] != "Planned"]
+    veh = {}
+    for r in flown:
+        v = veh.setdefault(r[0], {"n": 0, "ok": 0, "part": 0, "fail": 0, "first": r[2], "last": r[2]})
+        v["n"] += 1
+        v["ok" if r[6] == "Success" else "part" if r[6] == "Partial failure" else "fail"] += 1
+        v["first"] = min(v["first"], r[2]); v["last"] = max(v["last"], r[2])
+    out["isro"] = {"veh": veh, "n": len(flown), "ok": sum(v["ok"] for v in veh.values()),
+                   "next": sorted(([r[0], r[1], r[2], r[3]] for r in rows if r[6] == "Planned" and r[2][:1].isdigit()), key=lambda r: r[2])[:8],
+                   "years": collections.Counter(r[2][:4] for r in flown).most_common(1)}
+    # 3. exoplanets, from the NASA Exoplanet Archive copy used by Exoplanet Explorer
+    E = json.loads((HERE / "data" / "exoplanets.json").read_text(encoding="utf-8"))
+    P = E["p"]
+    import subprocess
+    try:
+        exo_at = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "data/exoplanets.json"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        exo_at = ""
+    hosts = collections.Counter(p[1] for p in P)
+    near = min((p for p in P if p[2]), key=lambda p: p[2])
+    yrs = collections.Counter(p[10] for p in P if p[10])
+    out["exo"] = {"at": exo_at, "n": len(P), "stars": len(hosts),
+                  "method": [[E["m"][k], c] for k, c in collections.Counter(p[9] for p in P).most_common(4)],
+                  "nearest": [near[0], near[2]], "most": hosts.most_common(3),
+                  "peak": yrs.most_common(1)[0], "first": min(yrs), "multi": sum(1 for h, c in hosts.items() if c > 1),
+                  "earthsize": sum(1 for p in P if p[3] and 0.8 <= p[3] <= 1.25)}
+    return out
 
 
 def today_data() -> str:
@@ -475,6 +528,10 @@ def build() -> None:
         src = src.replace(marker, NAV_CSS + TOUCH_CSS + nav_html(fname) + marker, 1)
         if fname in RELATED:  # labs: the Classroom view button sits just under the navigation
             src = src.replace(marker, CLASS_CSS + '<div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div>' + CLASS_JS + marker, 1)
+        if fname == "facts.html":  # Space in Numbers: counts from the labs' data, plus this week's asteroid passes
+            _f = facts_data()
+            _f["neo"] = tdata.get("neo") or []
+            src = src.replace("/*golapada-facts*/null", json.dumps(_f, ensure_ascii=False, separators=(",", ":")), 1)
         if fname == "index.html":
             # the home page needs only the coming days' question of the day, not all of them (keeps the page light)
             import time as _time
