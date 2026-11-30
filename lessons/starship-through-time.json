@@ -1,0 +1,34 @@
+{
+ "lab": "starship-through-time.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "11 · Keeping Time with the Skies (extension)"},
+  {"class": "7", "subject": "Social Science · Exploring Society: India and Beyond, Part 1", "chapter": "7 · The Gupta Era: An Age of Tireless Creativity (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"}
+ ],
+ "objectives": [
+  "Students can explain how a planet clock, a count of planet revolutions, can pick a launch date for Mars, and read from the lab how close Aryabhata's date came (about a week).",
+  "Students can explain why every ancient clock still misses Mars by millions of kilometres (Mars's orbit is an oval) and how a mid-course sighting fixes it.",
+  "Students can convert modern times into ancient Indian units (ghatika, vinadi) and compare a miss distance with the size of Mars."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask: if Aryabhata had been handed a modern rocket in 499 CE, could his own numbers get it to Mars? Take a vote. Tell them the page answers this with a calculation, and labels the story around it as a story."},
+  {"min": 8, "do": "Lab, the four eras: click the Aryabhata (499 CE) card and watch the flight. Students record Departure picked by the Aryabhatiya, Modern model's best date and Distance off at arrival. Then click the Varahamihira (550), Brahmagupta (628) and Nalanda (640) cards, or read All four eras side by side."},
+  {"min": 7, "do": "Lab, the fix: go back to the 499 CE card and press Navigator sights Mars mid-cruise. Read the line under Distance off at arrival: the sighting error, the correction burn and the extra propellant. Look at Mission time in their units to see the flight in ghatikas or water-clock sinkings."},
+  {"min": 7, "do": "Discussion: Read the paragraph Why the clocks miss. If the texts know Mars's year to within hours, why do they miss by millions of km? What did the siddhantas' manda correction try to fix? Why is one sighting halfway worth more than a perfect table? Teacher note: the page flies on mean motions only, on circular coplanar orbits, so the misses compare ancient counts with modern counts."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "What is a ghatika, and how long is it in minutes?", "a": "An ancient Indian unit of time: one sixtieth of a day and night, 24 minutes. One ghatika has 60 vinadis of 24 seconds each."},
+  {"q": "Why do the ancient planet clocks still miss Mars, even though they know the length of Mars's year very well?", "a": "They track Mars's average motion, but Mars really moves on a slightly oval path, so its true position swings up to about 10° either side of the average. The page flies on the average (mean) motions alone."},
+  {"q": "Use the lab: click the 499 CE Aryabhata card. What launch date does the Aryabhatiya pick, what does the modern model pick, and how far from Mars does the ship arrive?", "a": "The Aryabhatiya picks 24 Jan 500 CE and the modern model 18 Jan 500 CE, only 6.6 days apart. The ship arrives about 12.1 million km from Mars; his clock puts Mars about 3.05° from where it really is."},
+  {"q": "Use the lab: with the 499 CE card picked, press Navigator sights Mars mid-cruise and read the line under Distance off at arrival. What does the navigator do, and what does it cost?", "a": "Halfway out the navigator sights Mars about 3.0° from where the Aryabhatiya said and burns 1.08 km/s to correct. That costs about 96 t more propellant for a ship carrying 100 t to Mars: one more tanker flight before departure."},
+  {"q": "A modern Starship takes about 8½ minutes to engine cut-off and about 90 minutes for one orbit of the Earth. Convert both into ghatikas (1 ghatika = 24 min), and the climb into vinadis (1 vinadi = 24 s).", "a": "Climb: 8.5 ÷ 24 ≈ 0.35 ghatika. In vinadis: 8.5 min = 510 s; 510 ÷ 24 = 21.25, about 21 vinadis. One orbit: 90 ÷ 24 = 3.75 ghatikas."},
+  {"q": "Aryabhata's ship misses by about 12.1 million km. Mars is 6,779 km wide. About how many Mars-widths is the miss?", "a": "12,100,000 ÷ 6,779 ≈ 1,785, so about 1,800 Mars-widths. The lab gives about 1,789, because it uses the unrounded miss distance."}
+ ],
+ "exit": {"q": "Which era comes closest to Mars, and what single action lets even Aryabhata's ship arrive?", "a": "Nalanda, 640 CE, using Brahmagupta's clock (Mars error 2.36°, a miss of 9.4 million km). Any ship arrives if a navigator sights Mars mid-cruise and fires a correction burn."},
+ "misconceptions": [
+  "\"Ancient astronomers were simply wrong about the planets.\" The lab shows their counts picked a Mars launch date within about a week of the modern model, more than 1,500 years ago; the miss comes from using average motion, not from bad counting.",
+  "\"A small angle error does not matter in space.\" Aryabhata's Mars is only about 3° off, yet the ship misses by about 12.1 million km. Students see how a small angle becomes a huge distance over hundreds of millions of kilometres, and why mid-course sightings matter."
+ ]
+}

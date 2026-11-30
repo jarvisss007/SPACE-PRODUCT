@@ -1,0 +1,33 @@
+{
+ "lab": "gaganyaan-lab.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "6 · How Forces Affect Motion"},
+  {"class": "11", "subject": "Physics", "chapter": "4 · Laws of Motion"}
+ ],
+ "objectives": [
+  "Students can describe the steps of a crew escape (motors, coasting, drogue chutes, main chutes) using ISRO's real Pad abort 2018 and TV-D1 2023 tests in the lab.",
+  "Students can explain that a capsule falling at a steady speed under parachutes has balanced forces (air resistance equals weight).",
+  "Students can calculate how many times Gaganyaan circles Earth in a day from the orbit time read in the lab."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class, if the rocket under an astronaut catches fire, how do you get them out in less than a second? Take three ideas. Mention Rakesh Sharma (1984) and that Gaganyaan aims to fly Indians on an Indian rocket."},
+  {"min": 15, "do": "Lab exploration: in section 1 Escape!, press Pad abort, 2018 and read Hardest push, Top of the arc and Splashdown speed. Press TV-D1, 2023 and compare. Tick One main parachute fails to open and read the new Splashdown speed. In section 2 In orbit, set the Orbit height slider to 400 km and read Speed and Once around. In section 3 Coming home, set Braking burn to 400 m/s and compare Steering: Autopilot: roll the lift to stay under 4 g with No lift (ballistic backup)."},
+  {"min": 7, "do": "Discussion: Why are there two kinds of parachute, small drogues first and big mains later? Why does ISRO fit two main parachutes if one is enough? Why does the ballistic return give a much harder ride than the autopilot? (Teacher note: lift lets the capsule stay longer in thin air and shed speed over a longer time, so the deceleration is lower.)"},
+  {"min": 9, "do": "Worksheet: pairs complete the six questions, using the lab for questions 3 and 4."},
+  {"min": 4, "do": "Exit ticket: one question on a slip, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "Who was the first Indian in space, in which year, and on which spacecraft?", "a": "Rakesh Sharma, in 1984, on the Soviet Soyuz T-11 (Interkosmos programme). Gaganyaan aims to fly the first Indian crew on an Indian rocket."},
+  {"q": "What is the job of the escape system on top of the Gaganyaan crew module?", "a": "If the rocket fails, its small powerful motors pull the crew module away from the rocket in seconds; then parachutes bring it down gently into the sea."},
+  {"q": "Use the lab: in section 1 Escape!, press Pad abort, 2018 and then TV-D1, 2023. How high did the crew module climb (Top of the arc) in each test?", "a": "Pad abort: about 2.79 km. TV-D1: about 16.5 km. In TV-D1 the rocket was already about 11 km up and moving at Mach 1.2, so the capsule kept that speed and climbed much higher."},
+  {"q": "Use the lab: press TV-D1, 2023 and read Splashdown speed. Then tick One main parachute fails to open. What is the new speed, and is the crew still safe?", "a": "It rises from about 7.5 m/s to about 10.6 m/s. That is still under the 11 m/s limit, so the crew is safe; the second main parachute is a spare."},
+  {"q": "At 400 km the lab's Once around tile shows about 92.4 minutes. How many full orbits does Gaganyaan make in one day (24 hours)? How many sunrises would the crew see?", "a": "One day = 24 × 60 = 1,440 minutes. 1,440 ÷ 92.4 ≈ 15.6, so 15 full orbits, and the crew see about 15 sunrises a day (one per orbit). Check with the Days in orbit slider and the Sunrises seen tile."},
+  {"q": "Under its main parachutes the capsule falls at a steady 7.5 m/s. What is its acceleration, and what does that tell you about the forces on it?", "a": "The speed is not changing, so the acceleration is 0. By Newton's first law the net force is zero: the air resistance on the parachutes pushes up exactly as hard as the capsule's weight pulls down. The forces are balanced."}
+ ],
+ "exit": {"q": "Why does a crew capsule use small drogue parachutes first and the big main parachutes only later?", "a": "At first the capsule is falling very fast; big parachutes would tear or jolt the crew too hard. The small drogues slow it and keep it steady first, then the mains open safely at a lower speed to bring it down gently."},
+ "misconceptions": [
+  "If something is moving, there must be an unbalanced force on it. Under main parachutes the lab shows the capsule falling at a steady speed, so the forces are balanced; unbalanced forces change speed, they are not needed to keep it.",
+  "Astronauts in orbit are weightless because there is no gravity up there. In section 2 In orbit the capsule only stays up by moving at about 27,600 km/h; gravity at 400 km is still strong and keeps pulling it round in a 92-minute circle, and the Left alone, falls in about tile shows it would eventually come down."
+ ]
+}

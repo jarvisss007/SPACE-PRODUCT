@@ -1,0 +1,33 @@
+{
+ "lab": "mars-landing-lab.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "6 · How Forces Affect Motion"},
+  {"class": "11", "subject": "Physics", "chapter": "4 · Laws of Motion"}
+ ],
+ "objectives": [
+  "Students can name the three stages a lander uses to slow down on Mars (heat shield, parachute, rocket engines) and say why each one alone is not enough.",
+  "Students can use the Entry angle and Open the parachute at sliders to find a safe landing and explain, in terms of forces, why too shallow, too steep or too early fails.",
+  "Students can calculate the weight of the descent stage and rover on Mars and the average deceleration during entry, and compare them with the engines' thrust and the lab's peak braking."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: tell students that a car-sized rover must go from about 5.8 km/s to standing still in about seven minutes, with nobody on Earth able to steer it live. Ask: what would you use to slow it down? List ideas on the board."},
+  {"min": 15, "do": "Lab exploration in pairs: in Set up the entry, leave the three sliders at their starting values and read the verdict and the tiles under The descent, second by second (Peak braking, Parachute opens, At altitude, At Mach). Drag Entry angle at 125 km, below level to 10.0°, then to 22.0°, and read the verdict and Peak braking. Reset it to 15.5° and move Open the parachute at to Mach 2.50. Then set Steering: how far the lift is rolled away from straight up to 180°. Finally, in Fly the sky crane, press Drop out of the backshell and try to land using the Total thrust slider (keys ↑ ↓ or W S); if it crashes, press Let the autopilot fly it and watch."},
+  {"min": 7, "do": "Discussion: Mars has air, so why is a parachute not enough? Why does a steeper entry give a harder braking force? Why can the parachute not open earlier, when the lander is faster? When the rover hovers under the sky crane, how do the thrust and the weight compare? (Teacher note: the Checks against the real landings table compares the model with Curiosity and Perseverance; Mars's air is modelled as a simple exponential, see What the model leaves out.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Class 8 can do question 5 with the teacher and skip question 6."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "Name the three things a Mars lander like Curiosity or Perseverance uses, one after another, to slow down from entry to touchdown.", "a": "A heat shield (the air brakes it at very high speed), a parachute (opened at about twice the speed of sound), and rocket engines (the sky crane, which hovers and lowers the rover on cables)."},
+  {"q": "Mars has an atmosphere. Why can the lander not just use a big parachute all the way to the ground, as Gaganyaan does on Earth?", "a": "Mars's air is very thin. It slows the lander a lot, but not enough: under its parachute the lander is still falling at nearly 90 m/s about 1.9 km up, far too fast to land. Rocket engines have to do the last part."},
+  {"q": "Use the lab: drag Entry angle at 125 km, below level to 10.0° and read the verdict. Then drag it to 22.0° and read Peak braking.", "a": "At 10.0° it skips out: it bounces off the thin upper air and leaves Mars. At 22.0° it still reaches the sky crane, but Peak braking jumps to about 17.7 g, compared with 10.0 g at the starting 15.5°."},
+  {"q": "Use the lab: move Open the parachute at up to Mach 2.50. What does the verdict say, and why?", "a": "Parachute shredded. It opened at Mach 2.50, but the parachute is rated for Mach 2.2 at most; air rushing past any faster would rip it apart."},
+  {"q": "In Fly the sky crane, the descent stage (1,070 kg with its fuel) and the rover (1,025 kg) hang together. Gravity on Mars is 3.71 m/s². Find their weight on Mars. The eight engines can each push between 400 N and 3,100 N. Can they hold the lander still in the air?", "a": "Mass = 1,070 + 1,025 = 2,095 kg. Weight = 2,095 × 3.71 ≈ 7,770 N, about 7.8 kN. The engines together give 8 × 400 = 3,200 N up to 8 × 3,100 = 24,800 N. 7,770 N lies inside that range, so they can set the thrust equal to the weight; the forces are balanced and the lander can hover."},
+  {"q": "(Class 9 and 11) The lab's footer says Curiosity entered at about 5.8 km/s and was slowed to about 470 m/s for the parachute about 4 minutes later. Find the average deceleration, in m/s² and in g (take g = 9.81 m/s²). Compare it with the lab's Peak braking at the starting settings.", "a": "Change in speed = 5,800 − 470 = 5,330 m/s. Time = 4 × 60 = 240 s. Average deceleration = 5,330 ÷ 240 ≈ 22.2 m/s², which is 22.2 ÷ 9.81 ≈ 2.3 g. The lab's Peak braking is about 10.0 g, much higher, because most of the braking happens in a short burst once the lander reaches thicker air."}
+ ],
+ "exit": {"q": "Under the sky crane the rover is coming down at a steady 0.75 m/s. What can you say about the engines' thrust compared with the weight of the stage and rover? Name the law you used.", "a": "They are equal, so the forces are balanced. When there is no change in speed, there is no net force (Newton's first law)."},
+ "misconceptions": [
+  "A parachute can bring anything down safely wherever there is air. Mars's air is only about 1/60 as dense as Earth's at the surface (the lab uses 0.020 kg/m³), so in the lab the lander is still doing nearly 90 m/s under its parachute at 1.9 km, and the sky crane's rockets must stop the rest of the fall.",
+  "Going in steeper is quicker, so it is better. In the lab a steeper Entry angle drives Peak braking from about 10 g to about 17.7 g, while too shallow an angle makes the lander skip out; there is only a narrow band of angles that works."
+ ]
+}

@@ -133,7 +133,8 @@ def nav_html(current: str) -> str:
 
 # Hindi versions: <page>.hi.html, built when present, reached from a switch on the English page
 # (not in the navigation bar). Machine-assisted translations; each says so at the top.
-HINDI = ["gaganyaan-lab", "chandrayaan-3", "launch-watch", "eclipse-lab", "tonight"]
+HINDI = ["gaganyaan-lab", "chandrayaan-3", "launch-watch", "eclipse-lab", "tonight", "rocket-lab", "isro-launches", "mangalyaan",
+         "navic-lab", "moon-sites", "asteroid-watch", "iss-life", "solar-system-lab", "kundli", "meteor-showers"]
 LANG_SWITCH = ('<p style="max-width:1200px;margin:10px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));'
                'font:500 14px/1.4 \'IBM Plex Sans\',system-ui,sans-serif;text-align:right">'
                '<a href="{href}" lang="hi" style="color:#74c7ff">हिन्दी में पढ़ें</a></p>')
@@ -379,6 +380,60 @@ def day_block(fname: str, data: dict, moon_js: str) -> str:
     return DAY_CSS + '<div class="gday" id="gday" hidden aria-live="polite"></div>\n' + js
 
 
+# Classroom: a "Classroom view" button on every lab (big text for a projector, extras hidden; ?classroom=1 opens
+# straight into it) and, where lessons/<lab>.json exists, a "Teach this lab" fold with the NCERT link, a timed
+# 40-minute plan and a printable worksheet whose answer key stays hidden until the teacher shows it.
+CLASS_CSS = ("<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}"
+             ".gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;"
+             "border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}"
+             "html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,"
+             "html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}"
+             "html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}"
+             "@media print{.gcv{display:none}}</style>")
+CLASS_JS = ("<script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;"
+            "const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};"
+            "b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});"
+            "if(/[?&]classroom=1/.test(location.search))set(true)})();</script>")
+TEACH_CSS = ("<style>.gtch{background:#0b1017;border:1px solid #1f2a38;border-left:4px solid #5fd6a0;border-radius:8px;padding:14px 16px;min-width:0}"
+             ".gtch>summary{cursor:pointer;list-style:none;font:700 19px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#5fd6a0}"
+             ".gtch>summary::-webkit-details-marker{display:none}.gtch>summary::before{content:'▸ ';color:#e8c46a}.gtch[open]>summary::before{content:'▾ '}"
+             ".gtch>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.gtch h3{font:700 17px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:14px 0 6px}"
+             ".gtch li,.gtch p{font-size:14.5px;color:#d6dde5}.gtch ol{padding-left:22px}.gtch .tm{display:inline-block;min-width:3.2em;color:#e8c46a;font-weight:600}"
+             ".gtch .ans{display:none;color:#5fd6a0}.gtch.showans .ans{display:block}.gtch .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}"
+             ".gtch button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}"
+             "@media print{body.print-ws *{visibility:hidden}body.print-ws .gtch .ws,body.print-ws .gtch .ws *{visibility:visible}"
+             "body.print-ws .gtch .ws{position:absolute;left:0;top:0;width:100%;color:#000}body.print-ws .gtch .ws li,body.print-ws .gtch .ws p,body.print-ws .gtch .ws h3{color:#000}}</style>")
+
+
+def teach_block(fname: str) -> str:
+    import html as h, json
+    f = HERE / "lessons" / (fname[:-5] + ".json")
+    if not f.exists():
+        return ""
+    try:
+        L = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        print(f"note: {f.name} is not valid JSON; skipped")
+        return ""
+    e = h.escape
+    nc = "".join(f"<li>Class {e(str(c.get('class','')))} · {e(c.get('subject',''))} · {e(c.get('chapter',''))}</li>" for c in L.get("ncert", []))
+    ob = "".join(f"<li>{e(o)}</li>" for o in L.get("objectives", []))
+    st = "".join(f"<li><span class=\"tm\">{int(x.get('min',0))} min</span> {e(x.get('do',''))}</li>" for x in L.get("steps", []))
+    ws = "".join(f"<li>{e(q.get('q',''))}<span class=\"ans\">Answer: {e(q.get('a',''))}</span></li>" for q in L.get("worksheet", []))
+    ex = L.get("exit") or {}
+    mc = "".join(f"<li>{e(m)}</li>" for m in L.get("misconceptions", []))
+    title = re.sub(r"\.html$", "", fname).replace("-", " ").title()
+    return (TEACH_CSS + f'<details class="gtch"><summary>Teach this lab: a 40-minute lesson</summary>'
+            f'<h3>Fits the NCERT books</h3><ul>{nc}</ul><h3>By the end, students can</h3><ul>{ob}</ul>'
+            f'<h3>The lesson, minute by minute</h3><ol>{st}</ol>'
+            f'<div class="ws"><h3>Worksheet: {e(title)}</h3><p>Name: ______________________ Class: ______</p><ol>{ws}</ol>'
+            f'<h3>Exit ticket</h3><p>{e(ex.get("q",""))}<span class="ans">Answer: {e(ex.get("a",""))}</span></p></div>'
+            f'<h3>Watch for these mix-ups</h3><ul>{mc}</ul>'
+            '<div class="bar"><button type="button" onclick="this.closest(\'.gtch\').classList.toggle(\'showans\')">Show or hide the answer key</button>'
+            '<button type="button" onclick="document.body.classList.add(\'print-ws\');print();setTimeout(()=>document.body.classList.remove(\'print-ws\'),500)">Print the worksheet</button></div>'
+            '<p class="note" style="font-size:12.5px;color:#8a97a8;margin-top:8px">Free to print and use in class. The answer key prints only if it is showing.</p></details>\n')
+
+
 def build() -> None:
     import json
     cards = lab_cards()
@@ -400,6 +455,10 @@ def build() -> None:
         if hi in hindi:
             # the English page offers its Hindi version just under the navigation
             src = src.replace('<div class="wrap">', LANG_SWITCH.format(href=hi) + '<div class="wrap">', 1)
+        if fname.endswith(".hi.html"):
+            # and every Hindi page offers its English original in the same place
+            src = src.replace('<div class="wrap">', LANG_SWITCH.format(href=fname.replace(".hi.html", ".html"))
+                              .replace(' lang="hi"', ' lang="en"').replace("हिन्दी में पढ़ें", "Read in English") + '<div class="wrap">', 1)
         # links between apps become relative, so the site works as one unit
         src = re.sub(r"https://claude\.ai/artifact/([A-Za-z0-9]+)",
                      lambda m: id_to_file.get(m.group(1), m.group(0)), src)
@@ -407,6 +466,8 @@ def build() -> None:
         if marker not in src:
             raise SystemExit(f"{fname}: no {marker} to place the navigation before")
         src = src.replace(marker, NAV_CSS + TOUCH_CSS + nav_html(fname) + marker, 1)
+        if fname in RELATED:  # labs: the Classroom view button sits just under the navigation
+            src = src.replace(marker, CLASS_CSS + '<div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div>' + CLASS_JS + marker, 1)
         if fname == "index.html":
             # the home page needs only the coming days' question of the day, not all of them (keeps the page light)
             import time as _time
@@ -445,7 +506,7 @@ def build() -> None:
                 src = src.replace("</header>", "</header>\n" + block, 1)
         if fname in RELATED:  # English labs only; the Hindi pages keep their own endings
             k = src.rfind("<footer")
-            block = explore_html(fname, cards)
+            block = teach_block(fname) + explore_html(fname, cards)
             if k > 0 and block:
                 src = src[:k] + block + src[k:]  # inside the page's own column, just above its sources
         # tables in side-scrolling boxes: reachable and scrollable with the keyboard (WCAG), named for screen readers

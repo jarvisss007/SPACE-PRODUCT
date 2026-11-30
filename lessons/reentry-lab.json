@@ -1,0 +1,32 @@
+{
+ "lab": "reentry-lab.html",
+ "ncert": [
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "7 · Work, Energy, and Simple Machines"},
+  {"class": "11", "subject": "Physics", "chapter": "5 · Work, Energy and Power"}
+ ],
+ "objectives": [
+  "Students can explain that a returning capsule's kinetic energy is turned into heat by the air, and calculate the kinetic energy per kilogram for a return from low orbit and from the Moon.",
+  "Students can use the Entry angle at 122 km slider to find where a capsule skips out and where the braking becomes dangerous, and describe the entry corridor.",
+  "Students can explain why a return from the Moon is harder than one from low orbit, using the corridor widths the lab gives (about 1.50° against about 5.50°)."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask students to rub their palms together hard for ten seconds. What do they feel? Then ask: a capsule hits the air at about 28,000 km/h. Where does all that energy of motion go when it slows down?"},
+  {"min": 15, "do": "Lab exploration in pairs: set Capsule to Apollo command module, click The Moon, set Entry angle at 122 km, below level to 6.50° and Steering to Autopilot: roll the lift to stay under 4 g. Read Peak braking, At altitude, Peak heating and the verdict. Move the entry angle to 3.00°, then to 12.00°. Back at 6.50°, switch Steering to No lift (ballistic, like a Soyuz failure). Then read the line under The corridor chart, click Low orbit and read it again. Finally set Capsule to Gaganyaan crew module and click Low orbit to see India's capsule come home."},
+  {"min": 7, "do": "Discussion: What does the corridor mean, and why is it narrow? Why does a steeper entry give a higher g-load? Why does a return from the Moon heat the shield more than one from low orbit? How does rolling the capsule's lift help? (Teacher note: the model uses the US Standard Atmosphere 1976 and the Sutton–Graves heating estimate, and leaves out radiation from the glowing gas, which matters above about 10 km/s; see What the model leaves out.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Class 9 can skip question 6 or do it with the teacher on the board."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "A capsule enters the air at about 7.8 km/s and comes down slowly under parachutes a few minutes later. Where did most of its kinetic energy go?", "a": "Into heat. The capsule squashes and heats the air in front of it; some heat reaches the heat shield, which slowly burns away and carries the heat off with it."},
+  {"q": "What happens to a returning capsule if its entry angle is too shallow, and what happens if it is too steep?", "a": "Too shallow: it skips off the top of the air and back out to space. Too steep: it hits thick air too fast, so the braking force (g-load) crushes the crew and the heat shield gets far too hot."},
+  {"q": "Use the lab: choose Apollo command module, click The Moon and set Steering to Autopilot: roll the lift to stay under 4 g. Read the verdict at an entry angle of 3.00°, then 6.50°, then 12.00°.", "a": "3.00°: it skips out. 6.50°: Home, with Peak braking about 6.6 g at about 57 km. 12.00°: about 38.9 g, far above the page's 10 g crew limit, so “Crew in danger”. The safe window lies in between."},
+  {"q": "Use the lab: with Apollo command module and the autopilot, read the line under The corridor chart for The Moon and then for Low orbit. How wide is the corridor each time?", "a": "From the Moon (11.03 km/s) the corridor runs from about 5.75° to 7.00°, only about 1.50° wide. From low orbit (7.8 km/s) it is about 5.50° wide. The faster return has a much narrower window to hit."},
+  {"q": "Use KE = ½mv² to find the kinetic energy of 1 kg moving at 7.8 km/s (low orbit) and at 11.03 km/s (from the Moon). How many times bigger is the second?", "a": "Low orbit: ½ × 1 × (7,800)² = ½ × 60,840,000 ≈ 3.0 × 10⁷ J, about 30 MJ. From the Moon: ½ × 1 × (11,030)² = ½ × 121,660,900 ≈ 6.1 × 10⁷ J, about 61 MJ. 61 ÷ 30 ≈ 2, so every kilogram brings about twice as much energy that the air must turn into heat."},
+  {"q": "(Class 11) The capsules table gives the Gaganyaan crew module a diameter of 3.5 m and a mass of 5,000 kg, and the lab assumes a drag coefficient of 1.3. The ballistic coefficient is m ÷ (Cd × A), where A is the area of the circle facing the air. Work it out and compare it with the table. Also find the capsule's total kinetic energy at 7.8 km/s.", "a": "A = π × (3.5)² ÷ 4 = 3.1416 × 12.25 ÷ 4 ≈ 9.62 m². Cd × A = 1.3 × 9.62 ≈ 12.5 m². Ballistic coefficient = 5,000 ÷ 12.5 ≈ 400 kg/m², the same as the table. KE = ½ × 5,000 × (7,800)² = 2,500 × 60,840,000 ≈ 1.5 × 10¹¹ J, about 152 billion joules, all of which the air must remove."}
+ ],
+ "exit": {"q": "Why does a capsule returning from the Moon have to aim more precisely than one returning from low orbit?", "a": "It arrives faster (about 11 km/s against 7.8 km/s), carrying about twice the energy per kilogram. It skips out more easily when too shallow and brakes too hard when too steep, so its corridor is much narrower: about 1.5° wide against about 5.5°."},
+ "misconceptions": [
+  "The heat shield gets hot because of friction rubbing against the air. Most of the heating comes from the air in front of the capsule being squashed very hard and very fast; that is why every capsule since 1951 has a blunt bottom, which pushes the hot shock wave away (Then and now, 1951). The lab's Peak heating tile shows heating grows very fast with speed.",
+  "Coming straight down is the safest and quickest way home. In the lab, raising the entry angle to 12.00° from the Moon gives about 38.9 g, and dropping it to 3.00° makes the capsule skip out; only a narrow corridor in between is safe, and steering the lift (the autopilot) widens the margin."
+ ]
+}

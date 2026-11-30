@@ -1,0 +1,32 @@
+{
+ "lab": "asteroid-watch.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "7 · Work, Energy, and Simple Machines (extension)"}
+ ],
+ "objectives": [
+  "Students can read the Passing Earth chart and explain why most small asteroids are found only days before or after they pass.",
+  "Students can use the What if it hit? buttons and the Width, Speed and Density sliders to show how impact energy changes with size and speed.",
+  "Students can calculate an asteroid's mass and kinetic energy with KE = ½mv², and explain why doubling the width gives eight times the energy."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: show the Lonar crater lake in Maharashtra (from Rocks that changed history) and ask, 'What could make a hole 1.8 km wide in solid rock?' Then ask whether anything like that could happen again soon."},
+  {"min": 15, "do": "Lab exploration: open Asteroid Watch. In Passing Earth, tap a few circles to read size, speed and distance, and compare already passed with coming, against the Moon's distance line. Look at Fireballs and Where the sky lit up. Read The risk list and the Palermo scale note. Read the cards under Apophis, 13 April 2029 and the Closer than the satellites picture. In What if it hit?, press Chelyabinsk 2013, read Mass and Energy in The energy, then drag the Width slider to double the width; press Tunguska-sized, Apophis and Dinosaur killer and compare. Try the Speed and Density sliders."},
+  {"min": 7, "do": "Discussion: Why does the future list look emptier than the past? Why does a small change in width make such a big change in energy? Should we be scared of Apophis? Teacher note: mass = density × (π/6) × width³, so energy grows with the cube of width and the square of speed; 1 kiloton of TNT = 4.184 × 10¹² J."},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions. Class 6 students may do questions 1–4 and 6; question 5 suits Class 9."},
+  {"min": 4, "do": "Exit ticket: each student writes an answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "Where is India's meteorite crater lake, and how big is it?", "a": "Lonar, in Buldhana district, Maharashtra. It is 1.8 km wide and 150 m deep, punched into Deccan basalt about 52,000 years ago."},
+  {"q": "On the Palermo scale, what does a value below −2 mean, and what does −2 to 0 mean?", "a": "Below −2 means no likely consequences. From −2 to 0 means the risk merits careful watching."},
+  {"q": "Read the cards under Apophis, 13 April 2029. How far above Earth's surface will Apophis pass, and is that closer than geostationary TV and weather satellites?", "a": "About 31,640 km above the surface (38,011 km from Earth's centre). Geostationary satellites orbit 35,786 km up, so Apophis passes inside their ring. It will not hit Earth."},
+  {"q": "In What if it hit?, press Chelyabinsk 2013 and read Energy. Then drag the Width slider until the width is doubled. What happens to Mass and Energy?", "a": "Chelyabinsk shows about 400 kilotons of TNT. Doubling the width makes the Mass and Energy about 8 times bigger (about 3,200 kilotons), because volume grows with width × width × width: 2 × 2 × 2 = 8."},
+  {"q": "The Chelyabinsk rock was 18 m wide with a density of 3,000 kg/m³, so its mass was about 9,160,000 kg. It hit the air at 19.16 km/s (19,160 m/s). Find its kinetic energy in joules and in kilotons of TNT (1 kt = 4.184 × 10¹² J).", "a": "KE = ½ × 9,160,000 × 19,160² = 0.5 × 9,160,000 × 367,105,600 ≈ 1.68 × 10¹⁵ J. In kilotons: 1.68 × 10¹⁵ ÷ 4.184 × 10¹² ≈ 402 kt, matching the lab's about 400 kilotons."},
+  {"q": "If the Chelyabinsk rock had come in at twice the speed (same size), how much energy would it carry? Explain.", "a": "Energy grows with the square of speed: 2 × 2 = 4 times more, so about 4 × 400 = 1,600 kilotons."}
+ ],
+ "exit": {"q": "Why does the Passing Earth chart look crowded in the past month and nearly empty in the months ahead?", "a": "Most small asteroids are discovered only days before or after they fly by. The future list holds only the ones already known, so it always looks emptier than it will turn out."},
+ "misconceptions": [
+  "Students think a big asteroid is about to hit Earth. The risk list and the Apophis cards show that no known large asteroid is going to hit in the next 100 years; Apophis passes 31,640 km above the surface in 2029, safely.",
+  "Students think a rock twice as wide does twice the damage. The energy bench shows doubling the Width slider gives 8 times the mass and energy, because mass depends on width cubed."
+ ]
+}

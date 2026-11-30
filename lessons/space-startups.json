@@ -1,0 +1,33 @@
+{
+ "lab": "space-startups.html",
+ "ncert": [
+  {"class": "10", "subject": "Social Science · Economics: Understanding Economic Development", "chapter": "2 · Sectors of the Indian Economy"},
+  {"class": "10", "subject": "Social Science · Economics: Understanding Economic Development", "chapter": "4 · Globalisation and the Indian Economy"},
+  {"class": "11", "subject": "Mathematics", "chapter": "8 · Sequences and Series"}
+ ],
+ "objectives": [
+  "Students can name at least three Indian space startups, sort them into the three jobs shown in Who does what (make the hardware, launch it, watch Earth and space) and state one thing each has really done in space.",
+  "Students can use the Growth every year slider to show why growing about 16% a year for 11 years multiplies an industry about five times, and explain the difference between steady growth by a fixed amount and growth by a fixed percentage.",
+  "Students can compare startup funding with the Department of Space budget, converting dollars to rupees and crore, and say which is bigger and by roughly how much."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class, 'Until 2020, who built and launched almost every Indian satellite?' (ISRO.) Then ask, 'Could a company from Hyderabad or Chennai put its own rocket into orbit?' Tell them one did, in July 2026, on its first try. Take a show of hands: who has heard of Skyroot, Agnikul or Pixxel?"},
+  {"min": 15, "do": "Lab exploration (projector or phones in pairs): open India's Space Startups. In Who does what, read the three column headings (1. Make the hardware, 2. Launch it, 3. Watch Earth & space), then tap Skyroot Aerospace, Agnikul Cosmos, Pixxel, Digantara and GalaxEye in turn, reading the Done, Next and Money lines aloud. In The road to $44 billion, press Slow, 8%, then Goal pace, then Fast, 20%, and each time read the four boxes: 2033 at this pace, Pace the goal needs, Size multiplies by and $44B reached in. Drag the Growth every year slider yourself. Look at the bars in The money going in. Finish with What changed since 2020, pointing out the green wins and the two red PSLV failures."},
+  {"min": 8, "do": "Discussion: Why does a radar satellite help most in the monsoon? Why does an industry that grows by the same percentage every year speed up in money terms each year? If startups raised about ₹1,740 crore in 2025 while the Department of Space has about ₹13,706 crore, who still does most of India's space work? Why does the page say 'Space is hard'? Teacher note: the goal pace is (44 ÷ 8.4)^(1/11) − 1 ≈ 0.162, which is compound growth, the same maths as a geometric progression with common ratio 1.162."},
+  {"min": 8, "do": "Worksheet: students answer the six questions in pairs, using the lab for questions 3 and 4 and showing working for 5 and 6."},
+  {"min": 4, "do": "Exit ticket: each student answers the exit question on a slip of paper and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "In which month and year did the government set up IN-SPACe, and what does IN-SPACe do?", "a": "June 2020. IN-SPACe gives private companies permission to build and launch rockets and satellites. Before that, almost everything India sent to space was built and launched by ISRO."},
+  {"q": "Which private Indian rocket was the first to reach orbit, who built it, and on what date?", "a": "Vikram-1, built by Skyroot Aerospace of Hyderabad, reached a 450 km orbit on 18 July 2026, on its first try."},
+  {"q": "Under Who does what, tap Agnikul Cosmos. What is special about the way it makes rocket engines, and when is its first flight to orbit now expected?", "a": "Agnikul 3D-prints each rocket engine as one single piece of metal, so an engine can be made in days, not months. Its first flight to orbit is now expected in 2027, carrying up to about 100 kg."},
+  {"q": "On The road to $44 billion chart, press Slow, 8% and then Fast, 20%. Write down the 2033 at this pace value and the $44B reached in value for each.", "a": "Slow, 8%: about $20 billion in 2033, and $44 billion is reached only in 2044. Fast, 20%: about $62 billion in 2033, and $44 billion is reached in 2032, a year early."},
+  {"q": "Startups raised about $200 million in 2025. Using ₹87 to the dollar (the rate the page uses), how much is this in crore? What percentage is it of the Department of Space budget of ₹13,706 crore? (1 crore = 10,000,000)", "a": "$200 million × 87 = ₹17,400 million. ₹17,400 million ÷ 10 million = ₹1,740 crore. Share = 1,740 ÷ 13,706 × 100 ≈ 12.7%, so roughly 13%. The government still spends about eight times as much as startups raised."},
+  {"q": "The page says India needs about 16.2% growth a year to go from $8.4 billion in 2022 to $44 billion in 2033. A student says, '11 years × 16.2% = 178%, so the industry only gets about 2.8 times bigger.' Explain the mistake and check the page's number.", "a": "Each year's 16.2% is added to a bigger total than the year before, so the growth multiplies: size in 2033 = 8.4 × 1.162^11. Since 1.162^11 ≈ 5.215, this gives 8.4 × 5.215 ≈ $43.8 billion, about $44 billion. Check the other way: 44 ÷ 8.4 ≈ 5.24, which is about 5 times, not 2.8 times. This is why the lab's Size multiplies by box shows about ×5.2 at Goal pace."}
+ ],
+ "exit": {"q": "The Growth every year slider starts at 10%. At 10% a year, will India reach $44 billion by 2033? Give the 2033 value and show how to check it.", "a": "No. At 10% a year the lab shows about $24 billion in 2033. Check: 8.4 × 1.1^11 = 8.4 × 2.85 ≈ $24 billion, which is short of $44 billion; at 10% the goal is reached only in 2040."},
+ "misconceptions": [
+  "Students often think growing 16% a year for 11 years means adding 16% of the starting size each year, so the industry ends up less than three times bigger. The Growth every year slider and the Size multiplies by box show that percentage growth compounds: at Goal pace the industry becomes about 5.2 times bigger and doubles roughly every 4.6 years.",
+  "Students often think private startups have now taken over from ISRO and spend more than the government. The bars in The money going in show startup funding in 2025 (about ₹1,740 crore) is only about 13% of the Department of Space's yearly budget, and the timeline in What changed since 2020 shows ISRO's PSLV failures and many startup plans still marked gold (not yet done)."
+ ]
+}

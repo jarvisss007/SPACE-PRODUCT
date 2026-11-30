@@ -1,0 +1,33 @@
+{
+ "lab": "mangalyaan.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth (extension)"},
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"}
+ ],
+ "objectives": [
+  "Students can describe Mangalyaan's journey in three stages: raising its orbit around Earth, a 298-day coast around the Sun, and a braking burn to be captured by Mars.",
+  "Students can read the burns table in the lab and explain why each orbit-raising burn was fired at the low point of the orbit.",
+  "Students can calculate how much propellant Mangalyaan used from its launch and dry masses, and add up its engine burn times."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask: Mars is a moving target. If you threw a ball at a friend running across the playground, where would you aim? Then tell the class that India reached Mars orbit on its very first try, on 24 September 2014."},
+  {"min": 15, "do": "Lab exploration in pairs: watch the 298 days across the Sun map play, press Pause and drag the Date along the transfer slider to see where Earth and Mars were at launch and arrival. Read The trip in numbers. Scroll to Leaving Earth one step at a time and read the Orbit after (km), Push and Engine time: real columns for each burn, including Burn 4, fell short and Burn 4b, unplanned extra. In Could they have left on another day?, tap squares near the ring and far from it and watch the total push change. Finish with Then and now: tap 2003 and 2014."},
+  {"min": 8, "do": "Discussion: Why did Mangalyaan circle Earth several times before leaving? Why did it need a long engine burn at Mars? What happened to Japan's Nozomi in 2003? Why can a cheap trip to Mars only start about once every 26 months? (Teacher note: the transfer is close to a Hohmann ellipse; burns at the low point give the most gain in orbital energy; the window repeats every synodic period.)"},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "When was Mangalyaan captured by Mars, and what two records did India set?", "a": "On 24 September 2014. India became the first Asian nation to reach Mars orbit, and the first country to get there on its very first try."},
+  {"q": "Which rocket launched Mangalyaan, and why could the spacecraft not go straight to Mars?", "a": "A PSLV (PSLV-C25), on 5 November 2013. The PSLV could only put it into a stretched orbit around Earth, so the spacecraft's own 440-newton engine raised that orbit in steps before the burn that sent it to Mars."},
+  {"q": "Use the lab: in Leaving Earth one step at a time, read the Engine time: real for the Mars orbit insertion row. How long is that in minutes?", "a": "1,388.67 s. 1,388.67 ÷ 60 ≈ 23.1 minutes, the 23-minute burn that slowed Mangalyaan enough for Mars to capture it."},
+  {"q": "Use the lab: in Could they have left on another day?, compare ISRO's dates (the ring) with the cheapest pair of dates. Were ISRO's dates good?", "a": "Yes. ISRO's dates need about 1.68 km/s of push in all; the cheapest pair (leave 4 December 2013, arrive 22 September 2014) needs about 1.67 km/s. Squares far from the ring need much more push."},
+  {"q": "The lab gives Mangalyaan's launch mass as 1,337.2 kg and its dry mass (with no propellant) as 482.5 kg. ISRO reported 40 kg of propellant left after it reached Mars. How much propellant did it carry, how much did it use, and what percentage is that?", "a": "Propellant carried = 1,337.2 − 482.5 = 854.7 kg. Used = 854.7 − 40 = 814.7 kg. Percentage used = 814.7 ÷ 854.7 × 100 ≈ 95.3%. Less than 5% was left."},
+  {"q": "The five orbit-raising burns with published times lasted 416 s, 570.6 s, 707 s, 303.8 s and 243.5 s. Find the total engine time in seconds and in minutes.", "a": "416 + 570.6 + 707 + 303.8 + 243.5 = 2,240.9 s, which matches the 2,241 s in Checks against the real mission. 2,240.9 ÷ 60 ≈ 37.3 minutes."}
+ ],
+ "exit": {"q": "After 298 days of travel, why did Mangalyaan have to fire its engine for 23 minutes when it reached Mars?", "a": "It was moving too fast for Mars's gravity to hold it. Without the braking burn it would have flown on past Mars, as Japan's Nozomi did in 2003. Slowing down let Mars capture it into orbit."},
+ "misconceptions": [
+  "A spacecraft flies in a straight line to Mars, aimed at where Mars is at launch. The lab's map shows a curved path around the Sun lasting 298 days, aimed at where Mars would be on arrival; the Date along the transfer slider shows how far Mars moved meanwhile.",
+  "The engine fires all the way to Mars. The burns table shows only short burns (minutes) near Earth and one at Mars; for most of the 298 days the spacecraft coasted with its engine off, carried by its speed and the Sun's gravity."
+ ]
+}

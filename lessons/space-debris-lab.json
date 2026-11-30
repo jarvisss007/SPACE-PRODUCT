@@ -1,0 +1,32 @@
+{
+ "lab": "space-debris-lab.html",
+ "ncert": [
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "4 · Describing Motion Around Us"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation"}
+ ],
+ "objectives": [
+  "Students can state roughly how many objects are tracked in orbit today and how many of them are working satellites, using the lab's introduction.",
+  "Students can use Height of the breakup and Break it and watch to show that debris from a low breakup falls back within days while debris from a high one stays for decades, and explain why (the air thins out quickly with height).",
+  "Students can calculate the orbital speed of a fragment at 283 km and the kinetic energy of a 1 g fragment at collision speed, and use these to explain why even tiny debris is dangerous."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: hold up a small coin. Ask: could a piece of metal this size destroy a satellite? Take a show of hands, then tell students that about 47,000 objects are tracked circling Earth and only about 15,800 are working satellites."},
+  {"min": 15, "do": "Lab exploration in pairs: in Break something, click Mission Shakti, 2019 and then Break it and watch. Note Half have fallen by, 90% have fallen by and The last one falls after, and read the verdict. Click Iridium–Kosmos, 2009 and note the same three readouts. Then click Mission Shakti, 2019 again, move only Height of the breakup to 500 km and press Break it and watch. Finally look at the How long things stay up chart and find the SHAKTI, ISS and IRIDIUM–KOSMOS lines."},
+  {"min": 7, "do": "Discussion: Why did India choose 283 km for its 2019 test? Why does a little more height buy so much more time? Why does the lab's last Shakti piece fall in about 17 months while the real one came down in 2022? (Teacher note: 2019–2020 was a quiet-Sun minimum, so the upper air was thinner than the model's average and drag was weaker; see For experts: Checks.) Open the 2024 entries in Then and now: what is ISRO doing so its own missions leave no junk?"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Class 9 can do question 6 and skip question 5, or do question 5 with the teacher on the board."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "About how many objects are tracked circling Earth today, and about how many of them are working satellites?", "a": "About 47,000 tracked objects (47,330 in ESA's November 2026 count), of which only about 15,800 are working satellites. The rest is junk: dead satellites, spent rocket stages and fragments."},
+  {"q": "What is the only thing that cleans junk out of orbit naturally, and why does it work so slowly higher up?", "a": "The very thin top of the atmosphere. It drags on the pieces until they slow, sink and burn up. Higher up, the air is far thinner, so the drag is far weaker and the pieces stay up much longer."},
+  {"q": "Use the lab: in Break something, click Mission Shakti, 2019 and then Iridium–Kosmos, 2009. Read Half have fallen by for each. What does the verdict call each one?", "a": "Mission Shakti (283 km): about 5 days, “Self-cleaning”. Iridium–Kosmos (789 km): about 59 years, “Here to stay”."},
+  {"q": "Use the lab: click Mission Shakti, 2019, move only Height of the breakup to 500 km and press Break it and watch. What happens to Half have fallen by and The last one falls after?", "a": "Half have fallen only after about 14 months instead of 5 days, and the last piece takes about 78 years. Raising the height by about 200 km makes the debris last hundreds of times longer, because the air thins out so quickly with height."},
+  {"q": "(Class 11) A fragment from Mission Shakti circles at 283 km. Take GM = 3.986 × 10¹⁴ m³/s² and Earth's radius = 6,378 km. Use v = √(GM/r) to find its speed, and T = 2πr/v to find the time for one lap.", "a": "r = 6,378 + 283 = 6,661 km = 6.661 × 10⁶ m. v = √(3.986 × 10¹⁴ ÷ 6.661 × 10⁶) = √(5.984 × 10⁷) ≈ 7,736 m/s, about 7.7 km/s. T = 2 × 3.1416 × 6.661 × 10⁶ ÷ 7,736 ≈ 5,410 s, about 90 minutes."},
+  {"q": "In the 2009 collision the two satellites met at 11.7 km/s (lab footer). Find the kinetic energy of a fragment of just 1 g hitting something at that speed, using KE = ½mv². Compare it with a 1,000 kg car moving at 10 m/s (36 km/h).", "a": "Fragment: KE = ½ × 0.001 kg × (11,700 m/s)² = ½ × 0.001 × 136,890,000 ≈ 68,400 J. Car: KE = ½ × 1,000 × 10² = 50,000 J. A 1 g piece of junk carries more energy than a small car in town traffic, which is why even tiny debris can wreck a spacecraft."}
+ ],
+ "exit": {"q": "A country wants to test an anti-satellite missile while leaving as little lasting junk as possible. Should it hit a target at 300 km or at 800 km? Give the reason.", "a": "At 300 km. There is still a thin trace of air there, so drag pulls the fragments down within days to months (Mission Shakti at 283 km: half fell in about 5 days). At 800 km the air is so thin that fragments stay for decades (Iridium–Kosmos at 789 km: half last about 59 years)."},
+ "misconceptions": [
+  "Space is empty, so there is no air at all to slow things down. The lab's How long things stay up chart shows that a very thin trace of air reaches hundreds of kilometres up and slowly drags objects down; the low Mission Shakti debris falls within days because of it, while higher debris barely feels it.",
+  "Small pieces of junk are harmless. Debris moves at around 7 km/s and collisions happen at speeds like the 11.7 km/s of Iridium–Kosmos; the worksheet's kinetic-energy calculation shows a 1 g fragment carries more energy than a car, and the 2021 Then and now entry shows the space station crew sheltering from a debris cloud."
+ ]
+}

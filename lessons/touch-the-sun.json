@@ -1,0 +1,32 @@
+{
+ "lab": "touch-the-sun.html",
+ "ncert": [
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation"},
+  {"class": "11", "subject": "Geography · Fundamentals of Physical Geography", "chapter": "8 · Solar Radiation, Heat Balance and Temperature"}
+ ],
+ "objectives": [
+  "Students can explain why reaching the Sun is harder than leaving the solar system: a spacecraft must cancel most of Earth's 29.8 km/s sideways speed to fall inward.",
+  "Students can use the After Venus flyby slider to describe how each Venus pass shrank Parker Solar Probe's orbit, shortening its lap time and raising its top speed.",
+  "Students can use the inverse-square law to calculate how much stronger sunlight is at Parker's closest approach than at Earth."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class which is easier to reach from Earth, the Sun or the edge of the solar system? Take a show of hands. Most will say the Sun, because everything falls towards it. Promise the answer in ten minutes."},
+  {"min": 15, "do": "Lab exploration in pairs: look at the bar chart in Why the Sun is so hard to reach and compare Leave the solar system for ever, Hit the Sun's surface, Reach Parker's final 9.86 solar radii, directly and What Parker's rocket gave it. Press Play the seven years and watch the orbit shrink. Then drag the After Venus flyby slider from 1 to 7, and each time read Closest to the Sun's centre, Lap time and Top speed, published in the This orbit box, and the sunlight line under it. Finally scroll to The test: rebuild the orbit table and compare the published and model top speeds."},
+  {"min": 7, "do": "Discussion: Why do you have to slow down, not speed up, to fall into the Sun? How could passing Venus slow Parker down? (Link to gravity assists: passing in front of a planet takes speed away.) Why does each smaller orbit go round faster? Why does sunlight get so much stronger close in? (Teacher note: the lab derives top speed from closest distance and period using Kepler's third law and the vis-viva equation; the Venus-relative speed stays about 23.3 km/s before and after each flyby.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Questions 5 and 6 suit Class 9 and above; Class 11 can also explain question 6 in terms of the inverse-square law."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "How fast does Earth carry everything launched from it around the Sun? Why does that make the Sun hard to reach?", "a": "About 29.8 km/s, sideways. A spacecraft launched from Earth keeps that sideways speed, so it keeps missing the Sun and goes round it. To fall inward it must cancel almost all of that speed."},
+  {"q": "Which spacecraft is the fastest object people have ever made, and what was its record on 24 December 2024?", "a": "NASA's Parker Solar Probe. On 24 December 2024 it passed 6.16 million km above the Sun's surface at 191 km/s."},
+  {"q": "Use the lab: in Why the Sun is so hard to reach, compare the bars Leave the solar system for ever and Hit the Sun's surface. Which needs the bigger push from Earth's orbit, and by how much?", "a": "Hitting the Sun needs about 26.9 km/s; leaving the solar system needs about 12.3 km/s. Hitting the Sun takes more than twice as much (26.9 ÷ 12.3 ≈ 2.2)."},
+  {"q": "Use the lab: drag the After Venus flyby slider to 1 and then to 7. Read Lap time and Top speed, published each time. What happened, and why?", "a": "After flyby 1: 150 days and 95 km/s. After flyby 7: 88 days and 192 km/s. Each Venus pass shed a little speed, so Parker fell closer to the Sun; a smaller orbit takes less time to go round, and close to the Sun the probe moves much faster."},
+  {"q": "Earth goes once round the Sun in 365.25 days on a nearly circular path of radius 149.6 million km. Find its speed in km/s. (Circumference = 2πr; one year = 365.25 × 86,400 s.)", "a": "Circumference = 2 × 3.1416 × 149.6 million km ≈ 940.0 million km. One year = 365.25 × 86,400 = 31,557,600 s. Speed = 940,000,000 ÷ 31,557,600 ≈ 29.8 km/s, the figure the lab uses."},
+  {"q": "Sunlight gets weaker as one over the distance squared. After flyby 7, Parker's closest distance to the Sun's centre is 6.86 million km; Earth is 149.6 million km away. How many times stronger is sunlight there than at Earth? Check against the lab.", "a": "Distance ratio = 149.6 ÷ 6.86 ≈ 21.8. Sunlight ratio = 21.8 × 21.8 ≈ 476. The lab gives about 476 times (NASA quotes 475). On Earth each square metre facing the Sun gets about 1.36 kW, so there it is about 476 × 1.36 ≈ 647 kW, which is why Parker hides behind a heat shield."}
+ ],
+ "exit": {"q": "A friend says: “To reach the Sun, just point the rocket at it and fire.” Explain in two sentences why this does not work.", "a": "The spacecraft starts with Earth's sideways speed of about 29.8 km/s around the Sun, so pointing at the Sun just puts it in a new orbit that misses. To fall in it must cancel almost all of that sideways speed, which needs about 26.9 km/s, more than twice the push needed to leave the solar system."},
+ "misconceptions": [
+  "The Sun's strong gravity makes it the easiest place to get to. The lab's bar chart shows hitting the Sun needs about 26.9 km/s against 12.3 km/s to leave the solar system for ever, because a spacecraft must first cancel Earth's sideways speed.",
+  "A gravity assist always speeds a spacecraft up. Parker used Venus seven times to slow down; the After Venus flyby slider shows each pass shrinking the orbit, and The test table shows the speed relative to Venus staying the same, about 23.3 km/s, before and after each pass."
+ ]
+}

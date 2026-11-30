@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="hi">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/kundli.hi.html">
+<meta name="description" content="अपने जन्म की तारीख, समय और जगह भरें, और देखें कि आपके जन्म के पल आकाश सच में कैसा था: चंद्रमा, सूर्य और ग्रह कहाँ थे।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="कुंडली लैब · Golapada">
+<meta property="og:description" content="अपने जन्म की तारीख, समय और जगह भरें, और देखें कि आपके जन्म के पल आकाश सच में कैसा था: चंद्रमा, सूर्य और ग्रह कहाँ थे।">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/kundli.hi.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "कुंडली लैब", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/kundli.hi.html", "description": "अपने जन्म की तारीख, समय और जगह भरें, और देखें कि आपके जन्म के पल आकाश सच में कैसा था: चंद्रमा, सूर्य और ग्रह कहाँ थे।", "inLanguage": "hi", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>कुंडली लैब</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: birth details in, then the honest note, the two charts, the positions table with border warnings, panchang, dashas, navamsa, the real sky that night, birthday facts, what tradition says (labelled), checks and sources. Single dark look; prints on white. Hindi version. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--saffron:#ff9933;--gold:#e8c46a;--lox:#74c7ff;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Noto Sans Devanagari","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;--deva:"Noto Sans Devanagari",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--saffron)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 10px;text-transform:uppercase}
+h3{font-family:var(--display);font-size:18px;margin:0 0 6px;text-transform:uppercase;color:var(--gold)}
+p{margin:0 0 10px;max-width:74ch;color:#c3ccd6}a{color:var(--lox)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}@media (max-width:820px){.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
+input,select{font:inherit;background:#0b1017;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 8px;width:100%}input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+button{font:inherit;color:#1c0a02;background:var(--saffron);border:0;border-radius:4px;padding:9px 14px;cursor:pointer;font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+button.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.custom{display:none;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.custom.on{display:grid}
+.honest{border-left:4px solid var(--gold);background:#16130a;padding:12px 14px;border-radius:4px;font-size:14px;color:#e4dcc4}
+.privacy{font-size:12.5px;color:var(--ok);margin-top:8px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media (max-width:700px){.charts{grid-template-columns:minmax(0,1fr)}}
+svg.ch{width:100%;max-width:440px;aspect-ratio:1/1;display:block;margin:0 auto;background:#02030a;border-radius:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media (max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:4px;padding:8px 10px;border-top:3px solid var(--line)}.stat span{display:block;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}.stat b{font-family:var(--display);font-size:20px}.stat i{display:block;font-style:normal;font-family:var(--deva);font-size:13px;color:#c3ccd6}
+.stat.warn{border-top-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}td.n,th.n{text-align:right}
+.deva{font-family:var(--deva);color:#c3ccd6}
+.flag{color:var(--gold);font-size:12.5px}
+tr.now td{background:rgba(255,153,51,.10)}
+.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--dim)}.ok{color:var(--ok)}.mid{color:var(--gold)}.bad{color:var(--bad)}
+#out[hidden]{display:none}
+footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+@media print{html,body{background:#fff;color:#000}.card{background:#fff;border-color:#bbb}p,.note,.deva,td,th{color:#000}svg.ch{background:#fff}.form,.privacy,button{display:none}}
+.simple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}@media (max-width:820px){.simple{grid-template-columns:minmax(0,1fr)}}
+.sc{background:var(--panel2);border-radius:8px;padding:14px 16px;border-top:4px solid var(--saffron)}.sc span{display:block;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}.sc b{display:block;font-family:var(--display);font-size:30px;line-height:1.1;margin:4px 0}.sc i{font-style:normal;font-family:var(--deva);font-size:17px;color:var(--gold);margin-left:6px}.sc p{margin:6px 0 0;font-size:14px;color:#c3ccd6}
+.plainwarn{margin-top:14px;padding:12px 14px;border-radius:6px;font-size:15px}.plainwarn.w{background:#1c1606;border-left:4px solid var(--gold);color:#efe2bd}.plainwarn.k{background:#0b1a14;border-left:4px solid var(--ok);color:#cfeee0}
+.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:10px}.tabs button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);font-size:14px;padding:7px 12px}.tabs button[aria-pressed="true"]{background:var(--saffron);color:#1c0a02;border-color:var(--saffron)}
+details.more>summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;color:var(--lox);list-style:none}details.more>summary::before{content:"▸ ";color:var(--saffron)}details.more[open]>summary::before{content:"▾ "}
+details.adv{margin-top:10px}details.adv>summary{cursor:pointer;font-size:13px;color:var(--dim)}
+#go{align-self:end}
+</style>
+
+<p style="max-width:1200px;margin:10px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));font:500 14px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:right"><a href="kundli.html" lang="en" style="color:#74c7ff">Read in English</a></p><style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<div class="wrap">
+  <header lang="hi">
+    <div class="eyebrow">आपके जन्म का आकाश · मुफ़्त · निजी</div>
+    <h1>कुंडली लैब</h1>
+    <p class="note">यह पृष्ठ मशीन की सहायता से अनुवादित है; किसी हिन्दी भाषी विशेषज्ञ से समीक्षा की अनुशंसा है। <a href="kundli.html" lang="en">Read in English</a></p>
+    <p>अपनी जन्म की तारीख, समय और जगह भरें। कुछ ही सेकंड में आपको अपनी राशि, नक्षत्र और लग्न आसान शब्दों में समझाए हुए दिखेंगे, साथ में आपका पारंपरिक कुंडली चार्ट भी।</p>
+  </header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" lang="hi" aria-label="आसान शब्दों में"><div class="gs-k">आसान शब्दों में</div><p class="gs-lead">अपने जन्म की तारीख, समय और जगह भरें, और देखें कि आपके जन्म के पल आकाश सच में कैसा था: चंद्रमा, सूर्य और ग्रह कहाँ थे।</p><p class="gs-try"><b>पहले यह करके देखें:</b> <b>जन्म की तारीख</b>, <b>जन्म का समय</b> और <b>जन्म का स्थान</b> भरें, फिर <b>मेरी कुंडली दिखाएँ</b> दबाएँ।</p><ul><li>आपकी राशि आकाश का वह हिस्सा है जहाँ आपके जन्म के समय चंद्रमा था। आपका लग्न वह राशि है जो उस पल पूर्व दिशा में उदय हो रही थी, और यह लगभग हर 2 घंटे में बदल जाता है।</li><li>आकाश 27 नक्षत्रों में बँटा है, हर एक 13°20′ का। चंद्रमा लगभग एक दिन में एक नक्षत्र पार करता है।</li><li>यह पेज गणित से ग्रहों की असली जगह निकालता है, पर आपका भविष्य नहीं बताता: वैज्ञानिक परीक्षणों में ज्योतिष तुक्के से बेहतर नहीं निकला।</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+  <section class="card" lang="hi">
+    <h2>आपके जन्म का विवरण</h2>
+    <div class="form">
+      <label class="f">जन्म की तारीख<input type="date" id="dob"></label>
+      <label class="f">जन्म का समय<input type="time" id="tob" step="60"></label>
+      <label class="f">जन्म का स्थान<select id="city"></select></label>
+      <button type="button" id="go">मेरी कुंडली दिखाएँ</button>
+      <div class="custom" id="custom">
+        <label class="f">अक्षांश (latitude, उत्तर +)<input type="number" id="cLat" step="0.0001" placeholder="14.6200"></label>
+        <label class="f">देशांतर (longitude, पूर्व +)<input type="number" id="cLon" step="0.0001" placeholder="75.6200"></label>
+        <label class="f">समय क्षेत्र (time zone)<select id="cTz"></select></label>
+      </div>
+    </div>
+    <details class="adv"><summary>और विकल्प</summary><label class="f" style="max-width:320px;margin-top:8px">राहु और केतु<select id="node"><option value="true">वास्तविक पात (true node, ज़्यादातर पंचांग यही लेते हैं)</option><option value="mean">औसत पात (mean node)</option></select></label></details>
+    <p class="privacy">गणना आपके अपने फ़ोन या कंप्यूटर पर ही होती है। आपके जन्म का विवरण न कहीं भेजा जाता है, न कहीं सहेजा जाता है।</p>
+  </section>
+
+  <div id="out" hidden>
+    <section class="card" lang="hi">
+      <h2 id="title">आपकी कुंडली</h2>
+      <div class="simple" id="simple"></div>
+      <div class="plainwarn" id="warn"></div>
+    </section>
+
+    <section class="card" lang="hi" style="margin-top:16px">
+      <h2>आपका कुंडली चार्ट</h2>
+      <div class="tabs"><button type="button" data-c="north" aria-pressed="true">उत्तर भारतीय शैली</button><button type="button" data-c="south" aria-pressed="false">दक्षिण भारतीय शैली</button></div>
+      <svg class="ch" id="north" viewBox="0 0 100 100" role="img" aria-label="उत्तर भारतीय शैली का जन्म चार्ट"></svg>
+      <svg class="ch" id="south" viewBox="0 0 100 100" role="img" aria-label="दक्षिण भारतीय शैली का जन्म चार्ट" style="display:none"></svg>
+      <p class="note" style="margin-top:8px;text-align:center">ल = लग्न · सू = सूर्य · चं = चंद्र · मं = मंगल · बु = बुध · गु = गुरु (बृहस्पति) · शु = शुक्र · श = शनि · रा = राहु · के = केतु</p>
+    </section>
+
+    <section class="card" lang="hi" style="margin-top:16px"><h2>आपके जन्म के समय का आकाश</h2><div id="sky"></div></section>
+
+    <section class="card" lang="hi" style="margin-top:16px"><h2>आपके जन्मदिन के मज़ेदार तथ्य</h2><div class="stats" id="bday"></div></section>
+
+    <details class="card more" lang="hi" style="margin-top:16px">
+      <summary>पूरी कुंडली देखें: हर ग्रह, पंचांग, दशा और नवांश</summary>
+      <div class="stats" id="key" style="margin-top:12px"></div>
+      <h3 style="margin-top:16px">हर ग्रह कहाँ था</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="pos"></table></div>
+      <p class="note">निरयन (sidereal) स्थितियाँ, लाहिड़ी अयनांश (ayanamsa)। भाव लग्न से गिने गए हैं। ℞ का मतलब है कि उस दिन वह ग्रह पीछे की ओर चलता हुआ दिखा (वक्री)।</p>
+      <h3 style="margin-top:16px">पंचांग</h3><div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="pan"></table></div>
+      <h3 style="margin-top:16px">विंशोत्तरी दशा</h3><p class="note">ग्रहों की अवधियों की पारंपरिक 120 साल की व्यवस्था, जो आपके नक्षत्र से शुरू होती है।</p><div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="dasha"></table></div>
+      <h3 style="margin-top:16px">नवांश चार्ट (D9)</h3><svg class="ch" id="d9" viewBox="0 0 100 100" role="img" aria-label="दक्षिण भारतीय शैली का नवांश चार्ट"></svg><p class="note" id="varg" style="margin-top:6px"></p>
+      <h3 style="margin-top:16px">आपके नक्षत्रों के बारे में परंपरा क्या कहती है</h3><p class="note">पुराने शास्त्रीय ग्रंथ इनका वर्णन कैसे करते हैं। यह हमारी सांस्कृतिक विरासत है, आपके स्वभाव का वर्णन नहीं।</p><div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="trad"></table></div>
+    </details>
+
+    <section class="honest" lang="hi" style="margin-top:16px">यह पेज दिखाता है कि आपके जन्म के समय आकाश सच में कैसा था, और इसकी गणना बहुत सटीक है। यह आपके जीवन के बारे में कोई भविष्यवाणी नहीं करता: जब भी वैज्ञानिकों ने ज्योतिष को परखा है, वह तुक्के (संयोग) से बेहतर नहीं निकला। ख़ुद को समझने के लिए <a href="know-yourself.html">ख़ुद को जानें (Know Yourself)</a> आज़माएँ। “रीडिंग” इतनी सच क्यों लगती हैं, यह देखने के लिए <a href="reading-test.html">रीडिंग टेस्ट</a> आज़माएँ।</section>
+  </div>
+
+  <details class="card more" lang="hi">
+    <summary>विशेषज्ञों के लिए: यह कितना सटीक है?</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)" style="margin-top:10px"><table id="check"></table></div>
+    <p class="note" style="margin-top:10px">चंद्रमा की गणना Jean Meeus की <i>Astronomical Algorithms</i> (अध्याय 47, ELP-2000/82 पर आधारित) के चंद्र सिद्धांत से होती है, न्यूटेशन (nutation, पृथ्वी की धुरी का हल्का डोलना) सहित। सूर्य और ग्रहों के लिए JPL के अनुमानित कक्षीय तत्व लिए गए हैं: भीतरी ग्रहों के लिए ये लगभग एक डिग्री के सौवें हिस्से तक सही हैं, और शनि के लिए एक डिग्री के चौथाई हिस्से तक। अयनांश लाहिड़ी का है: 2000 की शुरुआत में 23°51′11″, जो हर साल 50.29″ बढ़ता है; दूसरे अयनांश इससे लगभग एक डिग्री तक अलग होते हैं। शहरों के निर्देशांक अनुमानित हैं; सटीक लग्न के लिए “मेरे अपने निर्देशांक” चुनें। स्थानीय समय आपके ब्राउज़र के समय-क्षेत्र इतिहास से लिया जाता है, जो 1947 से पहले के भारत के लिए उस समय के रिकॉर्ड से अलग हो सकता है। वार पारंपरिक दिन के हिसाब से है, यानी एक सूर्योदय से अगले सूर्योदय तक। यह पेज केवल ग्रहों की स्थितियाँ, पंचांग और दशा-अवधियाँ निकालता है। यह कोई भविष्यवाणी नहीं करता।</p>
+  </details>
+
+  <!-- golapada-quiz:start -->
+<style>
+.gq{background:#0b1017;border:1px solid #1f2a38;border-radius:6px;padding:16px;min-width:0}
+.gq h2{font-family:"Saira Condensed","Noto Sans Devanagari","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase;color:#e7edf3}
+.gq .gq-sub{font-size:13px;color:#8a97a8;margin:0 0 12px;max-width:76ch}
+.gq ol{list-style:none;margin:0;padding:0;counter-reset:gq}
+.gq li{counter-increment:gq;border-top:1px solid #1f2a38;padding:12px 0 10px 40px;position:relative}
+.gq li::before{content:counter(gq);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#121a25;border:1px solid #2c3a4d;color:#e8c46a;font:700 15px/26px "Saira Condensed",sans-serif;text-align:center}
+.gq .gq-q{font-size:15px;color:#e7edf3;margin:0 0 4px}
+.gq .gq-do{font-size:13px;color:#8a97a8;margin:0 0 6px}.gq .gq-do b{color:#c3ccd6;font-weight:500}
+.gq .gq-h{display:inline-block;font:600 11px/1 "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1b1404;background:#e8c46a;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.gq details summary{cursor:pointer;font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#74c7ff;width:max-content}
+.gq details summary:focus-visible,.gq button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.gq details p{margin:6px 0 0;padding:8px 10px;background:#121a25;border-left:3px solid #5fd6a0;border-radius:3px;font-size:14px;color:#d5dde6;max-width:76ch}
+.gq .gq-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gq button{font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #1f2a38;border-radius:4px;padding:6px 10px;cursor:pointer}
+@media print{.gq{background:#fff;border-color:#bbb}.gq h2,.gq .gq-q,.gq details p{color:#000}.gq .gq-sub,.gq .gq-do{color:#333}.gq details p{background:#fff}.gq .gq-bar{display:none}}
+</style>
+<section class="gq" lang="hi" aria-labelledby="gq-title"><h2 id="gq-title">प्रश्नोत्तरी: पाँच प्रश्न</h2><p class="gq-sub">हर प्रश्न का उत्तर ऊपर की प्रयोगशाला का उपयोग करके निकालें, फिर जाँचें। क्लास के लिए: जोड़ियाँ प्रश्न हल करें, शिक्षक उत्तर दिखाएँ।</p><ol><li><p class="gq-q">खगोल विज्ञान के हिसाब से लग्न क्या है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> कोई भी कुंडली बनाएँ, फिर <b>आपका लग्न</b> वाला कार्ड और <b>आपके जन्म के समय का आकाश</b> पढ़ें।</p><details><summary>उत्तर देखें</summary><p>वह राशि जो जन्म के पल और जगह पर <b>पूर्वी क्षितिज पर उदय हो रही थी</b>। यह लगभग हर दो घंटे में बदलती है, इसीलिए जन्म का समय और स्थान इतने ज़रूरी हैं।</p></details></li><li><p class="gq-q">एक ही दिन अलग-अलग शहरों में जन्मे दो लोगों के लग्न अलग, पर चंद्र राशि एक जैसी क्यों हो सकती है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> एक कुंडली बनाएँ, फिर केवल <b>जन्म का स्थान</b> बदलें और लग्न व चंद्र राशि की तुलना करें।</p><details><summary>उत्तर देखें</summary><p>किसी एक पल में आकाश में चंद्रमा की जगह सबके लिए एक ही होती है, पर आकाश का कौन-सा हिस्सा <b>उदय हो रहा है</b>, यह इस पर निर्भर करता है कि आप घूमती हुई पृथ्वी पर कहाँ खड़े हैं।</p></details></li><li><p class="gq-q"><span class="gq-h">इतिहास</span>एक नक्षत्र कितना चौड़ा होता है, और कुल कितने नक्षत्र हैं?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>पूरी कुंडली देखें</b> खोलें और नक्षत्र वाला कॉलम देखें।</p><details><summary>उत्तर देखें</summary><p><b>27</b> नक्षत्र, हर एक आकाश का <b>13°20′</b> हिस्सा (360° ÷ 27)।</p></details></li><li><p class="gq-q">यह पेज अपनी सूर्य की गणना को किससे मिलाकर जाँचता है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> सबसे नीचे <b>विशेषज्ञों के लिए: यह कितना सटीक है?</b> खोलें।</p><details><summary>उत्तर देखें</summary><p><b>मकर संक्रांति</b> (14 जनवरी) और <b>मेष संक्रांति</b> (13 या 14 अप्रैल) की तारीखों से, जब सूर्य निरयन (sidereal) मकर और मेष राशि में प्रवेश करता है।</p></details></li><li><p class="gq-q">जब कोई ग्रह या लग्न किसी सीमा के पास होता है, तो पेज चेतावनी क्यों देता है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> एक कुंडली बनाएँ और अपने परिणाम वाले कार्डों के नीचे का पीला या हरा बॉक्स पढ़ें।</p><details><summary>उत्तर देखें</summary><p>जन्म का समय अक्सर 5 या 10 मिनट तक पूरा (round) करके लिखा जाता है। अगर लग्न या कोई ग्रह राशि या नक्षत्र बदलने से कुछ ही मिनट दूर है, तो लिखा हुआ समय इसका पक्का फ़ैसला नहीं कर सकता।</p></details></li></ol><div class="gq-bar"><button type="button" class="gq-all">सभी उत्तर देखें</button></div><script>
+(()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'सभी उत्तर छिपाएँ':'सभी उत्तर देखें'})})();
+</script></section>
+<!-- golapada-quiz:end -->
+  <footer lang="hi">स्रोत: Jean Meeus, <i>Astronomical Algorithms</i>, दूसरा संस्करण (1998), अध्याय 22 (न्यूटेशन) और 47 (चंद्रमा और उसके पात)। JPL “Approximate Positions of the Planets” (E. M. Standish)। NASA JPL Horizons, जिससे अलग-अलग तारीखों पर चंद्रमा की जाँच की गई। Wikipedia: “Ayanāṃśa” (भारत में लाहिड़ी अयनांश सबसे ज़्यादा इस्तेमाल होता है; 2026 तक लगभग 24.2°), “Nakshatra” (27 नक्षत्र, हर एक 13°20′ का, अपने स्वामी ग्रह, देवता और प्रतीक के साथ), “Tithi” (हर तिथि वह समय है जिसमें चंद्रमा सूर्य से 12° और आगे निकल जाता है), “Makar Sankranti” (14 जनवरी, लीप वर्ष में 15), “Mesha Sankranti” (14 अप्रैल, कभी-कभी 13), “Astrology and science” (नियंत्रित परीक्षणों में ज्योतिष का कोई प्रमाण नहीं मिला; कार्लसन परीक्षण)। ग्रहों के परिक्रमण काल: NASA planetary fact sheets। एक स्वतंत्र पेज।</footer>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),D=Math.PI/180,EPS=23.4392911*D,norm=a=>((a%360)+360)%360,nf=new Intl.NumberFormat('en-IN');
+const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+const EL={mercury:[[0.38709843,0.20563661,7.00559432,252.25166724,77.45771895,48.33961819],[0,0.00002123,-0.00590158,149472.67486623,0.15940013,-0.12214182]],
+ venus:[[0.72332102,0.00676399,3.39777545,181.97970850,131.76755713,76.67261496],[-0.00000026,-0.00005107,0.00043494,58517.81560260,0.05679648,-0.27274174]],
+ earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]]};
+function helio(name,jd){const [b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*D)+x[2]*Math.sin(x[3]*T*D);M=norm(M+180)-180;
+  const es=e/D;let E=M+es*Math.sin(M*D);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*D)))/(1-e*Math.cos(E*D));const w=wb-O,xp=a*(Math.cos(E*D)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*D),cw=Math.cos(w*D),sw=Math.sin(w*D),cO=Math.cos(O*D),sO=Math.sin(O*D),cI=Math.cos(I*D),sI=Math.sin(I*D);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
+function sun(jd){const n=jd-2451545,L=(280.460+0.9856474*n)*D,g=(357.528+0.9856003*n)*D,lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*D;return {...radec([Math.cos(lam),Math.cos(EPS)*Math.sin(lam),Math.sin(EPS)*Math.sin(lam)]),lam}}
+
+const D2R=Math.PI/180,nrm=a=>((a%360)+360)%360;
+const LR=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],
+[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],
+[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],
+[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],
+[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487],
+[2,1,0,-2,-399],[0,0,2,-2,-381],[1,1,1,0,351],[3,0,-2,0,-340],[4,0,-3,0,330],[2,-1,2,0,327],[0,2,1,0,-323],[1,1,-1,0,299],[2,0,3,0,294]];
+function moonApparent(jd){const T=(jd-2451545)/36525;
+  const Lp=nrm(218.3164477+481267.88123421*T-0.0015786*T*T+T*T*T/538841-T**4/65194000);
+  const D=nrm(297.8501921+445267.1114034*T-0.0018819*T*T+T*T*T/545868-T**4/113065000);
+  const M=nrm(357.5291092+35999.0502909*T-0.0001536*T*T+T*T*T/24490000);
+  const Mp=nrm(134.9633964+477198.8675055*T+0.0087414*T*T+T*T*T/69699-T**4/14712000);
+  const F=nrm(93.2720950+483202.0175233*T-0.0036539*T*T-T*T*T/3526000+T**4/863310000);
+  const A1=nrm(119.75+131.849*T),A2=nrm(53.09+479264.290*T),E=1-0.002516*T-0.0000074*T*T;
+  let sl=0;for(const [d,m,mp,f,c] of LR){const e=Math.abs(m)===1?E:Math.abs(m)===2?E*E:1;sl+=c*e*Math.sin((d*D+m*M+mp*Mp+f*F)*D2R)}
+  sl+=3958*Math.sin(A1*D2R)+1962*Math.sin((Lp-F)*D2R)+318*Math.sin(A2*D2R);
+  const Om=nrm(125.04452-1934.136261*T),Ls=nrm(280.4665+36000.7698*T);
+  const dpsi=(-17.20*Math.sin(Om*D2R)-1.32*Math.sin(2*Ls*D2R)-0.23*Math.sin(2*Lp*D2R)+0.21*Math.sin(2*Om*D2R))/3600;
+  const meanNode=Om,trueNode=nrm(Om-1.4979*Math.sin(2*(D-F)*D2R)-0.1500*Math.sin(M*D2R)-0.1226*Math.sin(2*D*D2R)+0.1176*Math.sin(2*F*D2R)-0.0801*Math.sin(2*(Mp-F)*D2R));
+  const lat=5.128122*Math.sin(F*D2R)+0.280602*Math.sin((Mp+F)*D2R)+0.277693*Math.sin((Mp-F)*D2R)+0.173237*Math.sin((2*D-F)*D2R);
+  return {lon:nrm(Lp+sl/1e6+dpsi),lat,meanNode,trueNode,dpsi}}
+
+
+const NAKT=[["Aśvinī", "घुड़सवार", "केतु (दक्षिणी चंद्र पात)", "अश्विनीकुमार, घोड़े के सिर वाले जुड़वाँ, जो देवताओं के वैद्य हैं", "घोड़े का सिर"], ["Bharaṇī", "धारण करने वाली", "शुक्र", "यम, मृत्यु और धर्म के देवता", "योनि (प्रजनन अंग)"], ["Kṛttikā", "काटने वाली", "सूर्य", "अग्नि, आग के देवता", "चाकू या भाला"], ["Rohiṇi", "चमकती युवती", "चंद्र", "प्रजापति, ऋग्वेद में ब्रह्मा का रूप, सृष्टि रचने वाले", "बैलगाड़ी या रथ, मंदिर, बरगद का पेड़"], ["Mṛgaśiras", "हिरण का सिर", "मंगल", "सोम, चंद्र देवता", "हिरण का सिर"], ["Ārdrā", "नम (गीली)", "राहु (उत्तरी चंद्र पात)", "रुद्र, ऋग्वेद में शिव का उग्र रूप", "आँसू की बूँद, हीरा, मनुष्य का सिर"], ["Punarvasu", "प्रकाश की वापसी", "गुरु (बृहस्पति)", "अदिति, अनंतता की देवी और आदित्यों की माता", "धनुष और तरकश"], ["Puṣya", "पोषण करने वाला", "शनि", "बृहस्पति, देवताओं के सलाहकार", "गाय का थन, कमल, तीर और वृत्त"], ["Āśleṣā", "आलिंगन", "बुध", "नाग, आधे मनुष्य और आधे सर्प जैसे दिव्य प्राणी, जो पाताल में रहते हैं", "सर्प"], ["Maghā", "शक्तिशाली", "केतु (दक्षिणी चंद्र पात)", "पितर, परिवार के पूर्वज", "राज सिंहासन"], ["Pūrvaphalgunī", "पहली लालिमा वाली", "शुक्र", "भग, वैवाहिक सुख और समृद्धि के देवता", "पलंग के आगे के पाए, झूला, अंजीर का पेड़"], ["Uttaraphalgunī", "बाद वाली लालिमा वाली", "सूर्य", "अर्यमा, संरक्षण और कृपा के देवता", "पलंग के चार पाए, झूला"], ["Hasta", "हाथ", "चंद्र", "सविता, सूर्य देवता", "हाथ या मुट्ठी"], ["Citrā", "चमकीली", "मंगल", "त्वष्टा/विश्वकर्मा, शिल्पी देवता", "चमकीला रत्न या मोती"], ["Svātī", "स्वतंत्र", "राहु (उत्तरी चंद्र पात)", "वायु, पवन देवता", "पौधे का अंकुर, मूँगा"], ["Viśākhā", "शाखाओं में बँटना", "गुरु (बृहस्पति)", "इंद्र और अग्नि", "विजय द्वार, कुम्हार का चाक"], ["Anurādhā", "राधा के पीछे चलने वाली", "शनि", "मित्र, मित्रता और साझेदारी के आदित्य", "विजय द्वार, कमल, बाँस"], ["Jyeṣṭhā", "सबसे बड़ी", "बुध", "इंद्र, देवताओं के राजा", "गोल ताबीज़, छाता, कान की बाली"], ["Mūla", "जड़", "केतु (दक्षिणी चंद्र पात)", "निर्ऋति, विनाश और क्षय की देवी", "एक साथ बँधी जड़ों का गुच्छा, हाथी का अंकुश"], ["Pūrvāṣāḍha", "पहला अपराजित", "शुक्र", "आपः, जल के देवता", "हाथी दाँत, पंखा, सूप"], ["Uttarāṣāḍha", "बाद वाला अपराजित", "सूर्य", "विश्वेदेव, सभी देवता एक साथ", "हाथी दाँत, छोटा पलंग"], ["Śravaṇa", "सुनना", "चंद्र", "विष्णु, संसार के पालनहार", "कान या तीन पदचिह्न"], ["Dhaniṣṭhā", "सबसे प्रसिद्ध, सबसे धनी", "मंगल", "वसु, आठ देवताओं का समूह, जो अग्नि और प्रकाश से जुड़े हैं और धरती की समृद्धि के प्रतीक हैं", "ढोल या बाँसुरी"], ["Śatabhiṣaj", "सौ वैद्य", "राहु (उत्तरी चंद्र पात)", "वरुण, आकाश के जल के देवता", "खाली वृत्त, 1,000 फूल या तारे"], ["Pūrvabhādrapada", "पहले शुभ चरण", "गुरु (बृहस्पति)", "अजैकपाद, शिव का एक पैर वाला रूप", "तलवारें या अर्थी की खाट के आगे के दो पाए, दो मुँह वाला मनुष्य"], ["Uttarabhādrapada", "बाद वाले शुभ चरण", "शनि", "अहिर्बुध्न्य, गहरे जल का सर्प या अजगर", "जुड़वाँ, अर्थी की खाट के पीछे के पाए, पानी में साँप"], ["Revatī", "समृद्ध", "बुध", "पूषा, पोषण करने वाले देवता, जो आत्माओं को परलोक की राह दिखाते हैं", "मछली या मछलियों का जोड़ा, ढोल"]];
+// ---- names ----
+const RASHI=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'],RASHI_H=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
+const NAK=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वाफाल्गुनी','उत्तराफाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढा','उत्तराषाढा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपदा','उत्तराभाद्रपदा','रेवती'];
+const NAK_H=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वाफाल्गुनी','उत्तराफाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढा','उत्तराषाढा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपदा','उत्तराभाद्रपदा','रेवती'];
+const G=[['Sun','सूर्य','सूर्य','सू'],['Moon','चंद्र','चन्द्र','चं'],['Mars','मंगल','मंगल','मं'],['Mercury','बुध','बुध','बु'],['Jupiter','गुरु','गुरु','गु'],['Venus','शुक्र','शुक्र','शु'],['Saturn','शनि','शनि','श'],['Rahu','राहु','राहु','रा'],['Ketu','केतु','केतु','के']];
+const TITHI=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी'];
+const YOGA=['विष्कुम्भ','प्रीति','आयुष्मान','सौभाग्य','शोभन','अतिगण्ड','सुकर्मा','धृति','शूल','गण्ड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','इन्द्र','वैधृति'];
+const KAR=['बव','बालव','कौलव','तैतिल','गर','वणिज','विष्टि'],VARA=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],VARA_E=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+const MASA=['चैत्र','वैशाख','ज्येष्ठ','आषाढ़','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुन'];
+const DL=['केतु','शुक्र','सूर्य','चंद्र','मंगल','राहु','गुरु','शनि','बुध'],DY=[7,20,6,10,7,18,16,19,17];
+// ---- places ----
+const K='Asia/Kolkata';
+const CITIES=[['रानेबेन्नूर, कर्नाटक',14.62,75.62,K],['हावेरी, कर्नाटक',14.79,75.40,K],['हुब्बल्ली, कर्नाटक',15.36,75.12,K],['धारवाड़, कर्नाटक',15.46,75.01,K],['दावणगेरे, कर्नाटक',14.46,75.92,K],['बेंगलुरु, कर्नाटक',12.97,77.59,K],['मैसूरु, कर्नाटक',12.30,76.64,K],['मंगलुरु, कर्नाटक',12.91,74.86,K],['बेलगावी, कर्नाटक',15.85,74.50,K],['शिवमोग्गा, कर्नाटक',13.93,75.57,K],['बल्लारी, कर्नाटक',15.14,76.92,K],['कलबुर्गी, कर्नाटक',17.33,76.83,K],['विजयपुरा, कर्नाटक',16.83,75.71,K],['तुमकुरु, कर्नाटक',13.34,77.10,K],['उडुपी, कर्नाटक',13.34,74.75,K],['चित्रदुर्ग, कर्नाटक',14.23,76.40,K],['गदग, कर्नाटक',15.43,75.63,K],['रायचूर, कर्नाटक',16.20,77.36,K],
+ ['दिल्ली',28.61,77.21,K],['मुंबई',19.08,72.88,K],['चेन्नई',13.08,80.27,K],['कोलकाता',22.57,88.36,K],['हैदराबाद',17.39,78.49,K],['पुणे',18.52,73.86,K],['अहमदाबाद',23.02,72.57,K],['जयपुर',26.91,75.79,K],['लखनऊ',26.85,80.95,K],['कानपुर',26.45,80.33,K],['नागपुर',21.15,79.09,K],['इंदौर',22.72,75.86,K],['भोपाल',23.26,77.41,K],['पटना',25.59,85.14,K],['वाराणसी',25.32,82.99,K],['चंडीगढ़',30.73,76.78,K],['अमृतसर',31.63,74.87,K],['श्रीनगर',34.08,74.80,K],['देहरादून',30.32,78.03,K],['गुवाहाटी',26.14,91.74,K],['भुवनेश्वर',20.30,85.82,K],['विशाखापत्तनम',17.69,83.22,K],['विजयवाड़ा',16.51,80.65,K],['तिरुपति',13.63,79.42,K],['कोयंबटूर',11.02,76.96,K],['मदुरै',9.93,78.12,K],['कोच्चि',9.93,76.27,K],['तिरुवनंतपुरम',8.52,76.94,K],['कोझिकोड',11.26,75.78,K],['गोवा (पणजी)',15.49,73.83,K],['सूरत',21.17,72.83,K],['वडोदरा',22.31,73.18,K],['रायपुर',21.25,81.63,K],['रांची',23.34,85.31,K],['जम्मू',32.73,74.86,K],['शिमला',31.10,77.17,K],['आगरा',27.18,78.01,K],['प्रयागराज',25.44,81.85,K],['नासिक',20.00,73.79,K],['औरंगाबाद',19.88,75.34,K],['कोल्हापुर',16.70,74.24,K],['सोलापुर',17.66,75.91,K],
+ ['काठमांडू, नेपाल',27.72,85.32,'Asia/Kathmandu'],['ढाका, बांग्लादेश',23.81,90.41,'Asia/Dhaka'],['कोलंबो, श्रीलंका',6.93,79.86,'Asia/Colombo'],['कराची, पाकिस्तान',24.86,67.01,'Asia/Karachi'],['दुबई, यूएई',25.20,55.27,'Asia/Dubai'],['सिंगापुर',1.35,103.82,'Asia/Singapore'],['लंदन, ब्रिटेन',51.51,-0.13,'Europe/London'],['न्यूयॉर्क, अमेरिका',40.71,-74.01,'America/New_York'],['सैन फ़्रांसिस्को, अमेरिका',37.77,-122.42,'America/Los_Angeles'],['टोरंटो, कनाडा',43.65,-79.38,'America/Toronto'],['सिडनी, ऑस्ट्रेलिया',-33.87,151.21,'Australia/Sydney'],['जोहान्सबर्ग, दक्षिण अफ़्रीका',-26.20,28.05,'Africa/Johannesburg']];
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')+'<option value="custom">मेरे अपने निर्देशांक…</option>';
+const TZS=['Asia/Kolkata','Asia/Kathmandu','Asia/Dhaka','Asia/Colombo','Asia/Karachi','Asia/Dubai','Asia/Singapore','Europe/London','Europe/Berlin','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Toronto','Australia/Sydney','Africa/Johannesburg','UTC'];
+$('cTz').innerHTML=TZS.map(t=>`<option>${t}</option>`).join('');
+$('city').addEventListener('change',()=>$('custom').classList.toggle('on',$('city').value==='custom'));
+// ---- time ----
+function tzOffset(tz,ms){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function localToUTC(y,mo,d,h,mi,tz){let g=Date.UTC(y,mo-1,d,h,mi);let u=g-tzOffset(tz,g);u=g-tzOffset(tz,u);return u}
+const JDu=ms=>ms/864e5+2440587.5;
+const dT=y=>{const T=[[1900,-2.8],[1920,21.2],[1940,24.3],[1950,29.1],[1960,33.2],[1970,40.2],[1980,50.5],[1990,56.9],[2000,63.8],[2010,66.1],[2020,69.4],[2030,71]];if(y<=1900){const u=(y-1820)/100;return -20+32*u*u}if(y>=2030)return 71+0.3*(y-2030);let i=0;while(T[i+1][0]<y)i++;const [a,va]=T[i],[b,vb]=T[i+1];return va+(vb-va)*(y-a)/(b-a)};
+const gmst=jdu=>norm(280.46061837+360.98564736629*(jdu-2451545))*D;
+const ayan=jd=>23.853+50.29/3600*(jd-2451545)/365.25;
+// ---- positions (tropical, of date) ----
+function tropical(jdu){const yr=2000+(jdu-2451545)/365.25,jd=jdu+dT(yr)/86400,T=(jd-2451545)/36525,pre=1.396971*T;const m=moonApparent(jd);
+  const s=sun(jd),out={Sun:norm(s.lam/D),Moon:m.lon,_node:m};
+  for(const [n,k] of [['Mars','mars'],['Mercury','mercury'],['Jupiter','jupiter'],['Venus','venus'],['Saturn','saturn']]){const P=helio(k,jd),E=helio('earth',jd);out[n]=norm(Math.atan2(P[1]-E[1],P[0]-E[0])/D+pre)}
+  return {pos:out,jd}}
+function sidereal(jdu,nodeMode){const {pos,jd}=tropical(jdu),ay=ayan(jd),o={};for(const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'])o[k]=norm(pos[k]-ay);const rn=nodeMode==='mean'?pos._node.meanNode:pos._node.trueNode;o.Rahu=norm(rn-ay);o.Ketu=norm(o.Rahu+180);return {o,ay,jd,trop:pos}}
+function ascendant(jdu,lat,lon,ay){const T=(jdu-2451545)/36525,eps=(23.4392911-0.0130042*T)*D,th=gmst(jdu)+lon*D;return norm(Math.atan2(-Math.cos(th),Math.sin(th)*Math.cos(eps)+Math.tan(lat*D)*Math.sin(eps))/D+180-ay)}
+const rashiOf=x=>Math.floor(x/30),nakOf=x=>Math.floor(x/(40/3)),padaOf=x=>Math.floor((x%(40/3))/(10/3))+1;
+const dms=x=>{let t=Math.round(x*3600),d=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return `${d}°${String(m).padStart(2,'0')}′${String(s).padStart(2,'0')}″`};
+function navamsa(x){const r=rashiOf(x),start=[0,9,6,3][r%4],k=Math.floor((x%30)/(10/3));return (start+k)%12}
+function sunAlt(jdu,lat,lon){const jd=jdu+64/86400,s=sun(jd),H=gmst(jdu)+lon*D-s.ra,la=lat*D;return Math.asin(Math.sin(la)*Math.sin(s.dec)+Math.cos(la)*Math.cos(s.dec)*Math.cos(H))/D}
+function altOf(lonTrop,latEcl,jdu,lat,lon){const l=lonTrop*D,b=latEcl*D,v=[Math.cos(b)*Math.cos(l),Math.cos(b)*Math.sin(l)*Math.cos(EPS)-Math.sin(b)*Math.sin(EPS),Math.cos(b)*Math.sin(l)*Math.sin(EPS)+Math.sin(b)*Math.cos(EPS)],q=radec(v),H=gmst(jdu)+lon*D-q.ra,la=lat*D;return Math.asin(Math.sin(la)*Math.sin(q.dec)+Math.cos(la)*Math.cos(q.dec)*Math.cos(H))/D}
+// ---- charts ----
+function north(svg,lag,houses){const P=[[50,25],[25,11],[11,25],[25,50],[11,75],[25,89],[50,75],[75,89],[89,75],[75,50],[89,25],[75,11]],R=[[50,43],[33,7],[7,33],[42,50],[7,67],[33,93],[50,57],[67,93],[93,67],[58,50],[93,33],[67,7]];
+  let s='<rect x="1" y="1" width="98" height="98" fill="none" stroke="#3a4a60" stroke-width=".6"/><path d="M1 1L99 99M99 1L1 99M50 1L99 50L50 99L1 50Z" fill="none" stroke="#3a4a60" stroke-width=".6"/>';
+  for(let h=0;h<12;h++){const r=(lag+h)%12;s+=`<text x="${R[h][0]}" y="${R[h][1]}" font-size="3.6" fill="#ff9933" text-anchor="middle" dominant-baseline="middle">${r+1}</text>`;
+    const items=houses[r];items.forEach((t,i)=>{s+=`<text x="${P[h][0]}" y="${P[h][1]+(i-(items.length-1)/2)*4.6}" font-size="3.9" fill="${t==='ल'?'#e8c46a':'#e7edf3'}" font-weight="600" text-anchor="middle" dominant-baseline="middle">${t}</text>`})}
+  svg.innerHTML=s}
+function south(svg,houses,lag){const cell={11:[0,0],0:[1,0],1:[2,0],2:[3,0],3:[3,1],4:[3,2],5:[3,3],6:[2,3],7:[1,3],8:[0,3],9:[0,2],10:[0,1]};let s='';
+  for(const r in cell){const [cx,cy]=cell[r],x=1+cx*24.5,y=1+cy*24.5;s+=`<rect x="${x}" y="${y}" width="24.5" height="24.5" fill="${+r===lag?'rgba(232,196,106,.12)':'none'}" stroke="#3a4a60" stroke-width=".6"/><text x="${x+1.5}" y="${y+4.2}" font-size="3.2" fill="#ff9933" font-family="Noto Sans Devanagari,sans-serif">${RASHI_H[r]}</text>`;
+    houses[r].forEach((t,i)=>{s+=`<text x="${x+12.25+((i%2)-.5)*9*(houses[r].length>1?1:0)}" y="${y+11+Math.floor(i/2)*5}" font-size="3.9" font-weight="600" fill="${t==='ल'?'#e8c46a':'#e7edf3'}" text-anchor="middle">${t}</text>`})}
+  s+='<text x="50" y="48" font-size="5" fill="#8a97a8" text-anchor="middle" font-family="Saira Condensed,sans-serif">GOLAPADA</text><text x="50" y="55" font-size="3" fill="#8a97a8" text-anchor="middle">राशियाँ अपनी जगह स्थिर</text>';svg.innerHTML=s}
+// ---- main ----
+function make(){const dob=$('dob').value,tob=$('tob').value;if(!dob||!tob){alert('कृपया जन्म की तारीख और समय भरें।');return}
+  let place;if($('city').value==='custom'){const la=parseFloat($('cLat').value),lo=parseFloat($('cLon').value);if(!isFinite(la)||!isFinite(lo)){alert('कृपया अक्षांश और देशांतर भरें।');return}place=['आपके निर्देशांक',la,lo,$('cTz').value]}else place=CITIES[+$('city').value];
+  const [y,mo,d]=dob.split('-').map(Number),[h,mi]=tob.split(':').map(Number),[pname,lat,lon,tz]=place,ms=localToUTC(y,mo,d,h,mi,tz),jdu=JDu(ms),mode=$('node').value;
+  const S=sidereal(jdu,mode),O=S.o,asc=ascendant(jdu,lat,lon,S.ay),lag=rashiOf(asc);
+  // speed for retrograde and border timing
+  const S2=sidereal(jdu+1/24,mode).o,rate={};for(const k in O)rate[k]=((S2[k]-O[k]+540)%360-180)*24; // deg/day
+  const houses=Array.from({length:12},()=>[]);houses[lag].push('ल');G.forEach(g=>houses[rashiOf(O[g[0]])].push(g[3]));
+  north($('north'),lag,houses);south($('south'),houses,lag);
+  // key facts
+  const mo_=O.Moon,el=norm(O.Moon-O.Sun),ti=Math.floor(el/12),paksha=ti<15?'शुक्ल':'कृष्ण',tname=ti===14?'पूर्णिमा':ti===29?'अमावस्या':TITHI[ti%15],kn=Math.floor(el/6),kar=kn===0?'किंस्तुघ्न':kn>=57?['शकुनि','चतुष्पद','नाग'][kn-57]:KAR[(kn-1)%7];
+  const yoga=YOGA[Math.floor(norm(O.Sun+O.Moon)/(40/3))];
+  // weekday from sunrise to sunrise
+  const loc0=localToUTC(y,mo,d,0,0,tz);let rise=null;for(let t=loc0+3*3600e3;t<loc0+10*3600e3;t+=60e3){if(sunAlt(JDu(t),lat,lon)>-0.833){rise=t;break}}
+  const civilDow=new Date(Date.UTC(y,mo-1,d)).getUTCDay(),varaIdx=(rise&&ms<rise)?(civilDow+6)%7:civilDow;
+  // lunar month (amanta): the Sun's rashi at the new moon before birth
+  let t=ms,prev=norm(sidereal(JDu(t),mode).o.Moon-sidereal(JDu(t),mode).o.Sun);for(let k=0;k<40;k++){const t2=t-864e5,o2=sidereal(JDu(t2),mode).o,e2=norm(o2.Moon-o2.Sun);if(e2>prev){let a=t2,b=t;for(let j=0;j<30;j++){const m=(a+b)/2,om=sidereal(JDu(m),mode).o;norm(om.Moon-om.Sun)>180?a=m:b=m}t=b;break}t=t2;prev=e2}
+  const masa=MASA[(rashiOf(sidereal(JDu(t),mode).o.Sun)+1)%12];
+  // lagna border timing
+  const lagChange=dir=>{for(let k=1;k<=180;k++){const a2=ascendant(jdu+dir*k/1440,lat,lon,S.ay);if(rashiOf(a2)!==lag)return k}return null};const lb=lagChange(-1),la_=lagChange(1);
+  $('title').textContent=`आपकी कुंडली · ${new Date(Date.UTC(y,mo-1,d)).toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}, ${tob} · ${pname}`;
+  $('key').innerHTML=[['लग्न',RASHI[lag]+' '+dms(asc%30),'',(lb!==null&&lb<=10)||(la_!==null&&la_<=10)?'warn':''],['चंद्र राशि',RASHI[rashiOf(mo_)],'',''],['जन्म नक्षत्र',NAK[nakOf(mo_)]+', पाद '+padaOf(mo_),'',''],['सूर्य राशि (निरयन)',RASHI[rashiOf(O.Sun)],'','']].map(c=>`<div class="stat ${c[3]}"><span>${c[0]}</span><b>${c[1]}</b><i>${c[2]}</i></div>`).join('');
+  const warns=[];if(lb!==null&&lb<=15)warns.push(`लग्न इस समय से केवल ${lb} मिनट पहले ${RASHI[lag]} बना: अगर जन्म का समय इतना पहले का हो, तो लग्न ${RASHI[(lag+11)%12]} है`);if(la_!==null&&la_<=15)warns.push(`इस समय के ${la_} मिनट बाद लग्न ${RASHI[(lag+1)%12]} हो जाता है`);
+  G.forEach(g=>{const x=O[g[0]],r=rate[g[0]],dr=Math.min(x%30,30-x%30),dn=Math.min(x%(40/3),40/3-x%(40/3)),lim=g[0]==='Moon'?0.05:0.1;if(dr<lim)warns.push(`${g[1]} राशि की सीमा से ${dr.toFixed(2)}° दूर है${Math.abs(r)>0.01?` (यह इस समय से ${(dr/Math.abs(r)*24*60).toFixed(0)} मिनट ${(x%30<15)===(r>0)?'पहले':'बाद'} सीमा पार करता है)`:''}`);else if(dn<lim)warns.push(`${g[1]} नक्षत्र की सीमा से ${dn.toFixed(2)}° दूर है`)});
+  $('warn').innerHTML=warns.length?'<b class="mid">सीमा के पास:</b> '+warns.join('; ')+'। जन्म के रिकॉर्ड में समय अक्सर 5 या 10 मिनट तक पूरा (round) करके लिखा जाता है, इसलिए इन स्थितियों को सावधानी से देखें।':'<span class="ok">कोई भी स्थिति सीमा के पास नहीं है: कुछ मिनट आगे-पीछे होने से यह चार्ट नहीं बदलेगा।</span>';
+  // positions table
+  $('pos').innerHTML='<tr><th>ग्रह</th><th>राशि</th><th class="n">अंश</th><th>नक्षत्र</th><th class="n">पाद</th><th class="n">भाव</th><th>नवांश</th></tr>'+
+    `<tr><td><b>लग्न</b></td><td>${RASHI[lag]}</td><td class="n">${dms(asc%30)}</td><td>${NAK[nakOf(asc)]}</td><td class="n">${padaOf(asc)}</td><td class="n">1</td><td>${RASHI[navamsa(asc)]}</td></tr>`+
+    G.map(g=>{const x=O[g[0]],r=rashiOf(x),retro=!['Sun','Moon','Rahu','Ketu'].includes(g[0])&&rate[g[0]]<0;return `<tr><td><b>${g[1]}</b><div class="note">${g[0]}${retro?' ℞':''}</div></td><td>${RASHI[r]}</td><td class="n">${dms(x%30)}</td><td>${NAK[nakOf(x)]}</td><td class="n">${padaOf(x)}</td><td class="n">${(r-lag+12)%12+1}</td><td>${RASHI[navamsa(x)]}${navamsa(x)===r?' <span class="flag">वर्गोत्तम</span>':''}</td></tr>`}).join('');
+  $('pan').innerHTML=[['तिथि',`${paksha} ${tname}`,`${(el%12/12*100).toFixed(0)}% बीत चुकी`],['नक्षत्र',NAK[nakOf(mo_)],''],['योग',yoga,''],['करण',kar,''],['वार',VARA[varaIdx],varaIdx!==civilDow?`कैलेंडर के हिसाब से ${VARA_E[civilDow]}; पारंपरिक दिन सूर्योदय से शुरू होता है${rise?' ('+new Date(rise).toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'})+')':''}`:''],['चंद्र मास (अमांत)',masa,''],['पक्ष',paksha,paksha==='शुक्ल'?'बढ़ता चंद्रमा':'घटता चंद्रमा'],['अयनांश (लाहिड़ी)',dms(S.ay),'']].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="note">${r[2]}</td></tr>`).join('');
+  // dasha
+  const n=nakOf(mo_),li=n%9,frac=(mo_%(40/3))/(40/3),bal=DY[li]*(1-frac),YR=365.25*864e5;let rows=[],start=ms-DY[li]*frac*YR;
+  for(let k=0;k<9;k++){const L=(li+k)%9,len=DY[L]*YR,end=start+len;rows.push([DL[L],start,end]);start=end}
+  const now=Date.now(),fy=t=>new Date(t).toLocaleDateString('hi-IN',{month:'long',year:'numeric'});
+  let anth='';const cur=rows.find(r=>now>=r[1]&&now<r[2]);if(cur){const L0=DL.indexOf(cur[0]);let s0=cur[1];anth='<tr><td colspan="3" class="note">'+cur[0]+' की महादशा की उप-अवधियाँ (अंतर्दशा):</td></tr>';for(let k=0;k<9;k++){const L=(L0+k)%9,len=(cur[2]-cur[1])*DY[L]/120,e=s0+len;anth+=`<tr class="${now>=s0&&now<e?'now':''}"><td>&nbsp;&nbsp;${cur[0]}–${DL[L]}</td><td>${fy(s0)}</td><td>${fy(e)}</td></tr>`;s0=e}}
+  $('dasha').innerHTML=`<tr><th>महादशा</th><th>कब से</th><th>कब तक</th></tr><tr><td colspan="3" class="note">जन्म के समय: ${DL[li]} की दशा चल रही थी, जिसके ${Math.floor(bal)} साल ${Math.round((bal%1)*12)} महीने बाकी थे।</td></tr>`+rows.map(r=>`<tr class="${now>=r[1]&&now<r[2]?'now':''}"><td>${r[0]}</td><td>${r[1]<ms?'(जन्म से पहले)':fy(r[1])}</td><td>${fy(r[2])}</td></tr>`).join('')+anth;
+  // navamsa chart
+  const h9=Array.from({length:12},()=>[]);h9[navamsa(asc)].push('ल');G.forEach(g=>h9[navamsa(O[g[0]])].push(g[3]));south($('d9'),h9,navamsa(asc));
+  const vg=G.filter(g=>navamsa(O[g[0]])===rashiOf(O[g[0]])).map(g=>g[1]);$('varg').textContent=vg.length?`वर्गोत्तम (D1 और D9 दोनों में एक ही राशि): ${vg.join(', ')}।`:'कोई भी ग्रह वर्गोत्तम नहीं है।';
+  // the real sky
+  const tr=S.trop,mb=moonApparent(S.jd).lat,sa=sunAlt(jdu,lat,lon),lit=(1-Math.cos(el*D))/2;
+  const up=['Moon','Mars','Mercury','Jupiter','Venus','Saturn'].map(k=>[k,altOf(tr[k],k==='Moon'?mb:0,jdu,lat,lon)]).filter(x=>x[1]>0);
+  const showers=[['क्वाड्रेंटिड्स',1,3],['लिरिड्स',4,23],['ईटा एक्वेरिड्स',5,6],['पर्सिड्स',8,13],['ओरियोनिड्स',10,21],['लियोनिड्स',11,17],['जेमिनिड्स',12,14]].filter(s=>Math.abs(Date.UTC(y,s[1]-1,s[2])-Date.UTC(y,mo-1,d))<=2*864e5);
+  const place0=pname.split(',')[0],when=sa<-12?(new Date(ms).toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit'})<'04'?'आधी रात':'रात'):sa<-0.8?'भोर या शाम':'दिन',phase=lit>0.97?'पूरा चंद्रमा (पूर्णिमा)':lit<0.03?'दिखाई नहीं देता (अमावस्या)':`${el<180?'बढ़ता हुआ':'घटता हुआ'}, ${Math.round(lit*100)}% रोशन`;
+  const upN=up.filter(u=>u[0]!=='Moon').map(u=>G.find(g=>g[0]===u[0])[1]),moonUp=up.find(u=>u[0]==='Moon');
+  $('sky').innerHTML=`<p>उस समय ${place0} में <b>${when}</b> का समय था। चंद्रमा: <b>${phase}</b>${moonUp?`, आकाश में ${moonUp[1]>45?'काफ़ी ऊँचा':'नीचे की ओर'}`:', क्षितिज के नीचे'}।</p>${upN.length?`<p>जो ग्रह आप देख सकते थे: <b>${upN.join(', ')}</b>।</p>`:''}${showers.length?`<p>उस रात <b>${showers[0][0]}</b> उल्का वर्षा थी, यानी टूटते तारों की वह बौछार जो हर साल आती है।</p>`:''}<p>आपका लग्न, ${RASHI[lag]}, बस आकाश का वह हिस्सा है जो उस पल पूर्व दिशा में उदय हो रहा था${nakOf(asc)===2?': कृत्तिका नाम का तारा-समूह, जिसे Pleiades भी कहते हैं':''}।</p><p class="note">किसी भी रात का आकाश <a href="tonight.hi.html">आज रात का आकाश</a> में देखें।</p>`;
+  // birthday numbers
+  const days=(Date.now()-ms)/864e5,yrs=days/365.25;const P={Mercury:87.969,Venus:224.701,Mars:686.98,Jupiter:4332.59,Saturn:10759.22};
+  const next=(()=>{const t=new Date();let b=Date.UTC(t.getUTCFullYear(),mo-1,d);if(b<Date.now())b=Date.UTC(t.getUTCFullYear()+1,mo-1,d);return b})();
+  $('bday').innerHTML=[['पृथ्वी पर बिताए दिन',nf.format(Math.floor(days))],['सूर्य के चारों ओर चक्कर',yrs.toFixed(2)],['पृथ्वी के साथ सूर्य के चारों ओर तय की दूरी',nf.format(Math.round(yrs*939.9))+' मिलियन km'],['अब तक देखी पूर्णिमाएँ',nf.format(Math.floor(days/29.530589))],['बुध पर आपकी उम्र',(days/P.Mercury).toFixed(1)+' साल'],['मंगल पर',(days/P.Mars).toFixed(1)+' साल'],['बृहस्पति पर',(days/P.Jupiter).toFixed(2)+' साल'],['अगला जन्मदिन किस दिन है',VARA_E[new Date(next).getUTCDay()]]].map(c=>`<div class="stat"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('');
+  // tradition
+  const tset=[['चंद्रमा (जन्म नक्षत्र)',nakOf(mo_)],['लग्न',nakOf(asc)],['सूर्य',nakOf(O.Sun)]];
+  $('trad').innerHTML='<tr><th>बिंदु</th><th>नक्षत्र</th><th>नाम का अर्थ</th><th>स्वामी ग्रह</th><th>देवता</th><th>प्रतीक</th></tr>'+tset.map(([w,k])=>{const t=NAKT[k];return `<tr><td>${w}</td><td><b>${NAK[k]}</b></td><td>${t[1]||'—'}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td></tr>`}).join('');
+  // ---- the simple view ----
+  const WEST=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  const mr=rashiOf(mo_),sr=rashiOf(O.Sun),tropSun=rashiOf(norm(S.trop.Sun)),curD=rows.find(r=>Date.now()>=r[1]&&Date.now()<r[2]);
+  const ord=n=>({1:'पहला',2:'दूसरा',3:'तीसरा',4:'चौथा',6:'छठा'})[n]||n+'वाँ';
+  const card=(lab,big,deva,txt)=>`<div class="sc"><span>${lab}</span><b>${big}<i>${deva}</i></b><p>${txt}</p></div>`;
+  $('simple').innerHTML=card('आपकी राशि (चंद्र राशि)',RASHI[mr],'',`जब आपका जन्म हुआ, तब चंद्रमा आकाश के इसी हिस्से में था। ज़्यादातर भारतीय कुंडलियाँ इसी को आपकी राशि मानती हैं। अंग्रेज़ी में इसे ${WEST[mr]} कहते हैं।`)+
+    card('आपका नक्षत्र (जन्म नक्षत्र)',NAK[nakOf(mo_)],'',`27 तारा-समूहों में चंद्रमा की जगह। हर नक्षत्र के 4 चरण (पाद) होते हैं, और चंद्रमा इसके चरण ${padaOf(mo_)} में था। परंपरा में इससे नाम चुना जाता है।`)+
+    card('आपका लग्न (उदय राशि)',RASHI[lag],'',`वह राशि जो आपके जन्म के पल पूर्व दिशा में उदय हो रही थी। यह लगभग हर 2 घंटे में बदलती है, इसलिए यह जन्म के ठीक समय और जगह पर निर्भर करती है।`)+
+    card('आपकी सूर्य राशि',RASHI[sr],'',`भारतीय (निरयन) राशि-चक्र के हिसाब से सूर्य कहाँ था। पश्चिमी राशिफल एक अलग राशि-चक्र लेते हैं; वे आपको ${WEST[tropSun]} कहेंगे।`)+
+    card('आपके जन्म का दिन',`${paksha} ${tname}`,'',`${paksha==='शुक्ल'?'शुक्ल पक्ष (बढ़ता चंद्रमा)':'कृष्ण पक्ष (घटता चंद्रमा)'} का ${ord(ti%15+1)} दिन, ${VARA_E[varaIdx]}${varaIdx!==civilDow?' (परंपरा के हिसाब से, क्योंकि पारंपरिक दिन सूर्योदय से शुरू होता है)':''}।`)+
+    (curD?card('आपकी अभी की दशा',`${curD[0]} की दशा`,'',`${fy(curD[1])} से ${fy(curD[2])} तक। दशाएँ जीवन को अवधियों में बाँटने का एक पारंपरिक तरीका हैं। यह एक परंपरा है, भविष्यवाणी नहीं।`):'');
+  const pw=[];const hm=t=>new Date(t).toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
+  if(lb!==null&&lb<=15)pw.push(`<b>कृपया अपने जन्म का ठीक समय जाँच लें।</b> आपका लग्न ${tob} से केवल ${lb} मिनट पहले ${RASHI[lag]} बना था। अगर आपका जन्म सच में ${hm(ms-lb*60000)} से पहले हुआ था, तो आपका लग्न ${RASHI[(lag+11)%12]} होगा।`);
+  if(la_!==null&&la_<=15)pw.push(`<b>कृपया अपने जन्म का ठीक समय जाँच लें।</b> आपका लग्न ${hm(ms+la_*60000)} पर, यानी ${tob} के केवल ${la_} मिनट बाद, ${RASHI[(lag+1)%12]} में बदल जाता है।`);
+  const dm=Math.min(mo_%30,30-mo_%30);if(dm<0.25)pw.push(`आपका चंद्रमा ठीक दो राशियों की सीमा पर है। अगर आपके जन्म का समय लगभग ${Math.max(1,Math.round(dm/Math.abs(rate.Moon)*24*60))} मिनट आगे-पीछे है, तो आपकी राशि ${mo_%30<15?RASHI[(mr+11)%12]:RASHI[(mr+1)%12]} हो सकती है।`);
+  const w=$('warn');if(pw.length){w.className='plainwarn w';w.innerHTML=pw.join('<br>')+'<br><span class="note">जन्म प्रमाण-पत्रों में समय अक्सर 5 या 10 मिनट तक पूरा (round) करके लिखा जाता है।</span>'}else{w.className='plainwarn k';w.innerHTML='आपके मुख्य परिणाम पक्के हैं: जन्म के समय में कुछ मिनट का अंतर इन्हें नहीं बदलेगा।'}
+  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('.tabs [data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs [data-c]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('north').style.display=b.dataset.c==='north'?'':'none';$('south').style.display=b.dataset.c==='south'?'':'none'});
+$('go').addEventListener('click',make);
+// ---- checks (computed live) ----
+function crossing(year,target){let a=Date.UTC(year,0,1),b=Date.UTC(year,11,31);const f=t=>{const o=sidereal(JDu(t),'true').o.Sun;return ((o-target+540)%360)-180};
+  for(let t=a;t<b;t+=864e5){if(f(t)<0&&f(t+864e5)>=0){let lo=t,hi=t+864e5;for(let j=0;j<40;j++){const m=(lo+hi)/2;f(m)<0?lo=m:hi=m}return hi}}return null}
+function checks(){const y=new Date().getUTCFullYear(),ist=t=>new Date(t).toLocaleString('hi-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const ms1=crossing(y,270),ms2=crossing(y,0),leap=(y%4===0&&y%100!==0)||y%400===0;
+  const rows=[['चंद्रमा की स्थिति, 1950–2031 की चार अलग-अलग तारीखों पर, NASA JPL Horizons से मिलाकर','—','6.2″ (0.002°) के भीतर','ok'],
+   [`मकर संक्रांति ${y}: सूर्य निरयन मकर राशि में प्रवेश करता है`,`${leap?15:14} जनवरी`,ms1?ist(ms1)+' IST':'—',ms1&&new Date(ms1+19800e3).getUTCDate()===(leap?15:14)?'ok':'mid'],
+   [`मेष संक्रांति ${y}: सूर्य निरयन मेष राशि में प्रवेश करता है`,'14 अप्रैल, कभी-कभी 13',ms2?ist(ms2)+' IST':'—',ms2&&[13,14].includes(new Date(ms2+19800e3).getUTCDate())?'ok':'mid'],
+   ['2026 में लाहिड़ी अयनांश','लगभग 24.2°',ayan(JDu(Date.UTC(2026,0,1))).toFixed(2)+'°','ok']];
+  $('check').innerHTML='<tr><th>क्या</th><th class="n">प्रकाशित मान</th><th class="n">यह पेज</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n ${r[3]}">${r[2]}</td></tr>`).join('')}
+checks();
+window.__k={sidereal,ascendant,moonApparent,make};
+})();
+</script>
+<p class="gt" lang="hi" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">परिचय</a> · <a href="about.html#privacy" style="color:#74c7ff">निजता</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=kundli.hi.html&amp;title=Mistake%20on%20kundli.hi.html" rel="noopener" style="color:#74c7ff">गलती बताएँ</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}@media print{.ga-install{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

@@ -1,0 +1,33 @@
+{
+ "lab": "rocket-lab.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "6 · How Forces Affect Motion"},
+  {"class": "11", "subject": "Physics", "chapter": "4 · Laws of Motion"}
+ ],
+ "objectives": [
+  "Students can explain, using Newton's third law, how pushing exhaust backwards pushes a rocket forwards.",
+  "Students can read Mass at liftoff and Thrust over weight at liftoff from the lab and say why thrust over weight must be more than 1 for the rocket to leave the pad.",
+  "Students can explain why rockets drop empty stages, and use the rocket equation to compare a hydrogen engine with a Vikas engine."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: blow up a balloon and let it go. Ask: nothing outside touched it, so what pushed it? Collect answers on the board."},
+  {"min": 15, "do": "Lab exploration in pairs: click Saturn V (Apollo), press Launch and note Mass at liftoff, Thrust over weight at liftoff and Push left in the top stage, and which of the four target boxes are reachable. Click Find the most it can lift to orbit. Press Remove the top stage and try again. Then click ISRO LVM3 and repeat. Finally click A blank design and, in Stage 1, set Engine to J-2 (Saturn V upper stages): watch the verdict say it never left the pad, and check the Engine catalogue for why."},
+  {"min": 7, "do": "Discussion: The exhaust goes backwards, so what pushes the rocket forwards? Why does an empty stage slow the rocket if it stays attached? Saturn V lifts far more than LVM3: what did it need in exchange? Why can a J-2 not light on the ground? (Teacher note: it has no sea-level thrust; vacuum engines have large nozzles that would not work in thick air.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Class 8-9 may skip question 6 or do it with the teacher on the board."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "State Newton's third law of motion and use it to explain how a rocket moves.", "a": "Every action has an equal and opposite reaction. The rocket pushes hot exhaust gas backwards, and the gas pushes the rocket forwards with an equal force. It works even in space, where there is no air to push against."},
+  {"q": "Why do rockets drop their empty stages on the way up?", "a": "An empty tank and its engines are dead weight. Once they are thrown away, the remaining fuel only has to speed up a lighter rocket, so the rocket reaches a higher speed."},
+  {"q": "Use the lab: click Saturn V (Apollo). What are its Mass at liftoff and its Thrust over weight at liftoff?", "a": "About 2,848 t, with thrust over weight of about 1.21. The thrust is a little more than the weight, so the rocket rises slowly at first."},
+  {"q": "Use the lab: click ISRO LVM3, then Find the most it can lift to orbit. What does the simulator give, and how does it compare with ISRO's figure in How far to trust it?", "a": "About 7.0 t, against ISRO's 10 t to low orbit, so the model is about 30% pessimistic. It flies one fixed path and has to assume the S200 booster's sea-level figures, while real flights steer an optimised path."},
+  {"q": "Saturn V's first stage has 5 F-1 engines. The Engine catalogue gives each F-1 a sea-level thrust of 6,770 kN. Its liftoff mass is 2,848 t. Taking g = 9.81 m/s², find thrust divided by weight. Does it match the lab?", "a": "Thrust = 5 × 6,770 kN = 33,850 kN. Weight = 2,848,000 kg × 9.81 m/s² = 27,939 kN. Thrust ÷ weight = 33,850 ÷ 27,939 ≈ 1.21, the same as the lab's Thrust over weight at liftoff."},
+  {"q": "(Class 11) The rocket equation is Δv = vₑ ln(m₀/m₁), where vₑ = Isp × 9.81 m/s². The Engine catalogue gives the CE-20 a vacuum Isp of 442 s and the Vikas 2 a vacuum Isp of 293 s. For a stage whose full mass is 3 times its empty mass (ln 3 ≈ 1.099), find Δv for each engine. Which is better for an upper stage?", "a": "CE-20: vₑ = 442 × 9.81 ≈ 4,336 m/s, so Δv ≈ 4,336 × 1.099 ≈ 4,765 m/s. Vikas 2: vₑ = 293 × 9.81 ≈ 2,874 m/s, so Δv ≈ 2,874 × 1.099 ≈ 3,159 m/s. The hydrogen CE-20 gives about 1.6 km/s more from the same mass ratio, which is why LVM3 uses it for its top stage."}
+ ],
+ "exit": {"q": "A rocket's thrust over weight at liftoff is 0.9. What happens when it fires its engines, and why?", "a": "It stays on the pad. The upward thrust is smaller than its weight, so the net force is downward and the ground holds it up. Thrust must be more than the weight (thrust over weight above 1) to lift off."},
+ "misconceptions": [
+  "Rockets push against the air or the ground to move. The lab flies rockets out of the atmosphere into orbit, where there is nothing to push on; the push comes from throwing exhaust backwards (Newton's third law). The J-2 vacuum engine in A blank design also shows the opposite surprise: some engines work better with no air at all.",
+  "To go twice as far you just need twice the fuel. Adding propellant in the lab also adds weight that must itself be lifted, so payload drops fast; the rocket equation's logarithm and the Remove the top stage button show that staging, not just more fuel, is what gets rockets to the Moon."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "lab": "navic-lab.html",
+ "ncert": [
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "1 · Locating Places on the Earth"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "4 · Describing Motion Around Us (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"}
+ ],
+ "objectives": [
+  "Students can state that a receiver needs at least four working satellites to find its position, and name the four unknowns (east, north, height, clock error).",
+  "Students can use the lab to compare position quality (PDOP) in different cities and with 3, 4 or 7 satellites, and explain why satellites spread across the sky give a better fix.",
+  "Students can calculate a distance from the speed of light and a time, and use it to explain why navigation satellites need atomic clocks."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask who has used a map app on a phone. How does the phone know where it is? Tell the class India has its own system, NavIC, and that in March 2026 it could not give anyone a position on its own. Why not?"},
+  {"min": 15, "do": "Lab exploration in pairs: click As designed: 7 and read the Delhi and Perth rows of What a receiver in each city gets. Press Play the day and watch the satellites trace figure-eights. Click Show the worst moment of the day. Then click March 2026: 3 and read the message under the map. Click Now, since Nov 2026: 4 and read the Delhi row again. Finally, in the Satellites list, untick NVS-03 and watch the fix disappear; tick it back. Move the Time of day (UTC) slider to see how the geometry changes."},
+  {"min": 8, "do": "Discussion: Why are four satellites needed, not three? Why is Perth so much worse than Delhi even with all seven satellites? Why is four the bare minimum and not a safe service? (Teacher note: PDOP depends only on geometry; bunched satellites give a large PDOP, and position error ≈ PDOP × range error. Below 4 is good, above 10 is poor.)"},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Work question 5 on the board first if students have not met the speed of light."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "What is NavIC, and why did India build it?", "a": "NavIC is India's own satellite navigation system, like America's GPS. India built it so it would not depend on GPS, which the United States runs. It covers India and about 1,500 km around it."},
+  {"q": "What is the smallest number of working satellites a receiver needs to find its position, and why that many?", "a": "4. The receiver has four unknowns: east, north, height, and the error in its own clock. Each satellite gives one equation, so it needs four."},
+  {"q": "Use the lab: click As designed: 7. In What a receiver in each city gets, read the Worst PDOP for Delhi and for Perth. Which city gets the better position, and why?", "a": "Delhi's worst PDOP is about 3.4; Perth's is about 31. Delhi is far better. NavIC's satellites hang over the Indian Ocean to serve India, so from Perth they sit low and bunched in the sky, which gives poor geometry."},
+  {"q": "Use the lab: click March 2026: 3, then Now, since Nov 2026: 4. What changes in the message under the map? Which satellite made the difference?", "a": "With 3 satellites there is no position fix at all. With 4 a fix is possible, but a weak one (Delhi's PDOP ranges from about 6.5 to over 1,000 during the day). The difference is NVS-03, launched on 30 October 2026, which reached its orbit by 4 November."},
+  {"q": "Radio signals travel at the speed of light, 300,000,000 m/s. A satellite clock is wrong by one millionth of a second (0.000001 s). How large an error does this make in the measured distance?", "a": "Distance = speed × time = 300,000,000 m/s × 0.000001 s = 300 m. That is why each satellite carries atomic clocks, and why clock failures stopped satellites giving positions."},
+  {"q": "Position error is roughly PDOP × the error in each satellite's range. The lab uses a range error of 5 m. With all 7 satellites, Delhi's worst PDOP is about 3.4 and Perth's about 31. Find the position error in each city.", "a": "Delhi: 3.4 × 5 m = 17 m. Perth: 31 × 5 m = 155 m. Perth's error is about 9 times larger, only because of the satellites' geometry in its sky."}
+ ],
+ "exit": {"q": "NavIC now has exactly 4 working satellites. Give one reason why that is not yet a safe service.", "a": "Four is the bare minimum. If any one satellite fails, or one dips behind a hill or building, the receiver has only three and gets no position at all. There is no spare until NVS-04 and NVS-05 are launched."},
+ "misconceptions": [
+  "The phone sends a signal up to the satellites and they tell it where it is. In fact the satellites only broadcast; the receiver times the signals and works out its own position. The lab's PDOP table is about what a receiver on the ground can calculate from the satellites it sees.",
+  "More satellites always means a better fix, wherever they are. The lab shows geometry matters: with the same 7 satellites Delhi gets a PDOP near 3.4 but Perth about 31, because Perth sees them low and bunched. Show the worst moment of the day makes this visible."
+ ]
+}

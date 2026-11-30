@@ -1,0 +1,33 @@
+{
+ "lab": "isro-launches.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth (extension)"},
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"}
+ ],
+ "objectives": [
+  "Students can name India's main rockets (SLV-3, ASLV, PSLV, GSLV, LVM3, SSLV) and place India's first rocket (1963) and first orbit by its own rocket (1980) on a timeline.",
+  "Students can use the launch log filters to find a given flight and read its date, payload, mass and outcome.",
+  "Students can calculate a rocket's success rate from its flight record and explain why the same rocket lifts less to a high orbit (GTO) than to a low orbit."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class to guess. India's first rocket flew in 1963 from Thumba, where a church gave its prayer hall to the new space station. Today India sends spacecraft to the Moon. How many tries did it take to get there? Take a show of hands: do new rockets usually work first time?"},
+  {"min": 15, "do": "Lab exploration in pairs: in Every flight since 1979, tap the first two dots on the SLV-3 row and read the story of each (1979 failure, 1980 success). Open Learning to fly and read where each line ends on the right. In How much each rocket lifts, compare the Low orbit and GTO bars for PSLV-XL and LVM3. In The launch log, type Chandrayaan in the search box, then set Filter by rocket to PSLV and Filter by outcome to Failure. Finish with The road from Thumba and the Flying next list."},
+  {"min": 8, "do": "Discussion: Why do new rockets often fail at first, and what does Learning to fly show about how quickly they improve? Why does a rocket carry less to GTO, where communication satellites go, than to a low orbit? Which flights coming up next matter most for Gaganyaan? (Teacher note: GTO needs a much higher speed than low orbit, so more of the rocket's mass must be propellant and less can be payload.)"},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Do question 5 together on the board if the class is new to percentages."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "When and where did India launch its very first rocket, and what was it?", "a": "On 21 November 1963, from Thumba near Thiruvananthapuram. It was a small American-built Nike-Apache sounding rocket. Thumba was chosen because it lies close to Earth's magnetic equator."},
+  {"q": "Which Indian rocket first put a satellite into orbit, when, and what was the satellite?", "a": "SLV-3, on 18 July 1980. It carried the 35 kg Rohini RS-1. The first SLV-3 flight, on 10 August 1979, had failed. The project director was A. P. J. Abdul Kalam."},
+  {"q": "Use the lab: in The launch log, type Chandrayaan in the search box. Which rocket launched each Chandrayaan mission, and in which year?", "a": "Chandrayaan-1 flew on a PSLV (PSLV-C11) in 2008. Chandrayaan-2 (2019) and Chandrayaan-3 (2023) both flew on LVM3, because they were much heavier: about 3,850 kg and 3,895 kg against 1,380 kg for Chandrayaan-1."},
+  {"q": "Use the lab: in The launch log, set Filter by rocket to SSLV and Filter by outcome to Any outcome. How many times has SSLV flown, and what happened on its first flight?", "a": "3 flights. The first, SSLV-D1 on 7 August 2022, failed: its satellites did not reach the intended orbit. SSLV-D2 (2023) and SSLV-D3 (2024) both succeeded."},
+  {"q": "The page's checks list PSLV with 64 flights, of which 59 succeeded. GSLV has 20 flights, of which 14 succeeded. Work out each rocket's success rate as a percentage.", "a": "PSLV: 59 ÷ 64 × 100 = 92.2%, about 92%. GSLV: 14 ÷ 20 × 100 = 70%. PSLV succeeds about 9 times in 10; GSLV about 7 times in 10."},
+  {"q": "LVM3 can lift 10,000 kg to low orbit but only 4,200 kg to GTO. PSLV-XL can lift 3,800 kg to low orbit and 1,300 kg to GTO. For each rocket, what fraction of its low-orbit payload can it carry to GTO? Why is it smaller?", "a": "LVM3: 4,200 ÷ 10,000 = 0.42, or 42%. PSLV-XL: 1,300 ÷ 3,800 ≈ 0.34, or 34%. Both carry well under half. Reaching the higher orbit needs much more speed, so more of the rocket's push goes into speed and less mass can be carried."}
+ ],
+ "exit": {"q": "SLV-3 failed in 1979 but succeeded in 1980. Give one reason why it is normal for a new rocket to fail on its early flights, and say what engineers do after a failure.", "a": "A new rocket has never been tested as a whole in real flight, so small faults show up only when it flies. Engineers study the flight data, find the fault, fix it and fly again. The Learning to fly chart shows the lines climbing as each rocket gets more flights."},
+ "misconceptions": [
+  "A good rocket never fails, so one failure means the rocket is bad. The Learning to fly chart shows that ASLV failed twice before succeeding and PSLV failed on its first flight in 1993, then became ISRO's workhorse with about 92% success. Failures are part of learning to fly.",
+  "A rocket can carry the same weight anywhere in space. The How much each rocket lifts bars show the same rocket carries far less to GTO or towards the Moon than to a low orbit (LVM3: 10,000 kg, 4,200 kg and 3,000 kg), because higher orbits need much more speed."
+ ]
+}

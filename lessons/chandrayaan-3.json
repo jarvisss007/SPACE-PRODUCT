@@ -1,0 +1,32 @@
+{
+ "lab": "chandrayaan-3.html",
+ "ncert": [
+  {"class": "7", "subject": "Science · Curiosity", "chapter": "12 · Earth, Moon, and the Sun"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation"}
+ ],
+ "objectives": [
+  "Students can explain why Chandrayaan-3 raised its orbit around Earth step by step and took 40 days, while Apollo 11 took 3.",
+  "Students can explain why Vikram had to land using its engines and not a parachute.",
+  "Students can use speeds and times read from Land Vikram yourself to calculate the lander's average braking and the share of propellant it used."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: write on the board, the Moon is about 3,84,000 km away; Apollo 11 took 3 days, Chandrayaan-3 took 40. Ask: was ISRO slow? Take a quick vote."},
+  {"min": 15, "do": "Lab exploration: press From launch and play the replay (use 5× or 20× to speed up, Pause to stop); count the loops around Earth. Look at The push budget and read the box Why forty days, not three?. Scroll to Land Vikram yourself: click Fly all 30 km and read the Sideways, Full thrust ÷ weight and Propellant tiles. Click Watch ISRO’s plan and press Start descent. Then let pairs try Take over at the 150 m hover, and the bravest Take over at 7.2 km, using the Throttle and Thrust angle above level controls."},
+  {"min": 7, "do": "Discussion: Why do the burns happen at the lowest point of each orbit? Did the long route need more push than one big burn? Why can Vikram not use a parachute? Why does Full thrust ÷ weight grow during the descent?"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions; questions 3 and 4 use the lab."},
+  {"min": 4, "do": "Exit ticket: one question on a slip of paper."}
+ ],
+ "worksheet": [
+  {"q": "On what date did Vikram land, and what record did India set?", "a": "23 August 2023. India became the fourth country to land softly on the Moon and the first to land near its south pole. 23 August is now National Space Day."},
+  {"q": "Why can Vikram not use a parachute to slow down before landing on the Moon?", "a": "The Moon has no air. A parachute works by pushing against air, so it would do nothing. Vikram had to slow down by firing its rocket engines against its motion."},
+  {"q": "Use the lab: in Land Vikram yourself, click Fly all 30 km and read the Sideways tile before pressing Start descent. How fast was Vikram moving sideways at the start?", "a": "About 1,688 m/s (about 1.69 km/s), the speed of its 25 × 134 km orbit. The engines had to remove almost all of it to land."},
+  {"q": "Use the lab: read the box Why forty days, not three?. How much push would one single burn need, and how much do ISRO's six burns add up to? So why did ISRO take the long way?", "a": "One burn: about 662 m/s. Six burns: about 663 m/s, almost the same. The long way saves a bigger rocket: LVM3 could only leave the craft in a stretched orbit, and its small engine works best in short pushes at the low point of each orbit."},
+  {"q": "With Watch ISRO’s plan the powered descent takes about 19 minutes and removes about 1,688 m/s of sideways speed. Find the average braking (deceleration) in m/s².", "a": "19 minutes = 19 × 60 = 1,140 s. Average braking = 1,688 ÷ 1,140 ≈ 1.48 m/s², a little less than the Moon's own gravity of 1.62 m/s². The engines were gentle but had to work for a long time."},
+  {"q": "Vikram started the descent with 950 kg of propellant (Fly all 30 km, Propellant tile) and touched down with about 13 kg left on ISRO's plan. How much did it use, and what percentage of its propellant is that?", "a": "Used = 950 − 13 = 937 kg. Percentage = 937 ÷ 950 × 100 ≈ 98.6%. Only about 1.4% was left, which is why the page calls it tight."}
+ ],
+ "exit": {"q": "Chandrayaan-3 fired its engine at the lowest point of each orbit around Earth. Why there?", "a": "At the lowest point the spacecraft moves fastest, and a push there raises the far side of the orbit the most for the fuel used. Step by step the far point climbed until it reached the Moon."},
+ "misconceptions": [
+  "Taking 40 days means the spacecraft used more fuel or went the slow, wasteful way. The Why forty days, not three? box shows one direct burn needs about 662 m/s and ISRO's six burns about 663 m/s: almost the same push. The long route saves the need for a bigger rocket, not fuel.",
+  "In space a spacecraft just stops when the engine stops, so landing is easy. In Land Vikram yourself the lander keeps moving sideways at about 1.69 km/s unless the engines brake it, and the Moon's gravity keeps pulling it down; students who let go of the Throttle crash, just as Chandrayaan-2's lander did at 58 m/s."
+ ]
+}

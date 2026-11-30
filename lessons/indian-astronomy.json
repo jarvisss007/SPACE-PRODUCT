@@ -1,0 +1,34 @@
+{
+ "lab": "indian-astronomy.html",
+ "ncert": [
+  {"class": "7", "subject": "Social Science · Exploring Society: India and Beyond, Part 1", "chapter": "7 · The Gupta Era: An Age of Tireless Creativity"},
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "11 · Keeping Time with the Skies (extension)"},
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "4 · Timeline and Sources of History (extension)"}
+ ],
+ "objectives": [
+  "Students can place at least four milestones of Indian astronomy in time order, from the Vedanga Jyotisha to Aditya-L1, using the map and timeline.",
+  "Students can name one achievement each of Aryabhata, Madhava of Sangamagrama and the Jaipur Jantar Mantar.",
+  "Students can calculate how fast the shadow moves on the Samrat Yantra and how precise Aryabhata's length of the day was."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class how people knew the date of a festival before printed calendars. Collect answers (Moon phases, the Sun's rising point, stars), then say Indian astronomers have been timing the sky for about 3,000 years."},
+  {"min": 8, "do": "Lab, the map: press Play 3,000 years and watch the map of India light up. Then press the era buttons one by one (Vedic sky, Golden age, 500–1150, Kerala school, Observatories, Space age) and tap a dot in each to read its story. Use ◂ Earlier and Later ▸ to step. Students write one place, one date and one discovery for each era."},
+  {"min": 7, "do": "Lab, numbers: read How close did they get? and copy Aryabhata's day and the modern one. Then read A stone clock you can almost watch move and watch the counter of how far the Jaipur shadow has moved since the page opened."},
+  {"min": 7, "do": "Discussion: Why did early Indian astronomy grow out of fixing ritual and festival dates? How did Indian numerals and zero reach the rest of the world (through translations in Baghdad)? Why is the Vedanga Jyotisha marked debated? Teacher note: the page shows the dating range instead of one number wherever scholars disagree."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "How old was Aryabhata when he wrote the Aryabhatiya, and in what year?", "a": "He was 23, and the book is dated to 499 CE."},
+  {"q": "Which place in Kerala gave its name to a famous school of mathematics and astronomy, and what did Madhava find?", "a": "Sangamagrama, near Irinjalakuda. Madhava wrote π and the sine as never-ending sums, about 250 years before Europeans found the same series."},
+  {"q": "Use the lab: move the year slider to 2000, then press Space age and step with Later ▸. How many space missions are lit in 2000, and which recent mission carries on Kodaikanal's work of watching the Sun?", "a": "In 2000 only the Aryabhata satellite (launched 1975) is lit. Aditya-L1, at the L1 point since 6 January 2024, watches the Sun as Kodaikanal has since 1899."},
+  {"q": "Use the lab: press Golden age, 500–1150 and tap the dots. Name two scholars from this era and one thing each is known for.", "a": "For example: Aryabhata (Aryabhatiya, 499 CE: the Earth turns, a very accurate day length); Brahmagupta (Brahmasphutasiddhanta, 628 CE); Varahamihira (Pancha-siddhantika, which sums up five older astronomy books); Bhaskara II (Siddhanta Shiromani, 1150 CE). Accept any two read correctly from the dots."},
+  {"q": "The Samrat Yantra's hour scale sits 15.15 m from the edge that casts the shadow. In one day (86,400 s) the shadow goes once round a circle of that radius. How fast does it move, in mm per second? Each mark is 2 seconds of time: how far apart are the marks?", "a": "Distance in a day = 2π × 15.15 m ≈ 95.2 m. Speed = 95.2 m ÷ 86,400 s ≈ 0.0011 m/s = 1.1 mm per second. Each mark is 2 s, so 2 × 1.1 ≈ 2.2 mm, about 2 mm apart."},
+  {"q": "Aryabhata's day (one turn of the Earth against the stars) was 86,164.1 s; the modern value is 86,164.0905 s. How big was his error, and about how many parts is that out of the whole day?", "a": "Error = 86,164.1 − 86,164.0905 = 0.0095 s, about one hundredth of a second. 86,164 ÷ 0.0095 ≈ 9,070,000, so he was off by about 1 part in 9 million."}
+ ],
+ "exit": {"q": "Put these in time order: Jantar Mantar in Jaipur finished, Aryabhatiya written, Aditya-L1 reaches L1, Madhava's school in Kerala.", "a": "Aryabhatiya (499 CE), Madhava's Kerala school (Madhava lived about 1340–1425), Jaipur's Samrat Yantra finished (1734), Aditya-L1 at L1 (6 January 2024)."},
+ "misconceptions": [
+  "\"Indian astronomy stopped after the ancient period and space science came only from abroad.\" Playing the 3,000-year map shows a continuous line: Kerala school, Jaipur observatories, Kodaikanal from 1899, radio telescopes at Ooty and the GMRT, and ISRO missions to the Moon, Mars and the Sun.",
+  "\"Old dates are certain.\" The Vedanga Jyotisha dot is marked debated with a dashed ring, and the For experts section explains why scholars place it anywhere from about 1400 BCE to the last centuries BCE. Students see that a date is an argument from evidence."
+ ]
+}

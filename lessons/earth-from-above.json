@@ -1,0 +1,33 @@
+{
+ "lab": "earth-from-above.html",
+ "ncert": [
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "1 · Locating Places on the Earth"},
+  {"class": "7", "subject": "Science · Curiosity", "chapter": "12 · Earth, Moon, and the Sun"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "13 · Earth as a System: Energy, Matter, and Life"}
+ ],
+ "objectives": [
+  "Students can explain that the EPIC camera, 1.5 million km away on the Sun's side of Earth, always photographs a fully lit Earth.",
+  "Students can use Spin the day and Directly under the camera to show that Earth turns about 15° every hour, from west to east.",
+  "Students can calculate how long light takes to reach the camera, and use 15° per hour to explain why IST is 5 hours 30 minutes ahead of GMT."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask, 'How could you prove that the Earth spins, without looking at the Sun?' Take a few answers, then tell them a camera 1.5 million km away photographs the whole planet about a dozen times a day."},
+  {"min": 15, "do": "Lab exploration: open Earth from Above (it needs the internet). Press Spin the day and watch Directly under the camera change; press Show me India and Another day. Read Camera's distance from Earth and Light from Earth to camera, and look at the Where the camera is map. In The whole Earth, stitched, press From the camera, Zoom to India, North Pole and South Pole. Under Time press Play 24 hours, then set Night side to City lights (NASA Black Marble). Press Ride the ISS and note the ring showing how far the crew can see. Try Paint on the globe: Fires, then Sea temperature."},
+  {"min": 7, "do": "Discussion: Where is the camera, and why does it never see the night side? Why is the North Pole dark in November? What do white swirls, brown and dark green patches show? Teacher note: DSCOVR loops around the Sun–Earth L1 point, so the Sun–Earth–camera angle stays small; the November polar cap is polar night."},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 4, "do": "Exit ticket: each student writes an answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "What is the name of the camera that takes these photographs, and about how far from Earth is it?", "a": "EPIC, on NASA's DSCOVR satellite. It is about 1.5 million km away, near the L1 balance point between Earth and the Sun."},
+  {"q": "Who took the famous 'Blue Marble' photograph of the whole Earth, and when?", "a": "The Apollo 17 crew, on 7 December 1972, from about 29,000 km away on their way to the Moon."},
+  {"q": "Press Spin the day and watch Directly under the camera. In which direction does the centre of the picture move, and about how far each hour? If one picture is centred at 80°E, where is a picture taken 2 hours later centred?", "a": "About 15° west every hour, because Earth spins from west to east under the camera. Two hours later: 80° − 2 × 15° = 50°E."},
+  {"q": "Press Ride the ISS and look at the ring around the gold dot. About how far can the space station crew see to their horizon?", "a": "About 2,300 km. The ring shows the crew's horizon."},
+  {"q": "Light travels at about 299,792 km/s. How long does light from Earth take to reach the camera 1,500,000 km away? Check with Light from Earth to camera.", "a": "Time = distance ÷ speed = 1,500,000 ÷ 299,792 ≈ 5.0 seconds."},
+  {"q": "Earth turns 360° in 24 hours. India's standard time is set at 82.5°E; Greenwich time is set at 0°. How far ahead of Greenwich is Indian Standard Time?", "a": "Earth turns 360 ÷ 24 = 15° each hour. 82.5 ÷ 15 = 5.5 hours, so IST is 5 hours 30 minutes ahead of GMT."}
+ ],
+ "exit": {"q": "Earth turns once (360°) in 24 hours. How many degrees does it turn in one hour, and how does the lab show this?", "a": "360 ÷ 24 = 15° per hour. In Spin the day, the point Directly under the camera moves about 15° west for every hour between pictures."},
+ "misconceptions": [
+  "Students think a photo of Earth from space should show half day and half night. The Where the camera is map shows DSCOVR sits almost on the line from Earth to the Sun, so it always sees the sunlit face; the night side has to be filled in from other data, such as City lights.",
+  "Students think the Sun goes round a still Earth. Spin the day shows the same coastlines sliding west from picture to picture while the camera stays put: it is Earth that turns, 15° every hour."
+ ]
+}

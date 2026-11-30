@@ -1,0 +1,33 @@
+{
+ "lab": "planetary-defense-lab.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces"},
+  {"class": "11", "subject": "Physics", "chapter": "4 · Laws of Motion"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation"}
+ ],
+ "objectives": [
+  "Students can describe what NASA's DART mission did in 2022 and how its effect was measured from the change in Dimorphos's orbit period.",
+  "Students can use the Defend Earth sliders to show that more warning time gives a bigger shift, and find how many impactors are needed.",
+  "Students can calculate a deflection with the lab's rule shift = 3 × push × time, and a momentum with mass × velocity."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: tell the class that on 15 February 2013 a 20 m rock exploded over Chelyabinsk, Russia, and about 1,500 people needed medical help. Ask: 'If we spotted a big asteroid heading for Earth, what could we do?' Collect ideas."},
+  {"min": 15, "do": "Lab exploration: open the Planetary Defense Lab. Press Replay the impact and watch the ghost dots. Read Lap shortened by, Momentum DART brought and Momentum Dimorphos lost in Re-measuring the push. In Defend Earth, keep the starting values and raise Number of DART-class impactors one step at a time until the verdict says Deflected. Then go back to 1 impactor and move Warning time before impact from 1 year to 30 years. Try Asteroid diameter and Recoil from blasted-off rock (β). Read the Apophis, 13 April 2029 card."},
+  {"min": 8, "do": "Discussion: Why does a tiny push given early work better than a big push given late? Where did the extra momentum come from (rock blasted off like the kick of a gun)? Why is finding asteroids early the most important step? Teacher note: changing an orbit's speed changes its period, so the position error grows every lap; the planner uses the rule shift ≈ 3 × Δv × t."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 4, "do": "Exit ticket: each student writes an answer and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "On what date did DART hit Dimorphos, and what was special about it?", "a": "26 September 2022. It was the first time people deliberately moved a natural object in space. Nothing was threatening Earth; it was a test."},
+  {"q": "How close will the asteroid Apophis pass Earth on 13 April 2029, and will it hit?", "a": "About 31,600 km above Earth's surface, closer than geostationary satellites. It will not hit."},
+  {"q": "In Re-measuring the push, read Lap shortened by. By how much did DART shorten Dimorphos's lap round Didymos?", "a": "About 33.2 minutes, from 11 h 55 min 17 s to 11 h 22 min 3 s."},
+  {"q": "In Defend Earth, keep diameter 151 m, 10 years, β 3.6 and density 2,400 kg/m³. Raise Number of DART-class impactors. What is the smallest number that gives Deflected?", "a": "4. With 1 it still hits (shift 2,986 km), with 3 it is only grazing (8,958 km against 8,710 km needed), and with 4 it is deflected (11,944 km)."},
+  {"q": "DART had a mass of 610 kg and hit at 6.26 km/s (6,260 m/s). What momentum did it carry, in kg·m/s?", "a": "Momentum = mass × velocity = 610 × 6,260 = 3,818,600 kg·m/s, about 3.8 million kg·m/s (3,818 kN·s)."},
+  {"q": "With one impactor and 10 years of warning, the lab gives a shift of 2,986 km. The shift grows in proportion to warning time. About how many years of warning would one impactor need to reach the 8,710 km required?", "a": "One year gives 2,986 ÷ 10 = 298.6 km. Years needed = 8,710 ÷ 298.6 ≈ 29.2, so about 30 years (the lab shows 30 years giving 8,958 km, just enough to graze past)."}
+ ],
+ "exit": {"q": "Why is finding a dangerous asteroid many years early more important than having a very powerful rocket?", "a": "The shift grows with time: a push of a few millimetres per second given decades early adds up lap after lap to thousands of kilometres. With little warning, a much bigger push is needed."},
+ "misconceptions": [
+  "Students picture blowing up an asteroid as in films. The lab shows that a small nudge along its path, given early, is enough; Defend Earth shows the shift growing with Warning time before impact.",
+  "Students think the asteroid can only gain the momentum the spacecraft brought. Re-measuring the push shows Dimorphos lost about three times more momentum than DART brought, because rock blasted off the surface gave an extra recoil (β about 3)."
+ ]
+}

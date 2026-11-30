@@ -1,0 +1,33 @@
+{
+ "lab": "tonight.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth"},
+  {"class": "7", "subject": "Science · Curiosity", "chapter": "12 · Earth, Moon, and the Sun"},
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "11 · Keeping Time with the Skies"}
+ ],
+ "objectives": [
+  "Students can use Your place and Night of to find which planets are up tonight, where to look for them, and how full the Moon is.",
+  "Students can read sunset, sunrise and Fully dark in The night card and compare the length of the night in two Indian cities.",
+  "Students can explain that the Moon moves through 27 nakshatras of 13°20′ each, about one a day, and check that 27 of them make a full circle of 360°."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask, 'Is the Moon up tonight? Which planets can you see without a telescope?' Take a show of hands and write the guesses on the board. Tell them the page will check their guesses for their own town."},
+  {"min": 15, "do": "Lab exploration: open Tonight's Sky. Under Your place choose the nearest city (or press Use my location), and set Night of to today. Read the list of what is up and The Moon card. In The sky map, drag the Time slider from sunset to midnight and watch the planets and Moon move west; remind students the centre is straight overhead and the edge is the horizon. Read Sunset, Fully dark and Sunrise in The night. Check Space station passes for a visible pass. Read Tonight's nakshatra and tick Show the nakshatra belt on the sky map. On a phone, press Point my phone and hold it up."},
+  {"min": 7, "do": "Discussion: Why do planets twinkle less than stars? Why does the Moon rise about 50 minutes later each day? Why does the space station only show up near dusk or dawn? Teacher note: a planet shows a tiny disc, not a point, so the air's shimmer averages out; the Moon moves about 13° east along its orbit each day, so Earth must turn a little extra before it rises."},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab on the projector or a phone for questions 3 and 4."},
+  {"min": 4, "do": "Exit ticket: each student writes an answer on a slip and hands it in. Homework: go out tonight, sketch the Moon and note the time."}
+ ],
+ "worksheet": [
+  {"q": "Which two planets are the brightest in our sky, and how can you tell a planet from a star by eye?", "a": "Venus and Jupiter are the brightest. Planets shine steadily and twinkle less than stars."},
+  {"q": "How many nakshatras does the Moon move through, and about how long does it spend in each one?", "a": "27 nakshatras. The Moon moves through about one a day."},
+  {"q": "Set Your place to Delhi and Night of to 24 November 2026. Read The Moon card and Sunset in The night. How full is the Moon, and when does it rise compared with sunset?", "a": "It is a Full Moon, 100% lit. It rises around 4:55 pm, close to sunset at about 5:24 pm. A full Moon rises as the Sun sets because it is on the opposite side of Earth from the Sun."},
+  {"q": "Set Night of to 21 December 2026. Pick Srinagar, then Thiruvananthapuram, and compare Sunset and Sunrise in The night. Whose night is longer, and by how much?", "a": "Srinagar: sunset about 5:25 pm, sunrise about 7:32 am, so about 14 h 7 min. Thiruvananthapuram: about 6:09 pm to 6:31 am, so about 12 h 22 min. Srinagar's night is longer by about 1 h 45 min, because in December places further north have longer nights."},
+  {"q": "The Moon rises about 50 minutes later each day. On 24 November 2026 it rises in Delhi at about 4:55 pm. Roughly when will it rise two days later, on 26 November?", "a": "2 × 50 = 100 minutes = 1 h 40 min later. 4:55 pm + 1 h 40 min = about 6:35 pm. (The real delay changes a little from day to day, so check it in the lab.)"},
+  {"q": "Each nakshatra is 13°20′ of sky. Show that 27 nakshatras make a full circle. (60′ = 1°)", "a": "27 × 13° = 351°. 27 × 20′ = 540′ = 9°. 351° + 9° = 360°, a full circle. So in about 27 days the Moon goes once round the whole belt of nakshatras."}
+ ],
+ "exit": {"q": "Why can we see the space station only shortly after sunset or before sunrise?", "a": "It has no light of its own; it shines by reflecting sunlight. We see it only when it is still in sunlight high above us while our sky is dark, which happens just after sunset or just before sunrise. Late at night it is in Earth's shadow."},
+ "misconceptions": [
+  "Students think the Moon is only in the sky at night. Dragging the Time slider on different dates shows the Moon rising about 50 minutes later each day, so at some phases it is up in daytime; on a full Moon it rises at sunset and is up all night.",
+  "Students think planets look like stars and cannot be picked out. The page labels each planet on The sky map with its direction, and the simple-words card explains that planets shine steadily and twinkle less, so students can test this outdoors."
+ ]
+}

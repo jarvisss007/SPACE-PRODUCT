@@ -1,0 +1,33 @@
+{
+ "lab": "iss-life.html",
+ "ncert": [
+  {"class": "7", "subject": "Science · Curiosity", "chapter": "8 · Measurement of Time and Motion"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "4 · Describing Motion Around Us"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation"}
+ ],
+ "objectives": [
+  "Students can read the ISS's speed and lap time from the lab and use them to explain why the crew sees about 16 sunrises a day.",
+  "Students can use the Height above the ground slider to state how orbital speed and lap time change with height, and explain why the station needs reboosts.",
+  "Students can calculate how much new water a crew needs at different recycling rates, and one effect of weightlessness or radiation on the body, using numbers from the lab."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class, 'How many sunrises did you see yesterday?' (One.) 'How many do you think astronauts on the space station saw?' Take guesses. Tell them people have lived up there every single day since 2 November 2000."},
+  {"min": 15, "do": "Lab exploration (projector or phones in pairs): open Life on the ISS. In A day aboard, press Play the day and count the sunrises in the bottom band; then press Next sunrise and Exercise time, and drag the Time on board (GMT) slider. In Why 16 sunrises a day, read Speed, Once round Earth and Sunrises in 24 h, move the Height above the ground slider from 300 km to 600 km, then move the Sun angle to the orbit (called \"beta\") slider to 75°. In Falling slowly: drag and reboosts, press Quiet Sun, Average Sun and Stormy Sun. In Air, water and food, press No recycling, Before 2023: 93.5% and Today: 98%. In What space does to your body, press Axiom-4: 18 days, 6 months and 1 year."},
+  {"min": 8, "do": "Discussion: If nothing pushes the station forward, why doesn't it fall to Earth? Why does a lower orbit need a higher speed? Why does a stormy Sun make the station sink faster? Why do astronauts exercise 2½ hours a day? Teacher note: speed = √(GM ÷ r) with GM = 398,600 km³/s² and r = 6,371 + 420 = 6,791 km gives about 7.66 km/s; gravity at 420 km is still about (6,371 ÷ 6,791)² ≈ 0.88 of its strength on the ground."},
+  {"min": 8, "do": "Worksheet: students answer the six questions in pairs, using the lab for questions 3 and 4 and showing working for 5 and 6."},
+  {"min": 4, "do": "Exit ticket: each student answers the exit question on a slip of paper and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "Since what date have people lived on the International Space Station without a break, and about how high does it fly?", "a": "Since 2 November 2000, when Expedition 1 arrived. The station flies about 420 km above the ground."},
+  {"q": "Who was the first Indian in space, in which year, and on which space station?", "a": "Rakesh Sharma, in April 1984, on the Soviet space station Salyut 7. He spent about 8 days there. Shubhanshu Shukla became the first Indian aboard the ISS 41 years later, in 2025, on Axiom-4."},
+  {"q": "In Why 16 sunrises a day, move the Height above the ground slider to 300 km and then to 600 km. Write down Speed and Once round Earth for each. What pattern do you see?", "a": "At 300 km: about 7.73 km/s and 90.4 minutes per lap. At 600 km: about 7.56 km/s and 96.5 minutes per lap. The lower the orbit, the faster the station must fly and the shorter each lap."},
+  {"q": "In Air, water and food, set People on board to 7 and Days to 180. Press Before 2023: 93.5% and then Today: 98%. How much new water must be sent up each time?", "a": "The crew drinks 7 × 180 × 2.5 = 3,150 litres. At 93.5% recycling about 205 litres of new water must be sent up; at 98% only 63 litres. The Brine Processor cut the water to send by about 69%."},
+  {"q": "At 420 km the station is 6,371 + 420 = 6,791 km from Earth's centre and flies at 7.66 km/s. How long is one lap in minutes? (Distance round a circle = 2 × π × radius; use π = 3.1416.)", "a": "Distance = 2 × 3.1416 × 6,791 ≈ 42,669 km. Time = distance ÷ speed = 42,669 ÷ 7.66 ≈ 5,570 s. 5,570 ÷ 60 ≈ 92.8 minutes, which matches the lab's Once round Earth value."},
+  {"q": "Inside the ISS an astronaut gets 0.2 to 0.5 millisieverts (mSv) of radiation a day. A person on Earth gets about 2.4 mSv a year from nature. For a 180-day stay, find the total dose and how many years on Earth it equals.", "a": "Dose: 180 × 0.2 = 36 mSv to 180 × 0.5 = 90 mSv. Years on Earth: 36 ÷ 2.4 = 15 years to 90 ÷ 2.4 = 37.5 years. So half a year on the ISS gives about as much radiation as 15 to 37½ years on the ground."}
+ ],
+ "exit": {"q": "One lap of the ISS takes about 92.8 minutes and it passes through Earth's shadow once each lap. About how many sunrises does the crew see in 24 hours? Show your working.", "a": "24 hours = 24 × 60 = 1,440 minutes. 1,440 ÷ 92.8 ≈ 15.5 laps, so about 15 or 16 sunrises a day (one per lap), which is why NASA says about 16."},
+ "misconceptions": [
+  "Students often think astronauts float because there is no gravity in space. The lab explains that the station is falling all the time but moving sideways so fast (about 7.66 km/s) that the ground curves away beneath it; the Height above the ground slider shows gravity setting the speed. Gravity at 420 km is still about 88% as strong as on the ground.",
+  "Students often think that once a satellite is in orbit it stays up forever without fuel. The Falling slowly: drag and reboosts section shows thin air dragging the station down about 2 km a month with an Average Sun, and faster with a Stormy Sun, so a cargo ship must fire its engines to push it back up about every four weeks."
+ ]
+}

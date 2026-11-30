@@ -1,0 +1,33 @@
+{
+ "lab": "launch-watch.html",
+ "ncert": [
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "1 · Locating Places on the Earth (extension)"},
+  {"class": "7", "subject": "Science · Curiosity", "chapter": "12 · Earth, Moon, and the Sun (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"}
+ ],
+ "objectives": [
+  "Students can explain why most rockets are launched towards the east, using Earth's west-to-east spin.",
+  "Students can read the free push from Earth's spin for different launch sites in the lab and relate it to each site's latitude.",
+  "Students can calculate the speed of the ground at the equator from Earth's size and the length of one spin, and work out how often a rocket launches somewhere in the world."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: show the Next launch box on the projector and read out where and when the next rocket goes. Ask: how many rocket launches do you think happen on Earth in a year? Write the guesses on the board."},
+  {"min": 15, "do": "Lab exploration in pairs: read Coming up and Just flew, then This year so far and the country chart, and check the guesses. Read the India this year table. Look at The world's spaceports map and count how many big circles sit on an east coast. In Why near the equator?, click Kourou, Sriharikota, Wenchang, Cape Canaveral and Baikonur in turn, and write down Latitude, Free push from Earth's spin and Extra over a launch from the equator for each."},
+  {"min": 8, "do": "Discussion: Why do rockets usually fly east? Why is open sea to the east useful (where do spent stages fall)? Why does Baikonur pay so much extra to reach geostationary orbit? (Teacher note: a rocket cannot easily reach an orbit tilted less than its site's latitude, and removing the tilt later costs fuel; the orange curve in The price of latitude shows this.)"},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Read out the current This year total if it has changed since the worksheet numbers."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "When was the first satellite put into orbit, and what was it called?", "a": "Sputnik 1, launched by the Soviet Union on 4 October 1957."},
+  {"q": "Where does India launch its rockets from, and on which coast is it?", "a": "Sriharikota (the Satish Dhawan Space Centre), an island between Pulicat Lake and the Bay of Bengal on India's east coast. Rockets fly east over the sea."},
+  {"q": "Use the lab: in Why near the equator?, click Sriharikota and then Kourou. What is the Free push from Earth's spin at each site?", "a": "Sriharikota (13.7° N): about 452 m/s. Kourou (5° N): about 463 m/s. Kourou is closer to the equator, so the ground there moves a little faster."},
+  {"q": "Use the lab: click Baikonur. What are its Free push from Earth's spin and its Extra over a launch from the equator? Why is Baikonur worse for geostationary satellites?", "a": "Free push about 323 m/s, and about 799 m/s extra over a launch from the equator. Baikonur is at 46° N, so its orbits start tilted by about 46° and the rocket must spend a lot of fuel untilting the orbit over the equator. Sriharikota needs only about 92 m/s extra."},
+  {"q": "Earth's radius at the equator is 6,378 km and Earth spins once in 86,164 seconds (the sidereal day used by the page). How fast does the ground at the equator move, in m/s?", "a": "Distance round the equator = 2 × 3.1416 × 6,378 km ≈ 40,075 km. Speed = 40,075 km ÷ 86,164 s ≈ 0.465 km/s = 465 m/s, the number the page gives."},
+  {"q": "On 18 November 2026 the page counted 274 orbital launches so far that year. 18 November is day 322 of the year. On average, how many hours passed between launches?", "a": "Hours so far = 322 × 24 = 7,728 hours. 7,728 ÷ 274 ≈ 28.2 hours, so about one launch every 28 hours, a little more than one a day."}
+ ],
+ "exit": {"q": "Give two reasons why many spaceports, like Sriharikota, are on an east coast.", "a": "1) Earth spins from west to east, so a rocket launched east gets a free push (about 452 m/s at Sriharikota). 2) The sea lies to the east, so spent stages fall into the water, where no one lives."},
+ "misconceptions": [
+  "Rockets go straight up into space. A rocket must reach a huge sideways speed to stay in orbit, so it tips over and flies east; the Why near the equator? section shows Earth's spin gives that sideways speed a free start of up to 465 m/s.",
+  "Launch sites are near the equator because gravity is weaker there or space is closer. The lab shows the real reasons: the ground moves faster near the equator (Free push from Earth's spin), and orbits that start less tilted need less fuel to reach geostationary orbit (Extra over a launch from the equator)."
+ ]
+}

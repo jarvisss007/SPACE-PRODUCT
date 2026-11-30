@@ -1,0 +1,32 @@
+{
+ "lab": "exoplanet-explorer.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "13 · Our Home: Earth, a Unique Life Sustaining Planet"},
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth"}
+ ],
+ "objectives": [
+  "Students can explain the transit method: a planet passing in front of its star blocks a small, measurable share of its light.",
+  "Students can use the Size vs starlight chart and the Rocky size, Earth-like starlight rule (0.5 to 1.6 Earth radii, a quarter to one and a half times Earth's starlight) to decide whether a planet is Earth-like in size and sunlight.",
+  "Students can calculate a transit dip as (planet radius ÷ star radius)² and explain why Earth-like size and starlight do not prove a planet has life."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: hold a coin in front of a torch shone at the wall. Ask: how much does the bright patch dim? Now hold the coin in front of a big floodlight: does it dim more or less? Tell them this is how most planets around other stars are found."},
+  {"min": 13, "do": "Lab exploration: (1) The page opens on Proxima Cen b; read Distance and Found by. (2) Press Our planets to show our Solar System on the Size vs starlight chart and find Earth. (3) Type TRAPPIST-1 in the search box, click TRAPPIST-1 e and scroll to Watch it transit. (4) Search Kepler-22 and click Kepler-22 b; read Radius and Starlight received. (5) Switch to Mass vs orbit. (6) Look at Discoveries by year and Where they are in the sky."},
+  {"min": 8, "do": "Discussion: why does a small planet around a small star make a bigger dip? Why is Kepler-22 b not in the Rocky size, Earth-like starlight table? Is a planet in that table a second Earth? Teacher note: radial-velocity planets (like Proxima Cen b) have only a minimum mass, and the temperature shown assumes no atmosphere, as For experts explains."},
+  {"min": 10, "do": "Worksheet: pairs answer the six questions, using the search box and Watch it transit for questions 3 and 4."},
+  {"min": 4, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "What is an exoplanet, and about how many had been confirmed when the page's catalogue was checked in November 2026?", "a": "A planet that goes round a star other than the Sun. The page's catalogue holds 6,470; the NASA Exoplanet Archive listed 6,473 on 24 November 2026."},
+  {"q": "Which was the first planet found around a Sun-like star, how was it found, and when?", "a": "51 Peg b, found by the radial velocity method in 1995. Its year is only about 4.2 days."},
+  {"q": "Use the lab: type Kepler-22 in the search box and click Kepler-22 b. Read Radius and Starlight received. Why is it not in the Rocky size, Earth-like starlight table?", "a": "Its starlight is about 1.01 × Earth, which fits, but its radius is about 2.10 × Earth. The table only takes planets from 0.5 to 1.6 Earth radii, so it is too big to count as rocky size."},
+  {"q": "Use the lab: search TRAPPIST-1, click TRAPPIST-1 e and read the note under Watch it transit. How much of its star's light does it block, and how does that compare with Earth crossing the Sun?", "a": "About 0.50% of the light. Earth blocks the Sun's light by only about 84 parts per million (0.0084%), so TRAPPIST-1 e's dip is about 60 times deeper even though the planet is smaller than Earth."},
+  {"q": "The dip = (planet radius ÷ star radius)². Earth's radius is 6,371 km and the Sun's is 695,700 km. Work out Earth's dip as a fraction and in parts per million.", "a": "6,371 ÷ 695,700 ≈ 0.00916. Squared: 0.00916 × 0.00916 ≈ 0.0000839, which is about 84 parts per million (0.0084%), matching the page."},
+  {"q": "TRAPPIST-1 e has a radius of 0.92 Earth radii and its star is about 0.12 times the Sun's radius. Use the same rule to estimate its dip.", "a": "Planet radius = 0.92 × 6,371 ≈ 5,861 km. Star radius = 0.12 × 695,700 ≈ 83,484 km. Ratio = 5,861 ÷ 83,484 ≈ 0.0702. Squared ≈ 0.0049, about 0.49%, close to the 0.50% the lab shows (the lab uses a slightly more exact star radius)."}
+ ],
+ "exit": {"q": "A planet is 1.1 times Earth's size and gets the same starlight as Earth. Can we say it has life? Give one reason.", "a": "No. It is only a first sort. The planet could have no air, be scorched by flares from its star, or always keep one face to its star; we have not found water or life on it. (Earth is special because it has air, liquid water and the right temperature together.)"},
+ "misconceptions": [
+  "'Telescopes take photos of these planets.' Almost all are never seen directly. Watch it transit shows the real clue: a tiny dip in the star's light as the planet crosses in front of it (or, for planets like Proxima Cen b, a wobble of the star: radial velocity).",
+  "'Earth-sized with Earth-like sunlight means a second Earth.' The Rocky size, Earth-like starlight section says plainly that this is a first sort, not a finding of life or even of water, and For experts notes that the temperatures shown assume no air at all."
+ ]
+}

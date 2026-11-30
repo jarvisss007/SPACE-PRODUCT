@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="hi">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/iss-life.hi.html">
+<meta name="description" content="नवंबर 2000 से अंतरिक्ष यात्री बिना रुके अंतरराष्ट्रीय अंतरिक्ष स्टेशन पर रह रहे हैं। इस पेज पर आप स्टेशन पर एक पूरा दिन बिताकर देख सकते हैं, और जान सकते हैं कि स्टेशन कितनी तेज़ उड़ता है,…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="ISS पर जीवन · Golapada">
+<meta property="og:description" content="नवंबर 2000 से अंतरिक्ष यात्री बिना रुके अंतरराष्ट्रीय अंतरिक्ष स्टेशन पर रह रहे हैं। इस पेज पर आप स्टेशन पर एक पूरा दिन बिताकर देख सकते हैं, और जान सकते हैं कि स्टेशन कितनी तेज़ उड़ता है,…">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/iss-life.hi.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "ISS पर जीवन", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/iss-life.hi.html", "description": "नवंबर 2000 से अंतरिक्ष यात्री बिना रुके अंतरराष्ट्रीय अंतरिक्ष स्टेशन पर रह रहे हैं। इस पेज पर आप स्टेशन पर एक पूरा दिन बिताकर देख सकते हैं, और जान सकते हैं कि स्टेशन कितनी तेज़ उड़ता है,…", "inLanguage": "hi", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ISS पर जीवन</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a day aboard (24-hour scrubber + orbit view), why 16 sunrises (height and Sun-angle sliders), falling slowly (drag and reboosts), air water and food (recycling), what space does to your body (bone and radiation), space stations 1971 to today, see it for real, then expert folds. Single dark look. Hindi version. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--acc:#ff9933;--blue:#74c7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Noto Sans Devanagari","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--acc)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 10px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 6px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:74ch;color:#c3ccd6}a{color:var(--blue)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:start}@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}@media (max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:4px;padding:8px 10px;border-top:3px solid var(--line);min-width:0}.stat span{display:block;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}.stat b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat.a{border-top-color:var(--acc)}.stat.g{border-top-color:var(--gold)}.stat.o{border-top-color:var(--ok)}.stat.b{border-top-color:var(--blue)}.stat.r{border-top-color:var(--bad)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);margin-bottom:10px}label.f output{font-family:var(--display);font-size:20px;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{background:#0b1017;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+canvas{display:block;width:100%;background:#02030a;border-radius:4px}
+#orbit{aspect-ratio:1/1;max-width:420px;margin:0 auto}#strip{height:150px}#decay{aspect-ratio:16/7;min-height:170px}
+.now{background:var(--panel2);border-radius:6px;padding:12px 14px;border-left:4px solid var(--acc);margin-top:10px}
+.now .act{font-family:var(--display);font-size:24px;text-transform:uppercase;color:#f1f5f9}.now .kid{font-size:14.5px;color:#d6dde5;margin:4px 0 0}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--panel2);font-size:14.5px}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--dim);margin-top:6px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 12px 16px}.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.tl li.in::before{background:var(--acc)}.tl li.p::before{background:var(--gold)}
+.tl b{font-family:var(--display);font-size:17px;color:var(--ink)}.tl span{display:block;font-size:13.5px;color:#c3ccd6}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--dim)}
+.go{display:inline-block;margin-top:4px;background:#1d1508;border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:8px 12px;text-decoration:none;font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+</style>
+
+<p style="max-width:1200px;margin:10px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));font:500 14px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:right"><a href="iss-life.html" lang="en" style="color:#74c7ff">Read in English</a></p><style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<div class="wrap">
+  <header lang="hi">
+    <div class="eyebrow">अंतरिक्ष स्टेशन · 1971 से अब तक</div>
+    <h1>ISS पर जीवन</h1>
+    <p class="note">यह पृष्ठ मशीन की सहायता से अनुवादित है; किसी हिन्दी भाषी विशेषज्ञ से समीक्षा की अनुशंसा है। <a href="iss-life.html" lang="en">Read in English</a></p>
+    <p>2 नवंबर 2000 से अंतरिक्ष में हमेशा कोई न कोई इंसान रह रहा है, अंतरराष्ट्रीय अंतरिक्ष स्टेशन (International Space Station, ISS) पर। यह हमसे लगभग 420 km ऊपर इतनी तेज़ी से उड़ता है कि इसके दल (क्रू) को लगभग हर डेढ़ घंटे में एक सूर्योदय दिखता है। इस पेज पर आप स्टेशन पर एक पूरा दिन बिताकर देख सकते हैं, और फिर उसके पीछे के आँकड़े निकाल सकते हैं: स्टेशन कितनी तेज़ चलता है, वह धीरे-धीरे नीचे क्यों आता है, दल दोबारा साफ़ किया गया पानी कैसे पीता है, भारहीनता और अंतरिक्ष का विकिरण शरीर पर क्या असर डालते हैं, और आगे अंतरिक्ष स्टेशन किस ओर जा रहे हैं, भारत का अपना स्टेशन भी।</p>
+  </header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" lang="hi" aria-label="आसान शब्दों में"><div class="gs-k">आसान शब्दों में</div><p class="gs-lead">नवंबर 2000 से अंतरिक्ष यात्री बिना रुके अंतरराष्ट्रीय अंतरिक्ष स्टेशन पर रह रहे हैं। इस पेज पर आप स्टेशन पर एक पूरा दिन बिताकर देख सकते हैं, और जान सकते हैं कि स्टेशन कितनी तेज़ उड़ता है, धीरे-धीरे नीचे क्यों आता है, और दल स्वस्थ कैसे रहता है।</p><p class="gs-try"><b>पहले यह करके देखें:</b> <b>स्टेशन पर एक दिन</b> में <b>दिन चलाएँ</b> दबाएँ और सूर्योदय गिनें। फिर <b>व्यायाम का समय</b> दबाएँ, और <b>हवा, पानी और भोजन</b> में पहले <b>रीसायकलिंग नहीं</b>, फिर <b>आज: 98%</b> दबाएँ।</p><ul><li>स्टेशन लगभग 420 km ऊपर, हर सेकंड लगभग 7.7 km की रफ़्तार से उड़ता है, इसलिए यह लगभग 93 मिनट में पृथ्वी का एक चक्कर लगा लेता है और दल को दिन में लगभग 16 सूर्योदय दिखते हैं।</li><li>वहाँ बची थोड़ी-सी हवा इसे धीरे-धीरे नीचे खींचती है, इसलिए हर कुछ हफ़्तों में एक मालवाहक यान अपने इंजन चलाकर इसे वापस ऊपर धकेलता है।</li><li>दल अपना 98% पानी साफ़ करके दोबारा इस्तेमाल करता है, और रोज़ लगभग 2½ घंटे व्यायाम करता है ताकि हड्डियाँ और मांसपेशियाँ कमज़ोर न पड़ें।</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+
+  <section class="card" lang="hi">
+    <h2>स्टेशन पर एक दिन</h2>
+    <p>ISS ब्रिटेन का समय (GMT) मानता है। स्लाइडर खिसकाएँ, या <b>दिन चलाएँ</b> दबाएँ। ऊपर वाली पट्टी दल की समय-सारणी है; नीचे वाली पट्टी बताती है कि खिड़की के बाहर क्या है: सुनहरा मतलब धूप, गहरा मतलब पृथ्वी की छाया।</p>
+    <div class="two">
+      <div>
+        <canvas id="orbit" role="img" aria-label="उत्तरी ध्रुव के ऊपर से दृश्य: पृथ्वी, बाईं ओर सूर्य, दाईं ओर पृथ्वी की छाया, और अपनी कक्षा में स्टेशन की जगह"></canvas>
+        <p class="note" style="text-align:center;margin-top:6px">पृथ्वी को ऊपर से देखते हुए। कक्षा को असल से 4 गुना ऊँचा बनाया गया है ताकि वह साफ़ दिखे।</p>
+      </div>
+      <div>
+        <div class="seg"><button type="button" id="play">दिन चलाएँ</button><button type="button" id="nextSun">अगला सूर्योदय</button><button type="button" id="toEx">व्यायाम का समय</button></div>
+        <label class="f">स्टेशन पर समय (GMT) <output id="tO"></output><input type="range" id="t" min="0" max="1439" step="1" value="420"></label>
+        <canvas id="strip" role="img" aria-label="24 घंटे की समयरेखा: ऊपर दल का कार्यक्रम, और नीचे हर चक्कर के 15 से 16 धूप और छाया वाले हिस्से"></canvas>
+        <div class="key"><span><i style="background:#3a4a8e"></i>नींद</span><span><i style="background:#74c7ff"></i>काम</span><span><i style="background:#ff9933"></i>व्यायाम</span><span><i style="background:#5fd6a0"></i>भोजन</span><span><i style="background:#b48cf0"></i>कॉल और खाली समय</span><span><i style="background:#e8c46a"></i>धूप</span></div>
+        <div class="now" aria-live="polite"><div class="act" id="act"></div><p class="kid" id="actKid"></p></div>
+      </div>
+    </div>
+    <div class="stats" id="dstats"></div>
+  </section>
+
+  <section class="card" lang="hi">
+    <h2>दिन में 16 सूर्योदय क्यों</h2>
+    <p>स्टेशन को आगे कोई नहीं धकेलता। वह हर समय नीचे गिर रहा है, पर वह बगल की ओर इतनी तेज़ी से चलता है कि ज़मीन उसके नीचे उतनी ही तेज़ी से मुड़ती जाती है जितनी तेज़ी से वह गिरता है। इसी को कक्षा (orbit) कहते हैं। कक्षा जितनी नीची हो, स्टेशन को उतना ही तेज़ चलना पड़ता है। गति गुरुत्वाकर्षण तय करता है: <b>गति = √(GM ÷ r)</b>, जहाँ <i>GM</i> पृथ्वी के गुरुत्वाकर्षण की संख्या है और <i>r</i> पृथ्वी के केंद्र से दूरी है। स्लाइडर खिसकाकर देखें।</p>
+    <label class="f">ज़मीन से ऊँचाई <output id="hO"></output><input type="range" id="h" min="300" max="600" step="1" value="420"></label>
+    <label class="f">कक्षा से सूर्य का कोण (इसे "बीटा" (beta) कहते हैं) <output id="bO"></output><input type="range" id="beta" min="0" max="75" step="1" value="0"></label>
+    <div class="stats" id="ostats"></div>
+    <div class="verdict" id="overd"></div>
+  </section>
+
+  <section class="card" lang="hi">
+    <h2>धीरे-धीरे गिरना: वायु-कर्षण और रीबूस्ट</h2>
+    <p>420 km पर भी हवा का एक बहुत हल्का-सा अंश बचा है, जो आपकी साँस वाली हवा से सैकड़ों अरब गुना पतला है। लगभग 8 km/s की रफ़्तार से उससे टकराने पर स्टेशन हर सेकंड थोड़ा धीमा होता है, इसलिए वह नीचे आता जाता है। इसे वायु-कर्षण (drag) कहते हैं। जब सूर्य पर तूफ़ान आते हैं, तो वे ऊपरी हवा को गरम करके फुला देते हैं, और स्टेशन और तेज़ी से नीचे आता है। हर कुछ हफ़्तों में स्टेशन से जुड़ा एक मालवाहक यान अपने इंजन चलाकर उसे वापस ऊपर धकेलता है: इसे <b>रीबूस्ट</b> (reboost) कहते हैं। सूर्य का मिज़ाज चुनें (ऊँचाई ऊपर वाले स्लाइडर से आती है)।</p>
+    <div class="seg" id="sun"></div>
+    <canvas id="decay" role="img" aria-label="छह महीनों में स्टेशन की ऊँचाई का चार्ट, जो वायु-कर्षण के कारण घटती है और हर रीबूस्ट पर फिर ऊपर उछलती है"></canvas>
+    <div class="stats" id="rstats"></div>
+    <div class="verdict" id="rverd"></div>
+    <p class="note">मॉडल: कर्षण = ½ × हवा का घनत्व × गति² × 2.2 × 1,500 m² क्षेत्रफल, 420 टन के स्टेशन पर। सूर्य की हर स्थिति के लिए हवा का घनत्व उस ऊँचाई का एक मोटा अनुमान है; असली घनत्व दिन-प्रतिदिन कई गुना बदलता है।</p>
+  </section>
+
+  <section class="card" lang="hi">
+    <h2>हवा, पानी और भोजन</h2>
+    <p>पानी भारी होता है और उसे अंतरिक्ष में भेजना बहुत महँगा पड़ता है, इसलिए ISS पानी को साफ़ करके दोबारा इस्तेमाल करता है (रीसायकल करता है): हवा में मौजूद पसीने और साँस की नमी, और पेशाब भी। 2021 में जोड़ी गई एक मशीन, <b>ब्राइन प्रोसेसर</b> (Brine Processor), बचे हुए खारे पेशाब से आख़िरी पानी भी निचोड़ लेती है। जून 2023 में NASA ने बताया कि इससे वापस मिलने वाला पानी लगभग 93.5% से बढ़कर <b>98%</b> हो गया। दल और मिशन कितने दिन का है, यह चुनें।</p>
+    <div class="seg" id="rec"></div>
+    <label class="f">स्टेशन पर लोग <output id="crewO"></output><input type="range" id="crew" min="1" max="11" step="1" value="7"></label>
+    <label class="f">दिन <output id="daysO"></output><input type="range" id="days" min="10" max="365" step="1" value="180"></label>
+    <div class="stats" id="wstats"></div>
+    <div class="verdict" id="wverd"></div>
+    <p class="note">हर व्यक्ति के लिए हर दिन: लगभग 2.5 लीटर पीने का पानी (NASA की तय न्यूनतम मात्रा), पैकिंग समेत लगभग 1.8 kg भोजन (असली खाना लगभग 1.5 kg), और साँस लेने के लिए लगभग 0.8 kg ऑक्सीजन। नहाने-धोने और ऑक्सीजन बनाने में इससे ज़्यादा पानी लगता है; "यह पेज क्या छोड़ देता है" देखें।</p>
+  </section>
+
+  <section class="card" lang="hi">
+    <h2>अंतरिक्ष आपके शरीर के साथ क्या करता है</h2>
+    <p>भारहीनता में आपकी हड्डियों और मांसपेशियों को आपका वज़न नहीं उठाना पड़ता, और शरीर उन्हें घटाने लगता है। अंतरिक्ष यात्री <b>हर महीने अपनी हड्डी का 1 से 1.5% तक</b> खो सकते हैं, जो पृथ्वी पर किसी बुज़ुर्ग के पूरे साल के नुकसान से भी ज़्यादा है। इसीलिए हर अंतरिक्ष यात्री <b>रोज़ लगभग 2½ घंटे</b> व्यायाम करता है: ट्रेडमिल पर (बंजी रस्सियों से बँधकर), साइकिल पर, और एक वज़न वाली मशीन पर, जिसमें वज़न की जगह निर्वात (vacuum) सिलिंडर लगे हैं। वायुमंडल से ऊपर उन्हें अंतरिक्ष से कहीं ज़्यादा विकिरण (radiation) भी मिलता है। ठहरने की अवधि चुनें।</p>
+    <div class="seg" id="stay"></div>
+    <label class="f">अंतरिक्ष में दिन <output id="sdO"></output><input type="range" id="sd" min="1" max="365" step="1" value="180"></label>
+    <div class="stats" id="bstats"></div>
+    <div class="verdict" id="bverd"></div>
+    <p class="note">हड्डी: वज़न उठाने वाली हड्डियाँ, जैसे कूल्हे और रीढ़, बहुत कम व्यायाम के साथ। विकिरण: ISS के अंदर रोज़ 0.2 से 0.5 मिलीसीवर्ट (mSv), जबकि पृथ्वी पर एक औसत व्यक्ति को प्रकृति से पूरे <i>साल</i> में लगभग 2.4 mSv मिलता है।</p>
+  </section>
+
+  <section class="card" lang="hi">
+    <h2>अंतरिक्ष स्टेशन, 1971 से आज तक</h2>
+    <p>हरा: हो चुका। नारंगी: भारत। सुनहरा: अभी योजना है, और योजनाएँ अक्सर आगे खिसक जाती हैं।</p>
+    <ul class="tl" id="tl"></ul>
+  </section>
+
+  <section class="card" lang="hi">
+    <h2>इसे असल में देखें</h2>
+    <p>ISS को अपनी आँखों से देखना आसान है: सूर्यास्त के ठीक बाद या सूर्योदय से पहले आकाश में सरकता एक चमकीला, स्थिर बिंदु, जो आकाश पार करने में कुछ मिनट लेता है। हमारी <b>सैटेलाइट वॉच</b> (Satellite Watch) प्रयोगशाला दिखाती है कि यह अभी कहाँ है और कब आपके शहर के ऊपर से गुज़रेगा।</p>
+    <a class="go" href="satellite-watch.html">सैटेलाइट वॉच खोलें →</a>
+  </section>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: इस पर कितना भरोसा करें</summary>
+    <p>यह पेज अपने मुख्य आँकड़े भौतिकी और कुछ दिए गए मानों से निकालता है। यहाँ 420 km की कक्षा के लिए वे आँकड़े NASA और दूसरों के प्रकाशित आँकड़ों के साथ रखे गए हैं:</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="checks"></table></div>
+  </details>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: यह पेज क्या छोड़ देता है</summary>
+    <p>कक्षा को एक गोल पृथ्वी के चारों ओर एक पूरा वृत्त माना गया है; ISS की असली कक्षा थोड़ी अंडाकार है, भूमध्य रेखा से 51.6° झुकी है, और पृथ्वी का उभार उसे धीरे-धीरे घुमाता है, जिससे सूर्य का कोण ("बीटा") हफ़्तों में बदलता रहता है। छाया को तीखे किनारों वाले एक बेलन (सिलिंडर) की तरह बनाया गया है; असली सूर्यास्त कुछ सेकंड की नारंगी संध्या से होकर धीरे-धीरे ढलते हैं। 420 km पर हवा का घनत्व सूर्य के 11 साल के चक्र और सौर तूफ़ानों के साथ सच में कई गुना बदलता है, और सौर पैनल घूमने से स्टेशन का कर्षण वाला क्षेत्रफल भी बदलता है, इसलिए कर्षण के आँकड़े सिर्फ़ एक मोटा अंदाज़ा हैं। रीबूस्ट का इस्तेमाल अंतरिक्ष के कचरे से बचने और आने वाले यानों के साथ तालमेल बिठाने के लिए भी होता है, सिर्फ़ कर्षण की भरपाई के लिए नहीं।</p>
+    <p>पानी: पेज सिर्फ़ पीने का पानी गिनता है। दल खाना बनाने, नहाने-धोने और फ़्लश के लिए भी पानी इस्तेमाल करता है, और स्टेशन ऑक्सीजन बनाने के लिए पानी को तोड़ता है, इसलिए पानी का असली हिसाब इससे बड़ा है, और कुछ पानी भोजन के अंदर भी आता है। शरीर: हड्डी और मांसपेशियों का नुकसान हर व्यक्ति में और हर हड्डी में बहुत अलग होता है, और आज की व्यायाम मशीनें इस नुकसान को काफ़ी घटा देती हैं; 2022 के एक अध्ययन में पाया गया कि आधा साल अंतरिक्ष में रहने से कुछ अंतरिक्ष यात्रियों की हड्डियों को फिर भी लगभग 20 साल के बुढ़ापे जितना नुकसान हुआ, और लौटने के एक साल बाद तक उसका सिर्फ़ लगभग आधा ही वापस आया। पेज आँखों की रोशनी में बदलाव, शरीर के तरल का सिर की ओर खिसकना, नींद, मानसिक स्वास्थ्य और टीम में मिलकर काम करना छोड़ देता है, जो लंबे मिशनों पर बहुत मायने रखते हैं। रोज़ की समय-सारणी एक आम दिन की है; असली दिन स्पेसवॉक, मालवाहक यानों और प्रयोगों के साथ बदलते रहते हैं।</p>
+  </details>
+
+  <!-- golapada-quiz:start -->
+<style>
+.gq{background:#0b1017;border:1px solid #1f2a38;border-radius:6px;padding:16px;min-width:0}
+.gq h2{font-family:"Saira Condensed","Noto Sans Devanagari","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase;color:#e7edf3}
+.gq .gq-sub{font-size:13px;color:#8a97a8;margin:0 0 12px;max-width:76ch}
+.gq ol{list-style:none;margin:0;padding:0;counter-reset:gq}
+.gq li{counter-increment:gq;border-top:1px solid #1f2a38;padding:12px 0 10px 40px;position:relative}
+.gq li::before{content:counter(gq);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#121a25;border:1px solid #2c3a4d;color:#e8c46a;font:700 15px/26px "Saira Condensed",sans-serif;text-align:center}
+.gq .gq-q{font-size:15px;color:#e7edf3;margin:0 0 4px}
+.gq .gq-do{font-size:13px;color:#8a97a8;margin:0 0 6px}.gq .gq-do b{color:#c3ccd6;font-weight:500}
+.gq .gq-h{display:inline-block;font:600 11px/1 "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1b1404;background:#e8c46a;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.gq details summary{cursor:pointer;font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#74c7ff;width:max-content}
+.gq details summary:focus-visible,.gq button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.gq details p{margin:6px 0 0;padding:8px 10px;background:#121a25;border-left:3px solid #5fd6a0;border-radius:3px;font-size:14px;color:#d5dde6;max-width:76ch}
+.gq .gq-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gq button{font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #1f2a38;border-radius:4px;padding:6px 10px;cursor:pointer}
+@media print{.gq{background:#fff;border-color:#bbb}.gq h2,.gq .gq-q,.gq details p{color:#000}.gq .gq-sub,.gq .gq-do{color:#333}.gq details p{background:#fff}.gq .gq-bar{display:none}}
+</style>
+<section class="gq" lang="hi" aria-labelledby="gq-title"><h2 id="gq-title">प्रश्नोत्तरी: पाँच प्रश्न</h2><p class="gq-sub">हर प्रश्न का उत्तर ऊपर की प्रयोगशाला का उपयोग करके निकालें, फिर जाँचें। क्लास के लिए: जोड़ियाँ प्रश्न हल करें, शिक्षक उत्तर दिखाएँ।</p><ol><li><p class="gq-q">ISS कितनी तेज़ उड़ता है, और पृथ्वी का एक चक्कर लगाने में उसे कितना समय लगता है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> ऊँचाई वाले स्लाइडर को <b>420 km</b> पर रखकर <b>दिन में 16 सूर्योदय क्यों</b> में <b>गति</b> और <b>पृथ्वी का एक चक्कर</b> देखें।</p><details><summary>उत्तर देखें</summary><p>लगभग <b>हर सेकंड 7.66 km</b> (लगभग 27,600 km/h), और हर चक्कर में लगभग <b>92.8 मिनट</b>। नीची कक्षाओं में ज़्यादा तेज़ चलना पड़ता है; ऊँची कक्षाओं में धीमे।</p></details></li><li><p class="gq-q">दल को दिन में लगभग 16 सूर्योदय क्यों दिखते हैं, और क्या कोई ऐसा दिन भी हो सकता है जिसमें सूर्यास्त हो ही नहीं?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>स्टेशन पर एक दिन</b> में <b>दिन चलाएँ</b> दबाएँ और नीचे वाली पट्टी देखें। फिर <b>कक्षा से सूर्य का कोण</b> वाले स्लाइडर को 75° पर ले जाएँ।</p><details><summary>उत्तर देखें</summary><p>स्टेशन दिन में लगभग <b>15½ बार</b> पृथ्वी का चक्कर लगाता है और हर चक्कर में एक बार पृथ्वी की छाया से गुज़रता है, इसलिए उसे लगभग हर 93 मिनट में एक सूर्योदय मिलता है। जब सूर्य का कोण लगभग <b>70°</b> से ज़्यादा हो, तो स्टेशन छाया में जाता ही नहीं और पूरे दिन धूप में रहता है।</p></details></li><li><p class="gq-q">औसत सूर्य के समय वायु-कर्षण के कारण ISS हर महीने कितना नीचे आता है, और सूर्य तूफ़ानी हो तो क्या होता है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>धीरे-धीरे गिरना: वायु-कर्षण और रीबूस्ट</b> में पहले <b>औसत सूर्य</b>, फिर <b>तूफ़ानी सूर्य</b> दबाएँ, और <b>हर महीने घटी ऊँचाई</b> और <b>रीबूस्ट हर</b> पढ़ें।</p><details><summary>उत्तर देखें</summary><p>औसत सूर्य के साथ लगभग <b>हर महीने 2 km</b> (रोज़ लगभग 70 m), इसलिए लगभग हर <b>4 हफ़्ते</b> में एक रीबूस्ट। तूफ़ानी सूर्य ऊपरी हवा को फुला देता है, इसलिए स्टेशन लगभग तीन गुना तेज़ी से नीचे आता है और उसे कहीं ज़्यादा बार रीबूस्ट चाहिए।</p></details></li><li><p class="gq-q">7 लोगों के लिए 180 दिनों में, आज की 98% रीसायकलिंग के साथ कितना नया पीने का पानी भेजना पड़ता है, और बिना रीसायकलिंग के कितना?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>हवा, पानी और भोजन</b> में 7 लोग और 180 दिन चुनें, फिर <b>रीसायकलिंग नहीं</b> और <b>आज: 98%</b> दबाएँ।</p><details><summary>उत्तर देखें</summary><p>बिना रीसायकलिंग के लगभग <b>3,150 लीटर</b>, पर 98% पर सिर्फ़ लगभग <b>63 लीटर</b>। इससे प्रक्षेपण का लगभग 3 टन वज़न बचता है। भोजन रीसायकल नहीं हो सकता: लगभग 2,268 kg भोजन फिर भी ऊपर भेजना पड़ता है।</p></details></li><li><p class="gq-q"><span class="gq-h">इतिहास</span>ISS पर जाने वाले पहले भारतीय कौन थे, और किस मिशन पर, किस साल?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>अंतरिक्ष स्टेशन, 1971 से आज तक</b> पढ़ें।</p><details><summary>उत्तर देखें</summary><p><b>शुभांशु शुक्ला</b>, <b>Axiom-4</b> मिशन पर। उनका प्रक्षेपण 25 जून 2025 को हुआ, 26 जून को वे स्टेशन से जुड़े (डॉकिंग), और 15 जुलाई 2025 को लौटे। यह राकेश शर्मा के 41 साल बाद हुआ, जो 1984 में सोवियत स्टेशन सैल्यूट 7 पर जाकर अंतरिक्ष में जाने वाले पहले भारतीय बने थे।</p></details></li></ol><div class="gq-bar"><button type="button" class="gq-all">सभी उत्तर देखें</button></div><script>
+(()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'सभी उत्तर छिपाएँ':'सभी उत्तर देखें'})})();
+</script></section>
+<!-- golapada-quiz:end -->
+  <footer lang="hi">स्रोत (नवंबर 2026 में जाँचे गए): कक्षा की भौतिकी: पृथ्वी का GM = 398,600.4 km³/s² और औसत त्रिज्या 6,371 km (मानक मान)। 2026 के रीबूस्ट के बाद ISS की ऊँचाई लगभग 420 km (NASA Glenn PIMS handbook, Progress 93P रीबूस्ट 19 फ़रवरी 2026, लगभग 1.62 km ऊपर; Progress MS-32 द्वारा इसे लगभग 422 km तक उठाने की ख़बरें); दिन में 16 चक्कर, लगभग 420 टन, लंबाई एक फ़ुटबॉल मैदान जितनी और रहने की जगह छह बेडरूम वाले घर जितनी (NASA “Space Station Facts and Figures”)। कक्षा का हर महीने 1–2 km घटना और लगभग हर महीने रीबूस्ट: Space.com “How does the ISS stay in orbit?”, issinfo.net, NBC News (लगभग 90 m रोज़)। 06:00 बजे शुरू होकर 21:30 GMT पर ख़त्म होने वाला आम दिन, 2–2.5 घंटे व्यायाम के साथ: Universe Today, New Space Economy, ESA के अंतरिक्ष यात्रियों के ब्लॉग। 98% पानी की वापसी (जून 2023, Brine Processor Assembly; पहले 93–94%): NASA, Space.com और ABC News के ज़रिए, 28 जून 2023। पीने का पानी कम से कम 2.5 L रोज़: NASA OCHMO “Water” technical brief (2023)। भोजन लगभग 1.5 kg खाने योग्य और 0.26 kg पैकिंग, और ऑक्सीजन 0.82 kg रोज़: NASA Life Support Baseline Values and Assumptions Document (NASA/TP-2015-218570), उसकी प्रकाशित तालिकाओं के ज़रिए; कैलोरी 1,900–3,200 रोज़: Canadian Space Agency। हड्डी का नुकसान हर महीने 1–1.5% और 50 साल से ऊपर के वयस्कों में साल में लगभग 1%: Canadian Space Agency “TBone”, Scientific Reports; छह महीने में दो दशक का बुढ़ापा, एक साल बाद आधा वापस: Gabel et al., Scientific Reports 2022 (Live Science के ज़रिए)। 5–11 दिनों में 20% तक मांसपेशियों का नुकसान: Canadian Space Agency “What happens to muscles in space?”। विकिरण रोज़ 0.2–0.5 mSv, छह महीने में 40–90 mSv: NASA ASCEND paper (NTRS 20250006168); छह-छह महीने के 19 मिशनों का औसत 72 mSv: प्रकाशित डोसिमेट्री अध्ययन (PMC10919966); NASA का पुराना आँकड़ा 80–160 mSv: The Conversation; NASA की पूरे करियर की सीमा 600 mSv: Live Science; पृथ्वी पर प्राकृतिक विकिरण दुनिया भर में साल में 2.4 mSv, केरल तट पर 12.5 mSv: Canadian Nuclear Safety Commission, UNSCEAR के हवाले से। इतिहास: Salyut 1 (19 अप्रैल 1971), Mir (19/20 फ़रवरी 1986 से 23 मार्च 2001): Britannica, RussianSpaceWeb, NASA JSC history; राकेश शर्मा 3 अप्रैल 1984, Salyut 7 पर लगभग 8 दिन: The Print, Tribune; Zarya 20 नवंबर 1998 और 2 नवंबर 2025 को लगातार मौजूदगी के 25 साल: NASA; Tianhe 29 अप्रैल 2021, Tiangong नवंबर 2022 में पूरा: Space.com, Planetary Society; 24 मई 2026 से Shenzhou-23 का साल भर का ठहराव: Sky at Night, SatNews; Axiom-4 का प्रक्षेपण 25 जून 2025 (12:01 IST), डॉकिंग 26 जून, समुद्र में वापसी 15 जुलाई 2025: ISRO, Astronomy, Spacefacts; SpaceX के बनाए US Deorbit Vehicle से ISS को नीचे उतारना (अनुबंध 843 million डॉलर तक, जून 2024), आख़िरी दहन लगभग 2030 के अंत में: Space.com, Spaceflight Now; गगनयान G1 का लक्ष्य 2026 का अंत, मानवयुक्त उड़ान 2027: The Tribune, Blitz India (इसरो अध्यक्ष, जून 2026), Britannica; भारतीय अंतरिक्ष स्टेशन: BAS-1 मॉड्यूल 2028 तक और पाँच मॉड्यूल 2035 तक, PIB (सितंबर 2024), Business Standard, संसद में PIB का उत्तर (जुलाई 2026)। यह एक स्वतंत्र पेज है; NASA, ISRO, ESA या Axiom Space से इसका कोई संबंध नहीं है।</footer>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const MU=398600.4418,RE=6371,DAY=1440;
+const fmt=(x,d=0)=>x.toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
+function orbit(h,betaDeg){const r=RE+h,v=Math.sqrt(MU/r),T=2*Math.PI*r/v/60;
+ const c=Math.sqrt(1-(RE/r)**2)/Math.cos(betaDeg*Math.PI/180);const f=c>=1?0:Math.acos(c)/Math.PI;
+ return {r,v,T,perDay:DAY/T,shadowFrac:f,dark:f*T,light:(1-f)*T}}
+/* the station is in shadow when it is behind Earth and inside the cylinder of Earth's shadow */
+function inShadow(u,r,b){const cu=Math.cos(u)*Math.cos(b);return cu<0&&r*r*(1-cu*cu)<RE*RE}
+
+/* ---------- schedule ---------- */
+const S=[[0,360,"नींद","s","बत्तियाँ धीमी कर दी जाती हैं। हर व्यक्ति फ़ोन-बूथ जितने छोटे केबिन में, दीवार से बँधे स्लीपिंग बैग में बंद होकर सोता है, ताकि सोते-सोते तैरकर किसी चीज़ से न टकराए।"],
+ [360,390,"उठना और हाथ-मुँह धोना","m","नहाने का शावर नहीं है: वे गीले तौलिये और बिना पानी से धोए जाने वाले शैम्पू से साफ़ होते हैं। पानी की बूँदें तैरकर उड़ जाती हैं, इसलिए सब कुछ पोंछकर साफ़ किया जाता है।"],
+ [390,435,"नाश्ता","f","खाना थैलियों और डिब्बों में आता है। पेय पाउडर के रूप में होते हैं: वे सुई से उसमें पानी डालते हैं और स्ट्रॉ से पीते हैं।"],
+ [435,450,"योजना वाली कॉल","c","पूरा दल ह्यूस्टन, मॉस्को, जर्मनी और जापान के मिशन कंट्रोल से दिन के कामों के बारे में बात करता है।"],
+ [450,600,"काम: प्रयोग","w","पौधे और क्रिस्टल उगाना, दवाएँ परखना, अपने ही शरीर का अध्ययन करना। बहुत-से प्रयोग सिर्फ़ गुरुत्वाकर्षण के बिना ही हो सकते हैं।"],
+ [600,675,"व्यायाम: ट्रेडमिल","e","बंजी रस्सियों से ट्रेडमिल पर बँधे रहते हैं ताकि तैरकर दूर न चले जाएँ। दौड़ने से हड्डियाँ मज़बूत रहती हैं।"],
+ [675,780,"काम: मरम्मत","w","पंप और पंखे ठीक करना, मालवाहक यानों से सामान निकालना। स्टेशन एक ऐसे घर जैसा है जिसकी लगातार देखभाल करनी पड़ती है।"],
+ [780,840,"दोपहर का भोजन","f","दल अक्सर साथ बैठकर खाता है। नमक और काली मिर्च घोल के रूप में आते हैं, क्योंकि सूखे दाने तैरकर आँखों और मशीनों में घुस जाते।"],
+ [840,960,"काम: प्रयोग","w","और विज्ञान, जिसे अक्सर पृथ्वी पर बैठे वैज्ञानिक कैमरों से देखकर चलाते हैं।"],
+ [960,1035,"व्यायाम: वज़न","e","वज़न वाली मशीन निर्वात सिलिंडरों से भारी वज़न की तरह पीछे धकेलती है, क्योंकि यहाँ साधारण वज़न का कोई भार ही नहीं होता।"],
+ [1035,1140,"काम","w","बचे हुए काम पूरे करना, स्कूलों के लिए वीडियो बनाना, वैज्ञानिकों के लिए पृथ्वी की तस्वीरें लेना।"],
+ [1140,1155,"शाम की कॉल","c","मिशन कंट्रोल को दिन का हाल बताना और कल की योजना बनाना।"],
+ [1155,1200,"रात का भोजन","f","ताज़ा फल एक ख़ास दावत है, जो सिर्फ़ मालवाहक यानों के साथ आता है।"],
+ [1200,1290,"खाली समय","c","घर पर वीडियो कॉल, संगीत, और सबसे पसंदीदा काम: बड़ी कपोला (Cupola) खिड़की से पृथ्वी को निहारना।"],
+ [1290,1440,"नींद","s","सोने का समय 21:30 GMT। हर डेढ़ घंटे में सूर्योदय होता है, इसलिए खिड़कियों के परदे शरीर को 24 घंटे के दिन पर टिके रहने में मदद करते हैं।"]];
+const COL={s:"#3a4a8e",w:"#74c7ff",e:"#ff9933",f:"#5fd6a0",m:"#5fd6a0",c:"#b48cf0"};
+const exMin=S.filter(x=>x[3]==="e").reduce((a,x)=>a+x[1]-x[0],0);
+
+const st={h:420,beta:0,t:420};
+const tIn=$("#t"),hIn=$("#h"),bIn=$("#beta");
+function sunAt(m,o){return !inShadow(2*Math.PI*m/o.T,o.r,st.beta*Math.PI/180)}
+function sunrises(o,upto){let n=0,prev=sunAt(0,o);for(let m=0.25;m<=upto;m+=0.25){const s=sunAt(m,o);if(s&&!prev)n++;prev=s}return n}
+
+/* orbit view */
+const oc=$("#orbit"),og=oc.getContext("2d");
+function drawOrbit(o){const dpr=devicePixelRatio||1,W=oc.clientWidth,H=oc.clientHeight;oc.width=W*dpr;oc.height=H*dpr;og.setTransform(dpr,0,0,dpr,0,0);og.clearRect(0,0,W,H);
+ const cx=W/2,cy=H/2,Re=Math.min(W,H)*0.28,Ro=Re*(1+4*st.h/RE),b=st.beta*Math.PI/180;
+ /* sun rays from the left */
+ og.strokeStyle="rgba(232,196,106,.25)";og.lineWidth=1;for(let i=-3;i<=3;i++){og.beginPath();og.moveTo(4,cy+i*Re*0.33);og.lineTo(cx-Re*1.6,cy+i*Re*0.33);og.stroke()}
+ og.fillStyle="#e8c46a";og.font="600 13px IBM Plex Sans, Noto Sans Devanagari, sans-serif";og.fillText("सूर्य इस ओर",6,18);
+ /* ring coloured by real sunlight geometry; shadow wedge behind Earth */
+ const N=240;for(let i=0;i<N;i++){const u0=2*Math.PI*i/N,u1=2*Math.PI*(i+1)/N,dark=inShadow((u0+u1)/2,o.r,b);
+  if(dark){og.fillStyle="rgba(0,0,0,.55)";og.beginPath();og.moveTo(cx,cy);og.arc(cx,cy,Ro+14,Math.PI+u0,Math.PI+u1);og.closePath();og.fill()}
+  og.strokeStyle=dark?"#2a3446":"#e8c46a";og.lineWidth=4;og.beginPath();og.arc(cx,cy,Ro,Math.PI+u0,Math.PI+u1+0.01);og.stroke()}
+ /* Earth: day side faces the Sun */
+ og.fillStyle="#1b4f7a";og.beginPath();og.arc(cx,cy,Re,0,7);og.fill();
+ og.fillStyle="#061423";og.beginPath();og.arc(cx,cy,Re,-Math.PI/2,Math.PI/2);og.fill();
+ og.fillStyle="#cfe3f5";og.font="600 12px IBM Plex Sans, Noto Sans Devanagari, sans-serif";og.textAlign="center";og.fillText("पृथ्वी",cx,cy+4);og.textAlign="left";
+ /* station */
+ const u=2*Math.PI*st.t/o.T,px=cx-Ro*Math.cos(u),py=cy-Ro*Math.sin(u),lit=!inShadow(u,o.r,b);
+ og.fillStyle=lit?"#ffffff":"#8a97a8";og.beginPath();og.arc(px,py,7,0,7);og.fill();og.strokeStyle="#ff9933";og.lineWidth=2;og.stroke();
+ og.fillStyle="#e7edf3";og.font="600 12px IBM Plex Sans, Noto Sans Devanagari, sans-serif";og.fillText("ISS",px+10,py-8);
+ if(st.beta>0){og.fillStyle="#8a97a8";og.font="12px IBM Plex Sans, Noto Sans Devanagari, sans-serif";og.fillText("सूर्य कक्षा से "+st.beta+"° ऊपर",6,H-8)}}
+
+/* 24-hour strip */
+const sc=$("#strip"),sg=sc.getContext("2d");
+function drawStrip(o){const dpr=devicePixelRatio||1,W=sc.clientWidth,H=sc.clientHeight;sc.width=W*dpr;sc.height=H*dpr;sg.setTransform(dpr,0,0,dpr,0,0);sg.clearRect(0,0,W,H);
+ const L=6,R=6,X=m=>L+m/DAY*(W-L-R),y1=8,h1=(H-40)/2,y2=y1+h1+6;
+ sg.font="11px IBM Plex Sans, Noto Sans Devanagari, sans-serif";
+ S.forEach(([a,b,n,k])=>{sg.fillStyle=COL[k];sg.fillRect(X(a),y1,X(b)-X(a)-1,h1);const w=X(b)-X(a);
+  const lab=k==="e"?"जिम":k==="s"?"नींद":k==="w"&&w>40?"काम":k==="f"&&w>30?"भोजन":"";if(lab&&w>26){sg.fillStyle="#04060b";sg.fillText(lab,X(a)+3,y1+h1/2+4)}});
+ for(let m=0;m<DAY;m+=1){sg.fillStyle=sunAt(m,o)?"#e8c46a":"#141c2a";sg.fillRect(X(m),y2,Math.max(1,X(m+1)-X(m)+0.5),h1)}
+ sg.fillStyle="#8a97a8";const step=W<480?6:3;for(let hh=0;hh<=24;hh+=step){const x=X(hh*60);sg.fillText(String(hh).padStart(2,"0")+":00",Math.min(Math.max(x-14,0),W-34),H-8)}
+ const x=X(st.t);sg.strokeStyle="#ffffff";sg.lineWidth=2;sg.beginPath();sg.moveTo(x,2);sg.lineTo(x,y2+h1+4);sg.stroke()}
+
+function nowAct(){return S.find(x=>st.t>=x[0]&&st.t<x[1])||S[0]}
+function updDay(){const o=orbit(st.h,st.beta),hh=Math.floor(st.t/60),mm=Math.floor(st.t%60);
+ $("#tO").textContent=String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+" GMT";
+ const a=nowAct(),lit=sunAt(st.t,o);$("#act").textContent=a[2];$("#actKid").textContent=a[4];
+ $("#dstats").innerHTML=`<div class="stat g"><span>खिड़की के बाहर</span><b>${lit?"धूप":"पृथ्वी की छाया"}</b></div>
+  <div class="stat a"><span>आज अब तक सूर्योदय</span><b>${sunrises(o,DAY)} में से ${sunrises(o,st.t)}</b></div>
+  <div class="stat b"><span>आज तय की गई दूरी</span><b>${fmt(o.v*st.t*60)} km</b></div>
+  <div class="stat o"><span>रोज़ का व्यायाम</span><b>${exMin/60} घंटे</b></div>`;
+ drawOrbit(o);drawStrip(o)}
+tIn.addEventListener("input",()=>{st.t=+tIn.value;updDay()});
+let playing=false,last=0;
+function tick(ts){if(!playing)return;if(last){st.t=(st.t+(ts-last)/1000*30)%DAY;tIn.value=Math.floor(st.t)}last=ts;updDay();requestAnimationFrame(tick)}
+$("#play").onclick=()=>{playing=!playing;$("#play").textContent=playing?"रोकें":"दिन चलाएँ";$("#play").setAttribute("aria-pressed",playing);last=0;if(playing)requestAnimationFrame(tick)};
+$("#nextSun").onclick=()=>{const o=orbit(st.h,st.beta);let prev=sunAt(st.t,o);for(let k=1;k<=DAY;k++){const m=(st.t+k)%DAY,s=sunAt(m,o);if(s&&!prev){st.t=m;break}prev=s}tIn.value=Math.floor(st.t);updDay()};
+$("#toEx").onclick=()=>{const e=S.filter(x=>x[3]==="e");const nx=e.find(x=>x[0]>st.t)||e[0];st.t=nx[0]+5;tIn.value=st.t;updDay()};
+
+/* ---------- orbit numbers ---------- */
+function updOrbit(){st.h=+hIn.value;st.beta=+bIn.value;const o=orbit(st.h,st.beta);
+ $("#hO").textContent=st.h+" km";$("#bO").textContent=st.beta+"°";
+ $("#ostats").innerHTML=`<div class="stat a"><span>गति</span><b>${o.v.toFixed(2)} km/s</b></div>
+  <div class="stat b"><span>पृथ्वी का एक चक्कर</span><b>${o.T.toFixed(1)} min</b></div>
+  <div class="stat g"><span>24 घंटे में सूर्योदय</span><b>${o.shadowFrac>0?o.perDay.toFixed(1):"एक भी नहीं"}</b></div>
+  <div class="stat o"><span>हर चक्कर में धूप / छाया</span><b>${Math.round(o.light)} / ${Math.round(o.dark)} min</b></div>`;
+ $("#overd").innerHTML=`${st.h} km की ऊँचाई पर स्टेशन को <b>${fmt(o.v*3600)} km/h</b> की रफ़्तार से उड़ना पड़ता है, जो जेट हवाई जहाज़ से लगभग ${Math.round(o.v*3600/900)} गुना तेज़ है। एक चक्कर में ${o.T.toFixed(1)} मिनट लगते हैं, इसलिए यह <b>दिन में ${o.perDay.toFixed(1)} बार</b> पृथ्वी का चक्कर लगाता है। `+
+  (o.shadowFrac>0?`हर चक्कर में यह एक बार पृथ्वी की छाया से गुज़रता है, इसलिए दल को हर 24 घंटे में लगभग ${Math.round(o.perDay)} सूर्योदय और ${Math.round(o.perDay)} सूर्यास्त दिखते हैं, और हर बार ${Math.round(o.dark)} मिनट की रात होती है।`
+  :`जब सूर्य कक्षा से ${st.beta}° ऊपर हो, तो स्टेशन पृथ्वी की छाया में जाता ही नहीं: वह पूरे दिन धूप में रहता है। ISS के साथ ऐसा सच में साल में कुछ बार होता है, जब सूर्य का कोण लगभग ${Math.round(Math.acos(Math.sqrt(1-(RE/o.r)**2))*180/Math.PI)}° से ज़्यादा हो जाता है।`);
+ updDay();updDrag()}
+hIn.addEventListener("input",updOrbit);bIn.addEventListener("input",updOrbit);
+
+/* ---------- drag ---------- */
+const SUN=[["शांत सूर्य",0.8e-12],["औसत सूर्य",2e-12],["तूफ़ानी सूर्य",6e-12]];let sunI=1;
+const MASS=420000,CD=2.2,AREA=1500,HS=60,TOPUP=2;
+function drag(h,rho420){const rho=rho420*Math.exp(-(h-420)/HS),r=(RE+h)*1000,v=Math.sqrt(MU*1e9/r);
+ const acc=0.5*rho*v*v*CD*AREA/MASS;/* m/s² */ const dadt=-rho*CD*AREA/MASS*Math.sqrt(MU*1e9*r);/* m/s */
+ return {rho,acc,mPerDay:-dadt*86400,dvYear:acc*86400*365.25}}
+const sb=$("#sun");SUN.forEach(([n],i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{sunI=i;updDrag()};sb.appendChild(b)});
+const dc=$("#decay"),dg=dc.getContext("2d");
+function updDrag(){sb.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===sunI));
+ const d=drag(st.h,SUN[sunI][1]),kmMonth=d.mPerDay*30.44/1000,every=TOPUP*1000/d.mPerDay;
+ $("#rstats").innerHTML=`<div class="stat r"><span>हर दिन घटी ऊँचाई</span><b>${fmt(d.mPerDay)} m</b></div>
+  <div class="stat a"><span>हर महीने घटी ऊँचाई</span><b>${kmMonth.toFixed(1)} km</b></div>
+  <div class="stat g"><span>रीबूस्ट हर</span><b>${every>999?"3+ साल":fmt(every)+" दिन"}</b></div>
+  <div class="stat b"><span>हर साल ज़रूरी धक्का</span><b>${d.dvYear.toFixed(1)} m/s</b></div>`;
+ $("#rverd").innerHTML=`हवा लगभग <b>${(d.acc*MASS).toFixed(2)} न्यूटन</b> के बल से पीछे धकेलती है, जो पृथ्वी पर ${Math.max(1,Math.round(d.acc*MASS/9.81*1000))} ग्राम की चॉकलेट के वज़न से भी कम है। पर यह धक्का कभी रुकता नहीं, और इतने भारी स्टेशन पर जुड़ते-जुड़ते यह उसे <b>हर महीने ${kmMonth.toFixed(1)} km नीचे</b> ले आता है। अगर मिशन कंट्रोल हर बार ${TOPUP} km नीचे आने पर इसे फिर ऊपर कर दे, तो लगभग हर <b>${every>999?"कुछ साल":fmt(every)+" दिन"}</b> में एक रीबूस्ट होगा। रीबूस्ट के बिना स्टेशन घनी हवा में और तेज़ी से नीचे आता जाएगा और जल जाएगा। इसका अंत ठीक ऐसे ही होगा, जान-बूझकर, लगभग 2030 में।`;
+ const dpr=devicePixelRatio||1,W=dc.clientWidth,H=dc.clientHeight;dc.width=W*dpr;dc.height=H*dpr;dg.setTransform(dpr,0,0,dpr,0,0);dg.clearRect(0,0,W,H);
+ const L=46,R=10,T=12,B=24,D=180,top=st.h+0.5,bot=st.h-TOPUP-1.5,X=t=>L+t/D*(W-L-R),Y=a=>T+(top-a)/(top-bot)*(H-T-B);
+ dg.font="11px IBM Plex Sans, Noto Sans Devanagari, sans-serif";dg.strokeStyle="#1f2a38";dg.fillStyle="#8a97a8";
+ for(let a=Math.ceil(bot);a<=top;a++){dg.beginPath();dg.moveTo(L,Y(a));dg.lineTo(W-R,Y(a));dg.stroke();dg.fillText(a+" km",2,Y(a)+4)}
+ for(let t=0;t<=D;t+=30){dg.fillText(t===0?"दिन 0":String(t),Math.min(X(t)-8,W-26),H-6)}
+ dg.strokeStyle="#ff9933";dg.lineWidth=2;dg.beginPath();let a=st.h;dg.moveTo(X(0),Y(a));let n=0;
+ for(let t=0.25;t<=D;t+=0.25){a-=d.mPerDay/1000*0.25;if(a<=st.h-TOPUP){dg.lineTo(X(t),Y(a));a=st.h;n++}dg.lineTo(X(t),Y(a))}dg.stroke();
+ dg.fillStyle="#e8c46a";dg.fillText("6 महीनों में "+n+" रीबूस्ट",L+6,T+12)}
+
+/* ---------- water and food ---------- */
+const REC=[["रीसायकलिंग नहीं",0],["2023 से पहले: 93.5%",0.935],["आज: 98%",0.98]];let recI=2;
+const WATER=2.5,FOOD=1.8,O2=0.82;
+const rb=$("#rec");REC.forEach(([n],i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{recI=i;updWater()};rb.appendChild(b)});
+const crew=$("#crew"),days=$("#days");
+function updWater(){rb.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===recI));
+ const c=+crew.value,d=+days.value,r=REC[recI][1];$("#crewO").textContent=c+(c===1?" व्यक्ति":" लोग");$("#daysO").textContent=d+" दिन";
+ const used=c*d*WATER,send=used*(1-r),food=c*d*FOOD,o2=c*d*O2,saved=used-send;
+ $("#wstats").innerHTML=`<div class="stat b"><span>पिया गया पानी</span><b>${fmt(used)} L</b></div>
+  <div class="stat a"><span>भेजना होगा नया पानी</span><b>${fmt(send)} L</b></div>
+  <div class="stat o"><span>भेजना होगा भोजन</span><b>${fmt(food)} kg</b></div>
+  <div class="stat g"><span>साँस में ली गई ऑक्सीजन</span><b>${fmt(o2)} kg</b></div>`;
+ $("#wverd").innerHTML=r===0?`रीसायकलिंग के बिना पूरा ${fmt(used)} लीटर पानी भेजना पड़ता: लगभग ${fmt(used/1000,1)} टन, यानी ${Math.max(1,Math.round(used/1000/1.2))} छोटी कार${used>=1800?"ों":""} के वज़न के बराबर।`
+  :`${(r*100).toFixed(1)}% रीसायकल करने का मतलब है कि ${fmt(used)} लीटर की जगह सिर्फ़ <b>${fmt(send)} लीटर</b> नया पानी चाहिए। इससे प्रक्षेपण का लगभग <b>${fmt(saved/1000,1)} टन</b> वज़न बचता है। ${recI===2?`93.5% से 98% तक जाना छोटा बदलाव लग सकता है, पर इससे भेजे जाने वाले पानी में लगभग ${Math.round((1-0.02/0.065)*100)}% की कमी आती है।`:"ब्राइन प्रोसेसर ने क्या बदला, यह देखने के लिए <b>आज: 98%</b> दबाएँ।"} भोजन अभी रीसायकल नहीं हो सकता: उसका ${fmt(food)} kg मालवाहक यानों से ऊपर भेजना पड़ता है।`}
+crew.addEventListener("input",updWater);days.addEventListener("input",updWater);
+
+/* ---------- body ---------- */
+const STAY=[["Axiom-4: 18 दिन",18],["6 महीने",182],["1 साल",365]];
+const BONE=[1,1.5],DOSE=[0.2,0.5],EARTH=2.4,LIMIT=600;
+const yb=$("#stay");STAY.forEach(([n,v])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{$("#sd").value=v;updBody()};yb.appendChild(b)});
+function updBody(){const d=+$("#sd").value,mo=d/30.44;$("#sdO").textContent=d+(d===1?" दिन":" दिन")+" ("+mo.toFixed(1)+" महीने)";
+ yb.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",STAY[i][1]===d));
+ const b0=BONE[0]*mo,b1=BONE[1]*mo,yd=b1<3?1:0,r0=DOSE[0]*d,r1=DOSE[1]*d,rm=(r0+r1)/2;
+ $("#bstats").innerHTML=`<div class="stat r"><span>घटी हड्डी, कम व्यायाम में</span><b>${b0.toFixed(1)}–${b1.toFixed(1)}%</b></div>
+  <div class="stat a"><span>पृथ्वी पर इतने साल बूढ़ा होने जैसा</span><b>${b0.toFixed(yd)}–${b1.toFixed(yd)} साल</b></div>
+  <div class="stat g"><span>विकिरण की मात्रा</span><b>${fmt(r0)}–${fmt(r1)} mSv</b></div>
+  <div class="stat b"><span>पृथ्वी पर इतने समय के बराबर</span><b>${fmt(r0/EARTH,1)}–${fmt(r1/EARTH,1)} साल</b></div>`;
+ $("#bverd").innerHTML=`${d} दिनों के बाद, ज़रूरत से कम व्यायाम करने वाला अंतरिक्ष यात्री कूल्हों और रीढ़ की हड्डी का ${b0.toFixed(1)} से ${b1.toFixed(1)}% खो सकता है। 50 साल से ज़्यादा उम्र का वयस्क साल में लगभग 1% हड्डी खोता है, इसलिए यह हड्डियों के मामले में <b>${b0.toFixed(yd)} से ${b1.toFixed(yd)} साल</b> बूढ़ा होने जैसा है। मांसपेशियाँ इससे भी तेज़ी से घट सकती हैं: सिर्फ़ 5 से 11 दिन की उड़ानों में भी 20% तक। विकिरण: ISS पर एक दिन में लगभग उतना विकिरण मिलता है जितना पृथ्वी पर <b>${Math.round(DOSE[0]/EARTH*365)} से ${Math.round(DOSE[1]/EARTH*365)} दिनों</b> में। यह पूरा ठहराव मिलाकर लगभग ${fmt(rm)} mSv होता है, जो NASA की जीवन भर की ${LIMIT} mSv की सीमा का <b>${Math.round(rm/LIMIT*100)}%</b> है। (केरल तट के कुछ हिस्सों में लोगों को आसपास की रेत से हर साल लगभग 12.5 mSv मिलता है।)`}
+$("#sd").addEventListener("input",updBody);
+
+/* ---------- history ---------- */
+const TL=[
+ ["","19 अप्रैल 1971","सैल्यूट 1 (Salyut 1)","सोवियत संघ ने दुनिया का पहला अंतरिक्ष स्टेशन भेजा। इसका पहला दल 23 दिन इस पर रहा, पर घर लौटते समय तीनों यात्रियों की जान चली गई, क्योंकि उनके कैप्सूल की हवा निकल गई थी।"],
+ ["in","3 अप्रैल 1984","सैल्यूट 7 पर राकेश शर्मा","अंतरिक्ष में जाने वाले पहले भारतीय एक सोवियत स्टेशन पर लगभग 8 दिन रहे, और उन्होंने चिकित्सा और कक्षा से भारत की तस्वीरें लेने से जुड़े प्रयोग किए।"],
+ ["","फ़रवरी 1986","मीर (Mir)","सोवियत संघ ने मीर शुरू किया, जिसे दस साल में एक-एक करके मॉड्यूल जोड़कर बनाया गया। दल इस पर 2000 तक रहे; 23 मार्च 2001 को इसे नीचे उतार दिया गया।"],
+ ["","20 नवंबर 1998","ISS का पहला हिस्सा: ज़र्या (Zarya)","रूस में बना, अमेरिका के पैसे से तैयार एक मॉड्यूल ऊपर गया। अगले 13 सालों में अमेरिका, रूस, यूरोप, जापान और कनाडा ने इसमें और हिस्से जोड़े।"],
+ ["","2 नवंबर 2000","लोग हमेशा के लिए रहने आए","एक्सपीडिशन 1 (Expedition 1) का दल पहुँचा। तब से अंतरिक्ष में हर एक दिन कोई न कोई इंसान रहा है।"],
+ ["","2011","ISS लगभग पूरा","लगभग एक फ़ुटबॉल मैदान जितना बड़ा और लगभग 420 टन का, जिसमें छह बेडरूम वाले घर जितनी रहने की जगह है।"],
+ ["","29 अप्रैल 2021","चीन का तियांगोंग (Tiangong) शुरू","तियानहे (Tianhe) मुख्य मॉड्यूल प्रक्षेपित हुआ; दो प्रयोगशाला मॉड्यूलों के साथ यह स्टेशन नवंबर 2022 में पूरा हुआ। इसका द्रव्यमान ISS का लगभग पाँचवाँ हिस्सा है।"],
+ ["in","26 जून 2025","शुभांशु शुक्ला ISS पहुँचे","Axiom-4 मिशन पर इसरो के ये अंतरिक्ष यात्री ISS पर जाने वाले पहले भारतीय बने (25 जून को प्रक्षेपण, 26 जून को डॉकिंग), राकेश शर्मा के 41 साल बाद। वे लगभग 18 दिन स्टेशन पर रहे और 15 जुलाई 2025 को लौटे।"],
+ ["","2 नवंबर 2025","अंतरिक्ष में लगातार रहने के 25 साल","ISS पर हमेशा किसी दल के रहते हुए एक चौथाई सदी पूरी हुई।"],
+ ["","24 मई 2026","तियांगोंग पर साल भर का ठहराव","चीन का शेनझोऊ-23 (Shenzhou-23) दल पहुँचा, जिसके एक सदस्य को लगभग एक साल तक रुकना है।"],
+ ["in","2026 के अंत में (लक्ष्य)","गगनयान G1","भारत के दल वाले कैप्सूल का पहला मानवरहित परीक्षण, जिसमें रोबोट व्योममित्र होगा। जब यह पेज जाँचा गया, तब यह तारीख अब भी सिर्फ़ एक लक्ष्य थी।"],
+ ["in","2027 (योजना)","दल के साथ गगनयान","कुछ और मानवरहित परीक्षणों के बाद, अपने ही रॉकेट पर भारत की पहली मानवयुक्त उड़ान।"],
+ ["in","2028 (योजना)","BAS-1, भारत के स्टेशन का पहला मॉड्यूल","भारतीय अंतरिक्ष स्टेशन (Bharatiya Antariksh Station) की शुरुआत LVM3 रॉकेट से भेजे गए एक मॉड्यूल से होगी।"],
+ ["p","लगभग 2030 (योजना)","ISS नीचे आएगा","SpaceX का बनाया एक धक्का देने वाला यान स्टेशन को प्रशांत महासागर के एक सुनसान हिस्से में उतारेगा। उसकी जगह निजी स्टेशनों को लेनी है।"],
+ ["in","2035 (योजना)","भारतीय अंतरिक्ष स्टेशन पूरा","पूरी योजना में पाँच मॉड्यूल हैं, जहाँ दल आकर रह सकेंगे और काम कर सकेंगे।"]];
+$("#tl").innerHTML=TL.map(([k,d,t,x])=>`<li class="${k||""}${d.includes("योजना")||d.includes("लक्ष्य")?" p":""}"><b>${d} · ${t}</b><span>${x}</span></li>`).join("");
+
+/* ---------- checks ---------- */
+(function(){const o=orbit(420,0),d=drag(420,SUN[1][1]);
+ const rows=[["कक्षा में गति",`${o.v.toFixed(2)} km/s (${fmt(o.v*3600)} km/h)`,"लगभग 7.66 km/s; NASA इसे गोल करके लगभग 28,000 km/h (17,500 mph) बताता है","मेल खाता है। NASA की गोल संख्या लगभग 1.5% ज़्यादा है।"],
+ ["एक चक्कर का समय",`${o.T.toFixed(1)} min`,"लगभग 92–93 min (हमारी सैटेलाइट वॉच लाइव ट्रैकिंग डेटा से 92.9 min दिखाती है)","मेल खाता है।"],
+ ["दिन में चक्कर और सूर्योदय",`${o.perDay.toFixed(1)}`,"NASA: लगभग 16","मेल खाता है: असल में यह 15½ है, इसलिए किसी दिन 15 और किसी दिन 16 होते हैं।"],
+ ["हर चक्कर की सबसे लंबी रात",`${Math.round(o.dark)} min`,"अक्सर मोटे तौर पर \"45 मिनट दिन और 45 मिनट रात\" कहा जाता है","हमारा मान तब का है जब सूर्य कक्षा के तल में हो, यानी सबसे लंबी संभव छाया। इस ऊँचाई पर दिन हमेशा रात से लंबा होता है।"],
+ ["वायु-कर्षण से घटी ऊँचाई",`हर महीने ${kmFmt(d.mPerDay)} (औसत सूर्य)`,"हर महीने 1 से 2 km; NASA का औसत लगभग 2 km","क़रीब है, पर हमारा हवा का घनत्व एक मोटा अनुमान है। असली गिरावट सूर्य के साथ 2 से 5 गुना बदलती है।"],
+ ["एक रीबूस्ट कितना","2 km (पेज की मान्यता)","Progress 93P, 19 फ़रवरी 2026: लगभग 1.6 km","लगभग उतना ही।"],
+ ["वापस मिला पानी","98% (दिया गया मान, गणना नहीं)","NASA, जून 2023: 98%, पहले 93–94%","NASA से लिया गया।"],
+ ["हर दिन विकिरण","0.2–0.5 mSv","NASA ASCEND शोधपत्र: 0.2–0.5 mSv/दिन; छह-छह महीने के 19 मिशनों का औसत 72 mSv (≈0.4/दिन); NASA का पुराना आँकड़ा छह महीने में 80–160 mSv","स्रोत सूर्य के चक्र और सुरक्षा-परत (shielding) के साथ बदलते हैं; यह दायरा उनमें से ज़्यादातर को समेट लेता है।"],
+ ["हड्डी का नुकसान","हर महीने 1–1.5%","Canadian Space Agency: हर महीने 1.5% तक; 2020 की एक समीक्षा: पैरों की हड्डियों में हर महीने लगभग 0.8%","ऊपरी दायरा; आज के व्यायाम के साथ कई अंतरिक्ष यात्री इससे कम खोते हैं।"]];
+ function kmFmt(m){return (m*30.44/1000).toFixed(1)+" km"}
+ $("#checks").innerHTML=`<tr><th>संख्या</th><th>यह पेज</th><th>प्रकाशित</th><th>निष्कर्ष</th></tr>`+rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")})();
+
+updOrbit();updWater();updBody();
+addEventListener("resize",()=>{updDay();updDrag()});
+})();
+</script>
+<p class="gt" lang="hi" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">परिचय</a> · <a href="about.html#privacy" style="color:#74c7ff">निजता</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=iss-life.hi.html&amp;title=Mistake%20on%20iss-life.hi.html" rel="noopener" style="color:#74c7ff">गलती बताएँ</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}@media print{.ga-install{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

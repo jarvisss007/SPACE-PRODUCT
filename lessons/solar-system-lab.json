@@ -1,0 +1,33 @@
+{
+ "lab": "solar-system-lab.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth"},
+  {"class": "11", "subject": "Geography · Fundamentals of Physical Geography", "chapter": "2 · The Origin and Evolution of the Earth"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"}
+ ],
+ "objectives": [
+  "Students can put the planets in order from the Sun and explain why the distance between Earth and Mars keeps changing.",
+  "Students can use surface gravity from the NASA fact sheet table to work out a person's weight on another world (W = m × g).",
+  "Students can explain why landing on Mars takes less rocket effort than landing on the Moon, using the Sending a Starship table."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask, 'If you weigh yourself on Mars, will the scale show more, less or the same?' Take a quick vote and write the tally on the board; come back to it in the worksheet."},
+  {"min": 14, "do": "Lab exploration: (1) In the orrery, press Today, then Run time and watch the inner planets lap the outer ones; switch Scale between Log distances and Inner planets, true scale. (2) Press Aryabhata, 499 CE, then Apollo 11, and read Earth to Mars on this date each time. (3) Under Pick a world, choose Mars and read Surface gravity in the NASA fact sheet; then choose the Moon. (4) In Sending a Starship, compare Total from Earth orbit for Moon and Mars, and move Payload to the surface. (5) In Landing trials, press Watch the autopilot once, then Start descent and hold Hold to fire to land at 2 m/s or less."},
+  {"min": 8, "do": "Discussion: why is a log scale needed to fit Neptune and Mercury on one screen? Why does Mars's air make landing cheaper even though Mars is farther? Why is Mercury, close to us, still hard to land on? Teacher note: trip costs assume circular, flat orbits and a single Hohmann transfer, as the For experts section says."},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the Pick a world buttons and the date buttons for questions 3 and 4."},
+  {"min": 4, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "List the eight planets in order, starting nearest the Sun.", "a": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."},
+  {"q": "How strong is gravity on the surface of Mars and of the Moon, according to the lab?", "a": "Mars: 3.7 m/s² (0.38 × Earth). Moon: 1.6 m/s²."},
+  {"q": "Use the lab: press Aryabhata, 499 CE and read Earth to Mars on this date. Then press Apollo 11 and read it again. Why are the two numbers so different?", "a": "About 335 million km in 499 CE and about 88 million km on the Apollo 11 date in 1969. Earth and Mars go round the Sun at different speeds, so the gap between them keeps changing."},
+  {"q": "Use the lab: under Pick a world, click Moon and read Total from Earth orbit in Sending a Starship. Then click Mars. Which needs more, and why?", "a": "The Moon needs 6.25 km/s; Mars needs only 4.34 km/s. Mars's air does most of the braking (its landing step is only 0.75 km/s), but on the airless Moon the ship must burn 3.10 km/s to stop and land."},
+  {"q": "A student has a mass of 60 kg. Find their weight on Earth (g = 9.8 m/s²) and on Mars (g = 3.7 m/s²). What fraction of their Earth weight is their Mars weight?", "a": "Weight = mass × g. Earth: 60 × 9.8 = 588 N. Mars: 60 × 3.7 = 222 N. Fraction: 222 ÷ 588 ≈ 0.38, a bit more than a third. Their mass stays 60 kg on both."},
+  {"q": "On the Apollo 11 date, Mars was about 88 million km from Earth. A radio signal travels at about 300,000 km/s. How long would a message take to reach Mars that day? Why must a Mars lander land itself?", "a": "Time = 88,000,000 ÷ 300,000 ≈ 293 s ≈ 4.9 minutes one way, nearly 10 minutes for a reply. Landing takes only a few minutes, so nobody on Earth could steer it in time; the computer on board must do it."}
+ ],
+ "exit": {"q": "Mars is much farther from Earth than the Moon. Give the reason the lab shows that landing on Mars still needs less rocket effort.", "a": "Mars has air. Its atmosphere slows the ship for free, so the landing burn is only about 0.75 km/s. The Moon has no air, so the engines must do all the braking (about 3.10 km/s)."},
+ "misconceptions": [
+  "'Your mass changes on Mars, so you are lighter in every way.' Only weight (mass × g) changes. The NASA fact sheet table gives g, and the worksheet shows the same 60 kg student weighing 588 N on Earth and 222 N on Mars.",
+  "'The planets are always the same distance apart.' The date buttons show Earth to Mars on this date changing from about 335 million km (499 CE) to about 88 million km (1969), and Run time shows why: inner planets move faster and lap the outer ones."
+ ]
+}

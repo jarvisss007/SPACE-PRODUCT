@@ -1,0 +1,33 @@
+{
+ "lab": "one-sky-lab.html",
+ "ncert": [
+  {"class": "7", "subject": "Science · Curiosity", "chapter": "12 · Earth, Moon, and the Sun"},
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "1 · Locating Places on the Earth"},
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth (extension)"}
+ ],
+ "objectives": [
+  "Students can explain, using the Shared ears panel, why Earth's rotation makes one country's dishes lose contact with a spacecraft for part of each day.",
+  "Students can compare the cost of two similar missions (Mangalyaan and MAVEN) and calculate the ratio.",
+  "Students can use the Pool the money slider to calculate how many missions a shared budget could pay for, and name one real limit of the 'what if'."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask, 'India sent an orbiter to Mars for about $73 million. NASA's MAVEN reached Mars the same year. Guess what MAVEN cost.' Write guesses on the board, then ask what would happen if every space agency worked as one team."},
+  {"min": 15, "do": "Lab exploration: open One Sky Lab. In Same goal, different price, read the two Mars orbiter rows. In Pool the money, move Share of each budget put into the pool from 5% to 10% and note the joint budget. In Shared ears: the deep-space dishes, press NASA and Voyager 2, read In contact and Longest silence, then press Everyone. In Assemble a mission from everyone's best, press Bring rock home from Mars and see which agency supplies each step. If time allows, in The research levers: people to Mars, change Engine for the trip between planets and tick Aerocapture."},
+  {"min": 8, "do": "Discussion: Why do NASA's three dish stations sit about a third of the way round the world from each other? Why is a cheaper mission not always a better one? Why don't countries share all their space technology (read Why it doesn't happen more)? Teacher note: the six agency budgets in the lab add up to about US$58 billion a year."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 4, "do": "Exit ticket: each student writes an answer and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "Since what date have people lived on the International Space Station without a break?", "a": "Since 2 November 2000."},
+  {"q": "Name India's navigation satellite system and two other countries' systems that a phone can listen to.", "a": "India runs NavIC. Others: GPS (America), GLONASS (Russia), Galileo (Europe), BeiDou (China) and QZSS (Japan)."},
+  {"q": "In Shared ears, press NASA and Voyager 2. What does In contact show? Then press Everyone. What changes?", "a": "NASA alone is in contact about 76% of each day, with a longest silence of about 5.7 hours. With Everyone, contact is 100% of the day with no silence."},
+  {"q": "In Assemble a mission from everyone's best, press Bring rock home from Mars. Which three agencies have brought a sample back through Earth's air, and with which first missions?", "a": "NASA with Apollo 11, CNSA (China) with Chang'e 5, and JAXA (Japan) with Hayabusa."},
+  {"q": "Mangalyaan cost $73 million and MAVEN cost about $583 million. How many times as much did MAVEN cost?", "a": "583 ÷ 73 ≈ 7.99, so MAVEN cost about 8 times as much (it carried different instruments and had a longer prime mission)."},
+  {"q": "The six agencies' yearly budgets add up to about $58 billion. If each puts 10% into a pool, how much is the pool, and about how many $73-million Mangalyaan-class missions could it buy in a year?", "a": "10% of $58 billion = $5.8 billion = $5,800 million. 5,800 ÷ 73 ≈ 79.5, so about 79 Mangalyaan-class missions a year."}
+ ],
+ "exit": {"q": "Why does a spacecraft lose contact with one country's radio dishes for part of every day?", "a": "Earth spins once a day, so the dishes in one country turn away from the spacecraft for some hours. Dishes spread around the world always have at least one facing it."},
+ "misconceptions": [
+  "Students think a spacecraft can be heard all the time from anywhere on Earth. The Shared ears panel shows the hour-by-hour gaps when one agency's dishes have turned away, and how they close when every agency's dishes are switched on.",
+  "Students think the cheapest mission is simply the best. The Same goal, different price note explains that missions differ in instruments and mission length, and the Pool the money note says real joint work also costs coordination, so prices do not compare one to one."
+ ]
+}

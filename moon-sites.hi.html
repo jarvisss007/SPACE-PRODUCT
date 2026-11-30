@@ -1,0 +1,411 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>चंद्रमा पर उतरने की जगहें</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the landing globe (drag, filters, tap-a-dot card), every landing in order, measure the Moon (great-circle distance), why the south pole now, coming next, then expert folds. Single dark look. Hindi version. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--acc:#ff9933;--blue:#74c7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Noto Sans Devanagari","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--acc)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 10px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 6px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:74ch;color:#c3ccd6}a{color:var(--blue)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.globe-box{min-width:0}
+canvas{display:block;width:100%;background:#02030a;border-radius:4px}
+#moon{aspect-ratio:1/1;max-width:620px;margin:0 auto;touch-action:none;cursor:grab}#moon.drag{cursor:grabbing}
+#moon:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.facing{font-size:13.5px;color:var(--dim);margin:8px 0 0;text-align:center}.facing b{color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{background:#0b1017;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.lbl{font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:2px 0 6px}
+.co{display:block;width:100%;text-align:left;margin:0;background:#0b1017;border:1px solid var(--line);border-radius:5px;padding:8px 10px;color:var(--ink);font:inherit;cursor:pointer}
+.co b{font-family:var(--display);font-size:18px;text-transform:uppercase}.co span{display:block;font-size:12.5px;color:#aeb9c6}
+.co[aria-pressed="true"]{border-color:var(--acc);background:#1d1508}
+.co:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.det{background:var(--panel2);border-radius:6px;padding:14px;border-left:4px solid var(--ok);margin-top:12px}
+.det.tip{border-left-color:var(--gold)}.det.crash{border-left-color:var(--bad)}.det.crew{border-left-color:var(--blue)}
+.det h3{margin-bottom:4px}.det .meta{font-size:13px;color:var(--dim);margin-bottom:8px}
+.det p{font-size:14.5px;color:#d6dde5;margin:0 0 6px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-right:6px;background:#1a2433;color:var(--dim)}
+.tag.ok{background:#0f2a20;color:var(--ok)}.tag.tip{background:#2a230f;color:var(--gold)}.tag.crash{background:#2a1210;color:var(--bad)}.tag.crew{background:#0f2030;color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#c3ccd6;margin:6px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid #04060b}
+.legend .l-ok{background:var(--ok)}.legend .l-crew{background:var(--blue);border-color:#fff}.legend .l-tip{background:transparent;border:2px solid var(--gold)}
+.legend .l-x{border:0;border-radius:0;width:12px;height:12px;background:linear-gradient(45deg,transparent 42%,var(--bad) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--bad) 42% 58%,transparent 58%)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}@media (max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:4px;padding:8px 10px;border-top:3px solid var(--line)}.stat span{display:block;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}.stat b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.stat.a{border-top-color:var(--acc)}.stat.g{border-top-color:var(--gold)}.stat.o{border-top-color:var(--ok)}.stat.b{border-top-color:var(--blue)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:8px}
+.list .co.ok{border-left:4px solid var(--ok)}.list .co.crew{border-left:4px solid var(--blue)}.list .co.tip{border-left:4px solid var(--gold)}.list .co.crash{border-left:4px solid var(--bad)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}@media (max-width:520px){.pick{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
+select{width:100%;background:#0b1017;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 8px;font:inherit;font-size:14px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#c3ccd6;margin:0 0 10px}.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--panel2);font-size:14.5px}
+.formula{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#02030a;border-radius:4px;padding:8px 10px;color:#c3ccd6;overflow-wrap:anywhere}
+.pole{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:800px){.pole{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 12px 16px}.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.tl li.p::before{background:var(--gold)}.tl li.b::before{background:var(--blue)}
+.tl b{font-family:var(--display);font-size:17px;color:var(--ink)}.tl span{display:block;font-size:13.5px;color:#c3ccd6}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--dim)}
+footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+</style>
+
+<div class="wrap">
+  <header lang="hi">
+    <div class="eyebrow">चंद्रमा · हर लैंडिंग · 1966 से अब तक</div>
+    <h1>चंद्रमा पर उतरने की जगहें</h1>
+    <p class="note">यह पृष्ठ मशीन की सहायता से अनुवादित है; किसी हिन्दी भाषी विशेषज्ञ से समीक्षा की अनुशंसा है। <a href="https://claude.ai/artifact/JFxeoytjsLMCNWioRN5c37" lang="en">Read in English</a></p>
+    <p>1966 से अब तक पाँच देश अपने अंतरिक्ष यान चंद्रमा पर धीरे से, बिना टूटे उतार चुके हैं, यानी सॉफ्ट लैंडिंग (soft landing) कर चुके हैं: सोवियत संघ, अमेरिका, चीन, भारत और जापान। बारह अंतरिक्ष यात्री वहाँ चल चुके हैं, रोबोट वहाँ गाड़ी चला चुके हैं और खुदाई कर चुके हैं, और अब निजी कंपनियाँ भी कोशिश करने लगी हैं। कई कोशिशें क्रैश भी हुईं, यानी यान टकराकर नष्ट हो गए। यह पेज इन सबको एक ही चंद्रमा पर दिखाता है, जिसे आप उँगली से घुमा सकते हैं। इसमें चंद्रमा का वह पिछला हिस्सा (far side) भी है जो कभी पृथ्वी की ओर नहीं होता। यहाँ आप देख सकते हैं कि अब सब दक्षिण की ओर क्यों जा रहे हैं, और नाप सकते हैं कि ये जगहें एक-दूसरे से कितनी दूर हैं।</p>
+  </header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" lang="hi" aria-label="आसान शब्दों में"><div class="gs-k">आसान शब्दों में</div><p class="gs-lead">1966 से अब तक अंतरिक्ष यान 28 बार चंद्रमा पर धीरे से, बिना टूटे उतरे हैं, और इससे कहीं ज़्यादा क्रैश हुए हैं। यह पेज हर लैंडिंग को एक ही चंद्रमा पर दिखाता है, जिसे आप उँगली से घुमा सकते हैं। इसमें चंद्रमा का पिछला हिस्सा (far side) भी है, जिसे हम पृथ्वी से कभी नहीं देखते।</p><p class="gs-try"><b>पहले यह करके देखें:</b> <b>पिछला हिस्सा</b> दबाएँ और <b>Chang'e 4</b> के बिंदु पर टैप करें। फिर <b>दक्षिणी ध्रुव</b> दबाएँ, और <b>चंद्रमा को नापें</b> में <b>Chandrayaan-3 → Chang'e 6</b> दबाएँ।</p><ul><li>सिर्फ़ पाँच देश चंद्रमा पर धीरे से उतर पाए हैं: सोवियत संघ, अमेरिका, चीन, भारत और जापान। 1969 से 1972 के बीच बारह अंतरिक्ष यात्री वहाँ चले।</li><li>2019 में चीन का Chang'e 4 पिछले हिस्से पर उतरने वाला पहला यान बना। 2024 में Chang'e 6 पिछले हिस्से की पहली चट्टानें पृथ्वी पर लाया।</li><li>अब सब दक्षिणी ध्रुव की ओर जा रहे हैं, क्योंकि वहाँ के गहरे गड्ढों में, जहाँ कभी धूप नहीं पहुँचती, पानी की बर्फ़ जमी है। 2023 में भारत का Chandrayaan-3 उसके इतने पास उतरा, जितना पहले कोई नहीं उतरा था।</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+  <section class="card" lang="hi" aria-labelledby="g-h">
+    <h2 id="g-h">लैंडिंग का ग्लोब</h2>
+    <p>चंद्रमा को घुमाने के लिए उसे उँगली या माउस से खींचें, या बटन दबाएँ। किसी लैंडिंग के बारे में पढ़ने के लिए उसके बिंदु पर टैप करें। गहरे धब्बे <i>मारिया</i> ("सागर") हैं, यानी पुराने लावा से बने मैदान; यहाँ उनकी सीमाएँ मोटे तौर पर ही दिखाई गई हैं।</p>
+    <div class="two">
+      <div class="globe-box">
+        <canvas id="moon" tabindex="0" role="img" aria-label="चंद्रमा का ग्लोब, जिसे खींचकर या तीर वाली कुंजियों से घुमाया जा सकता है; हर लैंडिंग और क्रैश की जगह पर एक बिंदु है"></canvas>
+        <p class="facing" id="facing" aria-live="polite"></p>
+        <div class="legend">
+          <span><i class="l-ok"></i>रोबोट उतरा</span><span><i class="l-crew"></i>अंतरिक्ष यात्री उतरे</span><span><i class="l-tip"></i>उतरा, पर पलट गया या टूट गया</span><span><i class="l-x"></i>क्रैश हुआ</span>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">घुमाकर देखें</div>
+        <div class="seg" id="views"></div>
+        <div class="lbl">देश</div>
+        <div class="seg" id="fc"></div>
+        <div class="lbl">दशक</div>
+        <div class="seg" id="fd"></div>
+        <label class="chk"><input type="checkbox" id="showX" checked> क्रैश भी दिखाएँ</label>
+        <div class="det" id="det" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card" lang="hi" aria-labelledby="l-h">
+    <h2 id="l-h">हर लैंडिंग, क्रम से</h2>
+    <p>यहाँ भी वही फ़िल्टर लागू होते हैं। किसी पर भी टैप करें, ग्लोब घूमकर उसी जगह पर आ जाएगा।</p>
+    <div class="list" id="list"></div>
+    <p class="note" style="margin-top:10px" id="listnote"></p>
+  </section>
+
+  <section class="card" lang="hi" aria-labelledby="m-h">
+    <h2 id="m-h">चंद्रमा को नापें</h2>
+    <p>किसी गेंद पर दो जगहों के बीच सबसे छोटा रास्ता, समतल नक्शे पर खींची गई सीधी रेखा नहीं होता। वह एक <b>महावृत्त (great circle)</b> का हिस्सा होता है, जैसे गेंद के चारों ओर कसकर खींचा गया रबर बैंड। यह पेज नीचे दिए सूत्र से दूरी निकालता है, और इसके लिए चंद्रमा की औसत त्रिज्या (radius) <b>R = 1,737.4 km</b> लेता है। ग्लोब पर यह रास्ता सुनहरे रंग में दिखता है।</p>
+    <div class="seg" id="presets"></div>
+    <div class="pick">
+      <label class="f">कहाँ से<select id="from"></select></label>
+      <label class="f">कहाँ तक<select id="to"></select></label>
+    </div>
+    <div class="stats" id="mstats"></div>
+    <div class="verdict" id="mverd"></div>
+    <p class="formula" style="margin-top:10px">h = sin²(Δlat/2) + cos(lat₁)·cos(lat₂)·sin²(Δlon/2)<br>दूरी = 2 · R · asin(√h)</p>
+  </section>
+
+  <section class="card" lang="hi" aria-labelledby="p-h">
+    <h2 id="p-h">अब दक्षिणी ध्रुव ही क्यों</h2>
+    <div class="pole">
+      <div>
+        <p>चंद्रमा की धुरी (axis) सिर्फ़ लगभग 1.5° झुकी है, इसलिए ध्रुवों के पास सूर्य हमेशा क्षितिज से सटकर ही घूमता रहता है। वहाँ कुछ गहरे गड्ढों (craters) के तल पर <b>अरबों वर्षों से धूप नहीं पहुँची है</b>। ये सौरमंडल में नापी गई सबसे ठंडी जगहों में से हैं, −200 °C से भी ठंडी, इसलिए वहाँ पानी बर्फ़ बनकर जमा रह सकता है।</p>
+        <p><b>2009: Chandrayaan-1.</b> भारत के पहले चंद्र मिशन पर नासा का एक उपकरण, मून मिनरलॉजी मैपर (M3), लगा था। उसने पूरी सतह पर हल्के-हल्के फैले पानी और हाइड्रॉक्सिल (पानी के अणु का एक टुकड़ा) की रंगों वाली "पहचान" (fingerprint) खोजी। ये नतीजे सितंबर 2009 में छपे। एक महीने बाद नासा का LCROSS यान दक्षिणी ध्रुव के पास हमेशा छाया में रहने वाले Cabeus गड्ढे से ज़ोर से टकराया, और उससे उछली धूल के बादल में पानी मिला।</p>
+        <p><b>2018: सीधे बर्फ़।</b> वैज्ञानिकों ने M3 के आँकड़ों को फिर से जाँचा। उन्हें हमेशा छाया में रहने वाले गड्ढों के अंदर, सतह पर पड़ी असली पानी की <b>बर्फ़</b> की पहचान मिली; इसका ज़्यादातर हिस्सा दक्षिणी ध्रुव के पास है।</p>
+        <p><b>यह क्यों ज़रूरी है।</b> बर्फ़ को पिघलाकर पीने का पानी बनाया जा सकता है, और पानी को तोड़कर साँस लेने के लिए ऑक्सीजन और रॉकेट ईंधन के लिए हाइड्रोजन बनाई जा सकती है। तब चंद्रमा एक ईंधन भरने का स्टेशन बन सकता है, ऐसी जगह नहीं जहाँ हर बूँद पृथ्वी से ढोकर ले जानी पड़े। ध्रुव के पास कुछ गड्ढों के किनारों पर ज़्यादातर समय धूप भी रहती है, जो सौर ऊर्जा के लिए अच्छी है।</p>
+        <p><b>Artemis.</b> नासा का Artemis II अप्रैल 2026 में चार अंतरिक्ष यात्रियों को लेकर चंद्रमा के चारों ओर घूमकर वापस आया; 1972 के बाद पहली बार इंसान चंद्रमा के पास पहुँचे। नासा की अभी की योजना है कि पहली मानव लैंडिंग Artemis IV पर, दक्षिणी ध्रुव के पास, लगभग 2028 में हो। इसीलिए Chandrayaan-3, Luna 25, Odysseus, Athena और Chang'e 7, सभी ने दक्षिण को निशाना बनाया। ग्लोब पर <b>दक्षिणी ध्रुव</b> दबाकर देखें कि वहाँ कितनी भीड़ होती जा रही है।</p>
+      </div>
+      <figure style="margin:0">
+        <svg viewBox="0 0 400 230" role="img" aria-label="चित्र: चंद्रमा के दक्षिणी ध्रुव पर सूर्य की रोशनी बहुत नीचे से तिरछी आती है; गड्ढे का किनारा रोशन होता है, पर उसका तल हमेशा छाया में रहता है और वहाँ बर्फ़ है">
+          <rect width="400" height="230" fill="#02030a" rx="4"/>
+          <circle cx="30" cy="96" r="18" fill="#e8c46a"/>
+          <text x="30" y="132" fill="#8a97a8" font-size="11" text-anchor="middle" font-family="IBM Plex Sans,Noto Sans Devanagari,sans-serif">नीचा सूर्य</text>
+          <line x1="52" y1="96" x2="372" y2="112" stroke="#e8c46a" stroke-width="2" stroke-dasharray="6 5"/>
+          <line x1="52" y1="102" x2="196" y2="124" stroke="#e8c46a" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M0 150 L110 150 Q140 112 170 122 Q200 200 260 200 Q320 200 330 128 Q350 120 400 150 L400 230 L0 230 Z" fill="#55585e"/>
+          <path d="M172 125 Q200 200 260 200 Q320 200 330 128 Z" fill="#0b1017"/>
+          <ellipse cx="258" cy="194" rx="34" ry="5" fill="#74c7ff" opacity=".85"/>
+          <text x="258" y="176" fill="#74c7ff" font-size="12" text-anchor="middle" font-family="IBM Plex Sans,Noto Sans Devanagari,sans-serif">बर्फ़</text>
+          <text x="252" y="148" fill="#c3ccd6" font-size="12" text-anchor="middle" font-family="IBM Plex Sans,Noto Sans Devanagari,sans-serif">कभी धूप नहीं</text>
+          <text x="252" y="162" fill="#8a97a8" font-size="11" text-anchor="middle" font-family="IBM Plex Sans,Noto Sans Devanagari,sans-serif">−200 °C से भी ठंडा</text>
+          <text x="150" y="108" fill="#5fd6a0" font-size="11" text-anchor="middle" font-family="IBM Plex Sans,Noto Sans Devanagari,sans-serif">धूप वाला किनारा</text>
+          <text x="200" y="222" fill="#8a97a8" font-size="11" text-anchor="middle" font-family="IBM Plex Sans,Noto Sans Devanagari,sans-serif">पैमाने के अनुसार नहीं</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card" lang="hi" aria-labelledby="n-h">
+    <h2 id="n-h">आगे आने वाले मिशन</h2>
+    <p>जून 2025 में Resilience के क्रैश होने के बाद से चंद्रमा पर कुछ नहीं उतरा है। नीचे दिए मिशन अभी योजना में हैं; चंद्र मिशनों की तारीखें अक्सर आगे खिसक जाती हैं, इसलिए हर तारीख को बस एक उम्मीद समझें।</p>
+    <ul class="tl">
+      <li class="p"><b>2026–27 · Griffin-1, IM-3, Blue Ghost 2</b><span>अमेरिकी कंपनियों के तीन लैंडर। Griffin-1 (Astrobotic) दक्षिणी ध्रुव के पास जाएगा, IM-3 (Intuitive Machines) Reiner Gamma नाम के एक अनोखे, चमकीले, भँवर जैसे निशान पर, और Blue Ghost 2 (Firefly) पिछले हिस्से पर।</span></li>
+      <li class="p"><b>2027 · Chang'e 7</b><span>चीन का मिशन, जो ठीक दक्षिणी ध्रुव पर Shackleton गड्ढे के किनारे जाकर बर्फ़ खोजेगा। इसे अगस्त 2026 में भेजा जाना था, पर अब इसे 2027 तक टाल दिया गया है।</span></li>
+      <li class="p"><b>2027 · Blue Moon MK1</b><span>Blue Origin का पहला चंद्र लैंडर, बिना यात्रियों के; यह 2026 से आगे खिसक गया।</span></li>
+      <li class="p"><b>लगभग 2028 · Chandrayaan-4</b><span>भारत की योजना: Chandrayaan-3 की लैंडिंग वाली जगह के पास से चंद्रमा की मिट्टी पृथ्वी पर लाना, इसके लिए दो LVM3 रॉकेट छोड़े जाएँगे। पिछले मिशन की कहानी <a href="chandrayaan-3.html">चंद्रयान-3 चंद्र प्रयोगशाला</a> में पढ़ें।</span></li>
+      <li class="b"><b>लगभग 2028 · Artemis IV</b><span>1972 के बाद पहली मानव लैंडिंग के लिए नासा का अभी का लक्ष्य, दक्षिणी ध्रुव के पास।</span></li>
+    </ul>
+  </section>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: इस पर कितना भरोसा करें</summary>
+    <p>निर्देशांक (coordinates) चंद्रमा के मानक नक्शा-ग्रिड पर दिए गए हैं: अक्षांश (latitude), यानी भूमध्य रेखा से कितना उत्तर या दक्षिण, और देशांतर (longitude), यानी पृथ्वी की ओर रहने वाले बिंदु से कितना पूर्व या पश्चिम। हर समूह के आँकड़े कहाँ से आए हैं:</p>
+    <div class="scroll"><table>
+      <tr><th>जगहें</th><th>स्रोत</th><th>कितना सटीक</th></tr>
+      <tr><td>Apollo 11–17, Surveyor 1, 3, 5, 6, 7, Luna 16, 17, 20, 21, 23, 24, Chang'e 3</td><td>LROC टीम (Arizona State University), जिसने नासा के Lunar Reconnaissance Orbiter की तस्वीरों में ख़ुद यानों को देखकर उनकी स्थिति नापी (2016 की तालिका)</td><td>कुछ मीटर के अंदर (तालिका में 0.3 से 13 m)</td></tr>
+      <tr><td>Chang'e 4, 5, 6, Chandrayaan-3, SLIM, Odysseus, Athena, Blue Ghost, और क्रैश वाली जगहें</td><td>LROC की तस्वीरें और नासा की ख़बरें, जैसा Wikipedia की चंद्रमा पर मौजूद वस्तुओं की सूची में इकट्ठा किया गया है</td><td>दसियों मीटर। Chang'e 6 के लिए ±30 m दिया गया है। Chandrayaan-3 की दो छपी हुई स्थितियों में कुछ सौ मीटर का अंतर है</td></tr>
+      <tr><td>Luna 9 और Luna 13</td><td>1966 की सोवियत ट्रैकिंग</td><td>दोनों में से कोई भी यान ऑर्बिटर की तस्वीरों में साफ़-साफ़ नहीं मिला है, इसलिए ये कई किलोमीटर तक गलत हो सकते हैं</td></tr>
+      <tr><td>मारिया और बेसिन की सीमाएँ</td><td>छपे हुए केंद्रों और आकारों से बनाए गए वृत्त; Oceanus Procellarum और Mare Frigoris हाथ से बनाए गए मोटे-मोटे आकार हैं</td><td>अक्सर 100 km या उससे भी ज़्यादा गलत: असली मारिया टेढ़े-मेढ़े हैं, गोल नहीं। ये रास्ता पहचानने में मदद के लिए हैं, नक्शे की तरह इस्तेमाल के लिए नहीं</td></tr>
+    </table></div>
+    <p>पूरी स्क्रीन पर भी इस ग्लोब का एक पिक्सेल चंद्रमा के कई किलोमीटर के बराबर है, इसलिए हर बिंदु उसकी स्थिति की अनिश्चितता से कहीं बड़ा है। दूरियाँ 1,737.4 km त्रिज्या वाली एक बिलकुल गोल गेंद पर निकाली गई हैं; पहाड़ियों और गड्ढों के ऊपर से जाने वाले असली रास्ते थोड़े लंबे होंगे। तारीखें UTC (विश्व समय) में हैं। स्थानीय समय में, Chandrayaan-2 का Vikram भारत में 7 सितंबर 2019 को क्रैश हुआ, SLIM जापान में 20 जनवरी 2024 को उतरा, Chang'e 6 चीन में 2 जून 2024 को उतरा, और Resilience जापान में 6 जून 2025 को क्रैश हुआ।</p>
+    <p>नीचे दिए आँकड़े नवंबर 2026 में जाँचे गए: इस पेज का कोड जो मान सच में इस्तेमाल करता है, उन्हें पढ़कर नासा की Moon fact sheet और LROC टीम की नापी गई स्थितियों से मिलाया गया।</p>
+    <style>.chk td.ok{color:var(--ok)}.chk td.mid{color:var(--gold)}.chk td.bad{color:var(--bad)}.chk table{min-width:520px}</style>
+    <div class="scroll chk"><table>
+      <tr><th>क्या</th><th>यह पेज</th><th>प्रकाशित</th><th>स्रोत</th><th>मेल खाता है?</th></tr>
+      <tr><td>दूरी के लिए ली गई चंद्रमा की त्रिज्या</td><td>1,737.4 km</td><td>1,737.4 km औसत (भूमध्य रेखा पर 1,738.1, ध्रुवों पर 1,736.0)</td><td>NASA NSSDC Moon Fact Sheet</td><td class="ok">हाँ</td></tr>
+      <tr><td>Apollo 11 लैंडर</td><td>0.67416° उत्तर, 23.47314° पूर्व</td><td>0.67416° उत्तर, 23.47314° पूर्व (±0.3 m)</td><td>LROC 2016 तालिका; NASA NSSDC</td><td class="ok">हाँ</td></tr>
+      <tr><td>Apollo 12 लैंडर</td><td>3.0128° दक्षिण, 23.4219° पश्चिम</td><td>3.0128° दक्षिण, 336.5781° पूर्व (यह 23.4219° पश्चिम के बराबर है)</td><td>LROC 2016 तालिका; NASA NSSDC</td><td class="ok">हाँ</td></tr>
+      <tr><td>Apollo 17 लैंडर</td><td>20.1911° उत्तर, 30.7723° पूर्व</td><td>20.1911° उत्तर, 30.7723° पूर्व (±3.5 m)</td><td>LROC 2016 तालिका; NASA NSSDC</td><td class="ok">हाँ</td></tr>
+      <tr><td>Chang'e 3 लैंडर</td><td>44.1214° उत्तर, 19.5117° पश्चिम</td><td>44.1214° उत्तर, 340.4883° पूर्व (यह 19.5117° पश्चिम के बराबर है)</td><td>LROC 2016 तालिका</td><td class="ok">हाँ</td></tr>
+      <tr><td>Chang'e 6 लैंडर</td><td>41.6385° दक्षिण, 153.9852° पश्चिम</td><td>लगभग 42° दक्षिण, 206° पूर्व (यह 154° पश्चिम के बराबर है)</td><td>NASA LRO release, जून 2024; LROC "First Look: Chang'e 6"</td><td class="ok">हाँ</td></tr>
+      <tr><td>SLIM लैंडर</td><td>13.316° दक्षिण, 25.251° पूर्व</td><td>13.3160° दक्षिण, 25.2510° पूर्व</td><td>LROC "JAXA SLIM Landing", जनवरी 2024</td><td class="ok">हाँ</td></tr>
+      <tr><td>दूरी, Apollo 11 से Apollo 17</td><td>630 km</td><td>कोई आधिकारिक आँकड़ा नहीं मिला; LROC की स्थितियों से दोबारा निकालने पर यह 629.7 से 630.4 km आती है, इस पर निर्भर करते हुए कि नासा की ध्रुवीय त्रिज्या ली जाए या भूमध्य रेखा वाली</td><td>LROC 2016 तालिका + NASA fact sheet की त्रिज्याएँ</td><td class="mid">हाँ, दोबारा गणना से</td></tr>
+      <tr><td>Apollo 12 से Surveyor 3</td><td>पेज की स्थितियों से लगभग 157 m (टूल इसे पूर्णांक बनाकर 0 km दिखाता है)</td><td>लगभग 164 m (538 ft); नासा के दूसरे पेज 160 से 180 m बताते हैं</td><td>NASA, LRO की तस्वीरों से (2011)</td><td class="mid">लगभग बराबर</td></tr>
+    </table></div>
+    <p>"उतरा, पर पलट गया" कहना कुछ हद तक अपनी राय पर टिका है: SLIM, Odysseus और Athena तीनों धीरे से उतरे और आँकड़े भेजे, पर योजना के अनुसार सीधे खड़े नहीं रहे। Luna 23 उतरा, पर टूट गया और अपना काम नहीं कर पाया।</p>
+  </details>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: यह पेज क्या छोड़ देता है</summary>
+    <p>यहाँ सिर्फ़ लैंडर दिखाए गए हैं। पेज उन यानों को छोड़ देता है जिन्हें जानबूझकर चंद्रमा से <i>टकराने</i> के लिए भेजा गया था (जैसे Ranger यान, LCROSS, और भारत का अपना Moon Impact Probe, जो 14 नवंबर 2008 को भारत का झंडा चंद्रमा की सतह तक ले गया)। कई ऑर्बिटर भी छोड़ दिए गए हैं, और रोवरों (Lunokhod, Yutu, Pragyan), Apollo की चंद्र-गाड़ियों और जानबूझकर गिराए गए रॉकेट चरणों (stages) की अलग-अलग आख़िरी स्थितियाँ भी। शुरुआती विफलताएँ भी नहीं दिखाई गई हैं: Luna 5, 7, 8, 15 और 18 तथा Surveyor 2 और 4, सभी 1965 और 1971 के बीच क्रैश हुए। इन लैंडरों पर सवार छोटे रोवरों (SLIM के LEV-1 और LEV-2, Hakuto-R और Athena के साथ गए यात्री-यान) का ज़िक्र सिर्फ़ शब्दों में है। पेज ऊँचाई, ढलान या गड्ढों के असली आकार नहीं दिखाता, और ग्लोब पर रोशनी हर जगह बराबर है, आज की असली धूप के हिसाब से नहीं। यह लाइव नहीं है: इसकी जाँच नवंबर 2026 में हुई थी।</p>
+  </details>
+
+  <!-- golapada-quiz:start -->
+<style>
+.gq{background:#0b1017;border:1px solid #1f2a38;border-radius:6px;padding:16px;min-width:0}
+.gq h2{font-family:"Saira Condensed","Noto Sans Devanagari","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase;color:#e7edf3}
+.gq .gq-sub{font-size:13px;color:#8a97a8;margin:0 0 12px;max-width:76ch}
+.gq ol{list-style:none;margin:0;padding:0;counter-reset:gq}
+.gq li{counter-increment:gq;border-top:1px solid #1f2a38;padding:12px 0 10px 40px;position:relative}
+.gq li::before{content:counter(gq);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#121a25;border:1px solid #2c3a4d;color:#e8c46a;font:700 15px/26px "Saira Condensed",sans-serif;text-align:center}
+.gq .gq-q{font-size:15px;color:#e7edf3;margin:0 0 4px}
+.gq .gq-do{font-size:13px;color:#8a97a8;margin:0 0 6px}.gq .gq-do b{color:#c3ccd6;font-weight:500}
+.gq .gq-h{display:inline-block;font:600 11px/1 "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1b1404;background:#e8c46a;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.gq details summary{cursor:pointer;font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#74c7ff;width:max-content}
+.gq details summary:focus-visible,.gq button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.gq details p{margin:6px 0 0;padding:8px 10px;background:#121a25;border-left:3px solid #5fd6a0;border-radius:3px;font-size:14px;color:#d5dde6;max-width:76ch}
+.gq .gq-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gq button{font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #1f2a38;border-radius:4px;padding:6px 10px;cursor:pointer}
+@media print{.gq{background:#fff;border-color:#bbb}.gq h2,.gq .gq-q,.gq details p{color:#000}.gq .gq-sub,.gq .gq-do{color:#333}.gq details p{background:#fff}.gq .gq-bar{display:none}}
+</style>
+<section class="gq" lang="hi" aria-labelledby="gq-title"><h2 id="gq-title">प्रश्नोत्तरी: पाँच प्रश्न</h2><p class="gq-sub">हर प्रश्न का उत्तर ऊपर की प्रयोगशाला का उपयोग करके निकालें, फिर जाँचें। क्लास के लिए: जोड़ियाँ प्रश्न हल करें, शिक्षक उत्तर दिखाएँ।</p><ol><li><p class="gq-q">चंद्रमा के पिछले हिस्से पर सबसे पहले कौन-सा अंतरिक्ष यान उतरा, और कब?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>लैंडिंग का ग्लोब</b> पर <b>पिछला हिस्सा</b> दबाएँ और हरे बिंदुओं पर टैप करें, या <b>दशक</b> में <b>2010 का दशक</b> चुनें।</p><details><summary>उत्तर देखें</summary><p>चीन का <b>Chang'e 4</b>, <b>3 जनवरी 2019</b> को, Von Kármán गड्ढे में। पिछला हिस्सा कभी पृथ्वी की ओर नहीं होता, इसलिए इसके संदेश Queqiao नाम के एक रिले उपग्रह से होकर आते हैं।</p></details></li><li><p class="gq-q">चंद्रमा की सतह पर Chandrayaan-3 से Chang'e 6 तक कितनी दूरी है, और सबसे छोटा रास्ता किस ओर से जाता है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>चंद्रमा को नापें</b> में <b>Chandrayaan-3 → Chang'e 6</b> दबाएँ।</p><details><summary>उत्तर देखें</summary><p>लगभग <b>2,089 km</b>। सबसे छोटा रास्ता <b>दक्षिणी ध्रुव</b> के पास से होकर जाता है (इसका सबसे दक्षिणी बिंदु लगभग 88° दक्षिण है), क्योंकि दोनों जगहें चंद्रमा के आमने-सामने वाले भागों पर हैं।</p></details></li><li><p class="gq-q">अब तक सबसे दक्षिण में कौन-सी लैंडिंग हुई है, और उसमें क्या गड़बड़ हुई?</p><p class="gq-do"><b>प्रयोगशाला में:</b> ग्लोब पर <b>दक्षिणी ध्रुव</b> दबाएँ और सुनहरे छल्लों पर टैप करें, या उसे <b>हर लैंडिंग, क्रम से</b> में खोजें।</p><details><summary>उत्तर देखें</summary><p>Intuitive Machines कंपनी का <b>Athena (IM-2)</b>, लगभग <b>84.8° दक्षिण</b> पर, 6 मार्च 2025 को। यह एक छोटे, ठंडे, अँधेरे गड्ढे में करवट के बल पड़ा रह गया, जहाँ इसके सोलर पैनल चार्ज नहीं हो पाए, और अगले ही दिन इसने काम करना बंद कर दिया।</p></details></li><li><p class="gq-q">अब सब चंद्रमा के दक्षिणी ध्रुव के पास ही क्यों उतरना चाहते हैं?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>अब दक्षिणी ध्रुव ही क्यों</b> पढ़ें।</p><details><summary>उत्तर देखें</summary><p>वहाँ कुछ गड्ढों के तल पर <b>कभी धूप नहीं पहुँची</b> और वे −200 °C से भी ठंडे हैं, इसलिए उनमें <b>पानी की बर्फ़</b> जमी रहती है। Chandrayaan-1 के M3 उपकरण ने 2009 में पानी के संकेत खोजे, और 2018 में छाया वाले गड्ढों में सतह पर बर्फ़ मिली। बर्फ़ से पीने का पानी, साँस लेने की हवा और रॉकेट ईंधन मिल सकता है।</p></details></li><li><p class="gq-q"><span class="gq-h">इतिहास</span>चंद्रमा पर धीरे से उतरने वाला सबसे पहला अंतरिक्ष यान कौन-सा था, और उसने क्या साबित किया?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>दशक</b> में <b>1960 का दशक</b> चुनें और <b>हर लैंडिंग, क्रम से</b> में पहले नाम पर टैप करें।</p><details><summary>उत्तर देखें</summary><p>सोवियत संघ का <b>Luna 9</b>, <b>3 फ़रवरी 1966</b> को, Oceanus Procellarum (तूफ़ानों का महासागर) में। इसकी तस्वीरों से पता चला कि ज़मीन इतनी सख़्त है कि उस पर खड़ा हुआ जा सके; वह गहरी धूल नहीं है जो किसी यान को निगल जाए।</p></details></li></ol><div class="gq-bar"><button type="button" class="gq-all">सभी उत्तर देखें</button></div><script>
+(()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'सभी उत्तर छिपाएँ':'सभी उत्तर देखें'})})();
+</script></section>
+<!-- golapada-quiz:end -->
+  <footer lang="hi">स्रोत (नवंबर 2026 में जाँचे गए): Apollo 11–17, Surveyor 1, 3, 5, 6, 7, Luna 16, 17, 20, 21, 23, 24 और Chang'e 3 की लैंडिंग जगहों के निर्देशांक: LROC Science Operations Team, Arizona State University, “Coordinates of Lunar Anthropogenic Targets/Features” (28 जुलाई 2016; Wagner et al., Icarus 2016)। Chang'e 6 (41.6385°S, 153.9852°W, ±30 m): LROC “First Look: Chang'e 6” और NASA “LRO spots China's Chang'e 6 on lunar far side” (जून 2024)। SLIM (13.3160°S, 25.2510°E): LROC “JAXA SLIM Landing” और NASA (जनवरी 2024)। Odysseus (80.13°S, 1.44°E): NASA LRO release (फ़रवरी 2024)। Blue Ghost 1 (18.56°N, 61.81°E): LROC “Firefly Blue Ghost Landing Region”, NASA और Firefly (2 मार्च 2025)। Athena (84.79°S, 29.20°E): Wikipedia “List of artificial objects on the Moon”, Spaceflight Now (7 मार्च 2025)। Chandrayaan-3 (69.373°S, 32.319°E), Chang'e 4, Chang'e 5, Luna 9, Luna 13 और Vikram 2019, Beresheet, Hakuto-R Mission 1, Luna 25 तथा Resilience के क्रैश की जगहें: Wikipedia “List of artificial objects on the Moon” (LROC और मिशन एजेंसियों के हवाले से), Wikipedia “Statio Shiv Shakti”। Resilience का क्रैश 5 जून 2025 UTC को Mare Frigoris में, तस्वीर 11 जून 2025 को ली गई: NASA LRO release। Peregrine: Astrobotic और NASA (जनवरी 2024)। M3 से पानी (2009) और छाया वाले गड्ढों में सतह की बर्फ़ (Li et al., PNAS, 2018): NASA Science “Moon water and ices”, University of Hawaii और Brown University की ख़बरें (अगस्त 2018)। Artemis II की समुद्र में वापसी 10 अप्रैल 2026 और Artemis IV की मानव लैंडिंग का लक्ष्य: NASA news release, ABC News (अप्रैल 2026)। Chang'e 7 का 2027 तक टलना: Wikipedia “Chang'e 7”, Space.com (अगस्त 2026)। Griffin-1, IM-3, Blue Ghost 2, Blue Moon MK1 की तारीखें: Spaceflight Now (जून 2026), Wikipedia “IM-3”, NASA CLPS pages। Chandrayaan-4: Space.com और Live Science (लक्ष्य 2028)। मारिया के केंद्र और आकार: IAU Gazetteer of Planetary Nomenclature के मान, जैसे Wikipedia में दिए गए हैं, सरल करके वृत्त बनाए गए। मिशन के तथ्य (नमूनों का भार, रोवरों की तय की गई दूरी, दल): NASA और एजेंसियों के मिशन पेज, Wikipedia के माध्यम से। महावृत्त दूरियाँ इसी पेज पर R = 1,737.4 km से निकाली गईं। जाँच: NASA NSSDC Moon Fact Sheet (औसत, भूमध्य रेखा और ध्रुवीय त्रिज्या); Apollo 11, 12, 17 और Chang'e 3 के लिए NASA NSSDC “Apollo Landing Site Coordinates” और LROC 2016 निर्देशांक तालिका (Wagner et al., Icarus 2017); NASA “LRO spots China's Chang'e 6” (जून 2024); LROC “JAXA SLIM Landing” (जनवरी 2024); Apollo 12 से Surveyor 3 की दूरी के लिए NASA “Lunar encore leads to first precision extraterrestrial landing”।</footer>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const D=Math.PI/180,RM=1737.4;
+const CN={US:"अमेरिका",SU:"सोवियत संघ / रूस",CN:"चीन",IN:"भारत",JP:"जापान",IL:"इज़राइल"};
+// o: ok = landed, tip = landed but tipped or damaged, crash = crashed. lat/lon in degrees, east and north positive.
+const S=[
+ {n:"Luna 9",c:"SU",d:"3 फ़रवरी 1966",y:1966,lat:7.08,lon:-64.37,o:"ok",place:"Oceanus Procellarum (तूफ़ानों का महासागर)",who:"सोवियत संघ · रोबोट",f:"किसी दूसरी दुनिया पर धीरे से उतरने वाला पहला अंतरिक्ष यान। इसकी तस्वीरों से पता चला कि ज़मीन इतनी सख़्त है कि उस पर खड़ा हुआ जा सके; वह गहरी धूल नहीं है जो किसी यान को निगल जाए।",ap:1},
+ {n:"Surveyor 1",c:"US",d:"2 जून 1966",y:1966,lat:-2.4745,lon:-43.3398,o:"ok",place:"Oceanus Procellarum, Flamsteed गड्ढे के पास",who:"नासा · रोबोट",f:"अमेरिका की पहली सॉफ्ट लैंडिंग। इसने 11,000 से ज़्यादा तस्वीरें भेजीं और दिखाया कि वहाँ की ज़मीन Apollo लैंडर का भार सँभाल सकती है।"},
+ {n:"Luna 13",c:"SU",d:"24 दिसंबर 1966",y:1966,lat:18.87,lon:-62.05,o:"ok",place:"Oceanus Procellarum",who:"सोवियत संघ · रोबोट",f:"इसने मिट्टी में एक छोटी छड़ धँसाकर जाँचा कि वह कितनी सख़्त है, और उसका घनत्व नापा।",ap:1},
+ {n:"Surveyor 3",c:"US",d:"20 अप्रैल 1967",y:1967,lat:-3.0162,lon:-23.418,o:"ok",place:"Oceanus Procellarum",who:"नासा · रोबोट",f:"इसने एक छोटे बेलचे (scoop) से छोटी-छोटी खाइयाँ खोदीं। ढाई साल बाद Apollo 12 के अंतरिक्ष यात्री पैदल चलकर इसके पास पहुँचे और इसका कैमरा पृथ्वी पर ले आए।"},
+ {n:"Surveyor 5",c:"US",d:"11 सितंबर 1967",y:1967,lat:1.4551,lon:23.1943,o:"ok",place:"Mare Tranquillitatis (शांति का सागर)",who:"नासा · रोबोट",f:"यह नापने वाला पहला यान कि मिट्टी किस चीज़ से बनी है: वह बेसाल्ट जैसी निकली, वही गहरे रंग की ज्वालामुखी चट्टान जो पृथ्वी पर भी मिलती है।"},
+ {n:"Surveyor 6",c:"US",d:"10 नवंबर 1967",y:1967,lat:0.4742,lon:-1.4275,o:"ok",place:"Sinus Medii (बीच की खाड़ी)",who:"नासा · रोबोट",f:"इसने अपने इंजन चलाए और लगभग 3 मीटर बगल में उछल गया: चंद्रमा से पहली उड़ान (take-off)।"},
+ {n:"Surveyor 7",c:"US",d:"10 जनवरी 1968",y:1968,lat:-40.9812,lon:-11.5127,o:"ok",place:"Tycho गड्ढे के पास का पहाड़ी इलाका",who:"नासा · रोबोट",f:"चमकीले, ऊबड़-खाबड़ पहाड़ी इलाके (highlands) में भेजा गया इकलौता Surveyor, नए गड्ढे Tycho के पास।"},
+ {n:"Apollo 11",c:"US",d:"20 जुलाई 1969",y:1969,lat:0.67416,lon:23.47314,o:"ok",crew:1,place:"Mare Tranquillitatis (शांति का सागर)",who:"नील आर्मस्ट्रांग और बज़ एल्ड्रिन (माइकल कॉलिन्स कक्षा में ही रहे)",f:"चंद्रमा पर पहुँचने वाले पहले इंसान। वे 21.5 kg चट्टान और मिट्टी लाए, और वहाँ एक दर्पण छोड़ आए, जिस पर वैज्ञानिक आज भी लेज़र डालकर चंद्रमा की दूरी नापते हैं।"},
+ {n:"Apollo 12",c:"US",d:"19 नवंबर 1969",y:1969,lat:-3.0128,lon:-23.4219,o:"ok",crew:1,place:"Oceanus Procellarum",who:"पीट कॉनराड और एलन बीन",f:"बिलकुल सही निशाने पर लैंडिंग, Surveyor 3 से पैदल दूरी पर। उन्होंने उसके कुछ हिस्से काटकर निकाले, ताकि देख सकें कि चंद्रमा पर 31 महीनों में उनमें क्या बदलाव आया।"},
+ {n:"Luna 16",c:"SU",d:"20 सितंबर 1970",y:1970,lat:-0.5137,lon:56.3638,o:"ok",place:"Mare Fecunditatis (उपजाऊपन का सागर)",who:"सोवियत संघ · रोबोट",f:"चंद्रमा की मिट्टी पृथ्वी पर लाने वाला पहला रोबोट: 101 ग्राम।"},
+ {n:"Luna 17",c:"SU",d:"17 नवंबर 1970",y:1970,lat:38.23764,lon:-35.00163,o:"ok",place:"Mare Imbrium (वर्षा का सागर)",who:"सोवियत संघ · रोबोट, Lunokhod 1 रोवर के साथ",f:"यह Lunokhod 1 को ले गया, जो किसी दूसरी दुनिया पर चलने वाला पहला रोवर था। पृथ्वी पर बैठे चालकों ने रिमोट कंट्रोल से इसे लगभग 10.5 km चलाया।"},
+ {n:"Apollo 14",c:"US",d:"5 फ़रवरी 1971",y:1971,lat:-3.64589,lon:-17.47194,o:"ok",crew:1,place:"Fra Mauro का पहाड़ी इलाका",who:"एलन शेपर्ड और एडगर मिशेल",f:"42 kg चट्टानें इकट्ठा कीं; इनमें से कई उस विशाल टक्कर से उछलकर आई थीं जिससे Mare Imbrium बना। शेपर्ड ने वहाँ दो गोल्फ़ गेंदों पर शॉट भी मारे।"},
+ {n:"Apollo 15",c:"US",d:"30 जुलाई 1971",y:1971,lat:26.13239,lon:3.6333,o:"ok",crew:1,place:"Hadley–Apennine, Mare Imbrium के किनारे पर",who:"डेविड स्कॉट और जेम्स इरविन",f:"रोवर गाड़ी चलाने वाला पहला दल। उन्हें 'Genesis Rock' मिली: चंद्रमा की शुरुआती ऊपरी परत (crust) का एक टुकड़ा, जो 4 अरब साल से भी ज़्यादा पुराना है।"},
+ {n:"Luna 20",c:"SU",d:"21 फ़रवरी 1972",y:1972,lat:3.7863,lon:56.6242,o:"ok",place:"Apollonius गड्ढे के पास का पहाड़ी इलाका",who:"सोवियत संघ · रोबोट",f:"दो मारिया के बीच के चमकीले पहाड़ी इलाके से 55 ग्राम मिट्टी लाया।"},
+ {n:"Apollo 16",c:"US",d:"21 अप्रैल 1972",y:1972,lat:-8.9734,lon:15.5011,o:"ok",crew:1,place:"Descartes का पहाड़ी इलाका",who:"जॉन यंग और चार्ल्स ड्यूक",f:"वैज्ञानिकों को यहाँ ज्वालामुखी चट्टान मिलने की उम्मीद थी, पर दल को ज़्यादातर ऐसी चट्टानें मिलीं जो टक्करों से कुचलकर आपस में जुड़ गई थीं। विशेषज्ञ भी चौंक जाते हैं।"},
+ {n:"Apollo 17",c:"US",d:"11 दिसंबर 1972",y:1972,lat:20.1911,lon:30.7723,o:"ok",crew:1,place:"Taurus–Littrow घाटी",who:"यूजीन सर्नन और हैरिसन श्मिट, जो भूवैज्ञानिक थे",f:"अब तक चंद्रमा पर जाने वाले आख़िरी इंसान। श्मिट को नारंगी मिट्टी मिली, जो प्राचीन ज्वालामुखी फव्वारों से बने काँच के बहुत छोटे दानों से बनी थी। वे 110 kg नमूने लाए।"},
+ {n:"Luna 21",c:"SU",d:"15 जनवरी 1973",y:1973,lat:25.9994,lon:30.4076,o:"ok",place:"Le Monnier गड्ढा, Mare Serenitatis के किनारे पर",who:"सोवियत संघ · रोबोट, Lunokhod 2 रोवर के साथ",f:"यह Lunokhod 2 को ले गया, जिसने लगभग 39 km का सफ़र किया; 2014 तक किसी दूसरी दुनिया पर गाड़ी चलाने का यही रिकॉर्ड था।"},
+ {n:"Luna 23",c:"SU",d:"6 नवंबर 1974",y:1974,lat:12.6667,lon:62.1511,o:"tip",place:"Mare Crisium (संकटों का सागर)",who:"सोवियत संघ · रोबोट",f:"ऊबड़-खाबड़ ज़मीन पर उतरा और टूट गया, इसलिए इसकी ड्रिल काम नहीं कर पाई और यह मिट्टी वापस नहीं ला सका।"},
+ {n:"Luna 24",c:"SU",d:"18 अगस्त 1976",y:1976,lat:12.7142,lon:62.2129,o:"ok",place:"Mare Crisium, Luna 23 से कुछ km दूर",who:"सोवियत संघ · रोबोट",f:"इसने Luna 23 का काम पूरा किया: लगभग 2 m गहराई तक ड्रिल किया और 170 ग्राम मिट्टी लाया। इसके बाद 37 साल तक चंद्रमा पर कोई लैंडिंग नहीं हुई।"},
+ {n:"Chang'e 3",c:"CN",d:"14 दिसंबर 2013",y:2013,lat:44.1214,lon:-19.5117,o:"ok",place:"Mare Imbrium",who:"चीन (CNSA) · रोबोट, Yutu रोवर के साथ",f:"चीन की पहली लैंडिंग, और 1976 के बाद किसी भी देश की पहली लैंडिंग। Yutu के रडार ने ज़मीन के नीचे पुराने लावा प्रवाहों की परतें देखीं।"},
+ {n:"Chang'e 4",c:"CN",d:"3 जनवरी 2019",y:2019,lat:-45.4446,lon:177.5991,o:"ok",far:1,place:"Von Kármán गड्ढा, दक्षिणी ध्रुव–एटकेन बेसिन के अंदर (पिछला हिस्सा)",who:"चीन (CNSA) · रोबोट, Yutu-2 रोवर के साथ",f:"पिछले हिस्से पर अब तक की पहली लैंडिंग। पिछला हिस्सा कभी पृथ्वी की ओर नहीं होता, इसलिए इसके संदेश Queqiao नाम के एक रिले उपग्रह से होकर आते हैं। Yutu-2 को ऐसी चट्टान मिली जो शायद चंद्रमा के बहुत अंदर से आई है।"},
+ {n:"Beresheet",c:"IL",d:"11 अप्रैल 2019",y:2019,lat:32.5956,lon:19.3496,o:"crash",place:"Mare Serenitatis (निर्मलता का सागर)",who:"SpaceIL (एक गैर-लाभकारी संस्था) और Israel Aerospace Industries",f:"निजी तौर पर बना पहला चंद्र लैंडर। नीचे उतरते समय इसका मुख्य इंजन बंद हो गया और यह क्रैश हो गया।"},
+ {n:"Vikram (Chandrayaan-2)",c:"IN",d:"6 सितंबर 2019",y:2019,lat:-70.881,lon:22.784,o:"crash",place:"दक्षिणी ध्रुव के पास",who:"इसरो",f:"ब्रेक लगाते हुए आख़िरी कुछ किलोमीटर में इसका नियंत्रण छूट गया और यह क्रैश हो गया। एक भारतीय इंजीनियर, षण्मुग सुब्रमण्यन, ने ऑर्बिटर की तस्वीरों में इसके टुकड़े ढूँढने में नासा की मदद की। Chandrayaan-2 का ऑर्बिटर आज भी काम कर रहा है।"},
+ {n:"Chang'e 5",c:"CN",d:"1 दिसंबर 2020",y:2020,lat:43.0576,lon:-51.9161,o:"ok",place:"Oceanus Procellarum, Mons Rümker के पास",who:"चीन (CNSA) · रोबोट",f:"1,731 ग्राम नमूने लाया। ये चट्टानें लगभग 2 अरब साल पुरानी हैं, यानी चंद्रमा पर ज्वालामुखी वैज्ञानिकों के अनुमान से कहीं बाद तक सक्रिय थे।"},
+ {n:"Hakuto-R Mission 1",c:"JP",d:"25 अप्रैल 2023",y:2023,lat:47.581,lon:44.094,o:"crash",place:"Atlas गड्ढा",who:"ispace, एक जापानी कंपनी",f:"एक गड्ढे के किनारे के ऊपर से गुज़रने के बाद इसके सॉफ़्टवेयर ने समझा कि ज़मीन असल से ज़्यादा पास है। यह ईंधन ख़त्म होने तक ऊपर ही मँडराता रहा और फिर गिर गया।"},
+ {n:"Luna 25",c:"SU",d:"19 अगस्त 2023",y:2023,lat:-57.865,lon:61.36,o:"crash",place:"दक्षिणी ध्रुव के पास (यह Boguslawsky गड्ढे की ओर जा रहा था)",who:"Roscosmos, रूस",f:"47 साल में चंद्रमा पर उतरने की रूस की पहली कोशिश। एक इंजन ज़रूरत से ज़्यादा देर तक चला और यह क्रैश हो गया, Chandrayaan-3 के उतरने से चार दिन पहले।"},
+ {n:"Chandrayaan-3",c:"IN",d:"23 अगस्त 2023",y:2023,lat:-69.373,lon:32.319,o:"ok",place:"शिव शक्ति बिंदु, Manzinus C और Simpelius N गड्ढों के बीच",who:"इसरो · Vikram लैंडर, Pragyan रोवर के साथ",f:"भारत सॉफ्ट लैंडिंग करने वाला चौथा देश बना, और दक्षिणी ध्रुव के पास उतरने वाला पहला। Pragyan के लेज़र उपकरण ने मिट्टी में सल्फ़र (गंधक) होने की पुष्टि की, और एक जाँच-छड़ (probe) ने पाया कि धूप में मिट्टी की ऊपरी सतह लगभग 70 °C पर थी, पर सिर्फ़ 8 cm नीचे तापमान शून्य से नीचे था।",link:1},
+ {n:"Peregrine",c:"US",d:"8 जनवरी 2024",y:2024,o:"crash",nomap:1,place:"कभी चंद्रमा तक नहीं पहुँचा",who:"Astrobotic, एक कंपनी",f:"लॉन्च के कुछ घंटों बाद इसमें से ईंधन रिसने लगा। यह कभी चंद्रमा तक नहीं पहुँचा और 18 जनवरी 2024 को दक्षिण प्रशांत महासागर के ऊपर पृथ्वी के वायुमंडल में जलकर ख़त्म हो गया।"},
+ {n:"SLIM",c:"JP",d:"19 जनवरी 2024",y:2024,lat:-13.316,lon:25.251,o:"tip",place:"छोटे गड्ढे Shioli की ढलान पर",who:"JAXA, जापान की अंतरिक्ष एजेंसी",f:"अपने लक्ष्य से सिर्फ़ लगभग 55 m दूर उतरा, सचमुच एकदम सटीक (pinpoint) लैंडिंग। पर ज़मीन छूने से ठीक पहले एक इंजन ख़राब हो गया, इसलिए यह नाक के बल टिका रह गया। जापान सॉफ्ट लैंडिंग करने वाला पाँचवाँ देश बना।"},
+ {n:"Odysseus (IM-1)",c:"US",d:"22 फ़रवरी 2024",y:2024,lat:-80.13,lon:1.44,o:"tip",place:"Malapert A गड्ढे के पास, दक्षिणी ध्रुव का इलाका",who:"Intuitive Machines, एक कंपनी, नासा के उपकरण लेकर",f:"किसी कंपनी की पहली लैंडिंग, और 1972 के बाद पहली अमेरिकी लैंडिंग। यह बगल की ओर बहुत तेज़ी से उतरा, एक पैर अटक गया और यह करवट के बल गिर गया, फिर भी लगभग एक हफ़्ते तक आँकड़े भेजता रहा।"},
+ {n:"Chang'e 6",c:"CN",d:"1 जून 2024",y:2024,lat:-41.6385,lon:-153.9852,o:"ok",far:1,place:"Apollo बेसिन, दक्षिणी ध्रुव–एटकेन बेसिन के अंदर (पिछला हिस्सा)",who:"चीन (CNSA) · रोबोट",f:"1,935 ग्राम नमूने लाया: पिछले हिस्से से अब तक लाई गई पहली चट्टान। इससे पता चला कि पिछले हिस्से पर लगभग 2.8 अरब साल पहले ज्वालामुखी फटे थे।"},
+ {n:"Blue Ghost 1",c:"US",d:"2 मार्च 2025",y:2025,lat:18.5622,lon:61.8103,o:"ok",place:"Mare Crisium, Mons Latreille के पास",who:"Firefly Aerospace, एक कंपनी, नासा के उपकरण लेकर",f:"सीधा खड़ा उतरने और पूरी तरह काम करने वाला पहला कंपनी-लैंडर। यह लगभग 14 दिन चला, इसने मिट्टी में ताप नापने वाली एक छड़ (heat probe) ड्रिल करके डाली और चंद्रमा से सूर्यास्त का वीडियो बनाया।"},
+ {n:"Athena (IM-2)",c:"US",d:"6 मार्च 2025",y:2025,lat:-84.7906,lon:29.1958,o:"tip",place:"Mons Mouton के पास, दक्षिणी ध्रुव का इलाका",who:"Intuitive Machines, एक कंपनी",f:"अब तक सबसे दक्षिण में हुई लैंडिंग। यह एक छोटे, ठंडे, अँधेरे गड्ढे में करवट के बल पड़ा रह गया, जहाँ इसके सोलर पैनल चार्ज नहीं हो पाए, और अगले ही दिन इसने काम करना बंद कर दिया।"},
+ {n:"Resilience (Hakuto-R Mission 2)",c:"JP",d:"5 जून 2025",y:2025,lat:60.4444,lon:-4.5881,o:"crash",place:"Mare Frigoris (ठंड का सागर)",who:"ispace, एक जापानी कंपनी",f:"ऊँचाई नापने वाले इसके लेज़र ने रीडिंग देने में देर की, इसलिए यह समय पर धीमा नहीं हो पाया और क्रैश हो गया।"}
+];
+S.forEach((s,i)=>{s.i=i;s.dec=Math.floor(s.y/10)*10;});
+// Maria and basins: [name, lat, lon, diameter km, kind]  (approximate; drawn as circles)
+const MARIA=[["Imbrium",32.8,-15.6,1146],["Serenitatis",28,17.5,674],["Tranquillitatis",8.5,31.4,873],["Crisium",17,59.1,556],["Fecunditatis",-7.8,51.3,909],["Nubium",-21.3,-16.6,715],["Nectaris",-15.2,35.5,333],["Humorum",-24.4,-38.6,389],["Vaporum",13.3,3.6,242],["Orientale",-19.4,-92.8,294],["Smythii",1.3,87.5,373],["Marginis",13.3,86.1,358],["Australe",-38.9,93,603],["Moscoviense",27.3,147.9,277],["Ingenii",-33.7,163.5,318]];
+const RINGS=[["दक्षिणी ध्रुव–एटकेन बेसिन",-53,-169,2500],["Apollo बेसिन",-36.1,-151.7,492],["Von Kármán",-44.8,175.9,186]];
+const POLYS=[["Oceanus Procellarum",[[57,-60],[50,-45],[40,-40],[28,-36],[18,-28],[8,-22],[0,-18],[-8,-22],[-12,-32],[-8,-45],[-2,-58],[8,-70],[20,-78],[35,-78],[48,-72]],[18,-58]],
+ ["Frigoris",[[50,-40],[57,-32],[61,-12],[63,8],[61,30],[57,45],[52,40],[54,20],[55,0],[52,-15],[47,-30]],[57,8]]];
+function dens(pts){const o=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];for(let k=0;k<6;k++){const t=k/6;o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}o.push(o[0]);return o;}
+function ring(lat,lon,km){const f=lat*D,l=lon*D,a=km/2/RM,o=[];for(let i=0;i<=96;i++){const t=i/96*2*Math.PI;const f2=Math.asin(Math.sin(f)*Math.cos(a)+Math.cos(f)*Math.sin(a)*Math.cos(t));const l2=l+Math.atan2(Math.sin(t)*Math.sin(a)*Math.cos(f),Math.cos(a)-Math.sin(f)*Math.sin(f2));o.push([f2/D,l2/D]);}return o;}
+const MSH=MARIA.map(m=>({n:"Mare "+m[0],c:[m[1],m[2]],pts:ring(m[1],m[2],m[3])}));
+MSH.push(...POLYS.map(p=>({n:p[0].startsWith("Oceanus")?p[0]:"Mare "+p[0],c:p[2],pts:dens(p[1])})));
+const RSH=RINGS.map(r=>({n:r[0],c:[r[1],r[2]],pts:ring(r[1],r[2],r[3])}));
+
+// ---- state
+let lon0=15*D,lat0=5*D,tgt=null,sel=S.findIndex(s=>s.n==="Chandrayaan-3"),fC="all",fD="all",showX=true,dirty=true,spin=false;
+let mA=S.findIndex(s=>s.n==="Chandrayaan-3"),mB=S.findIndex(s=>s.n==="Chang'e 6");
+const cv=$("#moon"),ctx=cv.getContext("2d");let W=0,dpr=1,cx=0,cy=0,r=0,hits=[];
+function pass(s){return (fC==="all"||s.c===fC)&&(fD==="all"||s.dec===+fD)&&(showX||s.o!=="crash");}
+function P(lat,lon){const f=lat*D,l=lon*D-lon0,cf=Math.cos(f);return{x:cf*Math.sin(l),y:Math.cos(lat0)*Math.sin(f)-Math.sin(lat0)*cf*Math.cos(l),z:Math.sin(lat0)*Math.sin(f)+Math.cos(lat0)*cf*Math.cos(l)};}
+const SX=p=>cx+p.x*r,SY=p=>cy-p.y*r;
+function strokePts(pts){ctx.beginPath();let pen=false;for(const [a,b] of pts){const p=P(a,b);if(p.z>0){pen?ctx.lineTo(SX(p),SY(p)):ctx.moveTo(SX(p),SY(p));pen=true;}else pen=false;}ctx.stroke();}
+function fillPts(pts){let any=false;ctx.beginPath();pts.forEach(([a,b],i)=>{const p=P(a,b);let x=p.x,y=p.y;if(p.z>0)any=true;else{const m=Math.hypot(x,y)||1;x/=m;y/=m;}const X=cx+x*r,Y=cy-y*r;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.closePath();if(any)ctx.fill();}
+function resize(){const w=cv.clientWidth;dpr=window.devicePixelRatio||1;W=Math.round(w*dpr);cv.width=W;cv.height=W;cx=W/2;cy=W/2;r=W/2-10*dpr;dirty=true;}
+function vec(lat,lon){const f=lat*D,l=lon*D;return[Math.cos(f)*Math.cos(l),Math.cos(f)*Math.sin(l),Math.sin(f)];}
+function gc(a,b,n=120){const A=vec(a.lat,a.lon),B=vec(b.lat,b.lon);const w=Math.acos(Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])));const o=[];for(let i=0;i<=n;i++){const t=i/n;let s1=1-t,s2=t;if(w>1e-9){s1=Math.sin((1-t)*w)/Math.sin(w);s2=Math.sin(t*w)/Math.sin(w);}const v=[A[0]*s1+B[0]*s2,A[1]*s1+B[1]*s2,A[2]*s1+B[2]*s2];const m=Math.hypot(v[0],v[1],v[2])||1;o.push([Math.asin(v[2]/m)/D,Math.atan2(v[1],v[0])/D]);}return o;}
+function hav(a,b){const f1=a.lat*D,f2=b.lat*D,dl=(b.lon-a.lon)*D;const h=Math.sin((f2-f1)/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2;return 2*RM*Math.asin(Math.sqrt(h));}
+
+function draw(){
+ ctx.clearRect(0,0,W,W);
+ const g=ctx.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r);g.addColorStop(0,"#b4b6ba");g.addColorStop(1,"#5b5e64");
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.clip();
+ ctx.fillStyle="rgba(38,42,52,.62)";MSH.forEach(m=>fillPts(m.pts));
+ ctx.strokeStyle="rgba(20,24,32,.55)";ctx.lineWidth=1*dpr;MSH.forEach(m=>strokePts(m.pts));
+ ctx.setLineDash([5*dpr,4*dpr]);ctx.strokeStyle="rgba(232,196,106,.55)";ctx.lineWidth=1.3*dpr;RSH.forEach(m=>strokePts(m.pts));ctx.setLineDash([]);
+ ctx.strokeStyle="rgba(4,6,11,.18)";ctx.lineWidth=1*dpr;
+ for(let la=-60;la<=60;la+=30){const pts=[];for(let lo=-180;lo<=180;lo+=3)pts.push([la,lo]);if(la===0){ctx.strokeStyle="rgba(4,6,11,.3)";}strokePts(pts);ctx.strokeStyle="rgba(4,6,11,.18)";}
+ for(let lo=-180;lo<180;lo+=30){const pts=[];for(let la=-90;la<=90;la+=3)pts.push([la,lo]);strokePts(pts);}
+ ctx.restore();
+ // labels
+ ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.font=`italic ${11*dpr}px "IBM Plex Sans","Noto Sans Devanagari",sans-serif`;ctx.fillStyle="rgba(235,240,246,.72)";
+ MSH.forEach(m=>{const p=P(m.c[0],m.c[1]);if(p.z>.35)ctx.fillText(m.n.replace("Mare ",""),SX(p),SY(p));});
+ ctx.fillStyle="rgba(232,196,106,.9)";RSH.forEach(m=>{if(m.n==="Von Kármán")return;const p=P(m.c[0],m.c[1]);if(p.z>.3)ctx.fillText(m.n,SX(p),SY(p)+(m.n==="Apollo बेसिन"?-14*dpr:0));});
+ ctx.font=`600 ${12*dpr}px "IBM Plex Sans","Noto Sans Devanagari",sans-serif`;ctx.fillStyle="#04060b";
+ [[90,"उत्तरी ध्रुव"],[-90,"दक्षिणी ध्रुव"]].forEach(([la,t])=>{const p=P(la,0);if(p.z>0.02){ctx.beginPath();ctx.arc(SX(p),SY(p),2.5*dpr,0,7);ctx.fill();ctx.fillText(t,SX(p),SY(p)+(la>0?-11:11)*dpr);}});
+ // great-circle path
+ const a=S[mA],b=S[mB];
+ if(a&&b){ctx.strokeStyle="#e8c46a";ctx.lineWidth=2.5*dpr;strokePts(gc(a,b));}
+ // dots
+ hits=[];const rd=5.5*dpr;
+ const order=S.filter(s=>!s.nomap&&pass(s));order.sort((x,y)=>(x.i===sel)-(y.i===sel));
+ order.forEach(s=>{const p=P(s.lat,s.lon);if(p.z<=0)return;const X=SX(p),Y=SY(p);hits.push({i:s.i,X,Y});
+  if(s.o==="crash"){ctx.strokeStyle="#04060b";ctx.lineWidth=4.5*dpr;xm(X,Y,rd);ctx.strokeStyle="#ff6b5e";ctx.lineWidth=2.4*dpr;xm(X,Y,rd);}
+  else if(s.o==="tip"){ctx.lineWidth=4.5*dpr;ctx.strokeStyle="#04060b";circ(X,Y,rd);ctx.stroke();ctx.lineWidth=2.6*dpr;ctx.strokeStyle="#e8c46a";circ(X,Y,rd);ctx.stroke();}
+  else{ctx.fillStyle=s.crew?"#74c7ff":"#5fd6a0";circ(X,Y,rd);ctx.fill();ctx.lineWidth=1.6*dpr;ctx.strokeStyle=s.crew?"#ffffff":"#04060b";ctx.stroke();}
+  if(s.i===sel){ctx.lineWidth=2*dpr;ctx.strokeStyle="#ff9933";circ(X,Y,rd+5*dpr);ctx.stroke();
+   ctx.font=`600 ${12.5*dpr}px "IBM Plex Sans","Noto Sans Devanagari",sans-serif`;const t=s.n;const tw=ctx.measureText(t).width;let lx=X+rd+8*dpr,al="left";if(lx+tw>W-4*dpr){lx=X-rd-8*dpr;al="right";}
+   ctx.textAlign=al;ctx.lineWidth=4*dpr;ctx.strokeStyle="#04060b";ctx.strokeText(t,lx,Y);ctx.fillStyle="#ffffff";ctx.fillText(t,lx,Y);ctx.textAlign="center";}
+ });
+ facing();
+}
+function circ(X,Y,rr){ctx.beginPath();ctx.arc(X,Y,rr,0,2*Math.PI);}
+function xm(X,Y,q){ctx.beginPath();ctx.moveTo(X-q,Y-q);ctx.lineTo(X+q,Y+q);ctx.moveTo(X+q,Y-q);ctx.lineTo(X-q,Y+q);ctx.stroke();}
+function facing(){
+ const la=lat0/D;let lo=((lon0/D+540)%360)-180;const v=Math.cos(lat0)*Math.cos(lon0);
+ let t;if(la<-55)t="<b>दक्षिणी ध्रुव</b>";else if(la>55)t="<b>उत्तरी ध्रुव</b>";else if(v>.5)t="<b>सामने का हिस्सा</b>, जो हमें पृथ्वी से हमेशा दिखता है";else if(v<-.5)t="<b>पिछला हिस्सा</b>, जो कभी पृथ्वी की ओर नहीं होता";else t="सामने और पिछले हिस्से के बीच का <b>किनारा</b>";
+ const n=hits.length,tot=S.filter(s=>!s.nomap&&pass(s)).length;
+ $("#facing").innerHTML=`अभी दिख रहा है: ${t} (बीच का बिंदु ${Math.abs(la).toFixed(0)}° ${la<0?"दक्षिण":"उत्तर"}, ${Math.abs(lo).toFixed(0)}° ${lo<0?"पश्चिम":"पूर्व"})। ${tot} में से ${n} जगहें दिख रही हैं।`;
+}
+function loop(){
+ if(tgt){let dl=((tgt[1]-lon0)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;const dp=tgt[0]-lat0;lon0+=dl*.16;lat0+=dp*.16;if(Math.abs(dl)<.002&&Math.abs(dp)<.002){lon0=tgt[1];lat0=tgt[0];tgt=null;}dirty=true;}
+ if(spin){lon0+=.006;dirty=true;}
+ if(dirty){dirty=false;draw();}
+ requestAnimationFrame(loop);
+}
+function goTo(lat,lon){tgt=[Math.max(-90,Math.min(90,lat))*D,lon*D];}
+
+// ---- dragging (pointer events: mouse, pen and touch)
+let drag=null;
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,moved:false};tgt=null;setSpin(false);cv.classList.add("drag");});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+ if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>5)drag.moved=true;const k=dpr/r;lon0-=dx*k;lat0=Math.max(-Math.PI/2,Math.min(Math.PI/2,lat0+dy*k));dirty=true;});
+function end(e){if(!drag)return;cv.classList.remove("drag");if(!drag.moved){const b=cv.getBoundingClientRect();const X=(e.clientX-b.left)*dpr,Y=(e.clientY-b.top)*dpr;let best=null,bd=18*dpr;hits.forEach(h=>{const d=Math.hypot(h.X-X,h.Y-Y);if(d<bd){bd=d;best=h;}});if(best)select(best.i,false);}drag=null;}
+cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",()=>{drag=null;cv.classList.remove("drag");});
+cv.addEventListener("keydown",e=>{const st=8*D;const m={ArrowLeft:[0,-st],ArrowRight:[0,st],ArrowUp:[st,0],ArrowDown:[-st,0]}[e.key];if(!m)return;e.preventDefault();tgt=null;lon0+=m[1];lat0=Math.max(-Math.PI/2,Math.min(Math.PI/2,lat0+m[0]));dirty=true;});
+
+// ---- controls
+function segs(el,items,get,set){el.innerHTML="";items.forEach(([v,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.dataset.v=v;b.setAttribute("aria-pressed",String(get()===v));b.onclick=()=>{set(v);[...el.children].forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===get())));};el.appendChild(b);});}
+const VIEWS=[["near","सामने का हिस्सा",0,0],["far","पिछला हिस्सा",0,180],["south","दक्षिणी ध्रुव",-90,0],["north","उत्तरी ध्रुव",90,0]];
+const vEl=$("#views");
+VIEWS.forEach(([k,t,la,lo])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{setSpin(false);goTo(la,lo);};vEl.appendChild(b);});
+const sb=document.createElement("button");sb.type="button";sb.textContent="घुमाते रहें";sb.setAttribute("aria-pressed","false");sb.onclick=()=>setSpin(!spin);vEl.appendChild(sb);
+function setSpin(v){spin=v;sb.setAttribute("aria-pressed",String(v));}
+segs($("#fc"),[["all","सभी"],...Object.entries(CN)],()=>fC,v=>{fC=v;refresh();});
+segs($("#fd"),[["all","सभी"],["1960","1960 का दशक"],["1970","1970 का दशक"],["2010","2010 का दशक"],["2020","2020 का दशक"]],()=>fD,v=>{fD=v;refresh();});
+$("#showX").onchange=e=>{showX=e.target.checked;refresh();};
+
+function outcome(s){return s.o==="crash"?'<span class="tag crash">क्रैश हुआ</span>':s.o==="tip"?'<span class="tag tip">उतरा, पर सीधा नहीं</span>':s.crew?'<span class="tag crew">अंतरिक्ष यात्री उतरे</span>':'<span class="tag ok">उतरा</span>';}
+function coord(s){if(s.nomap)return"लैंडिंग की कोई जगह नहीं";return`${Math.abs(s.lat).toFixed(2)}° ${s.lat<0?"दक्षिण":"उत्तर"}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon<0?"पश्चिम":"पूर्व"}${s.ap?" (अनुमानित)":""}`;}
+function select(i,turn){sel=i;const s=S[i];const det=$("#det");det.className="det "+(s.o==="crash"?"crash":s.o==="tip"?"tip":s.crew?"crew":"");
+ det.innerHTML=`<h3>${s.n}</h3><div class="meta">${outcome(s)}<span class="tag">${CN[s.c]}</span>${s.d}</div><p><b>कौन:</b> ${s.who}</p><p><b>कहाँ:</b> ${s.place} · ${coord(s)}</p><p>${s.f}</p>${s.link?'<p>पूरा मिशन ख़ुद उड़ाकर देखें: <a href="chandrayaan-3.html">चंद्रयान-3 चंद्र प्रयोगशाला</a>।</p>':""}`;
+ if(turn&&!s.nomap){setSpin(false);goTo(s.lat,s.lon);}
+ [...$("#list").children].forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===i)));dirty=true;}
+function refresh(){
+ const L=$("#list");L.innerHTML="";const shown=S.filter(pass);
+ shown.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="co "+(s.o==="crash"?"crash":s.o==="tip"?"tip":s.crew?"crew":"ok");b.dataset.i=s.i;b.setAttribute("aria-pressed",String(s.i===sel));
+  b.innerHTML=`<b>${s.n}</b><span>${s.d} · ${CN[s.c]} · ${s.o==="crash"?"क्रैश हुआ":s.o==="tip"?"उतरा, पर सीधा नहीं":s.crew?"अंतरिक्ष यात्री":"उतरा"}</span>`;b.onclick=()=>select(s.i,true);L.appendChild(b);});
+ $("#listnote").textContent=`${S.length} में से ${shown.length} दिखाए गए हैं। Peregrine (2024) सूची में है, पर ग्लोब पर उसका कोई बिंदु नहीं है: वह कभी चंद्रमा तक नहीं पहुँचा।`;
+ const land=shown.filter(s=>s.o!=="crash"),crew=shown.filter(s=>s.crew).length,cr=shown.filter(s=>s.o==="crash").length;
+ const far=land.filter(s=>s.far).length;
+ $("#stats").innerHTML=[["o","दिखाई गई लैंडिंग",land.length],["b","अंतरिक्ष यात्रियों के साथ",crew],["a","दिखाए गए क्रैश",cr],["g","पिछले हिस्से पर",far]].map(([c,t,v])=>`<div class="stat ${c}"><span>${t}</span><b>${v}</b></div>`).join("");
+ dirty=true;
+}
+
+// ---- measure
+const MS=S.filter(s=>!s.nomap);
+["#from","#to"].forEach(id=>{$(id).innerHTML=MS.map(s=>`<option value="${s.i}">${s.n} (${s.y})</option>`).join("");});
+const PRE=[["Chandrayaan-3 → Chang'e 6","Chandrayaan-3","Chang'e 6"],["Apollo 11 → Chandrayaan-3","Apollo 11","Chandrayaan-3"],["Chandrayaan-3 → Vikram 2019","Chandrayaan-3","Vikram (Chandrayaan-2)"],["Apollo 11 → Apollo 17","Apollo 11","Apollo 17"]];
+const pEl=$("#presets");PRE.forEach(([t,a,b])=>{const btn=document.createElement("button");btn.type="button";btn.textContent=t;btn.onclick=()=>{mA=S.findIndex(s=>s.n===a);mB=S.findIndex(s=>s.n===b);measure(true);};pEl.appendChild(btn);});
+$("#from").onchange=e=>{mA=+e.target.value;measure(true);};$("#to").onchange=e=>{mB=+e.target.value;measure(true);};
+function measure(turn){
+ $("#from").value=mA;$("#to").value=mB;const a=S[mA],b=S[mB];const d=hav(a,b);const half=Math.PI*RM;
+ const pts=gc(a,b);let mn=90,mx=-90;pts.forEach(p=>{mn=Math.min(mn,p[0]);mx=Math.max(mx,p[0]);});
+ const days=d/5/24;
+ $("#mstats").innerHTML=[["a","दूरी",`${Math.round(d).toLocaleString("en-IN")} km`],["g","पूरे चक्कर का हिस्सा",`${(d/(2*half)*100).toFixed(1)}%`],["o","5 km/h से पैदल",days<1?`${(d/5).toFixed(1)} घंटे`:`${days.toFixed(1)} दिन`],["b","सबसे दक्षिणी बिंदु",`${Math.abs(mn).toFixed(0)}° ${mn<0?"दक्षिण":"उत्तर"}`]].map(([c,t,v])=>`<div class="stat ${c}"><span>${t}</span><b>${v}</b></div>`).join("");
+ let v=`चंद्रमा की सतह पर <b>${a.n}</b> से <b>${b.n}</b> तक की दूरी लगभग <b>${Math.round(d).toLocaleString("en-IN")} km</b> है। चंद्रमा का पूरा चक्कर ${Math.round(2*half).toLocaleString("en-IN")} km का है, इसलिए कोई भी दो जगहें ज़्यादा-से-ज़्यादा ${Math.round(half).toLocaleString("en-IN")} km दूर हो सकती हैं।`;
+ if(mn<-80)v+=` सबसे छोटा रास्ता <b>दक्षिणी ध्रुव</b> के पास से होकर जाता है: गेंद पर, आमने-सामने की दो दक्षिणी जगहों के बीच सबसे छोटा रास्ता बीच के घेरे से घूमकर नहीं, बल्कि नीचे की ओर से होकर जाता है।`;
+ else if(mx>80)v+=` सबसे छोटा रास्ता <b>उत्तरी ध्रुव</b> के पास से होकर जाता है।`;
+ if(d<200)v+=` ये दोनों इतनी पास हैं कि ऊँचाई पर उड़ते किसी ऑर्बिटर की एक ही तस्वीर में दोनों आ जाएँगी।`;
+ $("#mverd").innerHTML=v;
+ if(turn){const m=pts[Math.floor(pts.length/2)];setSpin(false);goTo(mn<-80?Math.max(-90,mn-5):m[0],m[1]);}
+ dirty=true;
+}
+
+new ResizeObserver(resize).observe(cv);resize();
+refresh();select(sel,false);measure(false);goTo(-20,30);
+requestAnimationFrame(loop);
+})();
+</script>

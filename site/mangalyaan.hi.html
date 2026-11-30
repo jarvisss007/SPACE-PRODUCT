@@ -1,0 +1,295 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>मंगलयान मंगल प्रयोगशाला</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a mission replay. The 298-day transfer on a map, ISRO's burn log rebuilt from its own orbit reports, the checks, then the launch-window chart where you can pick another date. Single dark look. Hindi version. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--flame:#ffa24a;--lox:#74c7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--mars:#e0774a;
+  --display:"Saira Condensed","Noto Sans Devanagari","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--mars)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 10px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:74ch;color:#c3ccd6}a{color:var(--lox)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}@media (max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+button.primary{background:var(--mars);border-color:var(--mars);color:#1c0a02}button:focus-visible,input:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--mars)}
+canvas{display:block;width:100%;background:#02030a;border-radius:4px}
+#map{aspect-ratio:1/1;max-height:600px}#pork{aspect-ratio:4/3;max-height:560px;cursor:crosshair;touch-action:manipulation}
+.kv{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:13.5px;font-variant-numeric:tabular-nums}.kv span{color:var(--dim)}.kv b{text-align:right;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}td.n,th.n{text-align:right}
+.ok{color:var(--ok)}.mid{color:var(--gold)}.bad{color:var(--bad)}
+.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--dim)}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--panel2);font-size:14px}
+footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+</style>
+
+<p style="max-width:1200px;margin:10px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));font:500 14px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:right"><a href="mangalyaan.html" lang="en" style="color:#74c7ff">Read in English</a></p><style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<div class="wrap">
+  <header lang="hi">
+    <div class="eyebrow">इसरो का दहन-रिकॉर्ड · JPL से ग्रहों की स्थितियाँ · न्यूटन की भौतिकी</div>
+    <h1>मंगलयान मंगल प्रयोगशाला</h1>
+    <p class="note">यह पृष्ठ मशीन की सहायता से अनुवादित है; किसी हिन्दी भाषी विशेषज्ञ से समीक्षा की अनुशंसा है। <a href="mangalyaan.html" lang="en">Read in English</a></p>
+    <p>24 सितंबर 2014 को भारत के मंगल कक्षित्र मिशन (Mars Orbiter Mission) ने अपना इंजन 23 मिनट तक चलाया, और मंगल ने उसे अपनी पकड़ में ले लिया। इसके साथ भारत मंगल की कक्षा तक पहुँचने वाला पहला एशियाई देश बन गया। इस पर लगभग ₹450 करोड़ (US$73 मिलियन) खर्च हुए, और यह अब तक का सबसे सस्ता मंगल ऑर्बिटर है। इसरो ने हर इंजन दहन (burn) की जानकारी प्रकाशित की: कब हुआ, कितनी देर चला, और उसके बाद कक्षा कैसी बनी। यह पेज उन्हीं संख्याओं से पूरी यात्रा को फिर से बनाता है, और फिर देखता है कि वह असली घटनाओं से कितनी मेल खाती है।</p>
+  </header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" lang="hi" aria-label="आसान शब्दों में"><div class="gs-k">आसान शब्दों में</div><p class="gs-lead">भारत का मंगलयान 2014 में मंगल तक कैसे पहुँचा: पहली ही कोशिश में, और बहुत कम खर्च में।</p><p class="gs-try"><b>पहले यह करके देखें:</b> यात्रा अपने-आप चलती है। किसी भी समय <b>रोकें</b> दबाएँ, और पढ़ें कि अंतरिक्ष यान उस समय कहाँ है।</p><ul><li>मंगल की ओर जाने से पहले उसने पृथ्वी के चारों ओर अपनी कक्षा कई बार बड़ी की।</li><li>यात्रा में लगभग 300 दिन लगे, ऐसे रास्ते पर जिसमें ईंधन बचता है।</li><li>मंगल के पास इंजन देर तक चलाकर यान को धीमा किया गया, ताकि मंगल उसे अपनी कक्षा में पकड़ सके।</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+
+  <div class="two">
+    <section class="card" lang="hi">
+      <h2>सूर्य के चारों ओर 298 दिन</h2>
+      <canvas id="map" aria-label="सूर्य के चारों ओर पृथ्वी, मंगल और अंतरिक्ष यान का रास्ता, तारीख के साथ चलता हुआ"></canvas>
+      <div class="seg" style="margin-top:10px"><button type="button" class="primary" id="play">रोकें</button><span class="note" id="when" style="margin-left:auto"></span></div>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="यात्रा में तारीख" style="margin-top:8px">
+    </section>
+    <section class="card" lang="hi">
+      <h2>संख्याओं में यात्रा</h2>
+      <div class="kv" id="kv"></div>
+      <p class="note" style="margin-top:12px">पृथ्वी और मंगल के बीच का रास्ता दो असली तारीखों से ठीक-ठीक हल किया गया है: 30 नवंबर 2013 को 19:19 UTC पर पृथ्वी से प्रस्थान, और 24 सितंबर 2014 को 02:10 UTC पर मंगल पर आगमन। ग्रहों की स्थितियाँ JPL से ली गई हैं। किसी भी संख्या को खींच-तानकर मिलाया नहीं गया है।</p>
+    </section>
+  </div>
+
+  <section class="card" lang="hi">
+    <h2>एक-एक कदम पृथ्वी से दूर</h2>
+    <p>चंद्रयान-3 की तरह मंगलयान को भी सीधे मंगल की ओर नहीं फेंका जा सकता था। भारत का PSLV रॉकेट उसे केवल पृथ्वी के चारों ओर एक लंबी, खिंची हुई कक्षा में पहुँचा सकता था। फिर अंतरिक्ष यान के अपने 440-न्यूटन इंजन ने उस कक्षा को कई चरणों में बड़ा किया, और हर बार इंजन कक्षा के सबसे निचले बिंदु पर ही चलाया गया। इसके बाद वह दहन आया जिसने उसे मंगल की ओर भेजा, और 298 दिन बाद वह दहन जिसने ब्रेक लगाकर उसे मंगल की कक्षा में पहुँचाया। हर दहन के लिए मॉडल इसरो की पहले और बाद की कक्षाओं से धक्का (वेग में बदलाव) निकालता है, और उस धक्के से अनुमान लगाता है कि इंजन को कितनी देर चलना पड़ा।</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="burns"></table></div>
+    <p class="note" style="margin-top:8px">केवल एक संख्या मिलाई गई है: इंजन की दक्षता, यानी विशिष्ट आवेग (specific impulse)। इसे ऐसे चुना गया है कि सारे दहनों में ईंधन खर्च होने के बाद टंकी में उतना ही 40 kg बचे, जितना इसरो ने मंगल पहुँचने के बाद बताया था। यह <b id="ispOut"></b> आता है, जो इस तरह के इंजन के सामान्य मान से थोड़ा कम है। कारण यह है कि मॉडल रास्ते के छोटे दिशा-सुधार छोड़ देता है, और वह नुकसान भी जो इंजन को एक पल की जगह कई मिनट तक चलाने से होता है। इसके बाद हर दहन का समय एक भविष्यवाणी है।</p>
+  </section>
+
+  <section class="card" lang="hi"><h2>तब और अब</h2>
+<style>
+.tn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}
+.tn{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line)}
+.tn li{position:relative;margin:0 0 4px}
+.tn li::before{content:"";position:absolute;left:-24px;top:11px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--mars)}
+.tn li.in::before{border-color:var(--ok);background:var(--ok)}
+.tn summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:4px;min-width:0}
+.tn summary::-webkit-details-marker{display:none}
+.tn summary:hover,.tn details[open]>summary{background:var(--panel2)}
+.tn summary:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+.tn .y{flex:none;width:4.6em;font-family:var(--display);font-weight:700;font-size:16px;color:var(--mars);font-variant-numeric:tabular-nums}
+.tn summary b{flex:1;min-width:0;font-weight:600;color:var(--ink)}
+.tn summary::after{content:"+";flex:none;color:var(--dim);font-family:var(--display);font-size:18px;line-height:1}
+.tn details[open]>summary::after{content:"\2212"}
+.tn details p{margin:6px 0 10px;padding:0 8px;font-size:14.5px}
+.tn .tag{display:inline-block;margin-left:6px;font:600 10.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#04160d;background:var(--ok);border-radius:3px;padding:3px 5px;vertical-align:2px}
+</style>
+    <p class="tn-sub">मंगल की पहली धुँधली तस्वीरों से लेकर भारत के ऑर्बिटर तक, और आगे क्या होने वाला है। किसी वर्ष पर टैप करके उसे खोलें; हरे बिंदु भारत का हिस्सा दिखाते हैं।</p>
+    <ol class="tn">
+      <li><details><summary><span class="y">1965</span><b>Mariner 4: पहली बार पास से</b></summary><p>14 जुलाई 1965 को NASA का Mariner 4 मंगल के पास से गुज़रा और 22 तस्वीरें भेजीं। ये किसी दूसरे ग्रह की पास से ली गई अब तक की पहली तस्वीरें थीं। इनमें गड्ढों (क्रेटर) से भरी एक सूखी दुनिया दिखी।</p></details></li>
+      <li><details><summary><span class="y">1971</span><b>Mars 3: पहली लैंडिंग</b></summary><p>2 दिसंबर 1971 को सोवियत संघ का Mars 3 लैंडर मंगल पर धीरे से (सॉफ्ट लैंडिंग करके) उतरने वाला पहला अंतरिक्ष यान बना। केवल लगभग 15 से 20 सेकंड बाद उसका सिग्नल बंद हो गया, और कोई पक्के तौर पर नहीं जानता कि ऐसा क्यों हुआ।</p></details></li>
+      <li><details><summary><span class="y">1976</span><b>Viking ज़मीन पर</b></summary><p>20 जुलाई 1976 को NASA का Viking 1 उतरा और मंगल की सतह पर ली गई पहली साफ़ तस्वीर भेजी। Viking लैंडरों ने मिट्टी में जीवन के संकेत भी खोजे।</p></details></li>
+      <li><details><summary><span class="y">2003</span><b>जापान का Nozomi चूक गया</b></summary><p>1998 में छोड़ा गया जापान का Nozomi मंगल की कक्षा में पहुँचने वाला पहला एशियाई अंतरिक्ष यान बनने वाला था। कई साल की परेशानियों के बाद वह दिसंबर 2003 में मंगल तक तो पहुँचा, पर ब्रेक लगाकर कक्षा में नहीं जा सका, और आगे निकल गया।</p></details></li>
+      <li class="in"><details><summary><span class="y">2012</span><b>भारत ने मंगल के लिए हाँ कहा</b><span class="tag">भारत</span></summary><p>3 अगस्त 2012 को भारत के मंत्रिमंडल ने मंगल कक्षित्र मिशन को मंज़ूरी दी, और 15 अगस्त को प्रधानमंत्री ने स्वतंत्रता दिवस के भाषण में इसकी घोषणा की। इससे इसरो के पास नवंबर 2013 की प्रक्षेपण खिड़की (launch window) के लिए तैयार होने को केवल लगभग 15 महीने बचे।</p></details></li>
+      <li class="in"><details><summary><span class="y">2013</span><b>PSLV से प्रक्षेपण</b><span class="tag">भारत</span></summary><p>5 नवंबर 2013 को एक PSLV रॉकेट ने मंगलयान को पृथ्वी के चारों ओर एक लंबी, खिंची हुई कक्षा में पहुँचाया। उसके अपने इंजन ने उस कक्षा को कदम-दर-कदम बड़ा किया, फिर 30 नवंबर को उसे मंगल की ओर रवाना कर दिया: वही यात्रा जिसे आप इस पेज में सबसे ऊपर फिर से चला सकते हैं।</p></details></li>
+      <li class="in"><details><summary><span class="y">2014</span><b>मंगल ने पकड़ा, पहली ही बार में</b><span class="tag">भारत</span></summary><p>24 सितंबर 2014 को 23 मिनट के इंजन दहन ने मंगलयान को इतना धीमा कर दिया कि मंगल उसे पकड़ सका। भारत मंगल की कक्षा तक पहुँचने वाला पहला एशियाई देश बना, और पहली ही कोशिश में वहाँ पहुँचने वाला दुनिया का पहला देश भी।</p></details></li>
+      <li class="in"><details><summary><span class="y">2014</span><b>एक अंतरिक्ष फ़िल्म से भी सस्ता?</b><span class="tag">भारत</span></summary><p>रॉकेट और ज़मीनी स्टेशनों समेत पूरे मिशन पर लगभग ₹450 करोड़ खर्च हुए। 2014 में प्रधानमंत्री नरेंद्र मोदी ने बताया कि यह हॉलीवुड की अंतरिक्ष फ़िल्म Gravity से भी कम था, जिसका बजट लगभग US$100 मिलियन बताया गया था। यह तुलना मज़ेदार ज़्यादा है, बराबरी की कम: फ़िल्म का बजट और अंतरिक्ष मिशन का बजट एक ही तरह से नहीं गिने जाते। फिर भी मंगलयान सच में तब तक का सबसे सस्ता मंगल ऑर्बिटर था।</p></details></li>
+      <li><details><summary><span class="y">2021</span><b>Hope और Tianwen-1 पहुँचे</b></summary><p>9 फ़रवरी 2021 को संयुक्त अरब अमीरात का Hope यान मंगल की कक्षा में पहुँचा; ऐसा करने वाला यह पहला अरब मिशन था। अगले दिन चीन का Tianwen-1 भी पहुँच गया, और मई 2021 में उसका रोवर Zhurong सतह पर उतरा।</p></details></li>
+      <li class="in"><details><summary><span class="y">2022</span><b>अलविदा, मंगलयान</b><span class="tag">भारत</span></summary><p>मंगलयान को लगभग छह महीने चलने के लिए बनाया गया था, पर वह मंगल के चारों ओर लगभग साढ़े सात साल तक काम करता रहा। अप्रैल 2022 में एक लंबे ग्रहण के कारण उसे धूप नहीं मिली और उससे संपर्क टूट गया। अक्टूबर 2022 में इसरो ने कहा कि मिशन पूरा हो गया है।</p></details></li>
+      <li class="in"><details><summary><span class="y">2030?</span><b>योजना: मंगलयान-2, लैंडर के साथ</b><span class="tag">भारत</span></summary><p>यह अभी एक योजना है, उड़ान नहीं। इसरो के अध्यक्ष ने कहा है कि दूसरे मंगल मिशन का लक्ष्य लगभग 2030 है, जिसमें एक ऑर्बिटर होगा और मंगल पर उतरने की भारत की पहली कोशिश भी। ऐसे मिशनों की तारीखें अक्सर आगे खिसक जाती हैं।</p></details></li>
+    </ol>
+  </section>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: असली मिशन से जाँच</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="check"></table></div>
+  </details>
+
+  <section class="card" lang="hi">
+    <h2>क्या वे किसी और दिन निकल सकते थे?</h2>
+    <p>सस्ती यात्रा के लिए पृथ्वी और मंगल हर 26 महीने में केवल एक बार सही जगह पर आते हैं। नीचे का हर वर्ग प्रस्थान और आगमन की तारीखों की एक अलग जोड़ी है। उसका रंग बताता है कि मंगलयान की पार्किंग कक्षा (parking orbit) से मंगल के चारों ओर की कक्षा तक कुल कितना धक्का चाहिए; हर जोड़ी का रास्ता इसी एक तरीके से हल किया गया है। किसी वर्ग पर टैप करके वह यात्रा देखें। गोला उन तारीखों पर है जो इसरो ने चुनीं।</p>
+    <canvas id="pork" aria-label="प्रक्षेपण खिड़की चार्ट: आड़ी दिशा में प्रस्थान की तारीख, ऊपर की ओर आगमन की तारीख, रंग से ज़रूरी धक्का"></canvas>
+    <div class="verdict" id="porkTxt"></div>
+  </section>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: यह मॉडल क्या छोड़ देता है</summary>
+    <p class="note">हर दहन को एक पल में होने वाला माना गया है। लंबे दहनों में कुछ धक्का गुरुत्वाकर्षण के कारण बेकार चला जाता है; इसीलिए असली प्रस्थान दहन अनुमान से ज़्यादा देर चला। माना गया है कि पहले दहन के बाद पृथ्वी की कक्षा का निचला बिंदु 252 km पर बना रहा, जो इसरो ने उस समय बताया था। रास्ते के तीन छोटे दिशा-सुधार (छोटे थ्रस्टरों से 40.5 s, 16 s और 4 s) छोड़ दिए गए हैं। ग्रहों के बीच के रास्ते में, जब यान उनके बीच होता है, ग्रहों का खिंचाव अनदेखा किया गया है। मंगल पर आगमन को एक सपाट तल में हल किया गया है, जबकि असली कक्षा लगभग 150° झुकी हुई थी, इसलिए ब्रेक वाले दहन का मान एक अनुमान है।</p>
+  </details>
+
+  <!-- golapada-quiz:start -->
+<style>
+.gq{background:#0b1017;border:1px solid #1f2a38;border-radius:6px;padding:16px;min-width:0}
+.gq h2{font-family:"Saira Condensed","Noto Sans Devanagari","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase;color:#e7edf3}
+.gq .gq-sub{font-size:13px;color:#8a97a8;margin:0 0 12px;max-width:76ch}
+.gq ol{list-style:none;margin:0;padding:0;counter-reset:gq}
+.gq li{counter-increment:gq;border-top:1px solid #1f2a38;padding:12px 0 10px 40px;position:relative}
+.gq li::before{content:counter(gq);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#121a25;border:1px solid #2c3a4d;color:#e8c46a;font:700 15px/26px "Saira Condensed",sans-serif;text-align:center}
+.gq .gq-q{font-size:15px;color:#e7edf3;margin:0 0 4px}
+.gq .gq-do{font-size:13px;color:#8a97a8;margin:0 0 6px}.gq .gq-do b{color:#c3ccd6;font-weight:500}
+.gq .gq-h{display:inline-block;font:600 11px/1 "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1b1404;background:#e8c46a;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.gq details summary{cursor:pointer;font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#74c7ff;width:max-content}
+.gq details summary:focus-visible,.gq button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.gq details p{margin:6px 0 0;padding:8px 10px;background:#121a25;border-left:3px solid #5fd6a0;border-radius:3px;font-size:14px;color:#d5dde6;max-width:76ch}
+.gq .gq-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gq button{font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #1f2a38;border-radius:4px;padding:6px 10px;cursor:pointer}
+@media print{.gq{background:#fff;border-color:#bbb}.gq h2,.gq .gq-q,.gq details p{color:#000}.gq .gq-sub,.gq .gq-do{color:#333}.gq details p{background:#fff}.gq .gq-bar{display:none}}
+</style>
+<section class="gq" lang="hi" aria-labelledby="gq-title"><h2 id="gq-title">प्रश्नोत्तरी: पाँच प्रश्न</h2><p class="gq-sub">हर प्रश्न का उत्तर ऊपर की प्रयोगशाला का उपयोग करके निकालें, फिर जाँचें। क्लास के लिए: जोड़ियाँ प्रश्न हल करें, शिक्षक उत्तर दिखाएँ।</p><ol><li><p class="gq-q">मंगल की कक्षा में जाने के लिए ब्रेक लगाते समय मंगलयान का इंजन असल में कितनी देर चला?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>एक-एक कदम पृथ्वी से दूर</b> में <b>मंगल की कक्षा में प्रवेश (MOI)</b> वाली पंक्ति खोजें और <b>इंजन समय: असली</b> वाला कॉलम पढ़ें।</p><details><summary>उत्तर देखें</summary><p><b>1,388.67 s</b>, यानी लगभग <b>23 मिनट</b>। छोटे 440-न्यूटन इंजन को लगभग 1,063 m/s की गति घटाने के लिए देर तक चलना पड़ा।</p></details></li><li><p class="gq-q">10 नवंबर 2013 का दहन 4 अधूरा रह गया था। उसका धक्का कितना था, और अगले दिन बिना योजना के किए गए अतिरिक्त दहन ने कितना जोड़ा?</p><p class="gq-do"><b>प्रयोगशाला में:</b> दहनों की तालिका में <b>दहन 4, अधूरा रहा</b> और <b>दहन 4b, बिना योजना का अतिरिक्त</b> के लिए <b>धक्का</b> कॉलम की तुलना करें। <b>असली मिशन से जाँच</b> की पहली पंक्ति भी देखें।</p><details><summary>उत्तर देखें</summary><p>दहन 4 से केवल <b>35 m/s</b> मिला (यह इसरो का आँकड़ा है; मॉडल कक्षाओं से 32.5 m/s निकालता है)। दहन 4b ने लगभग <b>126 m/s</b> जोड़कर काम पूरा किया और कक्षा के सबसे दूर वाले बिंदु को 118,642 km तक पहुँचाया।</p></details></li><li><p class="gq-q">क्या इसरो ने अच्छी तारीखें चुनीं? उसकी यात्रा की तुलना प्रक्षेपण खिड़की चार्ट पर तारीखों की सबसे सस्ती जोड़ी से करें।</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>क्या वे किसी और दिन निकल सकते थे?</b> में चार्ट के नीचे लिखा पाठ पढ़ें। फिर गोले से दूर के कुछ वर्गों पर टैप करें और देखें कि कुल धक्का कैसे बदलता है।</p><details><summary>उत्तर देखें</summary><p>इसरो की तारीखों के लिए कुल लगभग <b>1.68 km/s</b> चाहिए। सबसे सस्ती जोड़ी (4 दिसंबर 2013 को प्रस्थान, 22 सितंबर 2014 को आगमन) के लिए लगभग <b>1.67 km/s</b> चाहिए। यानी इसरो लगभग ठीक सबसे अच्छे बिंदु पर था। गोले से दूर के वर्गों के लिए कहीं ज़्यादा धक्का चाहिए।</p></details></li><li><p class="gq-q">मंगल की ओर रवानगी वाले दहन के लिए मॉडल असली से कम इंजन समय बताता है। ऐसा क्यों?</p><p class="gq-do"><b>प्रयोगशाला में:</b> दहनों की तालिका में <b>मंगल की ओर रवानगी (TMI)</b> के लिए <b>असली</b> और <b>अनुमान</b> वाले इंजन समय की तुलना करें। फिर <b>यह मॉडल क्या छोड़ देता है</b> पढ़ें।</p><details><summary>उत्तर देखें</summary><p>असली <b>1,328.89 s</b>, अनुमान लगभग <b>1,219 s</b> (−8%)। मॉडल हर दहन को एक पल में होने वाला मानता है। जो असली दहन कई मिनट चलता है, उसका कुछ धक्का गुरुत्वाकर्षण के कारण बेकार चला जाता है, इसलिए इंजन को ज़्यादा देर चलना पड़ा।</p></details></li><li><p class="gq-q"><span class="gq-h">इतिहास</span>24 सितंबर 2014 को भारत ने क्या हासिल किया, और इस मिशन पर कितना खर्च हुआ?</p><p class="gq-do"><b>प्रयोगशाला में:</b> पेज में सबसे ऊपर दिया गया परिचय पढ़ें।</p><details><summary>उत्तर देखें</summary><p><b>23 मिनट</b> के दहन के बाद मंगल ने मंगलयान को अपनी कक्षा में पकड़ लिया। भारत मंगल की कक्षा तक पहुँचने वाला <b>पहला एशियाई देश</b> बना। इस पर लगभग <b>₹450 करोड़ (US$73 मिलियन)</b> खर्च हुए, और यह अब तक का सबसे सस्ता मंगल ऑर्बिटर है।</p></details></li></ol><div class="gq-bar"><button type="button" class="gq-all">सभी उत्तर देखें</button></div><script>
+(()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'सभी उत्तर छिपाएँ':'सभी उत्तर देखें'})})();
+</script></section>
+<!-- golapada-quiz:end -->
+  <footer lang="hi">स्रोत: इसरो की मिशन रिपोर्टें, जैसा कि विकिपीडिया लेख “Mars Orbiter Mission” की तालिकाओं में दी गई हैं (प्रक्षेपण पर द्रव्यमान 1,337.2 kg और सूखा द्रव्यमान 482.5 kg; हर दहन की तारीख, अवधि और उसके बाद की कक्षा; 35 m/s का चौथा दहन; मंगल की कक्षा 421.7 × 76,993.6 km और 72 h 51 min 51 s; बचा हुआ 40 kg प्रणोदक; 780 मिलियन km की दूरी; लागत)। ग्रहों की स्थितियाँ: E. M. Standish और J. G. Williams, JPL approximate positions, Table 2a। पृथ्वी और मंगल के GM मान JPL से। तब और अब: NASA का Mariner 4 इतिहास पेज और Mars chronology; विकिपीडिया लेख “Mars 3”, “Mars Orbiter Mission” और “Nozomi (spacecraft)”, साथ में JAXA का Nozomi पेज; मंत्रिमंडल की मंज़ूरी (3 अगस्त 2012) और स्वतंत्रता दिवस के भाषण पर PTI और UPI की रिपोर्टें; इसरो का मिशन-समाप्ति वक्तव्य (3 अक्टूबर 2022), जैसा Space.com और Deccan Herald ने बताया; लागत और Gravity वाली तुलना पर NBC News; Hope (9 फ़रवरी 2021) और Tianwen-1 (10 फ़रवरी 2021) के कक्षा में पहुँचने पर AP की रिपोर्टें; मंगलयान-2 की योजना पर Business Today और India TV (नवंबर 2025)। यह एक स्वतंत्र मॉडल है, इसरो से जुड़ा नहीं।</footer>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const D=Math.PI/180,AU=1.495978707e8,MUS=1.32712440018e11;
+const EL={
+ mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
+ earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]],
+ uranus:[[19.18797948,0.04685740,0.77298127,314.20276625,172.43404441,73.96250215],[-0.00020455,-0.00001550,-0.00180155,428.49512595,0.09266985,0.05739699],[0.00058331,-0.97731848,0.17689245,7.67025000]],
+ neptune:[[30.06952752,0.00895439,1.77005520,304.22289287,46.68158724,131.78635853],[0.00006447,0.00000818,0.00022400,218.46515314,0.01009938,-0.00606302],[-0.00041348,0.68346318,-0.10162547,7.67025000]]};
+EL.pluto=[[39.48211675,0.24882730,17.14001206,238.92903833,224.06891629,110.30393684],[-0.00031596,0.00005170,0.00004818,145.20780515,-0.04062942,-0.01183482]];
+const PL={mars:{mu:42828.37,R:3396.2},pluto:{mu:869.6,R:1188},earth:{mu:398600.44,R:6378},jupiter:{mu:126686534,R:71492},saturn:{mu:37931187,R:60268},uranus:{mu:5793939,R:25559},neptune:{mu:6836529,R:24764}};
+function pos(name,jd){const [b,r,x]=EL[name],T=(jd-2451545)/36525,el=b.map((v,i)=>v+r[i]*T);let [a,e,I,L,wb,O]=el;let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*D)+x[2]*Math.sin(x[3]*T*D);M=((M+180)%360+360)%360-180;
+  const w=wb-O,es=e/D;let E=M+es*Math.sin(M*D);for(let k=0;k<30;k++){const dE=(M-(E-es*Math.sin(E*D)))/(1-e*Math.cos(E*D));E+=dE;if(Math.abs(dE)<1e-9)break}
+  const xp=a*(Math.cos(E*D)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*D),cw=Math.cos(w*D),sw=Math.sin(w*D),cO=Math.cos(O*D),sO=Math.sin(O*D),cI=Math.cos(I*D),sI=Math.sin(I*D);
+  return [((cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp)*AU,((cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp)*AU,(sw*sI*xp+cw*sI*yp)*AU]}
+function vel(name,jd){const h=0.05,a=pos(name,jd-h),b=pos(name,jd+h);return a.map((v,i)=>(b[i]-v)/(2*h*86400))}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>Math.sqrt(dot(a,a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+// Stumpff
+function C(z){return z>1e-8?(1-Math.cos(Math.sqrt(z)))/z:z<-1e-8?(Math.cosh(Math.sqrt(-z))-1)/(-z):1/2}
+function S(z){if(z>1e-8){const s=Math.sqrt(z);return (s-Math.sin(s))/(s*s*s)}if(z<-1e-8){const s=Math.sqrt(-z);return (Math.sinh(s)-s)/(s*s*s)}return 1/6}
+// Lambert, universal variables (Curtis Alg. 5.2), prograde, single revolution
+function lambert(r1,r2,dt,mu=MUS){const R1=norm(r1),R2=norm(r2),c=cross(r1,r2);let th=Math.acos(Math.max(-1,Math.min(1,dot(r1,r2)/(R1*R2))));if(c[2]<0)th=2*Math.PI-th;
+  const A=Math.sin(th)*Math.sqrt(R1*R2/(1-Math.cos(th)));const y=z=>R1+R2+A*(z*S(z)-1)/Math.sqrt(C(z));const F=z=>Math.pow(y(z)/C(z),1.5)*S(z)+A*Math.sqrt(y(z))-Math.sqrt(mu)*dt;
+  let lo=-3000,hi=4*Math.PI*Math.PI-1e-6;if(y(lo)<0){let a=lo,b=hi;for(let i=0;i<100;i++){const m=(a+b)/2;if(y(m)<0)a=m;else b=m}lo=b}  // lowest z where y stays positive
+  for(let i=0;i<70;i++){const m=(lo+hi)/2;if(F(m)>0)hi=m;else lo=m}const z=(lo+hi)/2,yz=y(z);
+  const f=1-yz/R1,g=A*Math.sqrt(yz/mu),gd=1-yz/R2;return {v1:mul(sub(r2,mul(r1,f)),1/g),v2:mul(sub(mul(r2,gd),r1),1/g)}}
+const jdOf=s=>Date.parse(s+'Z')/86400000+2440587.5;
+// a tour: list of [body, date]; returns legs and flybys
+function tour(stops){const legs=[];for(let i=0;i<stops.length-1;i++){const [b1,d1]=stops[i],[b2,d2]=stops[i+1],j1=jdOf(d1),j2=jdOf(d2);const L=lambert(pos(b1,j1),pos(b2,j2),(j2-j1)*86400);legs.push({...L,j1,j2,b1,b2})}
+  const out={legs,fly:[]};const e0=sub(legs[0].v1,vel(stops[0][0],legs[0].j1));out.launchVinf=norm(e0);out.launchHelio=norm(legs[0].v1);
+  for(let i=1;i<stops.length-1;i++){const b=stops[i][0],j=legs[i].j1,vp=vel(b,j),vin=sub(legs[i-1].v2,vp),vout=sub(legs[i].v1,vp);const a=norm(vin),c=norm(vout),v=(a+c)/2;
+    const turn=Math.acos(Math.max(-1,Math.min(1,dot(vin,vout)/(a*c)))),rp=PL[b].mu/(v*v)*(1/Math.sin(turn/2)-1);
+    out.fly.push({b,vin:a,vout:c,turn:turn/D,rp,helioIn:norm(legs[i-1].v2),helioOut:norm(legs[i].v1),mismatch:c-a})}
+  const last=legs.at(-1);out.arrive={b:last.b2,vinf:norm(sub(last.v2,vel(last.b2,last.j2))),helio:norm(last.v2)};return out}
+
+
+
+const nf=new Intl.NumberFormat('en-US'),MUE=398600.44,RE=6378.137,MUM=42828.37,RM=3396.2,G0=9.80665,THRUST=440,M0=1337.2,MDRY=482.5,LEFT=40;
+const vis=(mu,r,a)=>Math.sqrt(mu*(2/r-1/a));
+const ORB=[['PSLV-C25 से प्रक्षेपण','5 नवंबर 2013',264.1,23903.6,null],['दहन 1','6 नवंबर 2013',252,28825,416],['दहन 2','7 नवंबर 2013',252,40186,570.6],['दहन 3','8 नवंबर 2013',252,71636,707],['दहन 4, अधूरा रहा','10 नवंबर 2013',252,78276,null],['दहन 4b, बिना योजना का अतिरिक्त','11 नवंबर 2013',252,118642,303.8],['दहन 5','15 नवंबर 2013',252,192874,243.5]];
+const TMI='2013-11-30T19:19',MOI='2014-09-24T02:10',PARK=[252,192874],MARS_ORB=[421.7,76993.6];
+function trip(jd1,jd2){const L=lambert(pos('earth',jd1),pos('mars',jd2),(jd2-jd1)*86400),vd=norm(sub(L.v1,vel('earth',jd1))),va=norm(sub(L.v2,vel('mars',jd2)));
+  const rp=RE+PARK[0],dvD=Math.sqrt(vd*vd+2*MUE/rp)-vis(MUE,rp,(rp+RE+PARK[1])/2),rpm=RM+MARS_ORB[0],dvA=Math.sqrt(va*va+2*MUM/rpm)-vis(MUM,rpm,(rpm+RM+MARS_ORB[1])/2);return {L,vd,va,dvD:dvD*1000,dvA:dvA*1000,tot:(dvD+dvA)*1000}}
+const J1=jdOf(TMI),J2=jdOf(MOI),T=trip(J1,J2);
+// sample the transfer
+const PATH=[];let pathLen=0;{let r=pos('earth',J1),v=[...T.L.v1];const n=6000,dt=(J2-J1)*86400/n,acc=r=>{const d=norm(r);return r.map(x=>-MUS*x/d**3)};let a=acc(r);
+  for(let i=0;i<=n;i++){if(i%20===0)PATH.push([J1+i*dt/86400,r[0],r[1],norm(v)]);if(i===n)break;v=v.map((x,k)=>x+a[k]*dt/2);const r2=r.map((x,k)=>x+v[k]*dt);pathLen+=norm(sub(r2,r));r=r2;a=acc(r);v=v.map((x,k)=>x+a[k]*dt/2)}}
+// burns
+const BURNS=[];for(let i=1;i<ORB.length;i++){const p0=ORB[i-1],p1=ORB[i],rr=RE+Math.min(p0[2],p1[2]);BURNS.push({n:p1[0],d:p1[1],orb:`${p1[2]} × ${nf.format(p1[3])}`,dv:(vis(MUE,rr,(2*RE+p1[2]+p1[3])/2)-vis(MUE,rr,(2*RE+p0[2]+p0[3])/2))*1000,real:p1[4]})}
+BURNS.push({n:'मंगल की ओर रवानगी (TMI)',d:'30 नवंबर 2013',orb:'पृथ्वी छोड़कर सूर्य के चारों ओर',dv:T.dvD,real:1328.89},{n:'मंगल की कक्षा में प्रवेश (MOI)',d:'24 सितंबर 2014',orb:'मंगल के चारों ओर 421.7 × 76,993.6',dv:T.dvA,real:1388.67});
+const B4=BURNS.find(b=>b.n.startsWith('दहन 4,')),b4model=B4.dv;B4.dv=35; // ISRO's own figure for the short burn, used for the fuel budget
+const totDv=BURNS.reduce((a,b)=>a+b.dv,0),VE=totDv/Math.log(M0/(MDRY+LEFT));let m=M0;for(const b of BURNS){const mp=m*(1-Math.exp(-b.dv/VE));b.mp=mp;b.pred=mp*VE/THRUST;m-=mp}
+document.getElementById('ispOut').textContent=Math.round(VE/G0)+' s';
+(()=>{let h='<tr><th>दहन</th><th>तारीख</th><th class="n">बाद की कक्षा (km)</th><th class="n">धक्का</th><th class="n">इंजन समय: असली</th><th class="n">अनुमान</th><th class="n">अंतर</th></tr>';
+ h+=`<tr><td>${ORB[0][0]}</td><td>${ORB[0][1]}</td><td class="n">264 × 23,904</td><td class="n">रॉकेट</td><td></td><td></td><td></td></tr>`;
+ for(const b of BURNS){const d=b.real?(b.pred-b.real)/b.real*100:null;h+=`<tr><td>${b.n}</td><td>${b.d}</td><td class="n">${b.orb}</td><td class="n">${Math.round(b.dv)} m/s</td><td class="n">${b.real?nf.format(b.real)+' s':'नहीं बताया'}</td><td class="n">${nf.format(Math.round(b.pred))} s</td><td class="n ${d===null?'':Math.abs(d)<5?'ok':Math.abs(d)<12?'mid':'bad'}">${d===null?'':(d>0?'+':'')+d.toFixed(0)+'%'}</td></tr>`}
+ h+=`<tr><td><b>कुल</b></td><td></td><td></td><td class="n"><b>${nf.format(Math.round(totDv))} m/s</b></td><td class="n">${nf.format(Math.round(BURNS.reduce((a,b)=>a+(b.real||0),0)))} s</td><td class="n">${nf.format(Math.round(BURNS.reduce((a,b)=>a+(b.real?b.pred:0),0)))} s</td><td></td></tr>`;
+ document.getElementById('burns').innerHTML=h})();
+(()=>{const am=(2*RM+MARS_ORB[0]+MARS_ORB[1])/2,Tm=2*Math.PI*Math.sqrt(am**3/MUM)/3600,real=72+51/60+51/3600;
+ const rows=[['अधूरा रहा चौथा दहन: धक्का','35 m/s (इसरो)',b4model.toFixed(1)+' m/s, पहले और बाद की कक्षाओं से',Math.abs(b4model-35)/35<.1?'ok':'mid'],
+  ['मंगल के चारों ओर एक चक्कर का समय','72 h 51 min 51 s',`${Math.floor(Tm)} h ${Math.floor(Tm%1*60)} min ${Math.round((Tm*3600)%60)} s`,'ok'],
+  ['मंगल तक तय की गई दूरी','780 मिलियन km (इसरो)',`${nf.format(Math.round(pathLen/1e6))} मिलियन km, सूर्य के चारों ओर के रास्ते पर`,'mid'],
+  ['इंजन समय: कक्षा बढ़ाने वाले वे पाँच दहन जिनके समय प्रकाशित हैं','2,241 s',nf.format(Math.round(BURNS.slice(0,6).reduce((a,b)=>a+(b.real?b.pred:0),0)))+' s','ok'],
+  ['इंजन समय: ब्रेक लगाकर मंगल की कक्षा में प्रवेश','1,388.67 s',nf.format(Math.round(BURNS.at(-1).pred))+' s','mid']];
+ document.getElementById('check').innerHTML='<tr><th>जाँच</th><th>असली मिशन</th><th>यह मॉडल</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[3]}">${r[2]}</td></tr>`).join('')+`<tr><td colspan="3" class="note">इसरो के 780 मिलियन km में शायद वह महीना भी शामिल है जो पृथ्वी की कक्षा से बाहर निकलने में लगा; केवल सूर्य के चारों ओर का रास्ता इससे छोटा निकलता है। ब्रेक वाला दहन सबसे कम पक्की संख्या है, क्योंकि असली आगमन इस मॉडल के सपाट तल से झुका हुआ था।</td></tr>`})();
+document.getElementById('kv').innerHTML=`<span>प्रक्षेपण द्रव्यमान / सूखा द्रव्यमान</span><b>${nf.format(M0)} / ${MDRY} kg</b><span>पार्किंग कक्षा से पृथ्वी छोड़ने का धक्का</span><b>${Math.round(T.dvD)} m/s</b><span>पृथ्वी से छूटने के बाद बची गति</span><b>${T.vd.toFixed(2)} km/s</b><span>पहुँचते समय मंगल के सापेक्ष गति, दूर से</span><b>${T.va.toFixed(2)} km/s</b><span>मंगल की कक्षा में ब्रेक का धक्का</span><b>${Math.round(T.dvA)} m/s</b><span>प्रक्षेपण कक्षा से मंगल की कक्षा तक, कुल धक्का</span><b>${(totDv/1000).toFixed(2)} km/s</b><span>पृथ्वी से मंगल तक दिन</span><b>${Math.round(J2-J1)}</b>`;
+// ---- map ----
+const cv=document.getElementById('map'),g=cv.getContext('2d');let tN=0,play=true,lf=0;
+function size(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').setTransform(r,0,0,r,0,0)}
+const jd2s=j=>new Date((j-2440587.5)*864e5).toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const stars=[];{let s=9;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};for(let i=0;i<180;i++)stars.push([R(),R(),R()])}
+function drawMap(){const w=cv.clientWidth,h=cv.clientHeight,cx=w/2,cy=h/2,S=(Math.min(w,h)/2-16)/(1.72*AU),P=(x,y)=>[cx+x*S,cy-y*S];g.fillStyle='#02030a';g.fillRect(0,0,w,h);
+  for(const [a,b,c] of stars){g.globalAlpha=.12+c*.45;g.fillStyle='#fff';g.fillRect(a*w,b*h,1,1)}g.globalAlpha=1;
+  const jd=J1+(J2-J1)*tN;for(const [b,per] of [['earth',365.25],['mars',687]]){g.strokeStyle='rgba(138,151,168,.25)';g.beginPath();for(let k=0;k<=160;k++){const p=pos(b,jd+k/160*per),[x,y]=P(p[0],p[1]);k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  g.fillStyle='#ffd27a';g.beginPath();g.arc(cx,cy,7,0,7);g.fill();
+  g.strokeStyle='rgba(224,119,74,.22)';g.setLineDash([3,4]);g.beginPath();PATH.forEach((q,i)=>{const [x,y]=P(q[1],q[2]);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([]);
+  g.strokeStyle='#e0774a';g.lineWidth=2;g.beginPath();let cur=PATH[0];PATH.forEach((q,i)=>{if(q[0]>jd)return;cur=q;const [x,y]=P(q[1],q[2]);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.lineWidth=1;
+  g.font='600 12px "Saira Condensed","Noto Sans Devanagari",sans-serif';for(const [b,col,rad] of [['earth','#4aa3ff',5],['mars','#e0774a',4.5]]){const p=pos(b,jd),[x,y]=P(p[0],p[1]);g.fillStyle=col;g.beginPath();g.arc(x,y,rad,0,7);g.fill();g.fillStyle='#8a97a8';g.fillText(b==='earth'?'पृथ्वी':'मंगल',x+8,y+4)}
+  const [sx,sy]=P(cur[1],cur[2]);g.fillStyle='#fff';g.beginPath();g.arc(sx,sy,3,0,7);g.fill();g.strokeStyle='#ff9933';g.beginPath();g.arc(sx,sy,7,0,7);g.stroke();
+  document.getElementById('when').textContent=jd2s(jd)+' · दिन '+Math.round(jd-J1)+' · सूर्य के चारों ओर '+cur[3].toFixed(1)+' km/s'}
+document.getElementById('play').onclick=e=>{if(tN>=1)tN=0;play=!play;e.target.textContent=play?'रोकें':'चलाएँ'};
+const sc=document.getElementById('scrub');sc.oninput=()=>{tN=sc.value/1000;play=false;document.getElementById('play').textContent='चलाएँ'};
+function loop(ts){const dt=lf?Math.min(.1,(ts-lf)/1000):0;lf=ts;if(play){tN+=dt/16;if(tN>=1){tN=1;play=false;document.getElementById('play').textContent='फिर से चलाएँ'}sc.value=Math.round(tN*1000)}drawMap();requestAnimationFrame(loop)}
+// ---- porkchop ----
+const pk=document.getElementById('pork'),pg=pk.getContext('2d');const D0=jdOf('2013-09-01T00:00'),D1=jdOf('2014-03-01T00:00'),A0=jdOf('2014-05-01T00:00'),A1=jdOf('2015-01-15T00:00'),NX=72,NY=60;
+const GRID=[];let best={tot:1e9};for(let i=0;i<NX;i++){GRID.push([]);for(let j=0;j<NY;j++){const d=D0+(D1-D0)*(i+.5)/NX,a=A0+(A1-A0)*(j+.5)/NY;let tot=NaN;if(a-d>120){try{const t=trip(d,a);tot=t.tot;if(tot<best.tot)best={tot,d,a}}catch(e){}}GRID[i].push(tot)}}
+let sel={d:J1,a:J2};
+function col(v){if(!isFinite(v))return '#06080d';const t=Math.max(0,Math.min(1,(v-1500)/2500));const c=[[95,214,160],[232,196,106],[224,119,74],[120,40,40]],k=t*3,i=Math.min(2,Math.floor(k)),f=k-i;return `rgb(${c[i].map((x,n)=>Math.round(x+(c[i+1][n]-x)*f)).join(',')})`}
+function drawPork(){const w=pk.clientWidth,h=pk.clientHeight,X0=46,Y0=h-30,pw=w-X0-10,ph=h-30-12,X=d=>X0+(d-D0)/(D1-D0)*pw,Y=a=>Y0-(a-A0)/(A1-A0)*ph;pg.fillStyle='#02030a';pg.fillRect(0,0,w,h);
+  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){pg.fillStyle=col(GRID[i][j]);pg.fillRect(X0+i*pw/NX,Y0-(j+1)*ph/NY,pw/NX+.6,ph/NY+.6)}
+  pg.font='600 11px "Saira Condensed","Noto Sans Devanagari",sans-serif';pg.fillStyle='#8a97a8';
+  for(const s of ['2013-09-01','2013-11-01','2014-01-01','2014-03-01']){const x=X(jdOf(s+'T00:00'));pg.fillText(new Date(s).toLocaleDateString('hi-IN',{month:'short',year:'2-digit'}),x-14,h-12)}
+  for(const s of ['2014-05-01','2014-08-01','2014-11-01']){const y=Y(jdOf(s+'T00:00'));pg.fillText(new Date(s).toLocaleDateString('hi-IN',{month:'short',year:'2-digit'}),4,y+4)}
+  pg.fillText('प्रस्थान तिथि →',X0+pw-80,h-1);pg.save();pg.translate(11,Y0-ph+60);pg.rotate(-Math.PI/2);pg.fillText('आगमन तिथि →',0,0);pg.restore();
+  pg.strokeStyle='#fff';pg.lineWidth=2;pg.beginPath();pg.arc(X(J1),Y(J2),7,0,7);pg.stroke();pg.lineWidth=1;pg.fillStyle='#fff';pg.fillText('इसरो',X(J1)+9,Y(J2)-6);
+  pg.strokeStyle='#74c7ff';pg.beginPath();pg.arc(X(sel.d),Y(sel.a),5,0,7);pg.stroke();
+  // legend
+  for(let k=0;k<=40;k++){pg.fillStyle=col(1500+k/40*2500);pg.fillRect(X0+pw-130+k*3,16,3,8)}pg.fillStyle='#8a97a8';pg.fillText('1.5',X0+pw-140,24);pg.fillText('4+ KM/S',X0+pw-6-36,36)}
+function porkText(){let t;try{t=trip(sel.d,sel.a)}catch(e){}const real=trip(J1,J2);if(!t||!isFinite(t.tot)){document.getElementById('porkTxt').textContent='इन तारीखों के लिए कोई ठीक रास्ता नहीं बनता।';return}
+  const extra=t.tot-real.tot;document.getElementById('porkTxt').innerHTML=`प्रस्थान ${jd2s(sel.d)}, आगमन ${jd2s(sel.a)} (${Math.round(sel.a-sel.d)} दिन): कुल <b>${(t.tot/1000).toFixed(2)} km/s</b>, निकलने के लिए ${Math.round(t.dvD)} m/s और ब्रेक के लिए ${Math.round(t.dvA)} m/s। ${Math.abs(extra)<15?'यही इसरो की यात्रा है।':extra>0?`इसरो की तारीखों से ${nf.format(Math.round(extra))} m/s ज़्यादा। इसका मतलब लगभग ${nf.format(Math.round(1337.2*(1-Math.exp(-extra/VE))))} kg ज़्यादा प्रणोदक, उस यान पर जिसमें कुल 855 kg प्रणोदक था।`:`इस सपाट मॉडल में इसरो की तारीखों से ${nf.format(Math.round(-extra))} m/s कम।`} चार्ट पर सबसे सस्ती जोड़ी: प्रस्थान ${jd2s(best.d)}, आगमन ${jd2s(best.a)}, ${(best.tot/1000).toFixed(2)} km/s।`}
+pk.addEventListener('click',e=>{const b=pk.getBoundingClientRect(),X0=46,pw=b.width-X0-10,ph=b.height-42,x=e.clientX-b.left,y=e.clientY-b.top;sel={d:D0+(x-X0)/pw*(D1-D0),a:A0+((b.height-30)-y)/ph*(A1-A0)};sel.d=Math.max(D0,Math.min(D1,sel.d));sel.a=Math.max(A0,Math.min(A1,sel.a));drawPork();porkText()});
+for(const c of [cv,pk]){size(c);new ResizeObserver(()=>{size(c);drawPork()}).observe(c)}drawPork();porkText();requestAnimationFrame(loop);
+window.__mom={T,BURNS,VE,pathLen,best,trip,b4model};
+})();
+</script>
+<p class="gt" lang="hi" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">परिचय</a> · <a href="about.html#privacy" style="color:#74c7ff">निजता</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=mangalyaan.hi.html&amp;title=Mistake%20on%20mangalyaan.hi.html" rel="noopener" style="color:#74c7ff">गलती बताएँ</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

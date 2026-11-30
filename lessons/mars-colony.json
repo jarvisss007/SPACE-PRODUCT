@@ -1,0 +1,33 @@
+{
+ "lab": "mars-colony.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "13 · Our Home: Earth, a Unique Life Sustaining Planet"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"},
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth"}
+ ],
+ "objectives": [
+  "Students can list what people need every day to stay alive (oxygen, water, food, power, shelter from radiation) and say how a Mars colony could make each one from Mars itself.",
+  "Students can explain why trips to Mars can only leave about every 26 months and why ships are refuelled by tanker flights in Earth orbit.",
+  "Students can calculate a crew's daily and 100-sol oxygen need from 0.84 kg per person per day and compare it with what NASA's MOXIE actually made."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask, 'You are moving to Mars for two years. What must you take, and what could you make there?' List answers on the board in two columns: Bring and Make. Keep the list for the discussion."},
+  {"min": 15, "do": "Lab exploration (projector, class votes on each choice): In Stage 1 pick Starship-class and Crew of 4, press Next stage. In Stage 2 press Dock the next tanker one at a time and watch the tanks fill (or Auto-fill). In Stage 3 press Run the Moon test and choose between Bring all fuel from Earth and Make fuel from Moon ice. In Stage 4 use Pick a launch window and compare Slow and cheap with Fast, 180 days. In Stage 5 choose how to arrive and where to land, press Try the landing. In Stage 6 build an Oxygen plant first, then press Play or Step one sol and watch the colony log."},
+  {"min": 7, "do": "Discussion: go back to the Bring and Make lists. Which items moved columns after the game? Why does Earth not need oxygen plants? Why did the 2018 dust storm end the Opportunity rover, and why is a Fission reactor useful? Teacher note: Stage 4 uses a Hohmann transfer; Mars must be about 44° ahead of Earth at launch, which repeats about every 26 months."},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions. Questions 3 and 4 need the page: use Restart only if a group locked in the wrong rocket or crew."},
+  {"min": 4, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "About how much oxygen does one person breathe in a day, and how much food (counting its water) do they eat?", "a": "About 0.84 kg of oxygen and about 1.8 kg of food a day (Stage 6 · Build the colony)."},
+  {"q": "When did India's Mangalyaan leave Earth, how long did it cruise, and when did it reach Mars orbit?", "a": "It launched from Sriharikota on 5 November 2013, cruised for 298 days, and entered orbit round Mars on 24 September 2014. India was the first country to reach Mars orbit on its first try."},
+  {"q": "Use the lab: in Stage 1 pick Starship-class and Crew of 4, press Next stage, and read the boxes at the top of Stage 2. How much fuel does the Mars ship need, and how many tanker flights bring it?", "a": "About 252 t of methane and oxygen for the 3.6 km/s burn (155 t of ship and kit × 1.63 ≈ 252.6 t), brought by 3 tanker flights of 100 t each."},
+  {"q": "Use the lab: in Stage 4, under Pick a path, compare Slow and cheap with Fast, 180 days. What does the faster path cost, and what does it save?", "a": "Slow and cheap is the Hohmann path needing about 3.6 km/s. Fast, 180 days needs about 4.3 km/s, so more fuel, but the crew spends less time in space and gets less radiation."},
+  {"q": "A crew of 4 breathes 0.84 kg of oxygen each per sol. How much oxygen do they need in one sol, and in 100 sols?", "a": "One sol: 4 × 0.84 = 3.36 kg. 100 sols: 3.36 × 100 = 336 kg. That is why the Oxygen plant should be built first."},
+  {"q": "NASA's MOXIE made oxygen on Mars at best 12 g an hour. How many hours would one MOXIE need to make one person's oxygen for one day (0.84 kg)? What does this tell you?", "a": "0.84 kg = 840 g. Time = 840 ÷ 12 = 70 hours, nearly three sols for one person's single day. MOXIE proved it can be done (122 g in total over 16 runs), but a colony needs much bigger oxygen plants."}
+ ],
+ "exit": {"q": "Name one thing a Mars colony can make from Mars itself, and what it is made from.", "a": "Any one of: oxygen from the carbon dioxide air (like MOXIE); water from buried ice; food from greenhouses; rocket fuel (methane and oxygen) from carbon dioxide and hydrogen with the Sabatier reaction; bricks of baked regolith for radiation shielding."},
+ "misconceptions": [
+  "'A rocket can fly straight to Mars any day, like a bus.' Stage 4 shows that the cheap path only works when Mars is about 44° ahead of Earth, which happens about every 26 months, and the trip still takes months (Mangalyaan cruised 298 days).",
+  "'Mars is like a cold Earth, so you just need warm clothes.' The page shows the air is only about 1% as thick as Earth's and mostly carbon dioxide, sunlight is about 43% as strong, and surface radiation is about 0.67 mSv a sol. In Stage 6 the crew's health falls unless oxygen, water, food, power and shielding are all made or built."
+ ]
+}

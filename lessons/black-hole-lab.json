@@ -1,0 +1,33 @@
+{
+ "lab": "black-hole-lab.html",
+ "ncert": [
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"},
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth (extension)"}
+ ],
+ "objectives": [
+  "Students can explain what the dark shadow of a black hole is and read from the lab that its edge is about 2.6 times the horizon radius.",
+  "Students can calculate a black hole's horizon radius from its mass using about 2.95 km for every Sun's mass, and check the answer against the lab's table.",
+  "Students can use the lab to explain why a person is stretched apart before reaching a small black hole but crosses a giant one's horizon without feeling it."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class what would happen if the Sun were squeezed into a ball only 6 km across. Take guesses, then tell them it would become a black hole with exactly the same pull on the Earth from far away. Show the picture at the top of the lab: every pixel is a ray of light traced through bent space."},
+  {"min": 8, "do": "Lab, the picture: drag the Viewing angle from the disk's axis slider from about 80° (nearly edge-on) down to about 20° (nearly face-on). Switch Accretion disk, Background stars and Doppler beaming on and off one at a time. Students write down the Shadow edge (photon capture) and Photon sphere readouts and note which side of the disk is brighter."},
+  {"min": 7, "do": "Lab, The black holes we know: click the Gaia BH1 row, then Sagittarius A*, then M87*. For each, students record the Horizon radius, Longest you can survive inside the horizon, A person is torn apart (10 g stretch) at, and Getting there at 1 g. Then scroll to Wormholes: allowed on paper, never seen and move the Throat radius slider to see Negative energy needed."},
+  {"min": 7, "do": "Discussion: Why is the shadow bigger than the horizon? Why does a small black hole tear you apart far outside its edge while a giant one does not? Why does the crew age 34.6 years on the trip to M87* while 55 million years pass at home? Teacher note: tidal stretch goes as 2GML/r³, and at the horizon r is proportional to M, so the stretch there falls as 1/M²: bigger holes are gentler at the edge."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Remind them that every hole on this page is non-spinning and the 1 g trips assume a ship that never runs out of fuel (see For experts: What the page leaves out)."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "What is the event horizon of a black hole?", "a": "It is the point of no return: once anything, even light, crosses it, it can never get back out. Its radius is r_s = 2GM/c², about 2.95 km for every Sun's worth of mass."},
+  {"q": "Who first found that Einstein's theory allows a bridge between two places in space, and who later worked out what a wormhole you could travel through would need?", "a": "Einstein and Rosen found the bridge in 1935, but it pinches shut faster than light can cross it. In 1988 Michael Morris and Kip Thorne showed a travellable wormhole needs matter with negative energy density. No wormhole has ever been seen."},
+  {"q": "Use the lab: in The black holes we know, click the Sagittarius A* row and then the M87* row. Read Longest you can survive inside the horizon for each. Which lasts longer, and why?", "a": "Sagittarius A*: about 66.5 s. M87*: about 27.9 hours. M87* is about 1,500 times heavier, so its horizon is much bigger and the fall from the horizon to the centre takes much longer."},
+  {"q": "Use the lab: click the Gaia BH1 row and read A person is torn apart (10 g stretch) at, then do the same for M87*. What does the verdict say for each?", "a": "At Gaia BH1 the stretch reaches 10 g about 3,605 km from the centre, far outside its 28 km horizon, so the crew is spaghettified before reaching it. At M87* (horizon about 128 AU) the verdict is that you would cross the horizon intact, because the tidal stretch there is gentle."},
+  {"q": "The horizon radius of a black hole is about 2.954 km for each Sun's mass. Sagittarius A* has 4.297 million Suns' mass. Calculate its horizon radius and check it against the lab's table.", "a": "r_s = 4,297,000 × 2.954 km ≈ 12,693,000 km, about 12.7 million km. The lab's table gives 12,692,673 km (0.085 AU), so the answer matches."},
+  {"q": "A ship hovers at 4 horizon radii from a black hole (r = 4 r_s). Its clock runs at √(1 − r_s/r) of the rate of a far-away clock (the formula under the A Starship falls in chart). How many minutes pass on the ship while one hour passes far away?", "a": "√(1 − 1/4) = √0.75 ≈ 0.866. 0.866 × 60 min ≈ 52 minutes pass on the ship while 60 minutes pass far away. Clocks near a black hole run slow."}
+ ],
+ "exit": {"q": "A black hole has the mass of 10 Suns. About how big is its horizon radius? Show your working.", "a": "10 × 2.954 km ≈ 29.5 km, so about 30 km. (For comparison, Gaia BH1 with 9.62 Suns has a horizon of about 28 km in the lab.)"},
+ "misconceptions": [
+  "\"A black hole is a cosmic vacuum cleaner that sucks in everything nearby.\" Far away, a black hole pulls like any star of the same mass; things fall in only if they come very close. The lab shows the disk orbiting from 3 r_s outward, and the clock-rate and stretch charts in A Starship falls in only become extreme close to the hole.",
+  "\"The black part of a black hole picture is the black hole itself.\" The dark shadow is about 2.6 times wider than the horizon, because light that passes within the photon sphere (1.5 r_s) is captured. Students read Shadow edge (photon capture) = 2.60 r_s beside the ray-traced picture."
+ ]
+}

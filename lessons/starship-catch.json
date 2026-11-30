@@ -1,0 +1,34 @@
+{
+ "lab": "starship-catch.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "6 · How Forces Affect Motion"},
+  {"class": "11", "subject": "Physics", "chapter": "4 · Laws of Motion"}
+ ],
+ "objectives": [
+  "Students can explain Max-Q and say when it happens in the simulated flight (T+01:13).",
+  "Students can use the Mission setup sliders to show that more mass or less thrust leaves less to spare, and find the heaviest payload that still reaches orbit (95 t).",
+  "Students can calculate a rocket's thrust-to-weight ratio and liftoff acceleration from the lab's numbers using F = ma."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: show the start of the flight and ask: a booster taller than a 20-storey building falls back from space and is caught in mid-air by a tower's arms. Why go to that trouble instead of letting it fall into the sea? (Answer later: reuse saves building a new booster every flight.)"},
+  {"min": 8, "do": "Lab, watch one flight: press Restart and let the flight run at Speed 2×. In the Flight sequence list click Max-Q and Hot-stage ring jettison to read their descriptions. Students note the Max-Q time, the staging time and the speed at staging from the Super Heavy readout."},
+  {"min": 7, "do": "Lab, change one thing at a time: in Mission setup move Payload up in 5 t steps and press Apply and relaunch each time, reading the Flight computer line. Then put Payload back, set Engines out at liftoff to 3 and relaunch. Then try Booster return reserve at 200 t and 400 t. Keep everything else at the start values."},
+  {"min": 7, "do": "Discussion: Which force pushes the rocket up (thrust: Newton's third law), which pull it back (weight and drag)? Why does extra payload or fewer engines mean less acceleration (F = ma)? Why does fuel kept for the booster's trip home take speed from the ship? Teacher note: the ascent is integrated from thrust, mass flow, drag and gravity, but the catches follow scripted paths."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "What is Max-Q, and why does it happen partway up and not at liftoff?", "a": "Max-Q is the moment of maximum dynamic pressure, when the air pushes hardest on the rocket. At liftoff the rocket is slow; high up the air is thin. Max-Q comes in between, when the rocket is already fast but the air is still fairly thick. In this flight it is at T+01:13."},
+  {"q": "Why does the booster have to keep some propellant after separation?", "a": "It needs fuel for its own trip home: to turn around, slow down and land in the tower's arms. Fuel kept for that cannot be used to push the ship upward."},
+  {"q": "Use the lab: in Mission setup, raise the Payload slider in 5 t steps, pressing Apply and relaunch each time, and read the Flight computer line. What is the heaviest payload that still reaches orbit?", "a": "95 t, with almost no propellant to spare. At 100 t the flight computer says the ship falls short of orbit by about 106 km/h."},
+  {"q": "Use the lab: set Engines out at liftoff to 3 (of 33), keep everything else at the start values, press Apply and relaunch, and read the Flight computer line. What changes?", "a": "Liftoff thrust-to-weight drops from 1.28 to 1.17 and staging comes later, at T+02:47 instead of T+02:32. The ship still reaches orbit, with 2.4% of its propellant to spare."},
+  {"q": "With all 33 engines, liftoff thrust-to-weight is 1.28. If 3 engines fail and the weight stays the same, estimate the new ratio. Compare it with the lab.", "a": "Thrust is shared equally, so 30 engines give 30/33 of the thrust: 1.28 × 30 ÷ 33 ≈ 1.16. The lab shows 1.17; the small difference is because 1.28 is itself rounded."},
+  {"q": "Thrust-to-weight 1.28 means the upward thrust is 1.28 times the weight. Using F = ma, find the rocket's upward acceleration at liftoff (g = 9.8 m/s²), and again with 3 engines out (ratio 1.17).", "a": "Net force = thrust − weight = (1.28 − 1) × mg, so a = 0.28 × 9.8 ≈ 2.7 m/s². With 3 engines out: a = 0.17 × 9.8 ≈ 1.7 m/s². Less push for the same mass gives a smaller acceleration, which is why staging comes later."}
+ ],
+ "exit": {"q": "The thrust stays the same but the payload gets heavier. What happens to the rocket's acceleration, and which law tells you?", "a": "It goes down. Newton's second law, a = F ÷ m: the same net force acting on more mass gives less acceleration (and the net force itself shrinks, because the weight is bigger)."},
+ "misconceptions": [
+  "\"A rocket pushes against the ground or the air to go up.\" The thrust comes from throwing exhaust down (Newton's third law), and in the lab the rocket keeps speeding up high above the thick air, after Max-Q, where there is almost nothing to push against.",
+  "\"More fuel always means a better flight.\" Setting Booster return reserve to 400 t lets the booster be caught but leaves the ship only 2.4% to spare instead of 3.0%, and extra Payload quickly makes the ship fall short of orbit. Every tonne carried must itself be accelerated."
+ ]
+}

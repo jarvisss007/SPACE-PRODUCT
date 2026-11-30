@@ -1,0 +1,282 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>रॉकेट लैब</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a design bench. Presets and payload on top, the stage editor on the left, the flight (trajectory film + readouts) on the right, then the model check against real rockets and the engine catalogue. Single dark look. Hindi version. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--flame:#ffa24a;--lox:#74c7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Noto Sans Devanagari","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--flame)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 10px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:72ch;color:#c3ccd6}a{color:var(--lox)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}@media (max-width:940px){.bench{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+button[aria-pressed="true"],button.primary{background:var(--flame);border-color:var(--flame);color:#1c1002}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+.stage{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--flame);border-radius:4px;padding:10px;margin-bottom:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.stage h3{grid-column:1/-1;margin:0;font-family:var(--display);font-size:16px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stage label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--dim);min-width:0}
+select,input[type=number]{font:inherit;background:#0b1017;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 7px;width:100%;min-width:0}
+input[type=range]{width:100%;accent-color:var(--flame)}
+.mini{font-size:12px;color:var(--dim);grid-column:1/-1}
+#film{display:block;width:100%;aspect-ratio:16/10;background:#02030a;border-radius:4px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:13.5px;font-variant-numeric:tabular-nums;margin-top:10px}.kv span{color:var(--dim)}.kv b{text-align:right;font-weight:600}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--panel2);font-size:14px}.verdict b.ok{color:var(--ok)}.verdict b.bad{color:var(--bad)}.verdict b.mid{color:var(--gold)}
+.targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}@media (max-width:560px){.targets{grid-template-columns:1fr 1fr}}
+.tgt{background:var(--panel2);border-radius:4px;padding:6px 8px;font-size:12px;border-top:3px solid var(--line)}.tgt.ok{border-top-color:var(--ok)}.tgt.no{border-top-color:var(--bad)}.tgt b{display:block;font-family:var(--display);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--dim)}
+footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+</style>
+
+<div class="wrap">
+  <header lang="hi">
+    <div class="eyebrow">असली इंजन · असली भौतिकी · आपका रॉकेट</div>
+    <h1>रॉकेट लैब</h1>
+    <p class="note">यह पृष्ठ मशीन की सहायता से अनुवादित है; किसी हिन्दी भाषी विशेषज्ञ से समीक्षा की अनुशंसा है। <a href="https://claude.ai/artifact/4ZaBFQRVW2jUmBzCpVSHiU" lang="en">Read in English</a></p>
+    <p>किसी असली रॉकेट से शुरू करें या अपना खुद का बनाएँ: सूची से इंजन चुनें, एक के ऊपर एक चरण (stage) लगाएँ, ईंधन भरें, पेलोड (payload, यानी ऊपर ले जाया जाने वाला सामान) तय करें, और उसे उड़ाएँ। यह सिम्युलेटर रॉकेट की चढ़ाई को हिसाब से उड़ाता है: ऊँचाई के साथ बदलता प्रणोद (thrust), हवा का प्रतिरोध, गुरुत्व और धीरे-धीरे तिरछा होता रास्ता (gravity turn)। फिर यह बताता है कि रॉकेट किस कक्षा तक पहुँचा और चंद्रमा या मंगल तक जाने के लिए उसमें कितना धक्का बचा है।</p>
+  </header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" lang="hi" aria-label="आसान शब्दों में"><div class="gs-k">आसान शब्दों में</div><p class="gs-lead">असली इंजनों से एक रॉकेट बनाइए और देखिए कि वह कितनी दूर जा सकता है: कक्षा तक, चंद्रमा तक, या मंगल तक।</p><p class="gs-try"><b>पहले यह करके देखें:</b> ऊपर से कोई तैयार रॉकेट चुनें, जैसे Saturn V या LVM3, और <b>लॉन्च करें</b> दबाएँ। फिर कोई एक इंजन बदलकर देखें कि क्या बदलता है।</p><ul><li>रॉकेट का ज़्यादातर हिस्सा ईंधन ही होता है: और दूर जाने के लिए थोड़ा-सा नहीं, बहुत ज़्यादा ईंधन चाहिए।</li><li>जो इंजन अपनी गैस को ज़्यादा तेज़ी से पीछे फेंकते हैं, वे ईंधन बचाते हैं। इसीलिए सबसे ऊपर के चरणों में हाइड्रोजन इंजन लगाए जाते हैं।</li><li>रॉकेट ऊपर जाते हुए खाली हो चुके चरणों को गिरा देते हैं, ताकि बेकार का भार न ढोना पड़े।</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+  <section class="card" lang="hi">
+    <div class="seg"><span class="note" style="margin-right:6px">यहाँ से शुरू करें</span><button type="button" data-p="satv" aria-pressed="true">Saturn V (अपोलो)</button><button type="button" data-p="lvm3" aria-pressed="false">इसरो LVM3</button><button type="button" data-p="mine" aria-pressed="false">खाली डिज़ाइन</button></div>
+  </section>
+
+  <div class="bench">
+    <section class="card" lang="hi">
+      <h2>चरण</h2>
+      <div id="stages"></div>
+      <div class="seg"><button type="button" id="addSt">ऊपर एक चरण जोड़ें</button><button type="button" id="rmSt">सबसे ऊपर का चरण हटाएँ</button></div>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);margin-top:14px">पेलोड <output id="oPay" style="font-family:var(--display);font-size:17px;color:var(--ink)"></output><input id="iPay" type="range" min="0" max="200" step="0.5" value="43.5"></label>
+      <div class="seg" style="margin-top:8px"><button type="button" class="primary" id="go">लॉन्च करें</button><button type="button" id="maxBtn">कक्षा तक सबसे ज़्यादा कितना ले जा सकता है</button></div>
+    </section>
+    <section class="card" lang="hi">
+      <h2 id="fH">उड़ान</h2>
+      <canvas id="film" aria-label="चढ़ाई के दौरान रॉकेट की ऊँचाई और वेग"></canvas>
+      <div class="kv" id="kv"></div>
+      <div class="targets" id="targets"></div>
+      <div class="verdict" id="verdict"></div>
+    </section>
+  </div>
+
+  <section class="card" lang="hi"><h2>तब और अब</h2>
+<style>
+.tn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}
+.tn{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line)}
+.tn li{position:relative;margin:0 0 4px}
+.tn li::before{content:"";position:absolute;left:-24px;top:11px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--gold)}
+.tn li.in::before{border-color:var(--ok);background:var(--ok)}
+.tn summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:4px;min-width:0}
+.tn summary::-webkit-details-marker{display:none}
+.tn summary:hover,.tn details[open]>summary{background:var(--panel2)}
+.tn summary:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+.tn .y{flex:none;width:4.6em;font-family:var(--display);font-weight:700;font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}
+.tn summary b{flex:1;min-width:0;font-weight:600;color:var(--ink)}
+.tn summary::after{content:"+";flex:none;color:var(--dim);font-family:var(--display);font-size:18px;line-height:1}
+.tn details[open]>summary::after{content:"\2212"}
+.tn details p{margin:6px 0 10px;padding:0 8px;font-size:14.5px}
+.tn .tag{display:inline-block;margin-left:6px;font:600 10.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#04160d;background:var(--ok);border-radius:3px;padding:3px 5px;vertical-align:2px}
+</style>
+    <p class="tn-sub">बारूद वाले तीरों से लेकर खुद उतरने वाले रॉकेटों तक। किसी साल पर टैप करके उसे खोलें; हरे बिंदु भारत का योगदान दिखाते हैं।</p>
+    <ol class="tn">
+      <li><details><summary><span class="y">~1200s</span><b>चीन के आग वाले तीर</b></summary><p>चीन में बारूद की खोज के कुछ समय बाद लोग उसे नलियों में भरकर तीरों से बाँधने लगे। लगभग 1200 के दशक तक ये “आग वाले तीर” युद्ध में अपने ही धक्के से उड़ने लगे थे: यही पहले रॉकेट थे।</p></details></li>
+      <li class="in"><details><summary><span class="y">1780s</span><b>टीपू सुल्तान के रॉकेट, फिर कॉन्ग्रीव के</b><span class="tag">भारत</span></summary><p>हैदर अली और टीपू सुल्तान के समय मैसूर की सेनाएँ लोहे के खोल वाले रॉकेट दागती थीं। लोहे का खोल कागज़ या बाँस के खोल से ज़्यादा दबाव सह सकता था, इसलिए ये रॉकेट ज़्यादा दूर तक उड़ते थे; टीपू की रॉकेट टुकड़ी में लगभग 5,000 सैनिक हो गए थे। 1799 में टीपू की हार के बाद पकड़े गए रॉकेट ब्रिटेन ले जाए गए, और विलियम कॉन्ग्रीव ने उनकी नकल बनाई, जिन्हें 1806 में बूलोन (फ़्रांस) पर दागा गया।</p></details></li>
+      <li><details><summary><span class="y">1903</span><b>त्सियोलकोव्स्की का रॉकेट समीकरण</b></summary><p>रूस के स्कूल शिक्षक कोंस्तांतिन त्सियोलकोव्स्की ने हिसाब लगाया कि रॉकेट जितना ईंधन जलाता है, उससे उसे कितनी रफ़्तार मिलती है। यही नियम इस पूरी लैब के पीछे है: थोड़ा और तेज़ जाने के लिए बहुत ज़्यादा ईंधन चाहिए।</p></details></li>
+      <li><details><summary><span class="y">1926</span><b>गोडार्ड का द्रव-ईंधन रॉकेट</b></summary><p>16 मार्च 1926 को अमेरिका के मैसाचुसेट्स में एक खेत से रॉबर्ट गोडार्ड ने पहला ऐसा रॉकेट छोड़ा जो द्रव ईंधन और द्रव ऑक्सीजन जलाता था। वह लगभग 2.5 सेकंड उड़ा और लगभग 12 m ऊपर गया, पर उसके बाद का हर बड़ा रॉकेट उसी का वंशज है।</p></details></li>
+      <li><details><summary><span class="y">1944</span><b>V-2 अंतरिक्ष तक पहुँचा</b></summary><p>जर्मनी का V-2 एक हथियार था, जिसे कुछ हद तक ज़बरदस्ती मज़दूरी करवाकर बनाया गया था। पर 1944 में एक V-2 अंतरिक्ष की सीमा पार करने वाली पहली मानव-निर्मित वस्तु बना। युद्ध के बाद इसके इंजीनियरों और रॉकेटों से अमेरिका और सोवियत संघ, दोनों के अंतरिक्ष कार्यक्रम शुरू होने में मदद मिली।</p></details></li>
+      <li><details><summary><span class="y">1957</span><b>Sputnik</b></summary><p>4 अक्टूबर 1957 को सोवियत संघ के R-7 रॉकेट ने Sputnik को, जो बीप-बीप करती धातु की एक गेंद थी, कक्षा में पहुँचा दिया। अंतरिक्ष युग शुरू हो गया।</p></details></li>
+      <li><details><summary><span class="y">1967–73</span><b>Saturn V</b></summary><p>अपोलो के अंतरिक्ष यात्रियों को चंद्रमा तक भेजने वाले इस विशाल रॉकेट ने पहली उड़ान नवंबर 1967 में भरी और 1969 में Apollo 11 को ले गया। इस लैब में आप सबसे पहले इसी रॉकेट को उड़ा सकते हैं।</p></details></li>
+      <li class="in"><details><summary><span class="y">1980</span><b>SLV-3 ने Rohini को कक्षा में पहुँचाया</b><span class="tag">भारत</span></summary><p>18 जुलाई 1980 को भारत के अपने SLV-3 रॉकेट ने, जिसकी टीम का नेतृत्व ए. पी. जे. अब्दुल कलाम कर रहे थे, छोटे Rohini उपग्रह को कक्षा में पहुँचाया। भारत उन गिने-चुने देशों में शामिल हो गया जो अपने उपग्रह खुद लॉन्च कर सकते हैं।</p></details></li>
+      <li class="in"><details><summary><span class="y">1994</span><b>PSLV, भरोसेमंद रॉकेट</b><span class="tag">भारत</span></summary><p>PSLV पहली बार अक्टूबर 1994 में सफलतापूर्वक कक्षा तक पहुँचा। आगे चलकर इसने Chandrayaan-1 (2008), मंगल कक्षित्र मिशन (Mars Orbiter Mission, 2013) और एक ही बार में रिकॉर्ड 104 उपग्रह (2017) लॉन्च किए।</p></details></li>
+      <li class="in"><details><summary><span class="y">2014</span><b>GSLV का देश में बना क्रायोजेनिक चरण</b><span class="tag">भारत</span></summary><p>हाइड्रोजन इंजनों को −250 °C से भी ठंडा ईंधन चाहिए और इन्हें बनाना बहुत कठिन है। 5 जनवरी 2014 को एक GSLV पहली बार भारत में बने क्रायोजेनिक (cryogenic, बहुत ठंडे ईंधन वाले) ऊपरी चरण के साथ उड़ा और कक्षा तक पहुँचा।</p></details></li>
+      <li><details><summary><span class="y">2015</span><b>बूस्टर खुद उतरा</b></summary><p>21 दिसंबर 2015 को SpaceX के Falcon 9 का पहला चरण उपग्रहों को लॉन्च करने के बाद वापस उड़कर फ़्लोरिडा में सीधा खड़ा उतरा। बूस्टरों के दोबारा इस्तेमाल से तब से लॉन्च बहुत सस्ते हो गए हैं।</p></details></li>
+      <li class="in"><details><summary><span class="y">2023</span><b>LVM3 और Chandrayaan-3</b><span class="tag">भारत</span></summary><p>इसरो के सबसे बड़े रॉकेट LVM3 ने (जो इस लैब का दूसरा तैयार रॉकेट है) 14 जुलाई 2023 को Chandrayaan-3 लॉन्च किया। यह 23 अगस्त 2023 को उतरा, और भारत चंद्रमा के दक्षिणी ध्रुव के पास उतरने वाला पहला देश बन गया।</p></details></li>
+      <li><details><summary><span class="y">2023–26</span><b>Starship</b></summary><p>SpaceX का Starship, अब तक उड़ा सबसे बड़ा और सबसे ताक़तवर रॉकेट, पहली बार अप्रैल 2023 में लॉन्च हुआ और इसे पूरी तरह दोबारा इस्तेमाल के लिए बनाया गया है। 28 सितंबर 2026 को अपनी 14वीं परीक्षण उड़ान में यह पहली बार कक्षा तक पहुँचा और 26 Starlink उपग्रह छोड़े। 14 नवंबर 2026 को इसका ऊपरी चरण कक्षा से लौटा और लॉन्च टावर ने उसे पकड़ लिया।</p></details></li>
+      <li class="in"><details><summary><span class="y">2026</span><b>Vikram-1: कक्षा में भारत का पहला निजी रॉकेट</b><span class="tag">भारत</span></summary><p>18 जुलाई 2026 को स्काईरूट एयरोस्पेस (Skyroot Aerospace) का Vikram-1 श्रीहरिकोटा से उड़ा और छोटे उपग्रहों को लगभग 450 km ऊँची कक्षा में पहुँचाया। यह पहली बार था जब इसरो के बजाय किसी भारतीय कंपनी का बनाया रॉकेट कक्षा तक पहुँचा।</p></details></li>
+    </ol>
+  </section>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: इस पर कितना भरोसा करें</summary>
+    <p>किसी मॉडल के नंबर पर भरोसा करने से पहले उसे किसी असली चीज़ से मिलाकर देखें। यहाँ वे दो रॉकेट हैं जिनके सभी चरणों का पूरा डेटा प्रकाशित है। यह सिम्युलेटर उन्हें उड़ाकर उनकी असली उड़ानों से तुलना करता है।</p>
+    <div class="scroll"><table id="check"></table></div>
+    <p class="note" style="margin-top:8px">यह सिम्युलेटर झुकने (pitch) का एक ही तय कार्यक्रम और सीधा-सादा मार्गदर्शन इस्तेमाल करता है; असली रॉकेट हर मिशन के लिए सबसे अच्छा रास्ता चुनकर उड़ते हैं, जिससे कई प्रतिशत का फ़र्क पड़ता है। LVM3 के लिए हमें S200 बूस्टर का समुद्र तल पर प्रदर्शन मानकर चलना पड़ा और उसका औसत प्रणोद लेना पड़ा। उसका ऊपरी चरण आधे g से भी कम धक्का देता है, और ठीक वहीं असली उड़ान-कंप्यूटर की स्टीयरिंग सबसे ज़्यादा मायने रखती है। किसी लक्ष्य से लगभग 10% के अंदर आने वाले नतीजे को सिक्का उछालने जैसा मानें।</p>
+  </details>
+
+  <section class="card" lang="hi">
+    <h2>दूसरे रॉकेट, प्रकाशित आँकड़े</h2>
+    <p>ये रॉकेट अपने चरणों का पूरा द्रव्यमान प्रकाशित नहीं करते, इसलिए इन्हें सिम्युलेट नहीं किया गया, सिर्फ़ तुलना के लिए दिखाया गया है।</p>
+    <div class="scroll"><table id="others"></table></div>
+  </section>
+
+  <section class="card" lang="hi">
+    <h2>इंजनों की सूची</h2>
+    <div class="scroll"><table id="engines"></table></div>
+  </section>
+
+  <!-- golapada-quiz:start -->
+<style>
+.gq{background:#0b1017;border:1px solid #1f2a38;border-radius:6px;padding:16px;min-width:0}
+.gq h2{font-family:"Saira Condensed","Noto Sans Devanagari","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase;color:#e7edf3}
+.gq .gq-sub{font-size:13px;color:#8a97a8;margin:0 0 12px;max-width:76ch}
+.gq ol{list-style:none;margin:0;padding:0;counter-reset:gq}
+.gq li{counter-increment:gq;border-top:1px solid #1f2a38;padding:12px 0 10px 40px;position:relative}
+.gq li::before{content:counter(gq);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#121a25;border:1px solid #2c3a4d;color:#e8c46a;font:700 15px/26px "Saira Condensed",sans-serif;text-align:center}
+.gq .gq-q{font-size:15px;color:#e7edf3;margin:0 0 4px}
+.gq .gq-do{font-size:13px;color:#8a97a8;margin:0 0 6px}.gq .gq-do b{color:#c3ccd6;font-weight:500}
+.gq .gq-h{display:inline-block;font:600 11px/1 "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1b1404;background:#e8c46a;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.gq details summary{cursor:pointer;font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#74c7ff;width:max-content}
+.gq details summary:focus-visible,.gq button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.gq details p{margin:6px 0 0;padding:8px 10px;background:#121a25;border-left:3px solid #5fd6a0;border-radius:3px;font-size:14px;color:#d5dde6;max-width:76ch}
+.gq .gq-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gq button{font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #1f2a38;border-radius:4px;padding:6px 10px;cursor:pointer}
+@media print{.gq{background:#fff;border-color:#bbb}.gq h2,.gq .gq-q,.gq details p{color:#000}.gq .gq-sub,.gq .gq-do{color:#333}.gq details p{background:#fff}.gq .gq-bar{display:none}}
+</style>
+<section class="gq" lang="hi" aria-labelledby="gq-title"><h2 id="gq-title">प्रश्नोत्तरी: पाँच प्रश्न</h2><p class="gq-sub">हर प्रश्न का उत्तर ऊपर की प्रयोगशाला का उपयोग करके निकालें, फिर जाँचें। क्लास के लिए: जोड़ियाँ प्रश्न हल करें, शिक्षक उत्तर दिखाएँ।</p><ol><li><p class="gq-q">उड़ान भरते समय Saturn V कितना भारी होता है, और उसका प्रणोद उसके भार से कितना ज़्यादा है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>Saturn V (अपोलो)</b> दबाएँ और उड़ान वाले चार्ट के नीचे <b>उड़ान के समय कुल द्रव्यमान</b> और <b>उड़ान के समय प्रणोद ÷ भार</b> पढ़ें।</p><details><summary>उत्तर देखें</summary><p>लगभग <b>2,848 t</b>, और प्रणोद ÷ भार लगभग <b>1.21</b>। प्रणोद भार के 1 गुना से ज़्यादा होना चाहिए, वरना रॉकेट लॉन्च पैड से उठ ही नहीं सकता।</p></details></li><li><p class="gq-q">Saturn V और इसरो के LVM3 की तुलना करें। कक्षा में पहुँचने पर हर एक के सबसे ऊपरी चरण में कितना धक्का बचता है, और हर एक किन लक्ष्यों तक पहुँच सकता है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>Saturn V (अपोलो)</b> दबाएँ और <b>सबसे ऊपरी चरण में बचा धक्का</b> और लक्ष्यों वाले चार खाने पढ़ें। फिर <b>इसरो LVM3</b> दबाकर तुलना करें।</p><details><summary>उत्तर देखें</summary><p>Saturn V: लगभग <b>3.10 km/s</b>, जो भूस्थिर स्थानांतरण कक्षा के लिए काफ़ी है और चंद्रमा से सिर्फ़ लगभग 0.05 km/s कम है (यह मॉडल की गलती की सीमा के अंदर है)। LVM3 अपने तय पेलोड के साथ: लगभग <b>1.9 km/s</b>, जो सिर्फ़ निचली कक्षा के लिए काफ़ी है; चंद्रमा के लिए लगभग 1.2 km/s कम।</p></details></li><li><p class="gq-q">इस सिम्युलेटर में LVM3 निचली कक्षा तक सबसे ज़्यादा कितना ले जा सकता है? यह इसरो के आँकड़े से कैसे मेल खाता है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>इसरो LVM3</b> दबाएँ, फिर <b>कक्षा तक सबसे ज़्यादा कितना ले जा सकता है</b> दबाएँ। <b>इस पर कितना भरोसा करें</b> में LVM3 वाली पंक्ति से तुलना करें।</p><details><summary>उत्तर देखें</summary><p>लगभग <b>7.0 t</b>, जबकि इसरो का आँकड़ा <b>10 t</b> है, यानी मॉडल लगभग 30% कम आँकता है। यह झुकने (pitch) का एक ही तय कार्यक्रम इस्तेमाल करता है और इसे S200 बूस्टर के समुद्र तल वाले आँकड़े मानकर चलने पड़ते हैं, जबकि असली उड़ानें सबसे अच्छा रास्ता चुनकर चलती हैं।</p></details></li><li><p class="gq-q">खाली डिज़ाइन में चरण 1 का इंजन बदलकर J-2 कर दें। रॉकेट लॉन्च पैड से क्यों नहीं उठ पाता?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>खाली डिज़ाइन</b> दबाएँ। <b>चरण 1</b> में <b>इंजन</b> को <b>J-2 (Saturn V के ऊपरी चरण)</b> पर सेट करें। नतीजा और चरण के नीचे लिखी छोटी टिप्पणी पढ़ें। <b>इंजनों की सूची</b> भी देखें।</p><details><summary>उत्तर देखें</summary><p><b>प्रणोद ÷ भार</b> घटकर <b>0.00</b> हो जाता है और लिखा आता है कि रॉकेट “लॉन्च पैड से उठा ही नहीं”। J-2 एक <b>निर्वात इंजन</b> है: इसका समुद्र तल पर कोई प्रणोद नहीं है (सूची में — दिखाया गया है), इसलिए यह ज़मीन पर नहीं चल सकता। इसे ऊपरी चरणों के लिए बनाया गया था, जो बहुत ऊँचाई पर जाकर जलते हैं।</p></details></li><li><p class="gq-q"><span class="gq-h">इतिहास</span>अपोलो के लिए Saturn V ने चंद्रमा तक कितना भार भेजा, और LVM3 ने भारत का कौन-सा चंद्र मिशन लॉन्च किया?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>दूसरे रॉकेट, प्रकाशित आँकड़े</b> तालिका में <b>Saturn V</b> और <b>LVM3 (इसरो)</b> वाली पंक्तियाँ, और <b>इस पर कितना भरोसा करें</b> की पहली पंक्ति पढ़ें।</p><details><summary>उत्तर देखें</summary><p>Saturn V ने चंद्रमा तक <b>43.5 t</b> भेजा। LVM3 ने <b>Chandrayaan-3 लॉन्च किया</b> और यह चंद्रमा तक लगभग <b>3 t</b> भेज सकता है। अपोलो के 43.5 t के साथ, सिम्युलेटर का Saturn V चंद्रमा के लिए ज़रूरी धक्के से लगभग 2% के अंदर रहता है।</p></details></li></ol><div class="gq-bar"><button type="button" class="gq-all">सभी उत्तर देखें</button></div><script>
+(()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'सभी उत्तर छिपाएँ':'सभी उत्तर देखें'})})();
+</script></section>
+<!-- golapada-quiz:end -->
+  <footer lang="hi">इंजन और चरणों के आँकड़े हर इंजन और रॉकेट के Wikipedia इन्फ़ोबॉक्स से लिए गए हैं (जो निर्माताओं, NASA और इसरो का हवाला देते हैं): Raptor का प्रणोद समुद्र तल पर 230 tf और निर्वात में 258 tf (Raptor 2), समुद्र तल पर Isp लगभग 330 s; Merlin 1D 845/981 kN, 282/311 s (2013 के आँकड़े); RS-25 1,860/2,279 kN, 366/452.3 s; F-1 6,770/7,770 kN, 263/304 s; RD-180 3,830/4,150 kN, 311/338 s; BE-4 2,460 kN, 340 s; Vikas 2 हर एक 766 kN (निर्वात में 846 kN, L110 चरण के कुल से), 262/293 s; CE-20 186.36 kN, 442 s; RL10 110.1 kN, 465.5 s; J-2 के आँकड़े S-II और S-IVB चरणों के कुल से, 424 s। Saturn V के चरण उसके इन्फ़ोबॉक्स से (पाउंड में दिए द्रव्यमान बदले गए); LVM3 के चरण उसके इन्फ़ोबॉक्स से। हमारे अपने निकाले गए आँकड़े, जो सूची में चिह्नित हैं: Raptor का निर्वात Isp उसके प्रणोद के अनुपात से; S200 का समुद्र तल Isp; केवल-निर्वात इंजन घनी हवा में कैसा प्रदर्शन करते हैं। 200 km की कक्षा से वेग के लक्ष्य: भूस्थिर स्थानांतरण +2.45 km/s, चंद्रमा +3.15 km/s, मंगल +3.6 km/s। तब और अब: Wikipedia के लेख “Fire arrow”, “Mysorean rockets”, “Congreve rocket” (Boulogne, अक्टूबर 1806), “Tsiolkovsky rocket equation”, “Robert H. Goddard”, “V-2 rocket”, “Sputnik 1”, “Saturn V”, “SLV-3”, “PSLV”, “GSLV” (GSLV-D5, 5 जनवरी 2014), “Falcon 9” और “Chandrayaan-3”; PBS NewsHour (Starship की 14वीं उड़ान कक्षा तक पहुँची, 28 सितंबर 2026); Space.com, Payload और Al Jazeera (Vikram-1 कक्षा तक पहुँचा, 18 जुलाई 2026, लगभग 450 km)। यह <a href="https://claude.ai/artifact/VEHMzzQ5FUTWq6JxoK3tf3">Golapada</a> का हिस्सा है।</footer>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('en-US'),g0=9.80665,R=6371e3,MU=3.986004418e14,D=Math.PI/180;
+/* engine catalogue: thrust kN (per engine), Isp s; sl=null means vacuum-only (cannot light at sea level) */
+const ENG={
+  raptor:{n:'Raptor 2 (SpaceX)',sl:2256,vac:2530,isl:330,ivac:370,f:'मीथेन / ऑक्सीजन',der:'निर्वात Isp प्रणोद के अनुपात से निकाला गया'},
+  merlin:{n:'Merlin 1D (SpaceX)',sl:845,vac:981,isl:282,ivac:311,f:'केरोसिन / ऑक्सीजन'},
+  rs25:{n:'RS-25 (Shuttle, SLS)',sl:1860,vac:2279,isl:366,ivac:452.3,f:'हाइड्रोजन / ऑक्सीजन'},
+  f1:{n:'F-1 (Saturn V)',sl:6770,vac:7770,isl:263,ivac:304,f:'केरोसिन / ऑक्सीजन'},
+  rd180:{n:'RD-180 (Atlas V)',sl:3830,vac:4150,isl:311,ivac:338,f:'केरोसिन / ऑक्सीजन'},
+  be4:{n:'BE-4 (Blue Origin)',sl:2460,vac:2460,isl:340,ivac:340,f:'मीथेन / ऑक्सीजन',der:'एक ही Isp और प्रणोद दिया गया है; हर ऊँचाई पर वही लिया गया'},
+  vikas:{n:'Vikas 2 (इसरो)',sl:766,vac:846,isl:262,ivac:293,f:'UDMH / N₂O₄'},
+  s200:{n:'S200 ठोस बूस्टर (इसरो)',sl:3399,vac:3578.2,isl:240,ivac:274.5,f:'ठोस (HTPB)',der:'औसत प्रणोद; समुद्र तल के आँकड़े माने गए'},
+  j2:{n:'J-2 (Saturn V के ऊपरी चरण)',sl:null,vac:889.6,isl:null,ivac:424,f:'हाइड्रोजन / ऑक्सीजन'},
+  ce20:{n:'CE-20 (इसरो क्रायोजेनिक)',sl:null,vac:186.36,isl:null,ivac:442,f:'हाइड्रोजन / ऑक्सीजन'},
+  rl10:{n:'RL10 (Centaur)',sl:null,vac:110.1,isl:null,ivac:465.5,f:'हाइड्रोजन / ऑक्सीजन'}};
+const lb=x=>x*0.45359237;
+const PRESETS={
+  satv:{name:'Saturn V',cd:60,pay:43.5,st:[{e:'f1',k:5,prop:lb(4881000-303000)/1000,dry:lb(303000)/1000},{e:'j2',k:5,prop:lb(1037000-95000)/1000,dry:lb(95000)/1000},{e:'j2',k:1,prop:lb(265600-33600)/1000,dry:lb(33600)/1000}]},
+  lvm3:{name:'LVM3',cd:25,pay:4.2,st:[{e:'s200',k:2,prop:410,dry:62},{e:'vikas',k:2,prop:116,dry:9,para:114},{e:'ce20',k:1,prop:28,dry:5}]},
+  mine:{name:'आपका रॉकेट',cd:20,pay:5,st:[{e:'merlin',k:9,prop:400,dry:25},{e:'vikas',k:1,prop:60,dry:5}]}};
+let cur=JSON.parse(JSON.stringify(PRESETS.satv)),pkey='satv',last=null;
+
+/* ---------- flight simulator ---------- */
+const PITCH=[[0,0],[500,3],[3000,15],[10000,35],[20000,50],[40000,63],[70000,74],[120000,84]];
+const pitch=h=>{for(let k=1;k<PITCH.length;k++)if(h<PITCH[k][0]){const [a,b]=PITCH[k-1],[c,d]=PITCH[k];return b+(d-b)*(h-a)/(c-a)}return 86};
+function stagesOf(d){return d.st.map(s=>{const E=ENG[s.e];return {T_sl:E.sl==null?null:E.sl*s.k,T_vac:E.vac*s.k,isp_sl:E.isl,isp_vac:E.ivac,prop:s.prop*1000,dry:s.dry*1000,para:s.para??null,vacOnly:E.sl==null}})}
+function fly(stages,pay,cdA){
+  const dt=.1,S=stages.map(s=>({...s,left:s.prop,on:false,done:false,tIgn:null}));let best={apo:-1e9,peri:-6371,v:0,h:0};let m=S.reduce((a,s)=>a+s.prop+s.dry,0)+pay,x=0,h=0,vx=0,vy=0,t=0,maxQ=0;const log=[],events=[];S[0].on=true;S[0].tIgn=0;
+  while(t<4000){
+    S.forEach((s,k)=>{if(k===0||s.on||s.done)return;const prev=S[k-1];if(s.para!=null&&prev.tIgn!=null&&t>=prev.tIgn+s.para){s.on=true;s.tIgn=t;events.push([t,`चरण ${k+1} जला`])}else if(s.para==null&&S.slice(0,k).every(q=>q.done)){s.on=true;s.tIgn=t;events.push([t,`चरण ${k+1} जला`])}});
+    const p=Math.exp(-Math.max(0,h)/7600);let T=0,md=0;
+    for(const [k,s] of S.entries())if(s.on&&!s.done){const Ts=(s.T_vac-(s.T_vac-(s.T_sl??s.T_vac*.6))*p)*1000,isp=s.isp_vac-(s.isp_vac-(s.isp_sl??s.isp_vac*.6))*p;T+=Ts;const mdo=Ts/(g0*isp);md+=mdo;s.left-=mdo*dt;
+      if(s.left<=0){s.done=true;s.on=false;m-=s.dry+Math.max(0,s.left);s.left=0;events.push([t,`चरण ${k+1} खाली, अलग किया`])}}
+    const r=R+h,g=MU/r/r,cen=vx*vx/r,v=Math.hypot(vx,vy),rho=1.225*Math.exp(-Math.max(0,h)/7600),q=.5*rho*v*v;maxQ=Math.max(maxQ,q);
+    let th;if(!S[0].done)th=pitch(h)*D;else if(T>0){const aN=g-cen+(Math.min(900,Math.max(-300,(200e3-h)*.006))-vy)/15;th=Math.PI/2-Math.asin(Math.max(-.3,Math.min(.95,aN/(T/m))))}else th=Math.atan2(vx,vy);
+    const dr=v>0?q*cdA/m/v:0,a=m>0?T/m:0;vx+=(a*Math.sin(th)-dr*vx)*dt;vy+=(a*Math.cos(th)-g+cen-dr*vy)*dt;if(h<=0&&vy<0)vy=0;x+=vx*dt;h+=vy*dt;m-=md*dt;t+=dt;
+    if(Math.round(t*10)%20===0){log.push([t,x,h,Math.hypot(vx,vy)]);const rr=R+h,v2=vx*vx+vy*vy,en=v2/2-MU/rr;if(en<0){const aa=-MU/(2*en),hh=rr*vx,e=Math.sqrt(Math.max(0,1+2*en*hh*hh/MU/MU)),apo=(aa*(1+e)-R)/1000;if(apo>best.apo)best={apo,peri:(aa*(1-e)-R)/1000,v:Math.sqrt(v2),h}}}
+    const vc=Math.sqrt(MU/r),lastS=S[S.length-1];
+    let pe=-1;if(lastS.on&&h>150e3){const v2=vx*vx+vy*vy,en=v2/2-MU/r;if(en<0){const aa=-MU/(2*en),hh=r*vx;pe=aa*(1-Math.sqrt(Math.max(0,1+2*en*hh*hh/MU/MU)))-R}else pe=1e9}
+    if(pe>150e3||(lastS.on&&h>150e3&&vx>=vc&&Math.abs(vy)<80)){log.push([t,x,h,Math.hypot(vx,vy)]);return {ok:true,t,h,x,m,maxQ,log,events,left:g0*lastS.isp_vac*Math.log(m/(m-lastS.left)),twr:stages[0]}}
+    if(S.every(s=>s.done))break;if(h<0&&t>20)break}
+  return {ok:false,t,h,x,v:best.v,peri:best.peri,apo:Math.max(0,best.apo),maxQ,log,events};
+}
+function maxPay(stages,cdA){let lo=0,hi=400e3;if(!fly(stages,0,cdA).ok)return 0;for(let i=0;i<24;i++){const mid=(lo+hi)/2;fly(stages,mid,cdA).ok?lo=mid:hi=mid}return lo}
+
+/* ---------- stage editor ---------- */
+function renderStages(){
+  const host=$('stages');host.innerHTML='';
+  cur.st.forEach((s,i)=>{const E=ENG[s.e],div=document.createElement('div');div.className='stage';
+    const opts=Object.entries(ENG).map(([k,e])=>`<option value="${k}" ${k===s.e?'selected':''}>${e.n}</option>`).join('');
+    const T=E.sl==null?E.vac*s.k:E.sl*s.k,wet=s.prop+s.dry;
+    div.innerHTML=`<h3><span>चरण ${i+1}${i===0?' · ज़मीन से उठता है':''}</span><span class="note">${nf.format(Math.round(wet))} t भरा हुआ</span></h3>
+      <label>इंजन<select data-i="${i}" data-f="e">${opts}</select></label>
+      <label>कितने इंजन<input type="number" min="1" max="40" step="1" value="${s.k}" data-i="${i}" data-f="k"></label>
+      <label>ईंधन (t)<input type="number" min="0.5" step="0.5" value="${+s.prop.toFixed(1)}" data-i="${i}" data-f="prop"></label>
+      <label>खाली चरण (t)<input type="number" min="0.1" step="0.1" value="${+s.dry.toFixed(1)}" data-i="${i}" data-f="dry"></label>
+      ${i>0?`<label>कब जलाएँ<select data-i="${i}" data-f="para"><option value="" ${s.para==null?'selected':''}>नीचे वाला चरण खाली होने के बाद</option><option value="0" ${s.para===0?'selected':''}>नीचे वाले चरण के साथ ही</option><option value="114" ${s.para===114?'selected':''}>नीचे वाले चरण के 114 s बाद (LVM3)</option></select></label>`:''}
+      <span class="mini">${E.f}${E.sl==null?' · निर्वात इंजन: ज़मीन से उड़ान नहीं भर सकता':''} · ${nf.format(Math.round(T))} kN · लगभग ${Math.round(s.prop*1000*g0*(E.ivac+(E.isl??E.ivac))/2/(E.vac*s.k*1000))} s जलता है${E.der?' · '+E.der:''}</span>`;
+    host.append(div)});
+  host.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('change',()=>{const s=cur.st[+el.dataset.i],f=el.dataset.f;
+    if(f==='e')s.e=el.value;else if(f==='para')s.para=el.value===''?null:+el.value;else s[f]=Math.max(+el.min||0,+el.value||0);pkey='mine';markPreset();renderStages();run()}));
+}
+function markPreset(){document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pkey))}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{pkey=b.dataset.p;cur=JSON.parse(JSON.stringify(PRESETS[pkey]));$('iPay').value=cur.pay;markPreset();renderStages();run()}));
+$('addSt').addEventListener('click',()=>{if(cur.st.length>=4)return;cur.st.push({e:'rl10',k:1,prop:20,dry:2.5});pkey='mine';markPreset();renderStages();run()});
+$('rmSt').addEventListener('click',()=>{if(cur.st.length<=1)return;cur.st.pop();pkey='mine';markPreset();renderStages();run()});
+$('iPay').addEventListener('input',()=>{$('oPay').textContent=(+$('iPay').value).toFixed(1)+' t'});$('iPay').addEventListener('change',run);
+$('go').addEventListener('click',run);
+
+/* ---------- run and show ---------- */
+let film=null;
+function run(){
+  const pay=+$('iPay').value;$('oPay').textContent=pay.toFixed(1)+' t';const st=stagesOf(cur);const lift=st[0];
+  const m0=st.reduce((a,s)=>a+s.prop+s.dry,0)+pay*1000,twr=(lift.T_sl??0)*1000/(m0*g0);
+  const r=twr<=1.0?{ok:false,t:0,h:0,x:0,v:0,peri:-6371,apo:0,maxQ:0,log:[[0,0,0,0]],events:[]}:fly(st,pay*1000,cur.cd||20);last=r;
+  $('fH').textContent=`उड़ान · ${cur.name}`;
+  const k=(a,v)=>`<span>${a}</span><b>${v}</b>`;
+  $('kv').innerHTML=k('उड़ान के समय कुल द्रव्यमान',`${nf.format(Math.round(m0/1000))} t`)+k('उड़ान के समय प्रणोद ÷ भार',twr.toFixed(2))+(r.maxQ?k('रॉकेट पर हवा का सबसे ज़्यादा दबाव (max-Q)',`${(r.maxQ/1000).toFixed(0)} kPa`):'')
+    +(r.ok?k('कक्षा में पहुँचा',`${Math.floor(r.t/60)} मिनट ${Math.round(r.t%60)} s बाद, ${Math.round(r.h/1000)} km पर`)+k('सबसे ऊपरी चरण में बचा धक्का',`${(r.left/1000).toFixed(2)} km/s`):k('सबसे अच्छा प्रयास',twr<=1?'लॉन्च पैड से उठा ही नहीं':`${Math.round(Math.max(0,r.apo))} km ऊँचा, फिर वापस गिरा`));
+  const left=r.ok?r.left/1000:-1;
+  $('targets').innerHTML=[['निचली पृथ्वी कक्षा',0],['भूस्थिर स्थानांतरण कक्षा',2.45],['चंद्रमा',3.15],['मंगल',3.6]].map(([n,need])=>{const okk=r.ok&&left>=need;return `<div class="tgt ${okk?'ok':'no'}"><b>${n}</b>${r.ok?(okk?'पहुँच सकता है':`${(need-left).toFixed(2)} km/s कम`):'कक्षा नहीं'}</div>`}).join('');
+  const vacStart=st[0].vacOnly;
+  $('verdict').innerHTML=twr<=1?`<b class="bad">यह उड़ान नहीं भर सकता।</b> ${vacStart?'निर्वात इंजन समुद्र तल पर नहीं चल सकते। ':''}प्रणोद भार से ज़्यादा होना चाहिए: चरण 1 में इंजन बढ़ाएँ या कम भार ले जाएँ।`
+    :r.ok?`<b class="ok">कक्षा में पहुँच गया।</b> ${left<3.15&&left>=3.15*.95?'भूस्थिर स्थानांतरण कक्षा के लिए काफ़ी है, और चंद्रमा से बस थोड़ा कम रह जाता है, इतना कम कि यह इस सिम्युलेटर की गलती की सीमा के अंदर है: सबसे अच्छा रास्ता चुनने वाली असली उड़ानें वहाँ पहुँच जाती हैं।':left>=3.15?'इसमें पेलोड को चंद्रमा'+(left>=3.6?' या मंगल':'')+' तक भेजने लायक धक्का भी बचा है।':left>=2.45?'भूस्थिर स्थानांतरण कक्षा के लिए काफ़ी बचा है, चंद्रमा के लिए नहीं।':'सिर्फ़ निचली कक्षा तक पहुँचने लायक।'}`
+    :`<b class="bad">कम पड़ गया।</b> सबसे अच्छी हालत में यह ${Math.round(r.apo)} km ऊँचाई तक ${nf.format(Math.round(r.v||0))} m/s की रफ़्तार से पहुँचा, जो कक्षा के वेग से लगभग ${nf.format(Math.round(Math.max(0,7790-(r.v||0))))} m/s कम है, और फिर वापस गिर गया। पेलोड हल्का करें, ईंधन बढ़ाएँ, या ऊपरी चरण बेहतर करें।`;
+  film={r,t0:performance.now()};drawFilm();
+}
+$('maxBtn').addEventListener('click',()=>{const st=stagesOf(cur),mp=maxPay(st,cur.cd||20)/1000;$('iPay').value=Math.min(200,mp).toFixed(1);run();$('verdict').innerHTML+=` <br><b class="mid">इस सिम्युलेटर में 200 km की कक्षा तक यह सबसे ज़्यादा ${mp.toFixed(1)} t ले जा सकता है।</b>`});
+const cv=$('film');
+function drawFilm(){if(!film)return;const r=film.r,dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle='#02030a';g.fillRect(0,0,w,h);const L=r.log;if(!L.length)return;const xmax=Math.max(400e3,...L.map(p=>p[1]))*1.05,hmax=Math.max(250e3,...L.map(p=>p[2]))*1.1;
+  const l=46,b=26,t=12,rr=12,X=x=>l+x/xmax*(w-l-rr),Y=y=>h-b-y/hmax*(h-t-b);
+  g.strokeStyle='#1f2a38';g.fillStyle='#8a97a8';g.font='11px "IBM Plex Sans","Noto Sans Devanagari",sans-serif';g.textAlign='right';g.textBaseline='middle';
+  for(let k=0;k<=hmax;k+=50e3){g.beginPath();g.moveTo(l,Y(k));g.lineTo(w-rr,Y(k));g.stroke();g.fillText((k/1000)+' km',l-6,Y(k))}
+  g.textAlign='center';g.textBaseline='top';const stepX=xmax>2000e3?500e3:200e3;for(let k=0;k<=xmax;k+=stepX)g.fillText((k/1000)+' km',X(k),h-b+6);
+  g.strokeStyle='rgba(95,214,160,.4)';g.setLineDash([4,4]);g.beginPath();g.moveTo(l,Y(200e3));g.lineTo(w-rr,Y(200e3));g.stroke();g.setLineDash([]);g.fillStyle='rgba(95,214,160,.8)';g.textAlign='left';g.fillText('लक्ष्य कक्षा 200 km',l+4,Y(200e3)-14);
+  const frac=Math.min(1,(performance.now()-film.t0)/5000),n=Math.max(1,Math.floor(L.length*frac));
+  g.strokeStyle=r.ok?'#ffa24a':'#ff6b5e';g.lineWidth=2.4;g.beginPath();for(let i=0;i<n;i++){const p=L[i];i?g.lineTo(X(p[1]),Y(p[2])):g.moveTo(X(p[1]),Y(p[2]))}g.stroke();
+  const p=L[n-1];g.fillStyle='#fff';g.beginPath();g.arc(X(p[1]),Y(p[2]),4,0,Math.PI*2);g.fill();
+  g.fillStyle='#e7edf3';g.textAlign='left';g.fillText(`T+${Math.round(p[0])} s · ${Math.round(p[2]/1000)} km · ${nf.format(Math.round(p[3]))} m/s`,l+6,t+2);
+  for(const [te,msg] of r.events){if(te>p[0])continue;const q=L.find(z=>z[0]>=te)||p;g.fillStyle='#8a97a8';g.beginPath();g.arc(X(q[1]),Y(q[2]),3,0,Math.PI*2);g.fill()}
+  if(frac<1)requestAnimationFrame(drawFilm)}
+
+/* ---------- model check and tables ---------- */
+function check(){
+  const sv=stagesOf(PRESETS.satv),lv=stagesOf(PRESETS.lvm3),a=fly(sv,43500,60),bmax=maxPay(lv,25)/1000;
+  $('check').innerHTML='<tr><th>जाँच</th><th class="n">असली रॉकेट</th><th class="n">यह सिम्युलेटर</th><th>नतीजा</th></tr>'
+    +`<tr><td>Saturn V: अपोलो के 43.5 t के साथ कक्षा में बचा धक्का, जो चंद्रमा के लिए चाहिए</td><td class="n">लगभग 3.15 km/s</td><td class="n">${(a.left/1000).toFixed(2)} km/s</td><td>${Math.round(Math.abs(1-a.left/3150)*100)}% के अंदर</td></tr>`
+    +`<tr><td>LVM3: निचली कक्षा तक सबसे ज़्यादा कितना ले जा सकता है</td><td class="n">10 t (इसरो)</td><td class="n">${bmax.toFixed(1)} t</td><td>${Math.round((1-bmax/10)*100)}% कम आँका</td></tr>`;
+  $('others').innerHTML='<tr><th>रॉकेट</th><th class="n">उड़ान के समय द्रव्यमान</th><th class="n">निचली कक्षा तक</th><th>टिप्पणी</th></tr>'+[
+    ['Falcon 9 (Full Thrust)','549 t','22.8 t जब बूस्टर दोबारा इस्तेमाल न हो; 17.5 t जब बूस्टर समुद्र में उतरे','9 Merlin 1D, फिर 1 Merlin Vacuum (348 s)'],
+    ['Starship','लगभग 5,000 t','15 t (Block 1), 35 t (Block 2), 100 t की योजना (Block 3)','Super Heavy: खाली 275 t, भरा हुआ 3,675 t, 80.8 MN'],
+    ['PSLV-XL (इसरो)','320 t','3.2 t (PSLV-G, 200 km)','चार चरण, बारी-बारी से ठोस और द्रव ईंधन वाले, छह स्ट्रैप-ऑन बूस्टर'],
+    ['Saturn V','2,822–2,965 t','140 t, S-IVB चरण और अपोलो यान सहित','43.5 t चंद्रमा तक भेजा'],
+    ['LVM3 (इसरो)','640 t','10 t; भूस्थिर स्थानांतरण कक्षा तक 4.2 t; चंद्रमा तक 3 t','Chandrayaan-3 लॉन्च किया']].map(r=>`<tr><td><b>${r[0]}</b></td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  $('engines').innerHTML='<tr><th>इंजन</th><th>ईंधन</th><th class="n">प्रणोद, समुद्र तल</th><th class="n">प्रणोद, निर्वात</th><th class="n">Isp, समुद्र तल</th><th class="n">Isp, निर्वात</th></tr>'+Object.values(ENG).map(e=>`<tr><td><b>${e.n}</b>${e.der?`<br><span class="note">${e.der}</span>`:''}</td><td>${e.f}</td><td class="n">${e.sl==null?'—':nf.format(e.sl)+' kN'}</td><td class="n">${nf.format(e.vac)} kN</td><td class="n">${e.isl==null?'—':e.isl+' s'}</td><td class="n">${e.ivac} s</td></tr>`).join('');
+}
+renderStages();run();check();new ResizeObserver(drawFilm).observe(cv);
+window.__rl={fly,stagesOf,PRESETS,maxPay,run,get last(){return last},setPreset:k=>{pkey=k;cur=JSON.parse(JSON.stringify(PRESETS[k]));$('iPay').value=cur.pay;renderStages();run()}};
+})();
+</script>

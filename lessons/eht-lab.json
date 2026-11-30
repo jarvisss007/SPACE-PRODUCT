@@ -1,0 +1,34 @@
+{
+ "lab": "eht-lab.html",
+ "ncert": [
+  {"class": "12", "subject": "Physics", "chapter": "10 · Wave Optics (extension)"},
+  {"class": "12", "subject": "Physics", "chapter": "8 · Electromagnetic Waves (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"}
+ ],
+ "objectives": [
+  "Students can use θ ≈ 1.22 × λ ÷ D to explain why the Event Horizon Telescope had to be almost as wide as the Earth.",
+  "Students can read the computed shadow and the measured ring for Sgr A* in the lab and say whether Einstein's prediction matches (about 53 µas against 51.8 ± 2.3 µas).",
+  "Students can calculate how long a data set takes to send over a given internet speed and explain why the 2017 EHT data was flown on hard drives."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: show the 2019 M87* picture (an orange ring round a dark middle). Ask: no single telescope took this, so who did? Take three guesses, then tell them eight radio dishes on four continents worked as one dish almost as wide as the Earth."},
+  {"min": 8, "do": "Lab, Make it sharper: start on Your eye and Light (550 nm), then press 10 m telescope, VLA (36 km) and EHT (10,700 km). Switch to Radio (1.3 mm) and repeat. Students write down Sharpness θ and Blur ÷ ring for each, and note when the smudge becomes a ring."},
+  {"min": 7, "do": "Lab, How big is the shadow?: press M87*, then Sgr A*, and compare Computed shadow with Measured ring. Then in A telescope as big as the Earth, tap a site to see its baselines, and in Data by aeroplane press Home broadband (100 Mbit/s) and Aeroplane full of drives, reading Time to move it all."},
+  {"min": 7, "do": "Discussion: Why does a wider telescope see finer detail? Why do the EHT dishes sit on high, dry mountains and not in India (water vapour soaks up 1.3 mm waves; GMRT and Ooty listen to much longer waves)? Why do two very different black holes give rings of almost the same size?"},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Teacher note: the ring is only about 1.4 times wider than the 1.22λ/D blur, so the real images also depend on careful image-making, as the For experts fold explains."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "On what dates were the first pictures of M87* and of Sgr A* shown to the world?", "a": "M87* on 10 April 2019 and Sgr A* on 12 May 2022. Both used data recorded in April 2017."},
+  {"q": "Why does the EHT use radio waves about 1.3 mm long, and why are its dishes on very high, dry sites?", "a": "The black hole is hidden behind gas that 1.3 mm radio waves can see through, and water vapour in the air soaks up these waves, so the dishes need high, dry places such as the Atacama desert, Mauna Kea and the South Pole."},
+  {"q": "Use the lab: under Make it sharper, press Radio (1.3 mm), then VLA (36 km) and EHT (10,700 km). Read Blur ÷ ring for M87*. Which one shows the dark middle?", "a": "With the VLA the blur is about 9,000 µas, hundreds of times bigger than the 42 µas ring, so you see only a smudge. With the EHT the blur is about 31 µas, smaller than the ring, so the dark middle shows."},
+  {"q": "Use the lab: in How big is the shadow?, press Sgr A*. Write down Computed shadow and Measured ring. Does Einstein's formula pass the test?", "a": "Computed shadow is about 53 µas; the EHT measured 51.8 ± 2.3 µas. The difference is inside the error, so the prediction matches. The mass used (4.3 million Suns) came from stars seen orbiting it, not from the picture."},
+  {"q": "Calculate the sharpness of the EHT: θ = 1.22 × λ ÷ D with λ = 1.3 mm and D = 10,700 km. Give θ in radians and in microarcseconds (1 radian ≈ 206,265 arcseconds; 1 arcsecond = 1,000,000 µas).", "a": "λ = 1.3 × 10⁻³ m, D = 1.07 × 10⁷ m. θ = 1.22 × 1.3 × 10⁻³ ÷ 1.07 × 10⁷ ≈ 1.48 × 10⁻¹⁰ rad. In arcseconds: 1.48 × 10⁻¹⁰ × 206,265 ≈ 3.06 × 10⁻⁵″, which is about 31 µas. This matches the lab's value and is smaller than the 42 µas M87* ring."},
+  {"q": "The 2017 data was about 5 petabytes (5 × 10¹⁵ bytes). How long would it take to send over a 1 Gbit/s fibre line (10⁹ bits per second)? One byte is 8 bits and one year is about 3.16 × 10⁷ s. Check with Fast fibre (1 Gbit/s) in Data by aeroplane.", "a": "Bits = 5 × 10¹⁵ × 8 = 4 × 10¹⁶. Time = 4 × 10¹⁶ ÷ 10⁹ = 4 × 10⁷ s. In years: 4 × 10⁷ ÷ 3.16 × 10⁷ ≈ 1.3 years, non-stop. Flying about 1,000 hard drives took days, so the aeroplane was far faster."}
+ ],
+ "exit": {"q": "If you made a telescope twice as wide but kept the same wavelength, what would happen to its blur θ, and why?", "a": "The blur would halve, because θ ≈ 1.22 × λ ÷ D: doubling D divides θ by 2. A wider telescope sees finer detail."},
+ "misconceptions": [
+  "\"The black hole picture is an ordinary photo taken by one big telescope.\" The Make it sharper section shows that even a 36 km array blurs the ring into a smudge at 1.3 mm; only dishes spread across the Earth, recording radio waves and combined later, get sharp enough. The map in A telescope as big as the Earth shows the separate sites.",
+  "\"A heavier black hole must always look bigger.\" In How big is the shadow?, M87* is about 1,500 times heavier than Sgr A* but about 2,000 times farther away, so its ring looks a little smaller (about 42 µas against 51.8 µas). Apparent size depends on mass divided by distance."
+ ]
+}

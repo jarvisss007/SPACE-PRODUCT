@@ -1,0 +1,33 @@
+{
+ "lab": "ion-engine-lab.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces"},
+  {"class": "11", "subject": "Physics", "chapter": "4 · Laws of Motion"},
+  {"class": "11", "subject": "Physics", "chapter": "5 · Work, Energy and Power"}
+ ],
+ "objectives": [
+  "Students can explain why an ion engine, though its push is tiny, needs far less propellant than a chemical engine for the same change in speed (its exhaust is about ten times faster).",
+  "Students can use the Change in speed wanted slider to compare the propellant an ion engine and a chemical engine need, and read the Dawn, re-derived card.",
+  "Students can calculate Dawn's acceleration from its thrust and mass using F = ma, and the time it takes to reach a given speed."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: place two sheets of paper on a student's palm. Ask: could a push this weak fly a spacecraft to two worlds? Tell them Dawn's engine pushed with 90 millinewtons, the weight of about 9 grams, roughly those sheets of paper, and did exactly that."},
+  {"min": 15, "do": "Lab exploration in pairs: read the Dawn, re-derived card, starting with Exhaust speed (3,100 s × g) and Push 90 mN ÷ 1,218 kg, then the verdict under it. In The propellant race, drag Change in speed wanted to 5.00 km/s and read the ION and CHEMICAL labels; then drag it back to Dawn's record 11.49 km/s and compare with the DAWN'S TANK: 425 KG line. In Spiral out of Earth orbit keep Push, as acceleration at 1.0 mm/s² and press Fly the spiral; read Time to escape Earth, Laps around Earth on the way and Speed change used. Then drag the push fully left (100 µm/s²) and press Fly the spiral again."},
+  {"min": 7, "do": "Discussion: If the push is so tiny, how does the ion engine win? Why can an ion engine never lift a rocket off the ground? Why does the slow spiral need more speed change than one quick burn, yet still use less propellant? (Teacher note: the rocket equation Δv = vₑ ln(m₀/m₁) means the needed propellant grows exponentially with Δv/vₑ, so raising vₑ tenfold shrinks that exponent tenfold. Edelbaum's 1961 result is in the Checks table.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Class 8 can do question 5 and skip question 6."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "What does an ion engine throw out of its back, and roughly how fast compared with the hot gas from a chemical rocket?", "a": "Charged atoms (ions) of xenon gas, pushed out by electricity. Dawn's ion engine threw them out at about 30.4 km/s, about ten times faster than the gas from a chemical rocket (about 3 km/s)."},
+  {"q": "Why can an ion engine not be used to launch a rocket from the ground?", "a": "Its push is tiny, about 90 millinewtons for Dawn, far smaller than the weight of the spacecraft. It only works once the spacecraft is already in space, where it can push gently for months or years."},
+  {"q": "Use the lab: in The propellant race, drag Change in speed wanted to 5.00 km/s. How much propellant does each engine need for the same 747 kg spacecraft?", "a": "Ion: about 134 kg. Chemical: about 2,929 kg. The chemical engine needs about 22 times more."},
+  {"q": "Use the lab: in Spiral out of Earth orbit, press Fly the spiral with the push at 1.0 mm/s². How long does the escape take, how many laps, and how does the Speed change used compare with One quick chemical burn instead?", "a": "About 81 days and 345 laps, using 7.03 km/s of speed change. One quick chemical burn would need only 3.18 km/s. The spiral needs more than twice the speed change, but the ion engine still uses far less propellant."},
+  {"q": "Dawn's engine pushes with 90 mN (0.090 N) and Dawn's launch mass was 1,217.7 kg. Use F = ma to find its acceleration. How long would it take to reach 26.8 m/s (about 60 miles per hour)?", "a": "a = F ÷ m = 0.090 ÷ 1,217.7 ≈ 0.0000739 m/s², about 74 µm/s² (the lab shows 74 µm/s²). Time = 26.8 ÷ 0.0000739 ≈ 362,600 s. 362,600 ÷ 86,400 ≈ 4.2 days, matching the lab's Zero to 60 mph at that push."},
+  {"q": "(Class 11) The power carried away by an engine's jet is ½ × thrust × exhaust speed. Find it for Dawn's engine (thrust 0.090 N, exhaust speed 30,400 m/s) and compare it with Dawn's 10 kW solar array.", "a": "Power = ½ × 0.090 × 30,400 = 1,368 W, about 1.4 kW, matching the lab. That is a large share of the solar power just for a push of 0.09 N: an ion engine trades a lot of electrical power for very fast exhaust, which is what saves propellant."}
+ ],
+ "exit": {"q": "Ion engine or chemical engine: which would you choose to lift a satellite off the launch pad, and which to carry a probe between two asteroids? Give one reason for each.", "a": "Chemical for the launch pad, because only it gives a push bigger than the rocket's weight. Ion for the trip between asteroids, because its very fast exhaust gives far more speed change from each kilogram of propellant (for Dawn's 11.49 km/s, a chemical spacecraft as heavy as Dawn would need about 28,300 kg of propellant, 67 times the 425 kg of xenon Dawn carried)."},
+ "misconceptions": [
+  "A stronger push always means a better engine. The lab's propellant race shows the gentle ion engine needs about 134 kg for 5 km/s against about 2,929 kg for a chemical engine; what matters for long trips is how fast the exhaust leaves, not how hard the engine pushes at any moment.",
+  "Once an engine stops pushing, the spacecraft stops moving, so a weak push gets nowhere. In space there is no friction to slow it down, so even a tiny push adds up: the lab's Fly the spiral shows a 1.0 mm/s² push carrying a spacecraft out of Earth orbit in about 81 days."
+ ]
+}

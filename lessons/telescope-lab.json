@@ -1,0 +1,33 @@
+{
+ "lab": "telescope-lab.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "10 · Light: Mirrors and Lenses"},
+  {"class": "10", "subject": "Science", "chapter": "10 · The Human Eye and the Colourful World"},
+  {"class": "12", "subject": "Physics", "chapter": "10 · Wave Optics"}
+ ],
+ "objectives": [
+  "Students can state that a bigger mirror and a shorter wavelength both let a telescope see finer detail, and show this with the lab's buttons and sliders.",
+  "Students can use the Two stars, one telescope panel to find whether a telescope shows 'Two stars' or 'One blob' for a given separation.",
+  "Students can calculate a telescope's sharpest detail with θ = 1.22 λ/D (Class 12) or compare light-gathering areas (Class 8–10)."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask, 'Could Hubble photograph the flag the Apollo astronauts left on the Moon?' Take a show of hands. Then ask why we don't just put a stronger magnifying lens on a small telescope."},
+  {"min": 15, "do": "Lab exploration: open the Telescope Lab. In Two stars, one telescope, press Your eye and move the Separation between the two stars slider until the verdict changes from Two stars to One blob. Press Hubble, then Webb, and repeat. Move the Colour of light observed slider from violet to red and watch the blur disc grow. Press Big ground telescope and note that the air limits it. In What it can make out, read Light gathered and the Smallest detail on The Moon. In Why Webb has to be so cold, drag the Temperature of the glowing object slider."},
+  {"min": 8, "do": "Discussion: Why does red light give a blurrier image than violet? Why did Webb need a bigger mirror than Hubble to see infrared sharply? Why does a 10 m ground telescope not beat Hubble? Teacher note: the blur angle is θ ≈ 1.22 λ/D radians; 1 radian ≈ 206,265 arcseconds."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions; Class 8 students may skip the formula in question 6 and use question 5 instead."},
+  {"min": 4, "do": "Exit ticket: each student writes an answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "What is the diameter of Hubble's mirror, and what is the diameter of Webb's?", "a": "Hubble's mirror is 2.4 m across; Webb's is 6.5 m across."},
+  {"q": "Which kind of light does Webb mainly observe, and why must it be kept colder than 50 K?", "a": "Infrared (heat) light, 0.6 to 28.5 µm. A warm telescope glows in infrared itself, so it would be dazzled by its own warmth."},
+  {"q": "Press Hubble and leave Colour of light observed at about 501 nm. In What it can make out, read the Smallest detail for The Moon. Could Hubble see the 4 m Apollo lunar module?", "a": "No. Hubble's smallest detail on the Moon is about 98 m, far bigger than the 4 m lunar module."},
+  {"q": "Press AstroSat UVIT, then Hubble, with the stars at the same separation. Which one shows Two stars and which shows One blob? Why?", "a": "Hubble shows Two stars; AstroSat UVIT shows One blob. AstroSat's ultraviolet telescope has a 38 cm mirror, much smaller than Hubble's 2.4 m, so its blur disc is bigger."},
+  {"q": "The page says Hubble collects light over 4.0 m² and Webb over 25.4 m². How many times more light does Webb gather?", "a": "25.4 ÷ 4.0 = 6.35, about 6.4 times more light, so Webb can see much fainter objects."},
+  {"q": "(Class 12) Use θ = 1.22 λ/D for Hubble at λ = 500 nm (5 × 10⁻⁷ m), D = 2.4 m. Give θ in radians and in arcseconds (1 rad ≈ 206,265″).", "a": "θ = 1.22 × 5 × 10⁻⁷ ÷ 2.4 ≈ 2.54 × 10⁻⁷ rad. In arcseconds: 2.54 × 10⁻⁷ × 206,265 ≈ 0.052″, about 52 milliarcseconds."}
+ ],
+ "exit": {"q": "Name two ways to make a telescope see finer detail.", "a": "Use a bigger mirror, or observe at a shorter wavelength (for example blue instead of red). Getting above the air, as Hubble does, also removes the blur the atmosphere adds."},
+ "misconceptions": [
+  "Students think more magnification always shows more detail. The Two stars, one telescope panel shows the blur disc set by mirror size and colour of light; magnifying a blob just gives a bigger blob.",
+  "Students think a bigger telescope on the ground always beats a smaller one in space. Pressing Big ground telescope shows its sharpness limited to about 0.7 arcseconds by the air, worse than Hubble's 2.4 m mirror above the atmosphere."
+ ]
+}

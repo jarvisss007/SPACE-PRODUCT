@@ -1,0 +1,256 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>NavIC प्रयोगशाला</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a navigation-geometry bench. The constellation's ground tracks and a live map of position quality over the region, a satellite roster you can switch on and off, then city readings and the checks. Single dark look. Hindi version. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--flame:#ffa24a;--lox:#74c7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--nav:#ff9933;
+  --display:"Saira Condensed","Noto Sans Devanagari","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--nav)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 10px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:74ch;color:#c3ccd6}a{color:var(--lox)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}@media (max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+button[aria-pressed="true"],button.primary{background:var(--nav);border-color:var(--nav);color:#1c0e02}button:focus-visible,input:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--nav)}
+canvas{display:block;width:100%;background:#02030a;border-radius:4px}
+#map{aspect-ratio:5/4}
+.sat{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}.sat input{width:18px;height:18px;accent-color:var(--nav)}.sat small{color:var(--dim)}
+.tag{font-size:11px;padding:2px 6px;border-radius:3px;background:var(--panel2);white-space:nowrap}.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.mid{color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}td.n,th.n{text-align:right}
+.ok{color:var(--ok)}.mid{color:var(--gold)}.bad{color:var(--bad)}
+.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--dim)}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--panel2);font-size:14px}
+footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+</style>
+
+<p style="max-width:1200px;margin:10px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));font:500 14px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:right"><a href="navic-lab.html" lang="en" style="color:#74c7ff">Read in English</a></p><style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<div class="wrap">
+  <header lang="hi">
+    <div class="eyebrow">भारत का अपना GPS · स्थिति निकालने की ज्यामिति · चार उपग्रह, नहीं तो कुछ नहीं</div>
+    <h1>NavIC प्रयोगशाला</h1>
+    <p class="note">यह पृष्ठ मशीन की सहायता से अनुवादित है; किसी हिन्दी भाषी विशेषज्ञ से समीक्षा की अनुशंसा है। <a href="navic-lab.html" lang="en">Read in English</a></p>
+    <p>NavIC भारत की अपनी उपग्रह नेविगेशन (दिशा बताने वाली) प्रणाली है। इसे इसलिए बनाया गया ताकि भारत को अमेरिका के GPS पर निर्भर न रहना पड़े। इसके उपग्रह हिंद महासागर के ऊपर बहुत ऊँचाई पर हैं: तीन हमेशा एक ही जगह के ऊपर टिके रहते हैं, और चार भूमध्य रेखा के आर-पार 8 के अंक जैसा रास्ता बनाते हैं। एक रिसीवर (receiver) एक साथ कई उपग्रहों से आए संकेतों का समय नापकर पता लगाता है कि वह कहाँ है। इसके लिए आकाश में कम से कम चार चालू उपग्रह चाहिए: पूर्व, उत्तर और ऊँचाई के लिए एक-एक, और एक रिसीवर की अपनी घड़ी के लिए। मार्च 2026 में, एक के बाद एक परमाणु घड़ियाँ (atomic clocks) ख़राब होने के बाद, NavIC के सिर्फ़ तीन उपग्रह ही स्थिति बता पा रहे थे। फिर 30 अक्टूबर 2026 को एक GSLV रॉकेट ने NVS-03 को प्रक्षेपित किया, और 4 नवंबर तक वह अपनी कक्षा में पहुँच गया। इससे NavIC फिर से चार पर आ गया: ठीक उतने, जितने कम से कम चाहिए। यह पृष्ठ दिखाता है कि तीन और चार का क्या मतलब है।</p>
+  </header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" lang="hi" aria-label="आसान शब्दों में"><div class="gs-k">आसान शब्दों में</div><p class="gs-lead">NavIC भारत का अपना GPS है। किसी फ़ोन को ठीक-ठीक यह जानने के लिए कि वह कहाँ है, कम से कम चार उपग्रहों के संकेत चाहिए।</p><p class="gs-try"><b>पहले यह करके देखें:</b> <b>मार्च 2026: 3</b> दबाएँ, फिर <b>अभी, नवंबर 2026 से: 4</b> दबाएँ, और देखें कि क्या बदलता है।</p><ul><li>सिर्फ़ तीन चालू उपग्रहों के साथ NavIC अपने दम पर किसी को उसकी स्थिति नहीं बता सकता था।</li><li>एक नए उपग्रह, NVS-03, ने इसे फिर से चार पर ला दिया: ठीक जितने ज़रूरी हैं।</li><li>जितने ज़्यादा उपग्रह, और आकाश में जितने ज़्यादा फैले हुए, स्थिति उतनी ही सही मिलती है।</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+  <section class="card" lang="hi">
+    <div class="seg" style="margin-bottom:10px"><span class="note">उपग्रह-समूह</span><button type="button" data-s="design" aria-pressed="false">योजना के अनुसार: 7</button><button type="button" data-s="mar26" aria-pressed="false">मार्च 2026: 3</button><button type="button" data-s="now" aria-pressed="true">अभी, नवंबर 2026 से: 4</button></div>
+    <div class="two">
+      <div>
+        <canvas id="map" aria-label="हिंद महासागर क्षेत्र में स्थिति की गुणवत्ता का मानचित्र, उपग्रहों के ज़मीनी रास्तों के साथ"></canvas>
+        <label class="note" style="display:block;margin-top:8px">दिन का समय (UTC) <b id="oT" style="color:var(--ink)"></b><input type="range" id="iT" min="0" max="1436" step="4" value="360"></label>
+        <div class="seg" style="margin-top:4px"><button type="button" id="play" class="primary">पूरा दिन चलाएँ</button><button type="button" id="worst" aria-pressed="false">दिन का सबसे ख़राब पल दिखाएँ</button></div>
+      </div>
+      <div>
+        <h2 style="font-size:20px">उपग्रह</h2>
+        <div id="roster"></div>
+        <p class="note" style="margin-top:8px">किसी उपग्रह को चालू करने के लिए उस पर सही का निशान लगाएँ। उपग्रहों की हालत इसरो (ISRO) की रिपोर्टों से ली गई है, जैसी NavIC वाले लेख में इकट्ठा की गई है। जिन उपग्रहों की घड़ियाँ ख़राब हैं, वे अब भी छोटे संदेश भेजते हैं, पर स्थिति नहीं बता सकते।</p>
+      </div>
+    </div>
+    <div class="verdict" id="sum"></div>
+  </section>
+
+  <section class="card" lang="hi">
+    <h2>हर शहर में रिसीवर को क्या मिलता है</h2>
+    <p>स्थिति में गलती लगभग इतनी होती है: हर उपग्रह की दूरी (range) में गलती, गुणा एक संख्या जिसे PDOP कहते हैं। PDOP सिर्फ़ उपग्रहों की ज्यामिति पर, यानी आकाश में वे कैसे फैले हैं, इस पर निर्भर करता है। पूरे आकाश में फैले उपग्रह छोटा PDOP देते हैं; पास-पास जमा उपग्रह बड़ा PDOP देते हैं। 4 से कम अच्छा है; 10 से ज़्यादा ख़राब है। नीचे पूरे दिन के सबसे अच्छे और सबसे ख़राब मान दिए गए हैं।</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="cities"></table></div>
+  </section>
+
+  <section class="card" lang="hi"><h2>तब और अब</h2>
+<style>
+.tn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}
+.tn{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line)}
+.tn li{position:relative;margin:0 0 4px}
+.tn li::before{content:"";position:absolute;left:-24px;top:11px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--gold)}
+.tn li.in::before{border-color:var(--ok);background:var(--ok)}
+.tn summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:4px;min-width:0}
+.tn summary::-webkit-details-marker{display:none}
+.tn summary:hover,.tn details[open]>summary{background:var(--panel2)}
+.tn summary:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+.tn .y{flex:none;width:4.6em;font-family:var(--display);font-weight:700;font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}
+.tn summary b{flex:1;min-width:0;font-weight:600;color:var(--ink)}
+.tn summary::after{content:"+";flex:none;color:var(--dim);font-family:var(--display);font-size:18px;line-height:1}
+.tn details[open]>summary::after{content:"\2212"}
+.tn details p{margin:6px 0 10px;padding:0 8px;font-size:14.5px}
+.tn .tag{display:inline-block;margin-left:6px;font:600 10.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#04160d;background:var(--ok);border-radius:3px;padding:3px 5px;vertical-align:2px}
+</style>
+    <p class="tn-sub">युद्ध के समय के रेडियो स्टेशनों से लेकर भारत के अपने नेविगेशन उपग्रहों तक। किसी वर्ष पर टैप करके उसे खोलें; हरे बिंदु भारत का हिस्सा दिखाते हैं।</p>
+    <ol class="tn">
+      <li><details><summary><span class="y">1942</span><b>LORAN: रेडियो से रास्ता खोजना</b></summary><p>दूसरे विश्व युद्ध के दौरान अमेरिकी इंजीनियरों ने LORAN (“long range navigation”, यानी लंबी दूरी का नेविगेशन) बनाया। जहाज़ तट पर बने स्टेशनों के जोड़ों से आने वाले रेडियो संकेतों का समय नापते थे, और दोनों संकेतों के पहुँचने के समय के अंतर से उन्हें पता चलता था कि वे कहाँ हैं। पहली शृंखला जून 1942 में चालू हुई। NavIC भी इसी विचार पर चलता है, यानी संकेतों का समय नापकर, पर इसके स्टेशन अंतरिक्ष में हैं।</p></details></li>
+      <li><details><summary><span class="y">1960–64</span><b>Transit, पहले नेविगेशन उपग्रह</b></summary><p>अमेरिकी नौसेना ने 13 अप्रैल 1960 को Transit 1B प्रक्षेपित किया। जब उपग्रह ऊपर से गुज़रता था, तो जहाज़ सुनते थे कि उसकी रेडियो ध्वनि कैसे बदलती है, और उसी से अपनी स्थिति निकालते थे। Transit को 1964 में चालू घोषित किया गया और 1996 तक इसका उपयोग हुआ, जब GPS ने इसकी जगह ले ली।</p></details></li>
+      <li><details><summary><span class="y">1978</span><b>पहला GPS उपग्रह</b></summary><p>22 फ़रवरी 1978 को पहला GPS उपग्रह, Navstar 1, कैलिफ़ोर्निया से प्रक्षेपित हुआ। GPS को अमेरिकी सेना ने बनाया था। आज किसी का भी फ़ोन इसका उपयोग कर सकता है, पर इसे अब भी अमेरिका ही चलाता है।</p></details></li>
+      <li class="in"><details><summary><span class="y">1999</span><b>कारगिल: दूसरों पर निर्भर रहने का सबक</b><span class="tag">भारत</span></summary><p>1999 के कारगिल संघर्ष के दौरान यह ख़बर बहुत फैली कि अमेरिका ने उस इलाक़े के GPS डेटा के लिए भारत का अनुरोध ठुकरा दिया था। पूरी कहानी की पुष्टि करना कठिन है, पर इसे अक्सर एक कारण के रूप में बताया जाता है कि भारत ने अपनी नेविगेशन प्रणाली बनाने का फ़ैसला क्यों किया।</p></details></li>
+      <li class="in"><details><summary><span class="y">2006</span><b>भारत ने IRNSS को मंज़ूरी दी</b><span class="tag">भारत</span></summary><p>मई 2006 में भारत सरकार ने भारतीय क्षेत्रीय नेविगेशन उपग्रह प्रणाली (IRNSS) को मंज़ूरी दी, जिसे बाद में NavIC नाम दिया गया। GPS की तरह पूरी दुनिया को ढकने के बजाय, यह भारत और उसके चारों ओर लगभग 1,500 km तक के क्षेत्र को ढकती।</p></details></li>
+      <li class="in"><details><summary><span class="y">2013</span><b>IRNSS-1A, पहला उपग्रह</b><span class="tag">भारत</span></summary><p>1 जुलाई 2013 को एक PSLV रॉकेट ने श्रीहरिकोटा से IRNSS-1A को प्रक्षेपित किया। इसके बाद और उपग्रह भेजे गए, और इस तरह सात उपग्रहों वाली वह योजना बनी जिसे आप इस पृष्ठ के ऊपर चालू कर सकते हैं।</p></details></li>
+      <li class="in"><details><summary><span class="y">2017–18</span><b>परमाणु घड़ियाँ ख़राब होने लगीं</b><span class="tag">भारत</span></summary><p>हर नेविगेशन उपग्रह में परमाणु घड़ियाँ होती हैं, क्योंकि समय में एक सेकंड के दस लाखवें हिस्से की गलती का मतलब है स्थिति में लगभग 300 m की गलती। जनवरी 2017 में ख़बर आई कि IRNSS-1A की तीनों आयात की गई घड़ियाँ ख़राब हो गई हैं। इसके बाद और घड़ियाँ ख़राब हुईं, और मई 2018 तक सभी उपग्रहों को मिलाकर लगभग नौ घड़ियाँ बंद हो चुकी थीं। जिस उपग्रह में कोई चालू घड़ी नहीं है, वह संदेश तो भेज सकता है, पर आपकी स्थिति खोजने में मदद नहीं कर सकता।</p></details></li>
+      <li class="in"><details><summary><span class="y">2017</span><b>IRNSS-1H प्रक्षेपण में खो गया</b><span class="tag">भारत</span></summary><p>IRNSS-1H को बिना घड़ी वाले IRNSS-1A की जगह लेनी थी। यह 31 अगस्त 2017 को PSLV से प्रक्षेपित हुआ, पर ऊष्मा कवच (heat shield), यानी रॉकेट की नोक पर लगा वह ढक्कन जो ऊपर जाते समय उपग्रह को बचाता है, अलग नहीं हुआ। अंदर फँसा उपग्रह रॉकेट से अलग नहीं हो सका और कभी अपनी कक्षा तक नहीं पहुँचा।</p></details></li>
+      <li class="in"><details><summary><span class="y">2020</span><b>NavIC फ़ोनों में आया</b><span class="tag">भारत</span></summary><p>जनवरी 2020 में चिप बनाने वाली कंपनी Qualcomm ने ऐसी फ़ोन चिप जारी कीं जो NavIC के संकेत पकड़ सकती थीं, और उसी साल NavIC इस्तेमाल कर सकने वाले कुछ फ़ोन बिकने लगे। ऐसे ज़्यादातर फ़ोन NavIC को GPS और दूसरी प्रणालियों के साथ मिलाकर इस्तेमाल करते हैं।</p></details></li>
+      <li class="in"><details><summary><span class="y">2023</span><b>NVS-01 में भारतीय घड़ी</b><span class="tag">भारत</span></summary><p>29 मई 2023 को एक GSLV ने NVS-01 को प्रक्षेपित किया, जो NavIC की दूसरी पीढ़ी के उपग्रहों में पहला है। पहली बार इसमें भारत में बनी रुबिडियम परमाणु घड़ी लगी थी, जिसे अहमदाबाद में इसरो के अंतरिक्ष उपयोग केंद्र (Space Applications Centre) ने बनाया।</p></details></li>
+      <li class="in"><details><summary><span class="y">2025</span><b>NVS-02 अटक गया</b><span class="tag">भारत</span></summary><p>NVS-02 को 29 जनवरी 2025 को प्रक्षेपित किया गया। रॉकेट ने अपना काम ठीक किया, पर फ़रवरी की शुरुआत में उपग्रह का अपना इंजन नहीं चल सका, क्योंकि उसकी ईंधन-लाइनों के वाल्व नहीं खुले। इसलिए यह कभी अपनी सही कक्षा तक नहीं चढ़ पाया और एक खिंची हुई, अंडे जैसी कक्षा में अटका हुआ है।</p></details></li>
+      <li class="in"><details><summary><span class="y">2026</span><b>NVS-03: फिर से चार</b><span class="tag">भारत</span></summary><p>मार्च 2026 तक NavIC के सिर्फ़ तीन उपग्रह स्थिति बता पा रहे थे, यानी ज़रूरी चार से एक कम। 30 अक्टूबर 2026 को एक GSLV ने NVS-03 को प्रक्षेपित किया, और 4 नवंबर तक वह अपनी कक्षा में पहुँच गया। इससे NavIC फिर से चार पर आ गया: ठीक उतने, जितने कम से कम चाहिए, जैसा यह पृष्ठ दिखाता है।</p></details></li>
+    </ol>
+  </section>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: जाँच</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table id="check"></table></div>
+  </details>
+
+  <details class="card gx" lang="hi"><summary>विशेषज्ञों के लिए: मॉडल क्या छोड़ देता है</summary>
+    <p class="note">इस मॉडल में कक्षाएँ भू-तुल्यकाली (geosynchronous) ऊँचाई पर बिल्कुल गोल मानी गई हैं, और प्रकाशित जगहें (slots) ली गई हैं: 32.5°E, 83°E और 129.5°E पर भूस्थिर (geostationary) उपग्रह, लगभग 5° झुके हुए; और दो झुके हुए तल, जो भूमध्य रेखा को 55°E और 111.75°E पर 29° के झुकाव (inclination) से काटते हैं। हर झुके हुए तल में दो उपग्रह हैं। उनके बीच कितना अंतर है, यह हमारे स्रोतों में प्रकाशित नहीं है, इसलिए इसे चौथाई दिन माना गया है। (आधा दिन मानने पर दोनों उपग्रह दिन में दो बार ठीक एक ही पल में 8 के आकार के बीच वाले कटान-बिंदु पर होते, और ज्यामिति बिगड़ जाती।) हर उपग्रह का रोज़ का चक्कर कब शुरू होता है, यह भी अनुमान है, इसलिए सबसे ख़राब पल का सही समय अलग हो सकता है। संकेत क्षितिज से 5° ऊपर से गिने गए हैं, और इमारतें, पहाड़ और आयनमंडल (ionosphere) का असर छोड़ दिया गया है। मानचित्र सिर्फ़ ज्यामिति दिखाता है; यह सेवा का पूर्वानुमान नहीं है। मिले-जुले (combined) रिसीवरों में NavIC अपने उपग्रहों के साथ GPS उपग्रह भी इस्तेमाल कर सकता है; यह पृष्ठ उसे छोड़ देता है।</p>
+  </details>
+
+  <!-- golapada-quiz:start -->
+<style>
+.gq{background:#0b1017;border:1px solid #1f2a38;border-radius:6px;padding:16px;min-width:0}
+.gq h2{font-family:"Saira Condensed","Noto Sans Devanagari","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase;color:#e7edf3}
+.gq .gq-sub{font-size:13px;color:#8a97a8;margin:0 0 12px;max-width:76ch}
+.gq ol{list-style:none;margin:0;padding:0;counter-reset:gq}
+.gq li{counter-increment:gq;border-top:1px solid #1f2a38;padding:12px 0 10px 40px;position:relative}
+.gq li::before{content:counter(gq);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#121a25;border:1px solid #2c3a4d;color:#e8c46a;font:700 15px/26px "Saira Condensed",sans-serif;text-align:center}
+.gq .gq-q{font-size:15px;color:#e7edf3;margin:0 0 4px}
+.gq .gq-do{font-size:13px;color:#8a97a8;margin:0 0 6px}.gq .gq-do b{color:#c3ccd6;font-weight:500}
+.gq .gq-h{display:inline-block;font:600 11px/1 "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1b1404;background:#e8c46a;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.gq details summary{cursor:pointer;font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#74c7ff;width:max-content}
+.gq details summary:focus-visible,.gq button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.gq details p{margin:6px 0 0;padding:8px 10px;background:#121a25;border-left:3px solid #5fd6a0;border-radius:3px;font-size:14px;color:#d5dde6;max-width:76ch}
+.gq .gq-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gq button{font:600 13px "Saira Condensed","Noto Sans Devanagari",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #1f2a38;border-radius:4px;padding:6px 10px;cursor:pointer}
+@media print{.gq{background:#fff;border-color:#bbb}.gq h2,.gq .gq-q,.gq details p{color:#000}.gq .gq-sub,.gq .gq-do{color:#333}.gq details p{background:#fff}.gq .gq-bar{display:none}}
+</style>
+<section class="gq" lang="hi" aria-labelledby="gq-title"><h2 id="gq-title">प्रश्नोत्तरी: पाँच प्रश्न</h2><p class="gq-sub">हर प्रश्न का उत्तर ऊपर की प्रयोगशाला का उपयोग करके निकालें, फिर जाँचें। क्लास के लिए: जोड़ियाँ प्रश्न हल करें, शिक्षक उत्तर दिखाएँ।</p><ol><li><p class="gq-q">किसी रिसीवर को अपनी स्थिति जानने के लिए कम से कम कितने चालू उपग्रह चाहिए? इतने ही क्यों?</p><p class="gq-do"><b>प्रयोगशाला में:</b> पृष्ठ के सबसे ऊपर दिया गया परिचय पढ़ें। फिर <b>मार्च 2026: 3</b> दबाएँ और मानचित्र के नीचे लिखा संदेश पढ़ें।</p><details><summary>उत्तर देखें</summary><p><b>4 उपग्रह</b>। रिसीवर के पास 4 अज्ञात हैं: पूर्व, उत्तर, ऊँचाई, और उसकी अपनी घड़ी की गलती। हर उपग्रह एक समीकरण देता है, इसलिए 3 उपग्रहों से स्थिति बिल्कुल नहीं मिलती।</p></details></li><li><p class="gq-q">जब योजना के अनुसार सभी 7 उपग्रह चालू हों, तो दिल्ली में स्थिति कितनी अच्छी मिलती है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>योजना के अनुसार: 7</b> दबाएँ। तालिका <b>हर शहर में रिसीवर को क्या मिलता है</b> में दिल्ली वाली पंक्ति पढ़ें।</p><details><summary>उत्तर देखें</summary><p>दिल्ली को <b>7</b> उपग्रह दिखते हैं। PDOP पूरे दिन लगभग <b>3.1 से 3.4</b> के बीच रहता है, इसलिए हर दूरी में 5 m गलती पर स्थिति में गलती लगभग <b>15–17 m</b> होती है। 4 से कम को अच्छा माना जाता है।</p></details></li><li><p class="gq-q">पूरे 7 उपग्रहों वाली योजना में दिल्ली की तुलना ऑस्ट्रेलिया के पर्थ से करें। पर्थ में हालत इतनी ख़राब क्यों है?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>योजना के अनुसार: 7</b> चुना रहने दें। शहरों वाली तालिका में दिल्ली और पर्थ का <b>सबसे ख़राब PDOP</b> मिलाएँ। फिर <b>दिन का सबसे ख़राब पल दिखाएँ</b> दबाएँ और मानचित्र देखें।</p><details><summary>उत्तर देखें</summary><p>दिल्ली का सबसे ख़राब PDOP लगभग <b>3.4</b> है; पर्थ का लगभग <b>31</b>, और वहाँ सिर्फ़ 4–6 उपग्रह दिखते हैं। NavIC के उपग्रह भारत की सेवा के लिए हिंद महासागर के ऊपर टिके हैं। पर्थ उनसे बहुत दूर है, इसलिए उसके आकाश में वे नीचे और पास-पास जमा दिखते हैं, और ज्यामिति ख़राब हो जाती है।</p></details></li><li><p class="gq-q">नवंबर 2026 में NVS-03 के आने के बाद से NavIC के पास 4 चालू उपग्रह हैं। क्या भरोसेमंद सेवा के लिए इतना काफ़ी है? क्यों या क्यों नहीं?</p><p class="gq-do"><b>प्रयोगशाला में:</b> <b>अभी, नवंबर 2026 से: 4</b> दबाएँ। मानचित्र के नीचे लिखा संदेश और शहरों वाली तालिका में दिल्ली की पंक्ति पढ़ें।</p><details><summary>उत्तर देखें</summary><p>स्थिति मिलती है, पर कमज़ोर। इस मॉडल में दिन भर में दिल्ली का PDOP लगभग <b>6.5</b> से <b>1,000 से भी ज़्यादा</b> तक जाता है। ठीक चार उपग्रहों के साथ, किसी एक का भी बंद होना, या किसी एक का पहाड़ी के पीछे छिप जाना, स्थिति का मिलना रोक देता है। जब तक NVS-04 और NVS-05 प्रक्षेपित नहीं होते, कोई अतिरिक्त उपग्रह नहीं है।</p></details></li><li><p class="gq-q"><span class="gq-h">इतिहास</span>भारत ने NavIC क्यों बनाया, और 2026 में उसके साथ क्या हुआ?</p><p class="gq-do"><b>प्रयोगशाला में:</b> परिचय पढ़ें, फिर दाईं ओर उपग्रहों की सूची (रंगीन हालत वाले निशान) देखें।</p><details><summary>उत्तर देखें</summary><p>भारत ने NavIC इसलिए बनाया ताकि उसे अमेरिका के GPS पर निर्भर न रहना पड़े। एक के बाद एक <b>परमाणु घड़ियाँ ख़राब होने</b> के बाद, मार्च 2026 तक सिर्फ़ <b>3</b> उपग्रह स्थिति बता पा रहे थे: IRNSS-1B, IRNSS-1I और NVS-01, जिसने IRNSS-1G की जगह ली थी। <b>30 अक्टूबर 2026</b> को प्रक्षेपित NVS-03 ने इसे फिर से कम से कम ज़रूरी <b>4</b> पर ला दिया।</p></details></li></ol><div class="gq-bar"><button type="button" class="gq-all">सभी उत्तर देखें</button></div><script>
+(()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'सभी उत्तर छिपाएँ':'सभी उत्तर देखें'})})();
+</script></section>
+<!-- golapada-quiz:end -->
+  <footer lang="hi">स्रोत: Wikipedia लेख “NavIC” (कक्षा में जगहें और झुकाव; उपग्रहों की हालत की तालिका; मुख्य सेवा क्षेत्र भारत और उसके चारों ओर 1,500 km, 10–20 m सटीकता के साथ; मार्च 2026 तक केवल IRNSS-1B, IRNSS-1I और NVS-01 स्थिति देने लायक; NVS-02 की ईंधन-प्रणाली की ख़राबी; NVS-03 (IRNSS-1L) 30 अक्टूबर 2026 को GSLV-F18 पर प्रक्षेपित, 4 नवंबर तक अपनी तय कक्षा में, 111.75°E पर 29.98° झुकाव के साथ चालू दर्ज; चार उपग्रहों का न्यूनतम फिर से पूरा)। NVS-03 की कक्षा की पुष्टि CelesTrak से होती है (कैटलॉग संख्या 101228, झुकाव 29.93°, mean motion 1.0028 चक्कर प्रतिदिन, 18 नवंबर 2026 का element set)। उस कक्षा में उसकी जगह यहाँ मानी गई है, जैसे बाकी उपग्रहों के लिए। पृथ्वी का मॉडल: WGS-84 त्रिज्या; भू-तुल्यकाली त्रिज्या 42,164 km। यह एक स्वतंत्र मॉडल है, ISRO से जुड़ा नहीं। तब और अब: LORAN की पहली शृंखला (जून 1942) IEEE Milestone “Loran, 1940–1946” (ethw.org) और Wikipedia “LORAN” से; Transit 1B (13 अप्रैल 1960, सेवा में 1964–1996) Britannica “Transit satellite” और US Space Force के Los Angeles इतिहास कार्यालय से; Navstar 1 (22 फ़रवरी 1978) Wikipedia “OPS 5111” और History.com से; 1999 का कारगिल GPS अनुरोध, मई 2006 में IRNSS की मंज़ूरी, 1 जुलाई 2013 को IRNSS-1A, IRNSS-1A की घड़ियों का ख़राब होना (जनवरी 2017) और मई 2018 तक लगभग नौ ख़राब घड़ियाँ, 31 अगस्त 2017 को IRNSS-1H के ऊष्मा कवच की ख़राबी, और जनवरी 2020 की Qualcomm NavIC चिप Wikipedia “NavIC” से; NVS-01 और उसकी भारत में बनी घड़ी ISRO के GSLV-F12/NVS-01 मिशन पृष्ठ से; NVS-02 के वाल्व की ख़राबी ISRO की “NVS-02 Spacecraft: On-Orbit Observations” और GPS World (फ़रवरी 2025) से।</footer>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const D=Math.PI/180,RE=6378.137,RS=42164,$=id=>document.getElementById(id);
+// slot: GEO longitude or IGSO node longitude, inclination, phase (deg of argument of latitude at 00:00 UTC; assumed)
+const SATS=[
+ {id:'1B',name:'IRNSS-1B',type:'IGSO',lon:55,inc:29,ph:0,st:'ok',note:'चालू'},
+ {id:'1I',name:'IRNSS-1I',type:'IGSO',lon:55,inc:29,ph:90,st:'ok',note:'चालू'},
+ {id:'1D',name:'IRNSS-1D',type:'IGSO',lon:111.75,inc:29,ph:180,st:'bad',note:'सेवा से हटाया गया'},
+ {id:'1E',name:'IRNSS-1E',type:'IGSO',lon:111.75,inc:29,ph:270,st:'bad',note:'घड़ियाँ ख़राब'},
+ {id:'N3',name:'NVS-03',type:'IGSO',lon:111.75,inc:29.98,ph:270,st:'ok',note:'नवंबर 2026 से चालू'},
+ {id:'1F',name:'IRNSS-1F',type:'GEO',lon:32.5,inc:5,ph:0,st:'bad',note:'घड़ियाँ ख़राब, मार्च 2026'},
+ {id:'1C',name:'IRNSS-1C',type:'GEO',lon:83,inc:5,ph:0,st:'bad',note:'घड़ियाँ ख़राब'},
+ {id:'N1',name:'NVS-01',type:'GEO',lon:129.5,inc:5.1,ph:0,st:'ok',note:'चालू; 1G की जगह'}];
+const SCEN={design:['1B','1I','1D','1E','1F','1C','N1'],mar26:['1B','1I','N1'],now:['1B','1I','N1','N3']};
+let on=new Set(SCEN.now);
+const SID=86164.0905;
+function satECEF(s,tMin){const u=(s.ph+360*tMin*60/SID)*D,i=s.inc*D;const x=Math.cos(u),y=Math.cos(i)*Math.sin(u),z=Math.sin(i)*Math.sin(u);
+  // in the Earth-fixed frame the node stays at its longitude; the satellite's longitude is node + atan2(y,x) - u (earth turns as fast as the satellite goes round)
+  const lon=s.lon*D+Math.atan2(y,x)-u,lat=Math.asin(z);return [RS*Math.cos(lat)*Math.cos(lon),RS*Math.cos(lat)*Math.sin(lon),RS*Math.sin(lat),lat/D,((lon/D+540)%360)-180]}
+function pdop(lat,lon,sats){const la=lat*D,lo=lon*D,o=[RE*Math.cos(la)*Math.cos(lo),RE*Math.cos(la)*Math.sin(lo),RE*Math.sin(la)],up=[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)];const G=[];
+  for(const p of sats){const d=[p[0]-o[0],p[1]-o[1],p[2]-o[2]],r=Math.hypot(...d),e=Math.asin((d[0]*up[0]+d[1]*up[1]+d[2]*up[2])/r);if(e>5*D)G.push([d[0]/r,d[1]/r,d[2]/r,1])}
+  if(G.length<4)return {n:G.length,p:Infinity};const N=[...Array(4)].map((_,i)=>[...Array(4)].map((_,j)=>G.reduce((a,g)=>a+g[i]*g[j],0)));const inv=inv4(N);if(!inv)return {n:G.length,p:Infinity};return {n:G.length,p:Math.sqrt(inv[0][0]+inv[1][1]+inv[2][2])}}
+function inv4(m){const a=m.map((r,i)=>[...r,...[0,1,2,3].map(j=>i===j?1:0)]);for(let c=0;c<4;c++){let p=c;for(let r=c+1;r<4;r++)if(Math.abs(a[r][c])>Math.abs(a[p][c]))p=r;if(Math.abs(a[p][c])<1e-12)return null;[a[c],a[p]]=[a[p],a[c]];const k=a[c][c];for(let j=0;j<8;j++)a[c][j]/=k;for(let r=0;r<4;r++)if(r!==c){const f=a[r][c];for(let j=0;j<8;j++)a[r][j]-=f*a[c][j]}}return a.map(r=>r.slice(4))}
+const active=t=>SATS.filter(s=>on.has(s.id)).map(s=>satECEF(s,t));
+// ---- roster ----
+function roster(){$('roster').innerHTML=SATS.map(s=>`<label class="sat"><input type="checkbox" data-id="${s.id}" ${on.has(s.id)?'checked':''}><span>${s.name} <small>${s.type==='GEO'?s.lon+'°E के ऊपर टिका':s.lon+'°E पर 8 जैसा रास्ता'}</small></span><span class="tag ${s.st}">${s.note}</span></label>`).join('');
+  document.querySelectorAll('#roster input').forEach(c=>c.onchange=()=>{c.checked?on.add(c.dataset.id):on.delete(c.dataset.id);document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed','false'));refresh()})}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{on=new Set(SCEN[b.dataset.s]);document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));roster();refresh()});
+// ---- map ----
+const LON0=30,LON1=140,LAT0=-35,LAT1=50,cv=$('map'),g=cv.getContext('2d');let tMin=360,worstMode=false,playing=false,lastF=0;
+const CITIES=[['दिल्ली',28.6,77.2],['मुंबई',19.1,72.9],['चेन्नई',13.1,80.3],['कोलकाता',22.6,88.4],['बेंगलुरु',12.97,77.6],['श्रीनगर',34.1,74.8],['गुवाहाटी',26.1,91.7],['पोर्ट ब्लेयर',11.7,92.7],['कोलंबो',6.9,79.9],['दुबई',25.2,55.3],['सिंगापुर',1.35,103.8],['पर्थ',-31.95,115.86],['नैरोबी',-1.29,36.82]];
+function size(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').setTransform(r,0,0,r,0,0)}
+const col=p=>!isFinite(p)?[60,16,20]:p<2.5?[60,170,120]:p<4?[110,190,110]:p<6?[200,180,80]:p<10?[220,130,60]:[180,60,50];
+let worstGrid=null,worstKey='';
+function grid(step=2){const out=[];for(let la=LAT1;la>=LAT0;la-=step)for(let lo=LON0;lo<=LON1;lo+=step)out.push([la,lo]);return out}
+function drawMap(){const w=cv.clientWidth,h=cv.clientHeight,X=lo=>(lo-LON0)/(LON1-LON0)*w,Y=la=>(LAT1-la)/(LAT1-LAT0)*h;g.fillStyle='#02030a';g.fillRect(0,0,w,h);
+  const step=2;let vals;if(worstMode){const key=[...on].sort().join();if(key!==worstKey){worstKey=key;worstGrid=grid(step).map(([la,lo])=>{let m=0;for(let t=0;t<1436;t+=30){const r=pdop(la,lo,active(t));m=Math.max(m,r.p)}return m})}vals=worstGrid}
+  else{const sats=active(tMin);vals=grid(step).map(([la,lo])=>pdop(la,lo,sats).p)}
+  const cw=w/((LON1-LON0)/step+1),ch=h/((LAT1-LAT0)/step+1);grid(step).forEach(([la,lo],i)=>{const c=col(vals[i]);g.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},.55)`;g.fillRect(X(lo)-cw/2,Y(la)-ch/2,cw+1,ch+1)});
+  g.strokeStyle='rgba(231,237,243,.12)';g.font='600 11px "Saira Condensed","Noto Sans Devanagari",sans-serif';g.fillStyle='#8a97a8';for(let lo=40;lo<=140;lo+=20){g.beginPath();g.moveTo(X(lo),0);g.lineTo(X(lo),h);g.stroke();g.fillText(lo+'°E',X(lo)+3,h-4)}for(let la=-30;la<=50;la+=20){g.beginPath();g.moveTo(0,Y(la));g.lineTo(w,Y(la));g.stroke();g.fillText(la===0?'भूमध्य रेखा':Math.abs(la)+'°'+(la>0?'N':'S'),3,Y(la)-3)}
+  // tracks + satellites
+  for(const s of SATS){if(!on.has(s.id))continue;g.strokeStyle='rgba(255,153,51,.6)';g.beginPath();for(let t=0;t<=1440;t+=10){const p=satECEF(s,t),x=X(p[4]),y=Y(p[3]);t?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();if(!worstMode){const p=satECEF(s,tMin);g.fillStyle='#fff';g.beginPath();g.arc(X(p[4]),Y(p[3]),4,0,7);g.fill();g.fillStyle='#ffcf99';const tw=g.measureText(s.name).width;g.fillText(s.name,Math.min(X(p[4])+6,w-tw-2),Y(p[3])-5)}}
+  const quiet=w<520?new Set(['बेंगलुरु','श्रीनगर','गुवाहाटी','कोलंबो','पोर्ट ब्लेयर']):new Set();for(const [n,la,lo] of CITIES){g.fillStyle='#e7edf3';g.beginPath();g.arc(X(lo),Y(la),2.5,0,7);g.fill();if(quiet.has(n))continue;g.fillStyle='#cfd6de';const tw=g.measureText(n).width;g.fillText(n,Math.min(X(lo)+4,w-tw-2),Math.min(Y(la)+11,h-16))}
+  // legend
+  const L=[['< 2.5',[60,170,120]],['2.5–4',[110,190,110]],['4–6',[200,180,80]],['6–10',[220,130,60]],['> 10',[180,60,50]],['स्थिति नहीं',[60,16,20]]];let lx=8;for(const [t,c] of L){g.fillStyle=`rgb(${c})`;g.fillRect(lx,8,12,10);g.fillStyle='#e7edf3';g.fillText(t,lx+15,17);lx+=g.measureText(t).width+26}
+  g.fillStyle='#8a97a8';g.fillText(worstMode?'दिन के सबसे ख़राब पल का PDOP':'अभी का PDOP',8,32)}
+function hhmm(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' UTC'}
+function refresh(){$('oT').textContent=hhmm(tMin);drawMap();
+  const n=on.size,goodWorking=[...on].every(id=>SATS.find(s=>s.id===id).st==='ok');const ind=pdop(22,79,active(tMin));
+  $('sum').innerHTML=n<4?`<b class="bad">कहीं भी स्थिति नहीं मिलती।</b> ${n} उपग्रह${n===1?'':'ों'} के साथ रिसीवर के पास ${n} समीकरण हैं और 4 अज्ञात: पूर्व, उत्तर, ऊँचाई और उसकी अपनी घड़ी की गलती। वह NavIC के छोटे संदेश तो पा सकता है, पर यह नहीं जान सकता कि वह कहाँ है। मार्च से नवंबर 2026 तक NavIC की यही हालत थी।`
+   :`${ind.p<4?'<b class="ok">मध्य भारत में स्थिति मिल रही है।</b>':ind.p<10?'<b class="mid">स्थिति मिल रही है, पर कमज़ोर।</b>':'<b class="bad">दिखने वाले उपग्रह बहुत कम हैं।</b>'} ${hhmm(tMin)} पर, भारत के बीच के पास एक रिसीवर को इनमें से ${ind.n} उपग्रह दिखते हैं, PDOP: ${isFinite(ind.p)?ind.p.toFixed(1):'कोई नहीं'}। ${n===4?'ठीक चार उपग्रहों के साथ, किसी एक का भी बंद होना, या किसी एक का पहाड़ी के पीछे छिप जाना, स्थिति का मिलना रोक देता है। नवंबर 2026 में NVS-03 के आने के बाद से NavIC की यही हालत है; NVS-04 और NVS-05 आगे भेजे जाने हैं।':''}${goodWorking?'':' सही का निशान लगे कुछ उपग्रहों की घड़ियाँ असल में ख़राब हैं।'}`;cityTable()}
+function cityTable(){const sats=t=>active(t);let h='<tr><th>जगह</th><th class="n">दिखने वाले उपग्रह</th><th class="n">सबसे अच्छा PDOP</th><th class="n">सबसे ख़राब PDOP</th><th class="n">स्थिति में गलती (हर दूरी में 5 m गलती पर)</th></tr>';
+  for(const [n,la,lo] of CITIES){let best=Infinity,worst=0,nv=[99,0];for(let t=0;t<1436;t+=20){const r=pdop(la,lo,sats(t));best=Math.min(best,r.p);worst=Math.max(worst,r.p);nv=[Math.min(nv[0],r.n),Math.max(nv[1],r.n)]}
+    const f=p=>isFinite(p)?p.toFixed(1):'स्थिति नहीं',c=p=>!isFinite(p)?'bad':p<4?'ok':p<10?'mid':'bad';h+=`<tr><td>${n}</td><td class="n">${nv[0]===nv[1]?nv[0]:nv[0]+'–'+nv[1]}</td><td class="n ${c(best)}">${f(best)}</td><td class="n ${c(worst)}">${f(worst)}</td><td class="n">${isFinite(worst)?Math.round(best*5)+'–'+Math.round(worst*5)+' m':'कोई नहीं'}</td></tr>`}
+  $('cities').innerHTML=h}
+$('iT').oninput=()=>{tMin=+$('iT').value;playing=false;$('play').textContent='पूरा दिन चलाएँ';refresh()};
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'रोकें':'पूरा दिन चलाएँ';if(playing&&worstMode){worstMode=false;$('worst').setAttribute('aria-pressed','false')}};
+$('worst').onclick=e=>{worstMode=!worstMode;e.target.setAttribute('aria-pressed',worstMode);playing=false;$('play').textContent='पूरा दिन चलाएँ';refresh()};
+function loop(ts){const dt=lastF?Math.min(.1,(ts-lastF)/1000):0;lastF=ts;if(playing){tMin=(tMin+dt*90)%1436;$('iT').value=Math.round(tMin);tMin=Math.round(tMin);refresh()}requestAnimationFrame(loop)}
+// ---- checks ----
+(()=>{const igso=SATS[0];let latMax=0,lonMin=1e9,lonMax=-1e9;for(let t=0;t<1436;t+=2){const p=satECEF(igso,t);latMax=Math.max(latMax,p[3]);lonMin=Math.min(lonMin,p[4]);lonMax=Math.max(lonMax,p[4])}
+  const save=on;on=new Set(SCEN.design);const inside=[['Delhi',28.6,77.2],['Chennai',13.1,80.3],['Guwahati',26.1,91.7],['Port Blair',11.7,92.7]],far=[['Perth',-31.95,115.86],['Nairobi',-1.29,36.82]];
+  const worstAt=(la,lo)=>{let m=0;for(let t=0;t<1436;t+=20)m=Math.max(m,pdop(la,lo,active(t)).p);return m};const wi=Math.max(...inside.map(c=>worstAt(c[1],c[2]))),wf=Math.min(...far.map(c=>worstAt(c[1],c[2])));on=save;
+  const rows=[['8 के आकार का रास्ता उत्तर और दक्षिण में कहाँ तक जाता है','29° का झुकाव',latMax.toFixed(1)+'° भूमध्य रेखा के दोनों ओर','ok'],['8 के आकार का रास्ता पूर्व–पश्चिम में कितना डोलता है',' ',`${igso.lon}°E के आसपास ±${((lonMax-lonMin)/2).toFixed(1)}°`,''],
+   ['पूरी योजना: एक दिन में भारत भर का सबसे ख़राब PDOP','भारत में सेवा का वादा',wi.toFixed(1)+' (दिल्ली, चेन्नई, गुवाहाटी, पोर्ट ब्लेयर)','ok'],['पूरी योजना: बहुत बाहर (पर्थ, नैरोबी) का सबसे ख़राब PDOP','सिर्फ़ बढ़ा हुआ क्षेत्र, सटीकता की गारंटी नहीं',isFinite(wf)?wf.toFixed(1):'कभी-कभी स्थिति नहीं','mid'],
+   ['10–20 m सटीकता के वादे से निकलने वाली दूरी की गलती','',`उस सबसे ख़राब PDOP पर हर उपग्रह के लिए लगभग ${(10/wi).toFixed(0)}–${(20/wi).toFixed(0)} m`,''],['स्थिति के लिए ज़रूरी उपग्रह','4',`3 से मानचित्र पर कहीं भी, किसी भी घंटे स्थिति नहीं मिलती`,'ok'],['NVS-03 की कक्षा का झुकाव (प्रकाशित; CelesTrak 18 नवंबर 2026: 29.93°)','29.98°',`यहाँ ${SATS.find(x=>x.id==='N3').inc.toFixed(2)}° लिया गया`,'ok']];
+  $('check').innerHTML='<tr><th>जाँच</th><th>प्रकाशित</th><th>यह मॉडल</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[3]}">${r[2]}</td></tr>`).join('')})();
+size(cv);new ResizeObserver(()=>{size(cv);drawMap()}).observe(cv);roster();refresh();requestAnimationFrame(loop);
+window.__nav={SATS,pdop,active,satECEF,setOn:a=>{on=new Set(a);refresh()}};
+})();
+</script>
+<p class="gt" lang="hi" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">परिचय</a> · <a href="about.html#privacy" style="color:#74c7ff">निजता</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=navic-lab.hi.html&amp;title=Mistake%20on%20navic-lab.hi.html" rel="noopener" style="color:#74c7ff">गलती बताएँ</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

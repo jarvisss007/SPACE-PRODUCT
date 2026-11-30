@@ -1,0 +1,33 @@
+{
+ "lab": "moon-sites.html",
+ "ncert": [
+  {"class": "7", "subject": "Science · Curiosity", "chapter": "12 · Earth, Moon, and the Sun"},
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "1 · Locating Places on the Earth"},
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth"}
+ ],
+ "objectives": [
+  "Students can name the five countries that have landed softly on the Moon and point out the first near-side, far-side and south-pole landings on the globe.",
+  "Students can read and write a landing site as latitude and longitude (for example 69.37° S, 32.32° E for Chandrayaan-3) and explain why the shortest path on a ball is a great circle.",
+  "Students can explain, with one piece of evidence, why so many missions now aim for the Moon's south pole."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class, 'We always see the same face of the Moon. Has anyone ever landed on the other side?' Take a show of hands, then open the page and press Far side on The landing globe. Count the green dots together."},
+  {"min": 12, "do": "Lab exploration in pairs: (1) Press Near side, set Decade to 1960s and tap Luna 9 in Every landing, in order. (2) Set Decade to All, press Far side and tap Chang'e 4. (3) Press South pole and find Chandrayaan-3 and the gold ring for Athena. (4) Untick Show crashes, then tick it again, and watch the numbers in Landings shown and Crashes shown. (5) Under Measure the Moon, press Chandrayaan-3 → Chang'e 6 and Apollo 11 → Apollo 17 and write down Distance, Walking at 5 km/h and Furthest point south."},
+  {"min": 8, "do": "Discussion: Why can we never see the far side from Earth (the Moon turns once for each trip round Earth)? Why did Chang'e 4 need a relay satellite? Why is the south pole crowded now? Read Why the south pole now together. Teacher note: the Moon's axis tilt is only about 1.5°, so some crater floors near the poles never get sunlight and stay colder than −200 °C."},
+  {"min": 10, "do": "Worksheet: pairs answer the six questions, using the From and To menus and the preset buttons under Measure the Moon for questions 3 and 4. Teacher note: the page uses the haversine formula with R = 1,737.4 km; Class 9 and above can try it with a calculator."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "Which five countries have landed spacecraft gently on the Moon?", "a": "The Soviet Union, the USA, China, India and Japan."},
+  {"q": "Which was the first spacecraft to land gently on the Moon, and when? What did its photos prove?", "a": "Luna 9 of the Soviet Union, on 3 February 1966, in the Ocean of Storms. Its photos showed that the ground was firm enough to stand on, not deep dust that would swallow a spacecraft."},
+  {"q": "Use the lab: press Far side on The landing globe and tap the dot for Chang'e 4. When and where did it land, and how did it talk to Earth?", "a": "On 3 January 2019, in Von Kármán crater. The far side never faces Earth, so its messages went through a relay satellite called Queqiao."},
+  {"q": "Use the lab: under Measure the Moon, press Chandrayaan-3 → Chang'e 6. Write the Distance and the Furthest point south. Why does the path go so far south?", "a": "About 2,089 km, with the furthest point about 88° S. The two sites are on opposite sides of the Moon, both in the south, so the shortest path on the ball goes over the bottom (near the south pole), not around the middle."},
+  {"q": "The Moon's radius is 1,737.4 km. How far is it all the way round the Moon (2 × π × R)? What share of that is the 2,089 km trip from Chandrayaan-3 to Chang'e 6? Check with Share of the way around.", "a": "2 × 3.1416 × 1,737.4 ≈ 10,916 km. Share = 2,089 ÷ 10,916 ≈ 0.191, about 19.1%. So no two places on the Moon can be more than half of 10,916, about 5,458 km, apart."},
+  {"q": "Press Apollo 11 → Apollo 17. The Distance is about 630 km. How long would an astronaut take to walk it at 5 km/h without stopping? Give the answer in hours and in days, and check with Walking at 5 km/h.", "a": "Time = distance ÷ speed = 630 ÷ 5 = 126 hours. In days: 126 ÷ 24 = 5.25, about 5.3 days, which matches the lab."}
+ ],
+ "exit": {"q": "Give one reason why countries now want to land near the Moon's south pole.", "a": "Deep craters there never see sunlight and are colder than −200 °C, so they trap water ice. Ice can be melted for drinking water and split into oxygen to breathe and hydrogen for rocket fuel. (Chandrayaan-1's M3 found signs of water in 2009 and surface ice in shadowed craters in 2018.)"},
+ "misconceptions": [
+  "'The far side of the Moon is the dark side.' The far side gets as much sunlight as the near side; it is only hidden from Earth because the Moon turns once for every trip round us. Pressing Far side shows real landings there, such as Chang'e 4 in 2019 and Chang'e 6 in 2024, which worked on solar power.",
+  "'The shortest way between two places is a straight line on a flat map.' On a ball it is part of a great circle. Measure the Moon draws the gold path for Chandrayaan-3 → Chang'e 6, which bends over the south pole (about 88° S) instead of running along the line of latitude."
+ ]
+}

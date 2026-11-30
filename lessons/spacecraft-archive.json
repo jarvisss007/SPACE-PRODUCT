@@ -1,0 +1,33 @@
+{
+ "lab": "spacecraft-archive.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth (extension)"},
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "4 · Timeline and Sources of History (extension)"}
+ ],
+ "objectives": [
+  "Students can name at least three space-exploration firsts (Sputnik 1, Luna 2, Mariner 4 or Chandrayaan-3) with the year and the nation that achieved each.",
+  "Students can use the archive's filters (Firsts only, the nation menu, the search box and the Launches by year chart) to find and check a fact.",
+  "Students can calculate how many days lie between two dated events, such as a launch and an arrival, and explain why an automatic sorting rule can misfile a record."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class which country sent the first spacecraft to the Moon, and which country first landed near the Moon's south pole. Take a show of hands, then say the archive will settle it."},
+  {"min": 8, "do": "Lab: under All missions press Firsts only, then pick India from the All nations and agencies menu and look for the A first badge. Clear the menu and type Mariner 4, then Luna, in the Search names and descriptions box and read the cards. Students note four firsts with their launch dates and nations."},
+  {"min": 7, "do": "Lab, timeline: on the Launches by year chart click near 1959, 1965 and 1967 and read the note under the chart. Then press the Moon destination filter and search Mariner 10. Students write down the busiest years and why Mariner 10 shows up under Moon."},
+  {"min": 7, "do": "Discussion: Why were the 1960s so busy? Why does Chandrayaan-1 not get an A first badge even though it found water on the Moon (the label comes from the word first in the one-line description)? Teacher note: the page sorts destinations and nations by keyword, so a few records are misfiled; this is a good moment to talk about primary sources versus a list built from them."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the archive for questions 3 and 4."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "What was Sputnik 1, and when was it launched?", "a": "The first artificial satellite to orbit the Earth, launched by the Soviet Union on 4 October 1957."},
+  {"q": "Which two Soviet missions of 1959 made Moon firsts, and what were they?", "a": "Luna 2 (launched 12 September 1959) was the first human-made object to reach the Moon, by crashing into it. Luna 3 (launched 4 October 1959) took the first pictures of the Moon's far side."},
+  {"q": "Use the archive: pick India in the All nations and agencies menu and press Firsts only. Which mission carries the A first badge, and what was the first?", "a": "Chandrayaan-3, launched 14 July 2023: the first soft landing near the lunar south pole. India shows 5 missions in all."},
+  {"q": "Use the archive: on the Launches by year chart, click near 1965 and then 1967. How many missions does each year show, and what kind of mission makes up many of the dots?", "a": "Each shows 12 missions, the most of any year. Many of the dots are grey Moon missions, from the race to the Moon."},
+  {"q": "Mariner 4 was launched on 28 November 1964 and flew past Mars on 14 July 1965. How many days did the trip take? (1965 was not a leap year.)", "a": "Days left in November after the 28th: 2. Then December 31 + January 31 + February 28 + March 31 + April 30 + May 31 + June 30 + 14 days of July. 2 + 31 + 31 + 28 + 31 + 30 + 31 + 30 + 14 = 228 days."},
+  {"q": "Chandrayaan-3 was launched on 14 July 2023 and landed on 23 August 2023. How many days did it take? Why is this much longer than Apollo's three days?", "a": "From 14 July to 31 July is 17 days, plus 23 days of August = 40 days. Chandrayaan-3 raised its orbit step by step around the Earth with its own small engine instead of being thrown straight to the Moon by a huge rocket, which saves fuel but takes longer."}
+ ],
+ "exit": {"q": "Name one space first, the mission that achieved it, its year, and how you found it in the archive.", "a": "Any correct one, for example: Mariner 4, 1964 launch, first Mars flyby (search box); Luna 2, 1959, first object to reach the Moon (Firsts only); Chandrayaan-3, 2023, first soft landing near the lunar south pole (India in the nation menu)."},
+ "misconceptions": [
+  "\"Only the USA and Russia have explored space.\" Picking different nations in the All nations and agencies menu shows missions from India, China, Japan, Europe and others, and India's Chandrayaan-3 holds a first of its own.",
+  "\"If a list says it, it must be right.\" The Mariner 10 card sits under Moon only because its description begins with the word Lunar, and the footer says destinations are sorted automatically. Students learn to check records against the original sources, as the For experts table does."
+ ]
+}

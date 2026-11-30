@@ -1,0 +1,32 @@
+{
+ "lab": "lagrange-lab.html",
+ "ncert": [
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation"},
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "5 · Exploring Forces (balanced forces, extension)"}
+ ],
+ "objectives": [
+  "Students can describe what a Lagrange point is and locate L1 and L2, giving L1's distance from Earth (about 1.5 million km) and why Aditya-L1 works there.",
+  "Students can use Give it a nudge to show that L1 does not hold a spacecraft while L4 does, and explain why Aditya-L1 needs station-keeping burns.",
+  "Students can calculate how long a radio signal takes from L1 to Earth, and how fast a small error grows near L1."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask students to balance a pencil on its tip, then lay a marble in a bowl and nudge it. Which one stays put after a nudge? Tell them India's Aditya-L1 lives at a point in space that behaves like the pencil, not the marble."},
+  {"min": 15, "do": "Lab exploration in pairs: in The five balance points, look at the Whole orbit view, then press Near Earth. Read the Where they are table for L1, L2 and L4. In Give it a nudge, click L1 (Aditya-L1, SOHO) and press Let go; read the results and message. Repeat with L2 (James Webb) and L4 (Trojan asteroids at Jupiter). Then in Aditya-L1's halo orbit, move How far the loop rises above Earth's orbit plane step by step and watch Time for one lap until it reads 177.86 days. Drag the 3D picture to turn it."},
+  {"min": 7, "do": "Discussion: At L1 the Sun pulls harder than Earth, so why does a spacecraft there not fall into the Sun? Why is L1 good for watching the Sun and L2 good for a cold telescope? Why does a spacecraft drift away from L1 but loop around L4? (Teacher note: in the frame turning with Earth, L1, L2 and L3 are saddle points of the effective potential and L4 and L5 are stable for the Sun–Earth mass ratio; the model is the circular restricted three-body problem.)"},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4. Class 8 can do question 5 and the first part of question 6 with the teacher."},
+  {"min": 4, "do": "Exit ticket: each student writes one answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "What is a Lagrange point, and who found all five of them, and when?", "a": "A place where a small spacecraft can keep in step with Earth as both go round the Sun, because the pulls of the Sun and Earth together with the swing of the orbit balance out. Joseph-Louis Lagrange found all five in 1772."},
+  {"q": "Where are L1 and L2 compared with the Sun and Earth, and which famous spacecraft work at each?", "a": "L1 is between Earth and the Sun, about 1.5 million km from Earth; Aditya-L1 and SOHO work there because they see the Sun all the time. L2 is on the far side of Earth from the Sun; the James Webb Space Telescope works there, keeping the Sun, Earth and Moon on one side behind its sunshield so it stays cold."},
+  {"q": "Use the lab: in Give it a nudge, click L1 (Aditya-L1, SOHO), then L4 (Trojan asteroids at Jupiter). What happens to the spacecraft each time?", "a": "From just 300 km off L1, it is more than 1 million km away after about 190 days: it slides off. From 100,000 km off L4 it wanders up to about 81 million km but never escapes, looping back about every 230 years."},
+  {"q": "Use the lab: in Aditya-L1's halo orbit, move How far the loop rises above Earth's orbit plane. Which setting gives a lap of 177.86 days, ISRO's figure, and how much does the lap time change across all settings?", "a": "About 120,000 km above the plane gives 177.86 days. Across all settings the lap time only ranges from about 177.59 to 177.89 days, so the size of the loop hardly changes it."},
+  {"q": "The Where they are table puts L1 about 1,497,621 km from Earth. Radio waves travel at about 300,000 km/s. How long does a signal from Aditya-L1 take to reach Earth?", "a": "Time = distance ÷ speed = 1,497,621 ÷ 300,000 ≈ 5.0 seconds. Pictures of the Sun from Aditya-L1 reach us only about 5 seconds after they are taken."},
+  {"q": "The lab says a small error near L1 grows about 2.7 times every 23 days. If Aditya-L1 is 300 km off its path, how far off will it be after 23 days, and after 46 days, if nobody corrects it? What does this tell ISRO?", "a": "After 23 days: 300 × 2.7 = 810 km. After 46 days: 810 × 2.7 ≈ 2,187 km, about 7.3 times the start (2.7 × 2.7 = 7.29). The error keeps multiplying, so ISRO fires small thruster burns a few times each year (0.2 to 4 m/s a year) to keep Aditya-L1 on its halo orbit."}
+ ],
+ "exit": {"q": "Why does Aditya-L1 need to fire its thrusters now and then, while Trojan asteroids at Jupiter's L4 point stay there by themselves for ages?", "a": "L1 is like the top of a saddle or a pencil on its tip: any small error grows (about 2.7 times every 23 days), so the spacecraft must keep correcting. L4 is stable: an object nudged away loops around it and comes back, so it stays without any engine."},
+ "misconceptions": [
+  "At a Lagrange point gravity is zero, so a spacecraft just floats there. Gravity there is strong; the Sun's and Earth's pulls together provide exactly the pull needed to go round the Sun in one year, in step with Earth. The lab's landscape shading in The five balance points shows these are places where the combined effect is flat, not places with no gravity.",
+  "If a point is a balance point, a spacecraft parked there will stay for ever. The lab's Give it a nudge shows a spacecraft just 300 km off L1 drifting more than 1 million km away in about 190 days, which is why Aditya-L1 flies a halo orbit and makes regular station-keeping burns; only L4 and L5 hold on by themselves."
+ ]
+}

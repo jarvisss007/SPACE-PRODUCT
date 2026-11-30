@@ -1,0 +1,32 @@
+{
+ "lab": "meteor-showers.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth (extension)"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "7 · Work, Energy, and Simple Machines (extension)"}
+ ],
+ "objectives": [
+  "Students can explain that a shooting star is a grain of comet or asteroid dust burning up in the air, not a falling star.",
+  "Students can use the shower buttons, City and Your sky to find the best hour to watch a shower and explain why a city sky or a bright Moon shows fewer meteors.",
+  "Students can calculate the kinetic energy of a 1 g meteor grain with KE = ½mv² and explain why showers return on the same date each year."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask, 'Have you ever seen a shooting star? What do you think it is?' Collect answers, then tell them most are grains of dust, often smaller than a grain of sand, hitting the air at up to 70 km/s about 100 km above them."},
+  {"min": 15, "do": "Lab exploration: open Meteor Showers. In The next showers, read the speeds on the shower buttons and click Geminids. Under Your peak night choose a City, then change Your sky from Dark village, far from lights to Small town to Big city and watch Meteors that hour and Best hour. Read the Moon card. In Through the night, follow radiant height and Moon height. Click Perseids and read Closest to Earth's orbit, Predicted date, Observed peak and Difference under Why on this date? Click Eta Aquariids, then Orionids, and compare their parent. Finally look at A grain with a bullet's punch."},
+  {"min": 7, "do": "Discussion: Why do showers come on the same dates every year? Why does a big-city sky show so few meteors? Why can Halley's Comet give two showers a year? Teacher note: the page uses rate = ZHR × sin(radiant height) ÷ r^(6.5 − limiting magnitude), with r = 2; Dark village, Small town and Big city set the limiting magnitude to 6.5, 5.5 and 4.5."},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions. Class 6 students may skip question 5; question 5 suits Class 9."},
+  {"min": 4, "do": "Exit ticket: each student writes an answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "What is a shooting star, and about how high up does it burn?", "a": "A grain of dust, often smaller than a grain of sand, mostly shed by a comet, that hits the air very fast and burns up about 100 km above us. It is not a star."},
+  {"q": "Name the parent of the Perseids and the parent of the Geminids.", "a": "Perseids: Comet Swift–Tuttle. Geminids: asteroid 3200 Phaethon (one of the two showers in the page that come from a rocky asteroid)."},
+  {"q": "Click Geminids. Under Your peak night change Your sky from Dark village, far from lights to Big city. What happens to Meteors that hour, and roughly by how much?", "a": "It drops to about a quarter. The page's model divides the count by 2 for each step of sky brightness from 6.5 to 4.5 (two steps), so 2 × 2 = 4 times fewer. City lights hide the faint meteors."},
+  {"q": "Click Perseids and read Why on this date? How far does the parent comet's orbit pass from Earth's, and how close is the page's predicted date to the observed peak?", "a": "Comet Swift–Tuttle's orbit passes only 0.013 AU from Earth's. Predicted 12 Aug, observed peak 13 Aug: about 1 day off. Earth reaches that same point in its orbit on the same date every year."},
+  {"q": "A Leonid grain of 1 g (0.001 kg) hits the air at 70.5 km/s (70,500 m/s). Use KE = ½mv² to find its energy. Compare with the bar in A grain with a bullet's punch.", "a": "KE = ½ × 0.001 × 70,500² = 0.0005 × 4,970,250,000 ≈ 2,485,000 J ≈ 2.49 MJ, matching the lab's 2.49 MJ (like 594 g of TNT)."},
+  {"q": "The Geminids have a ZHR of 120 (meteors an hour in a perfect sky with the radiant straight overhead). If the radiant is 30° up (sin 30° = 0.5), how many meteors an hour would you expect from a dark village, and from a big city where the count is divided by 4?", "a": "Dark village: 120 × 0.5 = 60 an hour. Big city: 60 ÷ 4 = 15 an hour. (A bright Moon would cut both numbers further.)"}
+ ],
+ "exit": {"q": "Why does the same meteor shower come back on the same date every year?", "a": "A comet (or asteroid) leaves a trail of dust along its orbit. Earth crosses that orbit at the same point in its own orbit, so on the same date every year, and runs into the dust."},
+ "misconceptions": [
+  "Students think shooting stars are real stars falling. The page shows each grain is tiny comet dust burning 100 km up; real stars are suns, far bigger than Earth and trillions of kilometres away.",
+  "Students think a meteor shower happens because the comet itself is passing by now. Why on this date? shows the shower comes from old dust spread along the parent's orbit; Halley's Comet is far away but its dust still gives the Eta Aquariids in May and the Orionids in October."
+ ]
+}

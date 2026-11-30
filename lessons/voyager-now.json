@@ -1,0 +1,32 @@
+{
+ "lab": "voyager-now.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "5 · Measurement of Length and Motion"},
+  {"class": "9", "subject": "Science · Exploration (new for 2026–27)", "chapter": "4 · Describing Motion Around Us"}
+ ],
+ "objectives": [
+  "Students can read Voyager 1's distance from the lab and express it in kilometres, astronomical units (AU) and light-hours.",
+  "Students can calculate how long a radio signal takes to reach a spacecraft using time = distance ÷ speed of light.",
+  "Students can explain, using the One light-day chart, why Voyager 1's distance from Earth rises in waves even though it moves away from the Sun at a steady speed."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class, 'If you phoned a friend and they heard you only the next day, how far away would they be?' Tell them two spacecraft launched in 1977 are now that far. Take a few guesses in kilometres and write them on the board."},
+  {"min": 15, "do": "Lab exploration (projector or phones in pairs): open Voyager Now. In the Right now box, read the Voyager 1 and Voyager 2 distances aloud and compare them with the board guesses. Press Send Voyager 1 a message now and note when the message arrives and when the reply could reach you. Scroll to the One light-day chart, read the label on the dashed red line, and trace the gold curve with a finger. Read the Running down chart and the To the stars box. Finish in Then and now, pressing Open all, to see the planet flybys of 1979 to 1989."},
+  {"min": 8, "do": "Discussion: Why can engineers never 'drive' Voyager live? Why does the gold curve wobble? Why does power fall faster than the 'if only the plutonium decayed' curve? Teacher note: one light-day = 299,792.458 km/s × 86,400 s ≈ 2.59 × 10^10 km ≈ 173.14 AU."},
+  {"min": 8, "do": "Worksheet: students answer the six questions in pairs, using the lab for questions 3 and 4 and showing working for 5 and 6."},
+  {"min": 4, "do": "Exit ticket: each student answers the exit question on a slip of paper and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "In which year were both Voyager spacecraft launched?", "a": "1977. Voyager 2 launched first, on 20 August 1977, and Voyager 1 on 5 September 1977."},
+  {"q": "What is the only planet Voyager 2 visited that no other spacecraft has ever visited, apart from Neptune?", "a": "Uranus, on 24 January 1986. Voyager 2 is still the only spacecraft to visit Uranus and Neptune."},
+  {"q": "Press Send Voyager 1 a message now. Write down the two times the page shows. About how long is it between sending a message and getting a reply?", "a": "About 2 days: roughly one day for the message to reach Voyager 1 and one day for the reply to come back, because Voyager 1 is about one light-day from Earth in late 2026."},
+  {"q": "Look at the One light-day chart. What number is written on the dashed red line, and what does it mean?", "a": "173.14 AU. Light travels 173.14 times the Earth–Sun distance in one day, so once Voyager 1 is farther than this, its signals take more than a day to reach us."},
+  {"q": "Voyager 1 travels at 17.043 km/s. How many kilometres does it travel in one day? (1 day = 86,400 s)", "a": "17.043 × 86,400 = 1,472,515 km, about 1.47 million km every day."},
+  {"q": "Light travels 299,792 km every second. Voyager 1's distance in November 2026 is about 25.9 billion km (25,900,000,000 km). How many hours does its signal take to reach Earth?", "a": "Time = distance ÷ speed = 25,900,000,000 ÷ 299,792 ≈ 86,393 s. Divide by 3,600: 86,393 ÷ 3,600 ≈ 24.0 hours, which is one light-day."}
+ ],
+ "exit": {"q": "Voyager 1 moves away from the Sun at a steady speed, yet its distance from Earth sometimes shrinks for a while. Why?", "a": "Earth goes round the Sun once a year. For part of the year Earth moves towards Voyager 1 and for part away, so the Earth–Voyager distance wobbles by up to about 2 AU a year on top of Voyager's steady 3.6 AU a year."},
+ "misconceptions": [
+  "Students often think radio messages reach spacecraft instantly. The Send Voyager 1 a message now button shows the message arriving about a day later, because radio waves travel at the speed of light, which is fast but finite.",
+  "Students often think Voyager has 'left the solar system' and is near another star. The To the stars box shows it would take about 17,565 years to cover one light-year and about 73,775 years to cover the distance to Proxima Centauri; it has only left the Sun's bubble (the heliosphere)."
+ ]
+}

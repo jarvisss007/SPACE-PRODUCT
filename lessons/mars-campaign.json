@@ -1,0 +1,34 @@
+{
+ "lab": "mars-campaign.html",
+ "ncert": [
+  {"class": "11", "subject": "Physics", "chapter": "4 · Laws of Motion (extension)"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation (extension)"},
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "11 · Keeping Time with the Skies (extension)"}
+ ],
+ "objectives": [
+  "Students can explain why a Mars ship is refilled by tanker flights in Earth orbit, and work out the number of tanker flights from the propellant needed and the size of each tanker.",
+  "Students can use the Mission planner to show that a faster trip and a Moon landing both cost more propellant, and give the physical reason for each.",
+  "Students can compare an ancient Indian value for the length of the year with the modern one and express the difference in minutes."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask why a car on a long journey stops at petrol pumps instead of carrying all its fuel from home. Then ask: is there a petrol pump in space? Tell them the plan in this lab is to send tanker rockets up one after another to fill a ship in orbit."},
+  {"min": 8, "do": "Lab, the starting plan: in the Mission planner keep Destination on Mars and press Fly this plan. Students read the propellant needed and the number of tanker flights from the summary line, then move Propellant per tanker to 150 t and to 50 t and read the summary again."},
+  {"min": 7, "do": "Lab, speed and destination: drag Trip time to the fastest setting and read the Velocity budget and Propellant tables. Put it back, then click Moon and read the Total from Earth orbit. Finally switch Planet clock between Modern, Surya Siddhanta, Aryabhatiya, Varahamihira and Brahmagupta and read the Next departures."},
+  {"min": 7, "do": "Discussion: Why does rushing to Mars cost so much (the ship arrives faster than the 7.5 km/s heat-shield limit and must brake with its engines)? Why does the airless Moon need a bigger velocity budget than Mars? How could texts written over 1,500 years ago still find the Mars window? Teacher note: transfers are computed on circular, coplanar orbits; the old texts use mean motions only."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "Why can't the ship simply carry all the propellant it needs for Mars from the ground?", "a": "Lifting the ship to orbit already uses almost all of its fuel. To leave orbit for Mars it must be refilled in space, so tanker rockets fly up one after another and pump propellant into it."},
+  {"q": "Why does landing on the Moon need more rocket power than landing on Mars?", "a": "The Moon has no air, so every bit of slowing down must be done by a rocket burn. Mars has an atmosphere that does most of the braking, leaving only a small landing burn (0.75 km/s in the lab)."},
+  {"q": "Use the lab: keep Destination: Mars and the starting settings. How much propellant must be in the tanks before leaving Earth orbit, and how many tanker flights fill it? Then click Moon and compare the Total from Earth orbit in the Velocity budget.", "a": "564 t, filled by 6 tanker flights over 42 days. Mars needs 4.34 km/s from Earth orbit; the Moon needs 8.90 km/s."},
+  {"q": "Use the lab: drag the Trip time slider to the fastest setting (112 days) and read the Velocity budget and Propellant tables. What goes wrong, and what does it cost?", "a": "The ship would hit Mars at 12.02 km/s, above the 7.5 km/s heat-shield limit, so a 4.52 km/s braking burn is added. The tanks now need about 4,262 t instead of 564 t for the 259-day trip, roughly 7.6 times as much."},
+  {"q": "The starting plan needs 564 t, each tanker carries 100 t and tankers launch every 7 days (the Days between tanker launches slider). Estimate the number of flights and the days needed. Repeat for 150 t tankers.", "a": "100 t tankers: 564 ÷ 100 = 5.64, and you cannot fly part of a tanker, so 6 flights; 6 × 7 = 42 days. 150 t tankers: 564 ÷ 150 = 3.76, so 4 flights; 4 × 7 = 28 days. Both match the lab. (The lab's exact count also allows for boil-off and propellant already in the ship, so for very small tankers it can differ by one from this simple estimate.)"},
+  {"q": "The Aryabhatiya (499 CE) gives the sidereal year as 365.25868 days; the modern value is 365.25637 days. How many minutes is his year too long? (1 day = 86,400 s.)", "a": "Difference = 365.25868 − 365.25637 = 0.00231 days. 0.00231 × 86,400 ≈ 200 s, which is about 3.3 minutes (3 min 20 s) in a whole year."}
+ ],
+ "exit": {"q": "Give one reason a faster trip to Mars needs much more propellant.", "a": "The ship arrives too fast for its heat shield (above 7.5 km/s), so it must fire its engines to brake, and it also needs a bigger push to leave Earth orbit. Every extra km/s needs a lot more propellant, because the propellant itself must be carried and accelerated."},
+ "misconceptions": [
+  "\"Going faster always gets you there more cheaply.\" Dragging Trip time to the fastest setting raises the propellant from 564 t to about 4,262 t, because the ship must brake hard at Mars instead of letting the air do it.",
+  "\"Landing on a smaller world like the Moon must be easier than landing on Mars.\" The Velocity budget shows the Moon needs 8.90 km/s from Earth orbit against 4.34 km/s for Mars: with no air, all braking on the Moon is done by rockets."
+ ]
+}

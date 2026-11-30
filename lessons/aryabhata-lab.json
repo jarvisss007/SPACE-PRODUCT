@@ -1,0 +1,33 @@
+{
+ "lab": "aryabhata-lab.html",
+ "ncert": [
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "11 · Keeping Time with the Skies"},
+  {"class": "7", "subject": "Social Science · Exploring Society: India and Beyond, Part 1", "chapter": "7 · The Gupta Era: An Age of Tireless Creativity"}
+ ],
+ "objectives": [
+  "Students can state three of Aryabhata's ideas (the Earth turns while the stars stand still, π ≈ 3.1416, eclipses are shadows) and say when he wrote the Aryabhatiya (499 CE).",
+  "Students can use the launch-site buttons to explain why a rocket launched eastward from near the equator gets more free speed.",
+  "Students can carry out Aryabhata's π recipe and calculate the length of one Earth turn from his yuga counts."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask the class whether the sky turns around the Earth or the Earth turns under the sky, and how they could tell without a telescope. Then read Aryabhata's boat verse from Idea 1: a man in a boat sees the bank moving backward."},
+  {"min": 8, "do": "Lab, Idea 1: press View from the boat, then View from space. Click each launch site (Sriharikota, Kourou, Boca Chica, Kennedy, Baikonur) and record the free speed it gives an eastbound rocket. Students read the table One turn against the stars and copy Aryabhata's value and the modern one."},
+  {"min": 7, "do": "Lab, Ideas 2 to 4: read Idea 2 (π from four steps of arithmetic) and do the arithmetic on paper. In Idea 3 read the Test / Result table and verdict for aiming at Mars with his sine table. In Idea 4 read the similar-triangles result for the Earth's shadow."},
+  {"min": 7, "do": "Discussion: Why did most astronomers for a thousand years believe the sky turned? Why does Sriharikota beat Baikonur for free speed? Why was a sine table good enough for the naked eye but not for a spacecraft? Teacher note: his sidereal day differs from the atomic-clock value by about 0.011 s; the often-repeated claim that he headed Nalanda is not supported by the sources, as the page says."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "When did Aryabhata write the Aryabhatiya, and how old was he?", "a": "In 499 CE, when he was 23 years old, at Kusumapura (Patna). He says so himself in the book, so he was born in 476."},
+  {"q": "What did Aryabhata say causes eclipses?", "a": "Shadows: the Moon hides the Sun in a solar eclipse, and the Earth's great shadow hides the Moon in a lunar eclipse. He also said the Moon shines with sunlight. He rejected the story of a demon swallowing them."},
+  {"q": "Use the lab: in Idea 1, click each launch-site button and read the free speed. Which site gives an eastbound rocket the most, which the least, and how much does Sriharikota give?", "a": "Most: Kourou (5.24° N), 0.463 km/s. Least: Baikonur (45.96° N), 0.323 km/s. Sriharikota gives 0.452 km/s. Places nearer the equator travel a bigger circle in each turn, so they move faster."},
+  {"q": "Use the lab: in Idea 3 · Dasagitika 12, read the Test / Result table and the verdict. Is his sine table good enough to aim a spacecraft at Mars?", "a": "No. Its worst error is about 1.7 arc-minutes, close to the sharpest a human eye can see, so it was fine for naked-eye astronomy. But aiming at Mars with it could miss by up to 112,005 km, about 16.5 Mars diameters."},
+  {"q": "Do Aryabhata's π recipe: add 4 to 100, multiply by 8, add 62,000. This is the circumference of a circle 20,000 across. What value of π does it give?", "a": "(100 + 4) × 8 + 62,000 = 104 × 8 + 62,000 = 832 + 62,000 = 62,832. π ≈ 62,832 ÷ 20,000 = 3.1416. The true value is 3.14159…, so his is too big by only about 0.0000073."},
+  {"q": "Aryabhata says the Earth turns 1,582,237,500 times in a yuga in which the Sun goes round the sky 4,320,000 times. So there are 1,582,237,500 − 4,320,000 solar days (each 86,400 s). How long is one turn of the Earth against the stars?", "a": "Solar days = 1,582,237,500 − 4,320,000 = 1,577,917,500. One turn = 86,400 × 1,577,917,500 ÷ 1,582,237,500 ≈ 86,164.10 s, which is 23 h 56 m 4.1 s. The modern value is 86,164.09 s: he is off by about 0.011 s."}
+ ],
+ "exit": {"q": "Why does India launch its rockets eastward from Sriharikota and not westward?", "a": "The Earth turns eastward, so the launch site is already moving east at about 0.452 km/s. A rocket launched east gets that speed for free; one launched west would first have to cancel it."},
+ "misconceptions": [
+  "\"Ancient astronomers all thought the Earth stood still.\" Aryabhata said the Earth turns and the stars stand still, and counted the turns so well that his day is off by only about 0.011 s, as the table One turn against the stars shows.",
+  "\"Aryabhata found π exactly.\" Idea 2 shows his recipe gives 3.1416 and that he himself called it approximate; the page shows it is too big by about 2 parts in a million."
+ ]
+}

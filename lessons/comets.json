@@ -1,0 +1,32 @@
+{
+ "lab": "comets.html",
+ "ncert": [
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth"},
+  {"class": "11", "subject": "Physics", "chapter": "7 · Gravitation"}
+ ],
+ "objectives": [
+  "Students can describe a comet as a lump of ice, dust and rock a few kilometres wide, and state that its tail always points away from the Sun.",
+  "Students can use the Distance from the Sun slider in Why the tail grows to explain why comets switch on inside about 3 au.",
+  "Students can use the inverse-square rule for sunlight and (Class 11) Kepler's third law to work out a comet's sunlight and orbital period."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask, 'For thousands of years people feared comets as signs of trouble. How could anyone predict when one would come back?' Tell them Edmond Halley did it in 1705 and was proved right after his death."},
+  {"min": 15, "do": "Lab exploration: open Comets. In the Orbit player tap Halley and press Play; watch the comet speed up near the Sun and its tail swing to point away from the Sun. Drag the Time from closest approach to the Sun slider and read From the Sun, Speed and Tail. Tap Hale-Bopp and try Edge view, then Top view. Tap 3I/ATLAS and drag to closest to the Sun. In Why the tail grows, move the Distance from the Sun slider from 1 au to 3 au and read Sunlight vs Earth's and Ice to gas vs 1 au. Open From omens to predictions."},
+  {"min": 7, "do": "Discussion: Why does the tail point away from the Sun even as the comet leaves? Why does a comet switch on so suddenly inside about 3 au? Why will 3I/ATLAS never come back? Teacher note: sublimation rate follows the Marsden–Sekanina–Yeomans formula; an orbit with e above 1 is a hyperbola, so the object is unbound."},
+  {"min": 9, "do": "Worksheet: pairs answer the six questions. Class 6–8 students may skip question 6; it suits Class 11."},
+  {"min": 4, "do": "Exit ticket: each student writes an answer on a slip and hands it in."}
+ ],
+ "worksheet": [
+  {"q": "What is a comet made of, and what happens to it as it comes close to the Sun?", "a": "A lump of ice, dust and rock a few kilometres wide. Near the Sun the ice warms and turns straight into gas (sublimation), dragging dust out into a glowing cloud and tails."},
+  {"q": "Who first spotted Halley's Comet on its predicted return, and when?", "a": "Johann Palitzsch, a German farmer and amateur astronomer, on 25 December 1758. Halley had predicted the return in 1705 but died in 1742."},
+  {"q": "In the Orbit player, tap Halley and press Play. Watch the tail before and after the comet passes the Sun. Which way does the tail point?", "a": "Always away from the Sun. After passing the Sun the comet travels outward tail first, because sunlight and the solar wind push the gas and dust outward whichever way the comet moves."},
+  {"q": "In Why the tail grows, set Distance from the Sun to 3.00 au. Read Sunlight vs Earth's and Ice to gas vs 1 au. What do you notice?", "a": "Sunlight is 1/9 as strong as at Earth, but ice turns to gas only about 1/590 as fast. Sunlight is just 9 times weaker, yet the ice is hundreds of times slower, so comets switch on only inside about 3 au."},
+  {"q": "Sunlight gets weaker with the square of distance from the Sun. Halley comes as close as 0.587 au. How many times stronger is sunlight there than at Earth (1 au)?", "a": "Strength = 1 ÷ 0.587² = 1 ÷ 0.345 ≈ 2.9 times stronger than at Earth. (Check: at 3 au it is 1 ÷ 3² = 1/9, as the lab shows.)"},
+  {"q": "(Class 11) Halley's closest distance to the Sun is 0.587 au and its farthest is about 35 au. Use Kepler's third law, P² = a³ (P in years, a in au, a = half the longest width of the orbit), to find its period.", "a": "a = (0.587 + 35) ÷ 2 ≈ 17.8 au. P = √(17.8³) = 17.8 × √17.8 ≈ 17.8 × 4.22 ≈ 75 years. This fits its returns: 1986 + 75 = 2061, and JPL gives 28 July 2061 for the next one."}
+ ],
+ "exit": {"q": "A comet has just passed the Sun and is moving away from it. Which way does its tail point?", "a": "Away from the Sun, so the comet now travels tail first. The tail is pushed by sunlight and the solar wind, not left behind like smoke from a moving train."},
+ "misconceptions": [
+  "Students think a comet's tail trails behind it like smoke from a moving train. Pressing Play for Halley shows the tail swinging round to point away from the Sun, even when the comet is heading outward.",
+  "Students think comets are burning or always have tails. The page shows a comet is a frozen, dark lump far from the Sun; the Distance from the Sun slider shows the ice only turns to gas quickly inside about 3 au, so the tail grows and fades with each orbit."
+ ]
+}

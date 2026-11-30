@@ -1,0 +1,34 @@
+{
+ "lab": "clues-in-old-books.html",
+ "ncert": [
+  {"class": "6", "subject": "Social Science · Exploring Society: India and Beyond", "chapter": "4 · Timeline and Sources of History"},
+  {"class": "8", "subject": "Science · Curiosity", "chapter": "11 · Keeping Time with the Skies (extension)"},
+  {"class": "6", "subject": "Science · Curiosity", "chapter": "12 · Beyond Earth (extension)"}
+ ],
+ "objectives": [
+  "Students can explain how an old written record (a Babylonian clay tablet, a Chinese court chronicle or a Sanskrit verse) can be tested with modern science, and give the verdict for at least two case files.",
+  "Students can use the lab's sliders to test the Kali Yuga planet gathering and to see how one word of a text changes its date.",
+  "Students can calculate how the date of a text shifts with the position of the solstice, and how far an eclipse track moves for a given time error."
+ ],
+ "steps": [
+  {"min": 5, "do": "Hook: ask: how could a scientist today check something written 3,000 years ago? Hold up any old book or a newspaper and ask what it could tell someone in a thousand years. Then say there are four case files to open."},
+  {"min": 8, "do": "Lab, Case 1: with Days from the Kali Yuga epoch at 0 and Zero at Revati (ζ Piscium) selected, read the planet list and the two summary tiles. Click Zero opposite Spica (Lahiri) and read them again. Then drag the Days from the Kali Yuga epoch slider away from zero and watch the planets spread."},
+  {"min": 7, "do": "Lab, Cases 2 to 4: in Case 2 read the result for 136 BCE, then set the Year slider to 499 CE. In Case 3 read the verdict about the 1054 guest star and the Crab Nebula. In Case 4 move Where in Dhanishtha the author meant to +10.0° and −10.0° and read Winter solstice at that point in."},
+  {"min": 7, "do": "Discussion: Was the Kali Yuga gathering a loose group or one point, and why does the verdict say partly true? How can an eclipse record prove the Earth's spin is slowing? Why does the Crab's rewind point to about 1091, not 1054, and which date do we trust? Teacher note: Case 1 is the page's own calculation, not a published result, and the Vedanga Jyotisha's date is genuinely debated."},
+  {"min": 8, "do": "Worksheet: pairs answer the six questions, using the lab for questions 3 and 4."},
+  {"min": 5, "do": "Exit ticket on a slip of paper, collected at the door."}
+ ],
+ "worksheet": [
+  {"q": "What did Chinese astronomers record in 1054, and what do we see at that spot today?", "a": "A guest star near Tianguan (ζ Tauri), bright enough to see in daylight for weeks. Today the Crab Nebula is there: a cloud of gas expanding at about 1,500 km/s with a pulsar spinning about 30 times a second at its heart."},
+  {"q": "Why are old eclipse records useful for measuring the Earth's spin?", "a": "An eclipse is seen only along a narrow track, at a known place and time. If the Earth had always spun at today's rate, the computed track would land thousands of kilometres from where the scribes saw it. The gap measures how much the Earth's spin has slowed, because the Moon's tides act as a brake."},
+  {"q": "Use the lab: in Case 1, keep Days from the Kali Yuga epoch at 0 and Zero at Revati (ζ Piscium) selected. How many of the six bodies sit within 10° of the zero point, and what arc holds all six?", "a": "4 of 6 sit within 10°, and all six fit in a 40.7° arc. Mercury (−21.3°) and Saturn (−32.7°) trail behind, so it was a loose gathering, not one point: partly true."},
+  {"q": "Use the lab: in Case 2, set Year to 499 CE and read The day was shorter than in 1820 by. Could Aryabhata have noticed this?", "a": "About 26.8 ms (about 27 ms) shorter. That is real, but far too small for a naked-eye astronomer or a water clock to notice."},
+  {"q": "The solstice moves against the stars by about 50.29 arc-seconds a year (3,600 arc-seconds make 1°). How many years does it take to move 1°? With the solstice at the star α Delphini the date is 1393 BCE: what date do you get 10° away on each side? Check with the lab.", "a": "3,600 ÷ 50.29 ≈ 71.6 years per degree. 10° → 10 × 71.6 ≈ 716 years. 1393 + 716 = 2109 BCE and 1393 − 716 = 677 BCE. The lab's Where in Dhanishtha the author meant slider gives exactly 2109 BCE and 677 BCE."},
+  {"q": "For the Babylon eclipse of 136 BCE the lab finds a steady-Earth clock is off by 12,029 s. The Earth turns 15° an hour, and at Babylon's latitude one degree of longitude is about 94 km. How far does the eclipse track shift?", "a": "12,029 s ÷ 3,600 ≈ 3.34 hours. 3.34 × 15° ≈ 50.1° of longitude. 50.1 × 94 km ≈ 4,700 km. The lab gives 4,706 km west, so the answer matches."}
+ ],
+ "exit": {"q": "Give one example from the lab of an old record that modern science confirmed, and one where the verdict was only partly true.", "a": "Confirmed: the 1054 Chinese guest star matches the Crab Nebula and fixes its age (or: Babylonian eclipse records measure the Earth's slowing spin). Partly true: the Kali Yuga planet gathering of 3102 BC, where the planets formed a loose 40.7° group, not one point."},
+ "misconceptions": [
+  "\"Old texts are either completely right or completely wrong.\" Case 1 gives a verdict of partly true: four of six bodies were within 10°, but all six spread over 40.7°. Each case file weighs the evidence instead of giving a yes or no.",
+  "\"The Earth has always spun at exactly the same speed.\" Case 2 shows that a steady-Earth clock puts the 136 BCE Babylon eclipse about 3.34 hours off and 4,706 km away from where it was seen; the Year slider shows the day slowly getting longer."
+ ]
+}
