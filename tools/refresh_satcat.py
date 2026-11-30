@@ -76,6 +76,7 @@ def main() -> int:
         "starlink": sum(1 for r in act if r["OBJECT_NAME"].startswith("STARLINK")),
         "oneweb": sum(1 for r in act if r["OBJECT_NAME"].startswith("ONEWEB")),
         "perYear": [[y, sum(1 for r in rows if r["OBJECT_TYPE"] == "PAY" and r["LAUNCH_DATE"][:4] == str(y))] for y in range(year - 15, year + 1)],
+        "payAll": [[y, sum(1 for r in rows if r["OBJECT_TYPE"] == "PAY" and r["LAUNCH_DATE"][:4] == str(y))] for y in range(1957, year + 1)],
         "downThisYear": sum(1 for r in rows if r["DECAY_DATE"][:4] == str(year)),
         "downPayThisYear": sum(1 for r in rows if r["DECAY_DATE"][:4] == str(year) and r["OBJECT_TYPE"] == "PAY"),
         "beyond": collections.Counter(r["ORBIT_CENTER"] for r in rows if r["ORBIT_CENTER"] not in ("EA", "") and not r["DECAY_DATE"]).most_common(8),

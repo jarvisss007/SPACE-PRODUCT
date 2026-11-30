@@ -71,6 +71,7 @@ PAGES = [
     ("clues-in-old-books.html", "Old books", "RHr7yep3A95fUrPY78nS57"),
     ("weekly.html", "This week", "9ac5wSwHMBS4HUMmdwtM4a"),
     ("facts.html", "Numbers", None),
+    ("born.html", "Birthday", None),
     ("aaj.html", "आज (हिन्दी)", "LrvZuvG39fRqjNq3PPjPiw"),
     ("about.html", "About", "Sr4HjpkwPpx5d1mojsoH2v"),
 ]
@@ -528,6 +529,18 @@ def build() -> None:
         src = src.replace(marker, NAV_CSS + TOUCH_CSS + nav_html(fname) + marker, 1)
         if fname in RELATED:  # labs: the Classroom view button sits just under the navigation
             src = src.replace(marker, CLASS_CSS + '<div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div>' + CLASS_JS + marker, 1)
+        if fname == "born.html":  # Your Space Birthday: history by date, plus the counts it compares a lifetime against
+            _il = (HERE / "isro-launches.html").read_text(encoding="utf-8")
+            _rows = json.loads(re.search(r"^const L=(\[.*?\])\.map", _il, re.M).group(1))
+            _ex = json.loads((HERE / "data" / "exoplanets.json").read_text(encoding="utf-8"))["p"]
+            _sc = HERE / "data" / "satcat.json"
+            _sat = json.loads(_sc.read_text(encoding="utf-8")) if _sc.exists() else {}
+            import collections as _co
+            _b = {"onthis": tdata.get("onthis") or {},
+                  "isro": [[r[2], f"{r[0]}-{r[1]}" if not r[1].startswith(r[0]) else r[1], r[3][:60], r[6]] for r in _rows if r[6] != "Planned" and len(r[2]) == 10],
+                  "exo": sorted(_co.Counter(p[10] for p in _ex if p[10]).items()), "exoAt": "",
+                  "sat": _sat.get("payAll") or [], "satAt": _sat.get("at", "")}
+            src = src.replace("/*golapada-born*/null", json.dumps(_b, ensure_ascii=False, separators=(",", ":")), 1).replace("/*golapada-moon*/", moon_js, 1)
         if fname == "facts.html":  # Space in Numbers: counts from the labs' data, plus this week's asteroid passes
             _f = facts_data()
             _f["neo"] = tdata.get("neo") or []
