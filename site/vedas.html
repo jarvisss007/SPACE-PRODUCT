@@ -1,0 +1,585 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>The Vedas, Mapped</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the whole Vedic library as one connected map. A shelf (each Veda and its layers), a web you can walk
+   (pick anything, see everything it links to), a path finder between any two things, the six limbs, the sky
+   and time ideas with the Golapada labs that test them, then how sure each claim is and the sources. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 6px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:24px;margin:0;text-transform:uppercase;line-height:1.1}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font:700 30px/1 var(--display);color:var(--gold);font-variant-numeric:tabular-nums}.stat span{font-size:12.5px;color:var(--dim)}
+.find{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.find input{flex:1 1 220px;min-width:0;font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.btn{font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 12px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+/* chips: one per node, coloured by kind */
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 13.5px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--k,#8a97a8);border-radius:4px;padding:5px 9px;margin:0 6px 6px 0;cursor:pointer;min-height:32px;text-align:left}
+.chip:hover{border-color:var(--k)}.chip small{color:var(--dim);font-size:12px}
+.chip[aria-current="true"]{background:#1d2735;border-color:var(--k)}
+/* shelf */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.veda{border-top:4px solid var(--k)}
+.veda .dv{color:var(--dim);font-size:15px;margin-left:6px;text-transform:none;font-family:var(--body);font-weight:400}
+.veda p{font-size:14px;margin:6px 0 10px}
+.layer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.layer>span{font:600 12.5px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:6px}
+/* explorer */
+.explore{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}@media (max-width:880px){.explore{grid-template-columns:minmax(0,1fr)}}
+#web{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,#0e1621,#070a10 70%);border:1px solid var(--line);border-radius:6px;touch-action:manipulation}
+#web text{font-family:var(--body);fill:#d5dde6}#web .hit{cursor:pointer}#web .hit:hover text{fill:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.trail{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--dim);margin-bottom:8px}
+.trail button{background:none;border:0;color:var(--met);font:13px var(--body);cursor:pointer;padding:4px 2px;text-decoration:underline}
+.kind{display:inline-block;font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#0b1017;background:var(--k);border-radius:3px;padding:2px 7px;margin:6px 0}
+.when{font-size:13px;color:var(--gold);margin:2px 0 8px}
+#info ul{margin:0 0 10px;padding-left:18px;color:#c3ccd6;font-size:14px}#info li{margin-bottom:4px}
+.grp{margin-top:10px}.grp>div:first-child{font:600 12.5px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.go{display:inline-block;margin:4px 0 8px;font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;background:#10233a;border:1px solid #2b5c8a;color:var(--met);border-radius:4px;padding:8px 12px;text-decoration:none}
+/* path finder */
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:8px;align-items:end}@media (max-width:700px){.pf{grid-template-columns:minmax(0,1fr)}}
+.pf label{font-size:12.5px;color:var(--dim);display:flex;flex-direction:column;gap:4px;min-width:0}
+select{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 8px;min-width:0;width:100%;min-height:40px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin-top:12px}
+.chain .rel{font-size:12.5px;color:var(--gold);margin:0 8px 6px 0;font-style:italic}
+/* limbs */
+.limbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.limb{background:var(--panel2);border:1px solid var(--line);border-top:3px solid #ff8fb1;border-radius:6px;padding:12px;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.limb b{display:block;font:700 22px var(--display);text-transform:uppercase}.limb em{display:block;font-style:normal;color:#ff8fb1;font:600 13px var(--display);letter-spacing:.1em;text-transform:uppercase}
+.limb span{display:block;font-size:13px;color:#aeb9c6;margin-top:4px}
+/* sky */
+.sky{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.sky .card{border-left:4px solid #9ee7ff}.sky h3{font-size:20px}.sky p{font-size:14px;margin:6px 0 8px}
+.sky .where{font-size:12.5px;color:var(--dim);margin:0 0 4px}
+/* honesty + checks */
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}
+.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html" aria-current="page">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html" aria-current="page">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Knowledge map</div>
+  <h1>The Vedas, mapped</h1>
+  <p>The four Vedas are India's oldest books, kept alive by memory and chanting for about three thousand years before anyone wrote them down. Each Veda grew in layers: hymns, then ritual explanations, then forest teachings, then the Upanishads. Around them grew six "limbs" for learning them, from grammar to astronomy, and the manuals for the rites.</p>
+  <p>This page puts all of it on one connected map. Every book, branch, teacher and idea is a point, and every link says how two points are related. Tap anything to walk the web.</p>
+</header>
+
+<div class="stats" id="stats" aria-label="Size of the map"></div>
+
+<section class="card" aria-labelledby="find-h">
+  <h2 id="find-h">Find anything</h2>
+  <div class="find">
+    <label for="q" class="sub" style="flex-basis:100%">A book, a teacher, a saying, a limb, in English or Devanagari</label>
+    <input id="q" list="names" placeholder="e.g. Chandogya, Panini, Gayatri, नक्षत्र" autocomplete="off">
+    <datalist id="names"></datalist>
+    <button class="btn" id="qgo" type="button">Show</button>
+    <button class="btn" id="rand" type="button">Surprise me</button>
+  </div>
+</section>
+
+<section aria-labelledby="shelf-h">
+  <h2 id="shelf-h">The shelf: each Veda and its layers</h2>
+  <p class="sub">The Yajurveda comes in two branches, White and Black, so it has two columns. Tap any book to open it in the web below.</p>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section aria-labelledby="web-h" id="explorer">
+  <h2 id="web-h">Walk the web</h2>
+  <div class="explore">
+    <div class="card">
+      <svg id="web" aria-hidden="true"></svg>
+      <div class="legend" id="legend"></div>
+      <p class="sub" style="margin-top:8px">The chosen point sits in the middle; everything it is linked to sits around it. Tap a point to move there. The list beside the picture has every link, for keyboard and screen readers too.</p>
+    </div>
+    <div class="card" id="info" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="pf-h">
+  <h2 id="pf-h">How are these two connected?</h2>
+  <p class="sub">Pick any two points. The map finds the shortest chain of links between them, without the shortcut through "the Veda" itself.</p>
+  <div class="pf">
+    <label>From<select id="pfa"></select></label>
+    <label>To<select id="pfb"></select></label>
+    <button class="btn" id="pfgo" type="button">Connect</button>
+    <button class="btn" id="pfr" type="button">Random pair</button>
+  </div>
+  <div class="chain" id="chain" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="limb-h">
+  <h2 id="limb-h">The body of the Veda: six limbs</h2>
+  <p class="sub">The Paniniya Shiksha pictures the Veda as a body. Metre is its feet, ritual its hands, astronomy its eyes, etymology its ears, phonetics its nose and grammar its mouth. Jyotisha, the eyes, is where Indian astronomy begins.</p>
+  <div class="limbs" id="limbs"></div>
+</section>
+
+<section aria-labelledby="sky-h">
+  <h2 id="sky-h">Sky and time in the Vedas</h2>
+  <p class="sub">The passages that talk about the Sun, the Moon, the stars and the calendar, where each one is found, and the Golapada lab where you can test it against today's sky.</p>
+  <div class="sky" id="sky"></div>
+</section>
+
+<section class="card" aria-labelledby="sure-h">
+  <h2 id="sure-h">How sure is this?</h2>
+  <ul class="sub" style="font-size:14px;color:#c3ccd6;padding-left:18px;margin:0">
+    <li><b>Dates</b> are the usual scholarly estimates and are debated, often by centuries. Tradition holds that the Veda has no human author (<i>apaurusheya</i>) and was "heard" (<i>shruti</i>) by seers; both views are shown and neither is pushed.</li>
+    <li><b>Counts</b> (hymns, verses, chapters) are for the recension named; other recensions count differently.</li>
+    <li><b>"By tradition"</b> marks stories such as Vyasa dividing the Veda or Yajnavalkya receiving it from the Sun. They are what the texts and teachers say, not things a historian can date.</li>
+    <li><b>Astronomy readings</b> (dating a text from a star position) are labelled "debated" where scholars disagree. The Golapada labs let you check the sky part yourself.</li>
+    <li>This map is about which text belongs where and what it contains. It makes no claim about spiritual meaning, and gives no predictions.</li>
+  </ul>
+</section>
+
+<details class="card">
+  <summary style="cursor:pointer;font:700 20px var(--display);text-transform:uppercase">For experts: the map checks itself</summary>
+  <p class="sub" style="margin-top:8px">Run every time the page opens. A red row means the data has a mistake.</p>
+  <div class="tablewrap"><table id="vedachk"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="indian-astronomy.html" style="--k:#e8c46a"><b>Indian Astronomy Through Time</b><span>3,000 years on one map: Lagadha&#x27;s calendar, Aryabhata, Brahmagupta&#x27;s zero, the Kerala school, Jai Singh&#x27;s stone sundials, Kodaikanal and today&#x27;s missions, with how close the old numbers came.</span></a><a href="kundli.html" style="--k:#ff9933"><b>Kundli Lab</b><span>A precise janma kundli in North and South Indian styles, checked against NASA: lagna, rashis, nakshatras, panchang, dashas and the real sky at birth, with honest border warnings and no predictions.</span></a><a href="me.html" style="--k:#74c7ff"><b>My Space</b><span>Your own daily space page: sunrise and sunset for your city, the Moon, tonight&#x27;s planets, today&#x27;s panchang and Rahu kaal, your numerology day and dasha, and what&#x27;s coming up for you.</span></a></div></section>
+<footer class="card">
+  <b>Sources.</b> M. Witzel, "The Development of the Vedic Canon and its Schools" (1997) for the schools (shakhas) and which text belongs to which; S. W. Jamison and J. P. Brereton, <i>The Rigveda</i> (2014) for books, hymn counts, poets and dates; P. Olivelle, <i>The Early Upanishads</i> (1998) and <i>Dharmasutras</i> (1999); J. Gonda, <i>Vedic Literature</i> (1975); K. V. Sarma, <i>Vedanga Jyotisa of Lagadha</i> (INSA, 1985) for the five-year yuga and the solstice verse; K. Plofker, <i>Mathematics in India</i> (2009) for the Shulba sutras and Pingala; the Charanavyuha and the Vishnu Purana (3.4–3.5) for the traditional lists of Upavedas and Vyasa's pupils; UNESCO for the Vedic chanting (2008) and Rigveda manuscripts (2007) listings. Verse numbers are given so you can look each one up.
+  <br><b>Data.</b> Written into this page, not fetched: nothing you type here leaves your phone, and nothing is saved.
+</footer>
+</div>
+
+<script>(()=>{
+// ---------- kinds of point ----------
+const T={root:['The Veda','#e8c46a'],veda:['Veda','#ff9f5a'],samhita:['Samhita (hymns)','#e8c46a'],brahmana:['Brahmana (ritual prose)','#c9a2ff'],
+ aranyaka:['Aranyaka (forest text)','#8fd9b0'],upanishad:['Upanishad','#5fd6c4'],book:['Book of the Rigveda','#d9c27a'],sutra:['Kalpa sutra (manual)','#9db8ff'],
+ vedanga:['Vedanga (limb)','#ff8fb1'],text:['Vedanga text','#f0a3d0'],upaveda:['Upaveda','#a8e6a1'],priest:['Priest','#ffb347'],person:['Person','#b9c4d2'],
+ idea:['Saying or idea','#ffd98a'],sky:['Sky and time','#9ee7ff'],lab:['Golapada lab','#74c7ff']};
+
+// ---------- points: id, kind, name, Devanagari, what it is, date, facts ----------
+const N=[
+['veda','root','The Veda','वेद','"Veda" means knowledge. The name covers all four collections and every layer that grew from them: hymns, ritual prose, forest texts and Upanishads.','Composed over roughly 1500–500 BCE (scholarly estimate); timeless by tradition',
+ ['Passed on orally with checking methods such as the pada, krama and ghana recitations, which chant each word in fixed patterns so mistakes show up.','UNESCO lists Vedic chanting as Intangible Cultural Heritage (2008).']],
+['rig','veda','Rigveda','ऋग्वेद','The oldest Veda: hymns (ṛc) to Agni, Indra, Soma, the Sun and other powers of nature, arranged in ten books.','c. 1500–1000 BCE',['30 Rigveda manuscripts held at the Bhandarkar Institute, Pune, are on UNESCO\'s Memory of the World Register (2007).']],
+['sama','veda','Samaveda','सामवेद','The Veda of melodies: verses, nearly all taken from the Rigveda, set to chants (sāman) and sung at Soma rites.','c. 1200–1000 BCE',['Only about 75 of its verses are not found in the Rigveda.','Often called the root of Indian music.']],
+['yajur','veda','Yajurveda','यजुर्वेद','The Veda of ritual action: short prose formulas (yajus) said while the rite is being performed. It survives in two branches, White and Black.','c. 1200–900 BCE'],
+['shukla','veda','Shukla (White) Yajurveda','शुक्ल यजुर्वेद','The "white" or clear branch keeps the formulas apart from the explanations, which sit in a separate Brahmana.','c. 1000–800 BCE',['By tradition, Yajnavalkya received it directly from the Sun.']],
+['krishna','veda','Krishna (Black) Yajurveda','कृष्ण यजुर्वेद','The "black" or mixed branch: the formulas and the prose explaining them are woven together in the same text.','c. 1200–900 BCE'],
+['atharva','veda','Atharvaveda','अथर्ववेद','The Veda of everyday life: hymns for healing, protection, the home, marriage, kingship and the Earth, with some of the earliest philosophy.','c. 1200–1000 BCE',['Its two surviving schools, Shaunaka and Paippalada, differ a great deal in order and wording.']],
+// Samhitas
+['rv_shakala','samhita','Shakala Samhita','शाकल संहिता','The Rigveda as it survives: the Shakala school\'s text.','c. 1500–1000 BCE',['10 books (mandalas), 1,028 hymns, about 10,552 verses.','The 1,028 include 11 "Valakhilya" hymns in Book 8.']],
+['rv_bashkala','samhita','Bashkala recension','बाष्कल','A second Rigveda school, known mainly from later references; it is said to have a few extra hymns.',''],
+['sv_kauthuma','samhita','Kauthuma Samhita','कौथुम संहिता','The main Samaveda text: verses in two parts, the Purvarchika and Uttararchika.','',['About 1,875 verses.','Chanted mostly in Gujarat and north India.']],
+['sv_ranayaniya','samhita','Ranayaniya Samhita','राणायनीय संहिता','Almost the same words as the Kauthuma, sung with its own differences.','',['Kept alive in Maharashtra and Karnataka.']],
+['sv_jaiminiya','samhita','Jaiminiya Samhita','जैमिनीय संहिता','The third Samaveda school, with its own songbooks.','',['Kept alive in Kerala and Tamil Nadu.']],
+['vs_madhyandina','samhita','Vajasaneyi Samhita (Madhyandina)','वाजसनेयि संहिता','The White Yajurveda\'s formulas in 40 chapters, Madhyandina school.','',['Chanted across north India.','Its 40th chapter is the Isha Upanishad.']],
+['vs_kanva','samhita','Vajasaneyi Samhita (Kanva)','काण्व संहिता','The White Yajurveda\'s other school, also 40 chapters.','',['Chanted in Maharashtra, Karnataka and Odisha.']],
+['ts','samhita','Taittiriya Samhita','तैत्तिरीय संहिता','The Black Yajurveda text in 7 books: formulas and their explanations mixed.','',['The most widely chanted Yajurveda in south India.','Book 4.4.10 lists the 27 nakshatras with their gods.','By tradition the name comes from tittiri, partridges: pupils who took the form of partridges to pick up the Veda Yajnavalkya gave back.']],
+['ms','samhita','Maitrayani Samhita','मैत्रायणी संहिता','A Black Yajurveda text in 4 books.','',['Still chanted by a few families in Maharashtra and Gujarat.']],
+['kathaka','samhita','Kathaka Samhita','काठक संहिता','The Black Yajurveda of the Katha school, once strong in Kashmir.','',['Now kept in manuscripts; the chanting tradition is almost gone.']],
+['kapishthala','samhita','Kapishthala-Katha Samhita','कपिष्ठल-कठ संहिता','A Black Yajurveda text that survives only in incomplete manuscripts.',''],
+['av_shaunaka','samhita','Shaunaka Samhita','शौनक संहिता','The usual Atharvaveda text.','',['20 books, about 730 hymns and 6,000 verses.','Book 19.7 lists 28 nakshatras, counting Abhijit.']],
+['av_paippalada','samhita','Paippalada Samhita','पैप्पलाद संहिता','The other Atharvaveda school, long thought lost.','',['A birch-bark manuscript in Sharada script turned up in Kashmir in the 1870s.','In 1957 Durgamohan Bhattacharyya found palm-leaf copies in Odisha, where it is still recited.']],
+// Rigveda books
+['m1','book','Rigveda Book 1','मण्डल १','191 hymns by many poets. Opens with "agnim īḷe purohitam", praise of Agni, the fire.',''],
+['m2','book','Rigveda Book 2','मण्डल २','43 hymns of the Gritsamada family.',''],
+['m3','book','Rigveda Book 3','मण्डल ३','62 hymns of the Vishvamitra family, including the Gayatri mantra.',''],
+['m4','book','Rigveda Book 4','मण्डल ४','58 hymns of the Vamadeva family.',''],
+['m5','book','Rigveda Book 5','मण्डल ५','87 hymns of the Atri family, including the eclipse story of Svarbhanu.',''],
+['m6','book','Rigveda Book 6','मण्डल ६','75 hymns of the Bharadvaja family.',''],
+['m7','book','Rigveda Book 7','मण्डल ७','104 hymns of the Vasishtha family, including the Mahamrityunjaya mantra.',''],
+['m8','book','Rigveda Book 8','मण्डल ८','103 hymns, mostly of the Kanva family, including the 11 Valakhilya hymns.',''],
+['m9','book','Rigveda Book 9','मण्डल ९','114 hymns, every one to Soma Pavamana, the purified Soma.',''],
+['m10','book','Rigveda Book 10','मण्डल १०','191 hymns, the youngest layer: the creation hymn, the Purusha hymn and the wedding of Surya.',''],
+// Brahmanas
+['aitareya_b','brahmana','Aitareya Brahmana','ऐतरेय ब्राह्मण','The Rigveda\'s main ritual-prose text, for the Hotr priest: Soma rites and the consecration of kings.','c. 900–700 BCE',['40 chapters in 8 fifths (pañcikā).','Attributed to Mahidasa Aitareya.']],
+['kaushitaki_b','brahmana','Kaushitaki Brahmana','कौषीतकि ब्राह्मण','The Rigveda\'s second Brahmana, also called Shankhayana.','c. 900–700 BCE',['30 chapters.']],
+['panchavimsha_b','brahmana','Panchavimsha Brahmana','पञ्चविंश ब्राह्मण','The Samaveda\'s "twenty-five-chapter" Brahmana, also called Tandya or Tandya Maha Brahmana.','c. 900–700 BCE'],
+['shadvimsha_b','brahmana','Shadvimsha Brahmana','षड्विंश ब्राह्मण','The "twenty-sixth" chapter added to the Panchavimsha, with rites for omens and portents.',''],
+['jaiminiya_b','brahmana','Jaiminiya Brahmana','जैमिनीय ब्राह्मण','The long Brahmana of the Jaiminiya Samaveda school, rich in stories.',''],
+['shatapatha_b','brahmana','Shatapatha Brahmana','शतपथ ब्राह्मण','"The Brahmana of a hundred paths", the White Yajurveda\'s great prose work.','c. 800–600 BCE',['100 chapters in 14 books (Madhyandina).','Its last part is the Brihadaranyaka Upanishad.','Describes the great fire altar of 10,800 bricks.']],
+['taittiriya_b','brahmana','Taittiriya Brahmana','तैत्तिरीय ब्राह्मण','The Black Yajurveda\'s Brahmana in 3 books, continuing the Taittiriya Samhita.','',['Contains nakshatra rites and the first telling of the Nachiketa story.']],
+['gopatha_b','brahmana','Gopatha Brahmana','गोपथ ब्राह्मण','The only Brahmana of the Atharvaveda. It argues the overseeing Brahman priest must know the Atharvaveda.',''],
+// Aranyakas
+['aitareya_a','aranyaka','Aitareya Aranyaka','ऐतरेय आरण्यक','The Rigveda\'s "forest text", for teaching away from the village.','',['Chapters 2.4–2.6 are the Aitareya Upanishad.']],
+['kaushitaki_a','aranyaka','Kaushitaki Aranyaka','कौषीतकि आरण्यक','The Rigveda\'s second forest text.','',['Chapters 3–6 are the Kaushitaki Upanishad.']],
+['taittiriya_a','aranyaka','Taittiriya Aranyaka','तैत्तिरीय आरण्यक','The Black Yajurveda\'s forest text in 10 chapters.','',['Chapters 7–9 are the Taittiriya Upanishad; chapter 10 is the Mahanarayana Upanishad.']],
+['jub','aranyaka','Jaiminiya Upanishad Brahmana','जैमिनीयोपनिषद् ब्राह्मण','Also called the Talavakara. It does the work of an Aranyaka for the Samaveda.','',['The Kena Upanishad sits inside it.']],
+// Upanishads
+['isha','upanishad','Isha Upanishad','ईश उपनिषद्','18 verses opening "īśā vāsyam idaṃ sarvam": all this is pervaded by the Lord.','c. 500–200 BCE',['The only principal Upanishad that is part of a Samhita: chapter 40 of the Vajasaneyi Samhita.']],
+['kena','upanishad','Kena Upanishad','केन उपनिषद्','"By whom?": by what power does the mind think and the eye see?','c. 500–200 BCE',['Tells how the gods could not recognise Brahman until Uma Haimavati explained.']],
+['katha','upanishad','Katha Upanishad','कठ उपनिषद्','The boy Nachiketa questions Yama, the god of death, about what survives death.','c. 500–200 BCE',['The image of the chariot (1.3.3–4): the body is the chariot, the senses the horses, the mind the reins.']],
+['prashna','upanishad','Prashna Upanishad','प्रश्न उपनिषद्','Six students bring six questions to the sage Pippalada.','c. 300 BCE–100 CE'],
+['mundaka','upanishad','Mundaka Upanishad','मुण्डक उपनिषद्','Higher and lower knowledge, and the two birds on one tree.','c. 500–200 BCE',['Verse 3.1.6 gives India\'s national motto: satyameva jayate, "truth alone wins".']],
+['mandukya','upanishad','Mandukya Upanishad','माण्डूक्य उपनिषद्','12 verses, the shortest principal Upanishad: Om and the four states of waking, dream, deep sleep and the fourth (turīya).','c. 200 BCE–200 CE'],
+['taittiriya_u','upanishad','Taittiriya Upanishad','तैत्तिरीय उपनिषद्','Teaching on the five layers (kosha) of a person, from food to bliss.','c. 600–400 BCE',['1.11: satyaṃ vada, dharmaṃ cara, "speak the truth, do what is right", the graduation address to students.']],
+['aitareya_u','upanishad','Aitareya Upanishad','ऐतरेय उपनिषद्','The creation of the worlds and of the person, ending in "prajñānam brahma".','c. 600–400 BCE'],
+['chandogya','upanishad','Chandogya Upanishad','छान्दोग्य उपनिषद्','One of the two oldest Upanishads: the meaning of Om in chant, and Uddalaka teaching his son Shvetaketu.','c. 700–500 BCE',['6.8.7: tat tvam asi, "you are that".','7.1.2 calls the old stories (itihāsa-purāṇa) "the fifth Veda".']],
+['brihadaranyaka','upanishad','Brihadaranyaka Upanishad','बृहदारण्यक उपनिषद्','The "great forest" Upanishad, the longest and one of the oldest: Yajnavalkya\'s debates and teaching.','c. 700–500 BCE',['1.3.28: asato mā sad gamaya, "lead me from untruth to truth".','1.4.10: ahaṃ brahmāsmi, "I am Brahman".','Counted both as an Aranyaka and as an Upanishad.']],
+['shvetashvatara','upanishad','Shvetashvatara Upanishad','श्वेताश्वतर उपनिषद्','A devotional Upanishad that names the supreme as Rudra-Shiva.','c. 400–200 BCE'],
+['kaushitaki_u','upanishad','Kaushitaki Upanishad','कौषीतकि उपनिषद्','The Rigveda\'s second Upanishad: the path of the soul after death, and breath as the self.','c. 600–400 BCE'],
+['maitri','upanishad','Maitri Upanishad','मैत्री उपनिषद्','The Maitrayani school\'s Upanishad: King Brihadratha asks the sage Shakayanya about the self.','c. 300 BCE–200 CE'],
+// Kalpa sutras
+['ashv_ss','sutra','Ashvalayana Shrauta Sutra','आश्वलायन श्रौतसूत्र','Rules for the great public fire rites, for the Rigveda\'s Hotr priest.','c. 600–300 BCE'],
+['ashv_gs','sutra','Ashvalayana Grihya Sutra','आश्वलायन गृह्यसूत्र','Rules for home rites: birth, first learning, marriage, funeral.','c. 600–300 BCE'],
+['shankh_ss','sutra','Shankhayana Shrauta Sutra','शाङ्खायन श्रौतसूत्र','The Kaushitaki school\'s manual for the great rites.',''],
+['shankh_gs','sutra','Shankhayana Grihya Sutra','शाङ्खायन गृह्यसूत्र','The Kaushitaki school\'s manual for home rites.',''],
+['vasishtha_ds','sutra','Vasishtha Dharma Sutra','वसिष्ठ धर्मसूत्र','Rules of conduct and law, linked by tradition to the Rigveda.',''],
+['latyayana_ss','sutra','Latyayana Shrauta Sutra','लाट्यायन श्रौतसूत्र','The Kauthuma Samaveda\'s manual for singing at the great rites.',''],
+['drahyayana_ss','sutra','Drahyayana Shrauta Sutra','द्राह्यायण श्रौतसूत्र','The Ranayaniya Samaveda\'s manual for the great rites.',''],
+['gobhila_gs','sutra','Gobhila Grihya Sutra','गोभिल गृह्यसूत्र','The Kauthuma Samaveda\'s manual for home rites.',''],
+['khadira_gs','sutra','Khadira Grihya Sutra','खादिर गृह्यसूत्र','The Ranayaniya Samaveda\'s shorter manual for home rites.',''],
+['gautama_ds','sutra','Gautama Dharma Sutra','गौतम धर्मसूत्र','Perhaps the oldest surviving Dharma sutra, linked by tradition to the Samaveda.',''],
+['katy_ss','sutra','Katyayana Shrauta Sutra','कात्यायन श्रौतसूत्र','The White Yajurveda\'s manual for the great rites, for the Adhvaryu priest.',''],
+['paraskara_gs','sutra','Paraskara Grihya Sutra','पारस्कर गृह्यसूत्र','The White Yajurveda\'s manual for home rites, still widely used in north Indian weddings.',''],
+['katy_shulba','sutra','Katyayana Shulba Sutra','कात्यायन शुल्बसूत्र','Geometry for building the fire altars of the White Yajurveda.',''],
+['baudh_ss','sutra','Baudhayana Shrauta Sutra','बौधायन श्रौतसूत्र','Probably the oldest Shrauta sutra, of the Taittiriya school.','c. 800–500 BCE'],
+['baudh_ds','sutra','Baudhayana Dharma Sutra','बौधायन धर्मसूत्र','Baudhayana\'s rules of conduct and law.',''],
+['baudh_shulba','sutra','Baudhayana Shulba Sutra','बौधायन शुल्बसूत्र','The oldest altar-geometry manual: how to lay out squares, circles and falcon-shaped altars with cords and pegs.','c. 800–500 BCE',['States the diagonal rule now called Pythagoras\'s theorem.','Gives √2 ≈ 1 + 1/3 + 1/(3·4) − 1/(3·4·34) = 1.4142157 (true value 1.4142136).']],
+['apas_ss','sutra','Apastamba Shrauta Sutra','आपस्तम्ब श्रौतसूत्र','The Taittiriya school\'s most used manual for the great rites.',''],
+['apas_gs','sutra','Apastamba Grihya Sutra','आपस्तम्ब गृह्यसूत्र','Home rites of the Apastamba school, still followed in much of south India.',''],
+['apas_ds','sutra','Apastamba Dharma Sutra','आपस्तम्ब धर्मसूत्र','Apastamba\'s rules of conduct and law.','c. 300 BCE'],
+['apas_shulba','sutra','Apastamba Shulba Sutra','आपस्तम्ब शुल्बसूत्र','Apastamba\'s altar geometry, with the same diagonal rule.',''],
+['manava_shulba','sutra','Manava Shulba Sutra','मानव शुल्बसूत्र','Altar geometry of the Maitrayani school.',''],
+['vaitana','sutra','Vaitana Sutra','वैतान सूत्र','The Atharvaveda\'s manual for the great rites, for the Brahman priest.',''],
+['kaushika','sutra','Kaushika Sutra','कौशिक सूत्र','The Atharvaveda\'s manual for home rites, healing and protection.',''],
+// Vedangas
+['shiksha','vedanga','Shiksha','शिक्षा','Phonetics: how every sound, accent and pause is pronounced. "The nose of the Veda".',''],
+['chandas','vedanga','Chandas','छन्दस्','Metre: the patterns of short and long syllables. "The feet of the Veda".',''],
+['vyakarana','vedanga','Vyakarana','व्याकरण','Grammar. "The mouth of the Veda".',''],
+['nirukta','vedanga','Nirukta','निरुक्त','Etymology: what old and rare words mean. "The ears of the Veda".',''],
+['kalpa','vedanga','Kalpa','कल्प','Ritual, set out in four kinds of manual: great rites, home rites, conduct and altar geometry. "The hands of the Veda".',''],
+['jyotisha','vedanga','Jyotisha','ज्योतिष','Time-keeping by the Sun, Moon and stars, so rites fall on the right day. "The eyes of the Veda". Indian astronomy grows from here.','',['In the Vedanga period Jyotisha is a calendar science; horoscopes came into India centuries later.']],
+// Vedanga texts
+['paniniya_shiksha','text','Paniniya Shiksha','पाणिनीय शिक्षा','A short verse text on speech sounds, attributed to Panini, that gives the picture of the Veda as a body with six limbs.',''],
+['rik_prat','text','Rik Pratishakhya','ऋक्प्रातिशाख्य','The Rigveda\'s phonetics manual: exact rules for joining and splitting words.','',['Attributed to Shaunaka.']],
+['tait_prat','text','Taittiriya Pratishakhya','तैत्तिरीय प्रातिशाख्य','Phonetics manual of the Taittiriya Samhita.',''],
+['vaj_prat','text','Vajasaneyi Pratishakhya','वाजसनेयि प्रातिशाख्य','Phonetics manual of the White Yajurveda, attributed to Katyayana.',''],
+['ath_prat','text','Atharva Pratishakhya','अथर्वप्रातिशाख्य','Phonetics manual of the Shaunaka Atharvaveda, also called the Chaturadhyayika.',''],
+['pushpa','text','Pushpa Sutra','पुष्पसूत्र','The Samaveda\'s manual for how verses change when sung.',''],
+['chandahsutra','text','Chandahsutra','छन्दःसूत्र','Pingala\'s book of metres in 8 chapters.','c. 300–200 BCE',['Lists every pattern of short and long syllables the way binary numbers list 0s and 1s.','The 10th-century commentator Halayudha draws the number triangle Europe later named after Pascal (meru-prastāra).']],
+['ashtadhyayi','text','Ashtadhyayi','अष्टाध्यायी','Panini\'s grammar of Sanskrit in eight chapters: about 4,000 short rules (3,959 in the usual count) that generate correct words like a program.','c. 500–350 BCE'],
+['nighantu','text','Nighantu','निघण्टु','Old word lists of rare Vedic words in 5 chapters.',''],
+['nirukta_t','text','Nirukta of Yaska','यास्क निरुक्त','Yaska\'s explanation of the Nighantu word lists: the oldest Indian book on what words mean and where they come from.','Before Panini, perhaps 600–500 BCE'],
+['vj_archa','text','Vedanga Jyotisha (Rigveda)','आर्च ज्योतिष','Lagadha\'s calendar text in its Rigveda version, 36 verses.','Sky fits c. 1400–1200 BCE; text possibly much later (debated)',['A five-year cycle of the Sun and Moon.','Winter solstice at the start of Shravishtha (Dhanishtha), summer solstice in the middle of Ashlesha.']],
+['vj_yajusha','text','Vedanga Jyotisha (Yajurveda)','याजुष ज्योतिष','Lagadha\'s calendar text in its Yajurveda version, about 43 verses, with more rules for working out tithis and nakshatras.','Debated, as for the Rigveda version'],
+['atharva_jy','text','Atharva Jyotisha','आथर्वण ज्योतिष','A later Atharvaveda text on muhurtas, tithis and choosing good times.',''],
+// Upavedas
+['ayurveda','upaveda','Ayurveda','आयुर्वेद','The knowledge of long life: medicine. The Charanavyuha attaches it to the Rigveda; the medical texts of Charaka and Sushruta attach it to the Atharvaveda.',''],
+['dhanurveda','upaveda','Dhanurveda','धनुर्वेद','The knowledge of the bow: archery and warfare.',''],
+['gandharva','upaveda','Gandharvaveda','गान्धर्ववेद','Music and dance, growing from the Samaveda\'s chant.',''],
+['sthapatya','upaveda','Sthapatyaveda','स्थापत्यवेद','Architecture and building. Some lists give the Arthashastra (statecraft) here instead.',''],
+// Priests
+['hotr','priest','Hotr','होतृ','The reciter: calls the gods with Rigveda verses.',''],
+['udgatr','priest','Udgatr','उद्गातृ','The singer: chants the Samaveda melodies.',''],
+['adhvaryu','priest','Adhvaryu','अध्वर्यु','The doer: builds the altar, handles the fire and offerings, muttering Yajurveda formulas.',''],
+['brahman_p','priest','Brahman priest','ब्रह्मन्','The overseer: sits silently and repairs mistakes. Later tradition ties him to the Atharvaveda.',''],
+// People
+['vyasa','person','Veda Vyasa','वेदव्यास','By tradition, the sage who arranged the one Veda into four and taught one to each of four pupils.','Tradition'],
+['paila','person','Paila','पैल','By tradition, Vyasa\'s pupil who received the Rigveda.','Tradition'],
+['jaimini','person','Jaimini','जैमिनि','By tradition, Vyasa\'s pupil who received the Samaveda; a Samaveda school bears the name.','Tradition'],
+['vaishampayana','person','Vaishampayana','वैशम्पायन','By tradition, Vyasa\'s pupil who received the Yajurveda, and Yajnavalkya\'s teacher.','Tradition'],
+['sumantu','person','Sumantu','सुमन्तु','By tradition, Vyasa\'s pupil who received the Atharvaveda.','Tradition'],
+['yajnavalkya','person','Yajnavalkya','याज्ञवल्क्य','The great teacher of the Brihadaranyaka. By tradition he quarrelled with Vaishampayana, gave back the Yajurveda he had learnt, and received a fresh one from the Sun: the White Yajurveda.',''],
+['gargi','person','Gargi Vachaknavi','गार्गी वाचक्नवी','A woman philosopher who questions Yajnavalkya in King Janaka\'s court (Brihadaranyaka 3.6 and 3.8) about what the world is woven on.',''],
+['maitreyi','person','Maitreyi','मैत्रेयी','Yajnavalkya\'s wife, who turns down wealth to ask about what does not die (Brihadaranyaka 2.4 and 4.5).',''],
+['uddalaka','person','Uddalaka Aruni','उद्दालक आरुणि','A teacher in the Chandogya and Brihadaranyaka; teaches his son with salt dissolved in water: "you are that".',''],
+['shvetaketu','person','Shvetaketu','श्वेतकेतु','Uddalaka\'s son, the pupil in Chandogya chapter 6.',''],
+['nachiketa','person','Nachiketa','नचिकेता','The boy who waits three days at Death\'s door and asks Yama what happens after death.',''],
+['pippalada','person','Pippalada','पिप्पलाद','The sage who answers the six questions of the Prashna Upanishad; the Paippalada school is named after him.',''],
+['shaunaka','person','Shaunaka','शौनक','By tradition the author of the Rik Pratishakhya; an Atharvaveda school bears his name.',''],
+['ashvalayana','person','Ashvalayana','आश्वलायन','By tradition Shaunaka\'s pupil, author of the Rigveda\'s Shrauta and Grihya sutras.',''],
+['mahidasa','person','Mahidasa Aitareya','महिदास ऐतरेय','The teacher to whom the Aitareya Brahmana and Aranyaka are attributed.',''],
+['panini','person','Panini','पाणिनि','The grammarian from Gandhara (north-west of today\'s India) who wrote the Ashtadhyayi.','c. 500–350 BCE'],
+['yaska','person','Yaska','यास्क','Author of the Nirukta, the first study of word meanings.','Perhaps 600–500 BCE'],
+['pingala','person','Pingala','पिङ्गल','Author of the Chandahsutra on metre.','c. 300–200 BCE'],
+['lagadha','person','Lagadha','लगध','The author named in the Vedanga Jyotisha.','Date debated'],
+['baudhayana','person','Baudhayana','बौधायन','Author of the Taittiriya school\'s oldest full set of Kalpa sutras, including the first Shulba sutra.','c. 800–500 BCE'],
+['apastamba','person','Apastamba','आपस्तम्ब','Author of a full set of Kalpa sutras of the Taittiriya school.',''],
+['katyayana','person','Katyayana','कात्यायन','White Yajurveda author of the Shrauta and Shulba sutras.',''],
+['gritsamada','person','Gritsamada','गृत्समद','Founder of the poet family of Rigveda Book 2.',''],
+['vishvamitra','person','Vishvamitra','विश्वामित्र','Founder of the poet family of Rigveda Book 3; seer of the Gayatri mantra.',''],
+['vamadeva','person','Vamadeva','वामदेव','Founder of the poet family of Rigveda Book 4.',''],
+['atri','person','Atri','अत्रि','Founder of the poet family of Rigveda Book 5; in 5.40 he finds the Sun hidden by Svarbhanu.',''],
+['bharadvaja','person','Bharadvaja','भरद्वाज','Founder of the poet family of Rigveda Book 6.',''],
+['vasishtha','person','Vasishtha','वसिष्ठ','Founder of the poet family of Rigveda Book 7.',''],
+['kanva','person','Kanva','कण्व','Founder of the poet family of most of Rigveda Book 8.',''],
+['lopamudra','person','Lopamudra','लोपामुद्रा','A woman poet of the Rigveda: hymn 1.179, a dialogue with her husband Agastya.',''],
+['ghosha','person','Ghosha','घोषा','A woman poet of the Rigveda: hymns 10.39 and 10.40 to the Ashvins.',''],
+['dirghatamas','person','Dirghatamas','दीर्घतमस्','Poet of the riddle hymn 1.164, with its wheel of the year.',''],
+// Sayings and ideas
+['mahavakyas','idea','The four great sayings','महावाक्य','Four short sayings, one from an Upanishad of each Veda, that later Vedanta treats as the heart of the teaching.',''],
+['prajnanam','idea','Prajñānam brahma','प्रज्ञानं ब्रह्म','"Consciousness is Brahman." Aitareya Upanishad 3.3 (Rigveda).',''],
+['aham','idea','Ahaṃ brahmāsmi','अहं ब्रह्मास्मि','"I am Brahman." Brihadaranyaka Upanishad 1.4.10 (Yajurveda).',''],
+['tattvam','idea','Tat tvam asi','तत्त्वमसि','"You are that." Chandogya Upanishad 6.8.7 (Samaveda).',''],
+['ayam','idea','Ayam ātmā brahma','अयमात्मा ब्रह्म','"This self is Brahman." Mandukya Upanishad 2 (Atharvaveda).',''],
+['gayatri','idea','Gayatri mantra','गायत्री मन्त्र','Rigveda 3.62.10, to Savitr, the Sun as the power that sets things moving: "may he stir our thoughts".','',['24 syllables in three lines of eight: the Gayatri metre.']],
+['mahamrityunjaya','idea','Mahamrityunjaya mantra','महामृत्युञ्जय मन्त्र','Rigveda 7.59.12, "tryambakaṃ yajāmahe", a prayer to be freed from death like a ripe cucumber from its vine.',''],
+['purusha','idea','Purusha Sukta','पुरुष सूक्त','Rigveda 10.90: the world made from the body of a cosmic person.',''],
+['nasadiya','idea','Nasadiya Sukta (creation hymn)','नासदीय सूक्त','Rigveda 10.129: "Then there was neither being nor non-being." It ends by asking whether even the one who watches from the highest heaven knows how it began. A question poem, not a scientific claim.',''],
+['satyameva','idea','Satyameva jayate','सत्यमेव जयते','"Truth alone wins." Mundaka Upanishad 3.1.6; India\'s national motto, under the Ashoka lions.',''],
+['asato','idea','Asato mā sad gamaya','असतो मा सद्गमय','"Lead me from untruth to truth, from darkness to light, from death to the deathless." Brihadaranyaka 1.3.28.',''],
+['om','idea','Om','ॐ','The sacred syllable. The Chandogya opens with it as the essence of chant; the Mandukya maps its sounds a-u-m onto waking, dream and deep sleep.',''],
+['chariot','idea','The chariot image','रथ कल्पना','Katha 1.3.3–4: the self rides in the body as in a chariot, the mind holds the reins, the senses are the horses.',''],
+['koshas','idea','The five layers (kosha)','पञ्चकोश','Taittiriya Upanishad book 2: a person as layers of food, breath, mind, understanding and bliss.',''],
+// Sky and time
+['nakshatra','sky','The nakshatras','नक्षत्र','The 27 (or 28) star groups the Moon passes through in a month, one each night or so. The oldest full lists are in the Taittiriya Samhita (4.4.10, with 27) and the Atharvaveda (19.7, with 28 counting Abhijit).','',['Still used in every panchang: the nakshatra of the day is where the Moon is.']],
+['year_wheel','sky','The wheel of the year','संवत्सर चक्र','Rigveda 1.164.11 and 1.164.48: a wheel with twelve spokes and 360 pegs, and 720 children in pairs: 12 months, 360 days, 360 days and 360 nights.','',['A 360-day ritual year; the Vedanga Jyotisha later keeps it in step with the real year by extra months.']],
+['thirteenth','sky','The thirteenth month','अधिक मास','Rigveda 1.25.8 says Varuna knows the twelve months and the one born in addition: the earliest hint of an extra (adhika) month to keep the Moon\'s months in step with the Sun\'s year.',''],
+['yuga5','sky','The five-year yuga','पञ्चसंवत्सर युग','The Vedanga Jyotisha\'s cycle: 5 years = 1,830 days = 62 Moon months = 67 star months of the Moon = 1,860 tithis. Two of the 62 months are extra months.','',['Real values: 5 solar years are 1,826.2 days and 61.84 Moon months, so the cycle drifts about 4 days every 5 years.']],
+['tithi','sky','Tithi','तिथि','A lunar day: the time for the Moon to gain 12° on the Sun. 30 tithis make a Moon month. The Vedanga Jyotisha (Yajurveda version) gives rules for them.',''],
+['solstice','sky','The solstice at Shravishtha','श्रविष्ठा अयनान्त','The Vedanga Jyotisha puts the winter solstice at the start of Shravishtha (Dhanishtha). Because the sky slowly shifts (precession), that fits about 1400–1200 BCE if read literally. Many scholars date the text later.','Debated'],
+['krittika','sky','Krittika rises due east','कृत्तिका पूर्व','Shatapatha Brahmana 2.1.2.3 says the Krittikas (the Pleiades) "do not swerve from the east". Taken exactly, the Pleiades rose due east around 3000 BCE; taken loosely, much later.','Debated'],
+['bricks','sky','10,800 bricks','१०८०० इष्टका','Shatapatha Brahmana 10.4.2: the great fire altar has 10,800 bricks, one for each muhurta (48-minute hour) of a 360-day year: 360 × 30.',''],
+['day_length','sky','Longest and shortest day','दिनमान','The Vedanga Jyotisha gives the longest day as 18 muhurtas and the shortest as 12, a ratio of 3 to 2. That ratio fits a latitude near 34–35° N, in the far north-west.','Debated'],
+['svarbhanu','sky','Svarbhanu hides the Sun','स्वर्भानु','Rigveda 5.40.5–9: the demon Svarbhanu pierces the Sun with darkness and the seer Atri finds it again. India\'s oldest description of a solar eclipse.',''],
+['sun_set','sky','"The Sun never sets"','न अस्तमेति','Aitareya Brahmana 3.44: the Sun never really sets or rises; it turns round, making night on one side and day on the other. A poetic statement; it does not say the Earth spins.',''],
+['surya_wedding','sky','The wedding of Surya','सूर्या विवाह','Rigveda 10.85, the wedding hymn: "By truth the Earth is held up" (10.85.1), and Soma, the Moon, rests in the lap of the nakshatras (10.85.2).',''],
+['prithvi','sky','Hymn to the Earth','पृथ्वी सूक्त','Atharvaveda 12.1, 63 verses: "The Earth is my mother and I am her son" (12.1.12).',''],
+['shulba_diag','sky','The diagonal rule','शुल्ब कर्ण नियम','The Shulba sutras: the cord along a rectangle\'s diagonal makes as much area as the two sides together. The rule Europe credits to Pythagoras, used here to build altars of exact sizes.','Shulba sutras c. 800–200 BCE'],
+['binary','sky','Counting with short and long','प्रस्तार','Pingala lists all patterns of short (laghu) and long (guru) syllables in order, the same order as binary counting, and finds how many there are of each length.',''],
+// Golapada labs
+['lab_kundli','lab','Kundli Lab','कुण्डली','Golapada\'s janma kundli: nakshatras, tithi and panchang worked out from the real sky and checked against NASA.','','',"kundli.html"],
+['lab_me','lab','My Space','मेरा आकाश','Today\'s tithi, nakshatra, yoga, Rahu kaal, adhika months and sunrise for your city, checked against drikpanchang.','','',"me.html"],
+['lab_born','lab','Your Space Birthday','जन्मदिन','The Moon, tithi and nakshatra on any birth date.','','',"born.html"],
+['lab_tonight','lab','Tonight','आज रात','The Moon, the planets and which nakshatra the Moon is in tonight.','','',"tonight.html"],
+['lab_eclipse','lab','Eclipse Lab','ग्रहण','How eclipses happen and when the next one is visible from India.','','',"eclipse-lab.html"],
+['lab_indian','lab','Indian Astronomy Through Time','भारतीय खगोल','3,000 years of Indian astronomy on a map, starting with Lagadha\'s calendar.','','',"indian-astronomy.html"],
+['lab_clues','lab','Clues in Old Books','पुरानी पुस्तकें','Old records tested against today\'s sky, including the Vedanga Jyotisha\'s solstice.','','',"clues-in-old-books.html"],
+['lab_arya','lab','Aryabhata Lab','आर्यभट','Aryabhata (499 CE) said the Earth spins: the real reason the Sun "never sets" anywhere at once.','','',"aryabhata-lab.html"],
+['lab_earth','lab','Earth From Above','पृथ्वी','The Earth seen live from space.','','',"earth-from-above.html"],
+['lab_aditya','lab','Aditya-L1','आदित्य','India\'s Sun observatory: the Sun that the Gayatri addresses, studied from 1.5 million km away.','','',"aditya-l1.html"],
+];
+
+// ---------- relations: forward phrase (from → to), reverse phrase (as seen from "to") ----------
+const REL={four:['one of the four Vedas','the four Vedas'],branch:['branch of','branches'],samhita:['Samhita of','Samhitas (hymn texts)'],
+ brahmana:['Brahmana of','Brahmanas'],aranyaka:['Aranyaka of','Aranyakas'],upanishad:['Upanishad of','Upanishads'],inside:['found inside','contains'],
+ book:['book of','books'],shrauta:['Shrauta sutra (great rites) of','Shrauta sutras (great rites)'],grihya:['Grihya sutra (home rites) of','Grihya sutras (home rites)'],
+ dharma:['Dharma sutra (conduct) of','Dharma sutras (conduct)'],shulba:['Shulba sutra (altar geometry) of','Shulba sutras (altar geometry)'],
+ kalpa:['manual of the Kalpa limb','manuals'],limb:['limb (Vedanga) of','the six limbs (Vedangas)'],text:['key text of','key texts'],
+ prat:['phonetics manual of','phonetics manual'],jy:['calendar text of','calendar text'],upaveda:['Upaveda (applied knowledge) of','Upavedas'],
+ priest:['priest who uses','its priest'],by:['by','wrote or taught'],family:['hymns by the family of','poet family of'],named:['named after','gives its name to'],
+ taught:['received it first (by tradition)','received it first (by tradition)'],arranged:['arranged (by tradition)','arranged by (tradition)'],
+ pupil:['pupil of','pupils'],appears:['appears in','people in it'],poet:['poet in','women and men poets'],in:['found in','sayings and ideas in it'],
+ one:['one of','the four sayings'],lab:['try it in','explains'],};
+
+const E=`rig four veda|sama four veda|yajur four veda|atharva four veda|shukla branch yajur|krishna branch yajur
+rv_shakala samhita rig|rv_bashkala samhita rig|sv_kauthuma samhita sama|sv_ranayaniya samhita sama|sv_jaiminiya samhita sama
+vs_madhyandina samhita shukla|vs_kanva samhita shukla|ts samhita krishna|ms samhita krishna|kathaka samhita krishna|kapishthala samhita krishna
+av_shaunaka samhita atharva|av_paippalada samhita atharva
+m1 book rv_shakala|m2 book rv_shakala|m3 book rv_shakala|m4 book rv_shakala|m5 book rv_shakala|m6 book rv_shakala|m7 book rv_shakala|m8 book rv_shakala|m9 book rv_shakala|m10 book rv_shakala
+m2 family gritsamada|m3 family vishvamitra|m4 family vamadeva|m5 family atri|m6 family bharadvaja|m7 family vasishtha|m8 family kanva
+lopamudra poet m1|dirghatamas poet m1|ghosha poet m10
+aitareya_b brahmana rig|kaushitaki_b brahmana rig|panchavimsha_b brahmana sama|shadvimsha_b brahmana sama|shadvimsha_b inside panchavimsha_b|jaiminiya_b brahmana sama
+shatapatha_b brahmana shukla|taittiriya_b brahmana krishna|gopatha_b brahmana atharva
+aitareya_a aranyaka rig|kaushitaki_a aranyaka rig|taittiriya_a aranyaka krishna|jub aranyaka sama|brihadaranyaka aranyaka shukla
+isha upanishad shukla|brihadaranyaka upanishad shukla|kena upanishad sama|chandogya upanishad sama|aitareya_u upanishad rig|kaushitaki_u upanishad rig
+taittiriya_u upanishad krishna|katha upanishad krishna|shvetashvatara upanishad krishna|maitri upanishad krishna|prashna upanishad atharva|mundaka upanishad atharva|mandukya upanishad atharva
+isha inside vs_madhyandina|isha inside vs_kanva|kena inside jub|aitareya_u inside aitareya_a|kaushitaki_u inside kaushitaki_a|taittiriya_u inside taittiriya_a|brihadaranyaka inside shatapatha_b
+katha named kathaka|maitri named ms|jub named jaimini|jaiminiya_b named jaimini|sv_jaiminiya named jaimini|av_shaunaka named shaunaka|av_paippalada named pippalada|aitareya_b named mahidasa
+hotr priest rig|udgatr priest sama|adhvaryu priest yajur|brahman_p priest atharva|gopatha_b in brahman_p
+ayurveda upaveda rig|ayurveda upaveda atharva|dhanurveda upaveda yajur|gandharva upaveda sama|sthapatya upaveda atharva
+shiksha limb veda|chandas limb veda|vyakarana limb veda|nirukta limb veda|kalpa limb veda|jyotisha limb veda
+paniniya_shiksha text shiksha|rik_prat text shiksha|tait_prat text shiksha|vaj_prat text shiksha|ath_prat text shiksha|pushpa text shiksha
+rik_prat prat rig|tait_prat prat krishna|vaj_prat prat shukla|ath_prat prat atharva|pushpa prat sama
+chandahsutra text chandas|ashtadhyayi text vyakarana|nighantu text nirukta|nirukta_t text nirukta|nirukta_t inside nighantu
+vj_archa text jyotisha|vj_yajusha text jyotisha|atharva_jy text jyotisha|vj_archa jy rig|vj_yajusha jy yajur|atharva_jy jy atharva
+ashv_ss shrauta rig|ashv_gs grihya rig|shankh_ss shrauta rig|shankh_gs grihya rig|vasishtha_ds dharma rig
+latyayana_ss shrauta sama|drahyayana_ss shrauta sama|gobhila_gs grihya sama|khadira_gs grihya sama|gautama_ds dharma sama
+katy_ss shrauta shukla|paraskara_gs grihya shukla|katy_shulba shulba shukla
+baudh_ss shrauta krishna|baudh_ds dharma krishna|baudh_shulba shulba krishna|apas_ss shrauta krishna|apas_gs grihya krishna|apas_ds dharma krishna|apas_shulba shulba krishna|manava_shulba shulba krishna
+vaitana shrauta atharva|kaushika grihya atharva
+ashv_ss kalpa kalpa|ashv_gs kalpa kalpa|shankh_ss kalpa kalpa|shankh_gs kalpa kalpa|vasishtha_ds kalpa kalpa|latyayana_ss kalpa kalpa|drahyayana_ss kalpa kalpa|gobhila_gs kalpa kalpa|khadira_gs kalpa kalpa|gautama_ds kalpa kalpa
+katy_ss kalpa kalpa|paraskara_gs kalpa kalpa|katy_shulba kalpa kalpa|baudh_ss kalpa kalpa|baudh_ds kalpa kalpa|baudh_shulba kalpa kalpa|apas_ss kalpa kalpa|apas_gs kalpa kalpa|apas_ds kalpa kalpa|apas_shulba kalpa kalpa|manava_shulba kalpa kalpa|vaitana kalpa kalpa|kaushika kalpa kalpa
+ashv_ss by ashvalayana|ashv_gs by ashvalayana|baudh_ss by baudhayana|baudh_ds by baudhayana|baudh_shulba by baudhayana|apas_ss by apastamba|apas_gs by apastamba|apas_ds by apastamba|apas_shulba by apastamba
+katy_ss by katyayana|katy_shulba by katyayana|vaj_prat by katyayana|rik_prat by shaunaka|chandahsutra by pingala|ashtadhyayi by panini|paniniya_shiksha by panini|nirukta_t by yaska
+vj_archa by lagadha|vj_yajusha by lagadha|aitareya_a by mahidasa
+vyasa arranged veda|paila pupil vyasa|jaimini pupil vyasa|vaishampayana pupil vyasa|sumantu pupil vyasa|paila taught rig|jaimini taught sama|vaishampayana taught yajur|sumantu taught atharva
+yajnavalkya pupil vaishampayana|yajnavalkya pupil uddalaka|yajnavalkya taught shukla|ashvalayana pupil shaunaka|shvetaketu pupil uddalaka|ts named vaishampayana
+yajnavalkya appears brihadaranyaka|gargi appears brihadaranyaka|maitreyi appears brihadaranyaka|uddalaka appears chandogya|uddalaka appears brihadaranyaka|shvetaketu appears chandogya
+nachiketa appears katha|nachiketa appears taittiriya_b|pippalada appears prashna|atri appears m5
+prajnanam one mahavakyas|aham one mahavakyas|tattvam one mahavakyas|ayam one mahavakyas
+prajnanam in aitareya_u|aham in brihadaranyaka|tattvam in chandogya|ayam in mandukya|satyameva in mundaka|asato in brihadaranyaka|om in mandukya|om in chandogya|chariot in katha|koshas in taittiriya_u
+gayatri in m3|gayatri in chandahsutra|mahamrityunjaya in m7|purusha in m10|nasadiya in m10|year_wheel in m1|thirteenth in m1|svarbhanu in m5|surya_wedding in m10|prithvi in av_shaunaka
+nakshatra in ts|nakshatra in av_shaunaka|nakshatra in taittiriya_b|nakshatra in vj_yajusha|nakshatra in surya_wedding|tithi in vj_yajusha|yuga5 in vj_archa|yuga5 in vj_yajusha|solstice in vj_archa|day_length in vj_archa
+krittika in shatapatha_b|bricks in shatapatha_b|sun_set in aitareya_b|shulba_diag in baudh_shulba|shulba_diag in apas_shulba|shulba_diag in katy_shulba|binary in chandahsutra
+nakshatra lab lab_kundli|nakshatra lab lab_me|nakshatra lab lab_tonight|tithi lab lab_me|tithi lab lab_born|thirteenth lab lab_me|yuga5 lab lab_me|solstice lab lab_clues|solstice lab lab_indian|vj_archa lab lab_indian
+svarbhanu lab lab_eclipse|sun_set lab lab_arya|prithvi lab lab_earth|gayatri lab lab_aditya|surya_wedding lab lab_tonight|year_wheel lab lab_indian|jyotisha lab lab_kundli|day_length lab lab_me|krittika lab lab_tonight`;
+
+// ---------- build the graph ----------
+const byId={};N.forEach(r=>{byId[r[0]]={id:r[0],t:r[1],n:r[2],d:r[3],s:r[4],w:r[5]||'',f:Array.isArray(r[6])?r[6]:[],href:r[7]||''}});
+const EDGES=[],BAD=[];
+E.split(/[|\n]/).map(s=>s.trim()).filter(Boolean).forEach(s=>{const [a,r,b]=s.split(/\s+/);
+  if(!byId[a]||!byId[b]||!REL[r]){BAD.push(s);return}EDGES.push({a,r,b})});
+const adj={};Object.keys(byId).forEach(k=>adj[k]=[]);
+EDGES.forEach(e=>{adj[e.a].push({o:e.b,r:e.r,dir:1});adj[e.b].push({o:e.a,r:e.r,dir:-1})});
+const nodes=Object.values(byId);
+const col=t=>T[t][1];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function chip(id,extra=''){const n=byId[id];return `<button type="button" class="chip" data-go="${id}" style="--k:${col(n.t)}"${extra}>${esc(n.n)}</button>`}
+
+// ---------- stats ----------
+const cnt=t=>nodes.filter(n=>n.t===t).length;
+$('#stats').innerHTML=[[nodes.length,'points on the map'],[EDGES.length,'links between them'],[4,'Vedas, one split in two'],[cnt('upanishad'),'principal Upanishads'],[cnt('sutra')+cnt('text'),'manuals and limb texts'],[cnt('sky'),'sky and time ideas']]
+ .map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+// ---------- search ----------
+$('#names').innerHTML=nodes.map(n=>`<option value="${esc(n.n)}">${esc(n.d)} · ${esc(T[n.t][0])}</option>`).join('');
+function lookup(q){q=q.trim().toLowerCase();if(!q)return null;
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const qn=norm(q);
+  return nodes.find(n=>norm(n.n)===qn||n.d===q)||nodes.find(n=>norm(n.n).startsWith(qn))||nodes.find(n=>norm(n.n).includes(qn)||n.d.includes(q)||norm(n.s).includes(qn))}
+function doFind(){const n=lookup($('#q').value);if(n){select(n.id,true)}else{$('#q').setCustomValidity('Nothing by that name on the map');$('#q').reportValidity();setTimeout(()=>$('#q').setCustomValidity(''),1500)}}
+$('#qgo').onclick=doFind;$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')doFind()});
+$('#q').addEventListener('change',()=>{const n=lookup($('#q').value);if(n&&n.n===$('#q').value)select(n.id,true)});
+$('#rand').onclick=()=>{const pool=nodes.filter(n=>n.t!=='lab');select(pool[Math.floor(Math.random()*pool.length)].id,true)};
+
+// ---------- shelf ----------
+const of=(id,rel)=>adj[id].filter(x=>x.r===rel&&x.dir===-1).map(x=>x.o);
+const SHELF=[['rig'],['sama'],['shukla','yajur'],['krishna','yajur'],['atharva']];
+const LAYERS=[['samhita','Samhita'],['brahmana','Brahmana'],['aranyaka','Aranyaka'],['upanishad','Upanishads'],['shrauta','Great rites'],['grihya','Home rites'],['dharma','Conduct'],['shulba','Altar geometry'],['prat','Phonetics'],['jy','Calendar'],['upaveda','Upaveda'],['priest','Priest'],['taught','First taught by']];
+$('#shelf').innerHTML=SHELF.map(([id,parent])=>{const v=byId[id];
+  const rows=LAYERS.map(([rel,label])=>{let ids=of(id,rel);if(parent)ids=ids.concat(of(parent,rel).filter(x=>!(rel==='taught'&&x==='vaishampayana'&&id==='shukla')));
+    ids=[...new Set(ids)];if(!ids.length)return rel==='aranyaka'&&id==='atharva'?`<div class="layer"><span>${label}</span><div class="sub" style="padding-top:6px">None survives</div></div>`:'';
+    return `<div class="layer"><span>${label}</span><div>${ids.map(x=>chip(x)).join('')}</div></div>`}).join('');
+  return `<article class="card veda" style="--k:${col('veda')}"><h3><button type="button" class="chip" data-go="${id}" style="--k:${col('veda')};font:700 22px var(--display);text-transform:uppercase;margin:0">${esc(v.n)}</button><span class="dv">${v.d}</span></h3><p>${esc(v.s)}</p><div class="when">${esc(v.w)}</div>${rows}</article>`}).join('');
+
+// ---------- legend ----------
+$('#legend').innerHTML=Object.entries(T).map(([k,[l,c]])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
+
+// ---------- the web picture ----------
+const svg=$('#web');let cur='veda',trail=[];
+function groupKey(x){return (x.dir>0?'f:':'r:')+x.r}
+function groupName(x){return x.dir>0?REL[x.r][0]:REL[x.r][1]}
+function neighbours(id){const seen=new Map();adj[id].forEach(x=>{if(!seen.has(x.o))seen.set(x.o,x)});
+  return [...seen.values()].sort((p,q)=>groupKey(p).localeCompare(groupKey(q))||byId[p.o].n.localeCompare(byId[q.o].n))}
+function draw(){
+  const W=Math.max(280,Math.min(620,svg.parentElement.clientWidth-34)),H=W,cx=W/2,cy=H/2;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const all=neighbours(cur),MAX=W<480?26:40,nb=all.slice(0,MAX);
+  const r=W*0.22,fs=W<480?11:12.5,room=W/2-r-14,maxch=Math.max(8,Math.floor(room/(fs*0.56)));
+  const c=byId[cur];let s='';
+  nb.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(nb.length,1),px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);x._p=[px,py,a]});
+  nb.forEach(x=>{s+=`<line x1="${cx}" y1="${cy}" x2="${x._p[0].toFixed(1)}" y2="${x._p[1].toFixed(1)}" stroke="${col(byId[x.o].t)}" stroke-opacity=".45" stroke-width="1.2"/>`});
+  nb.forEach(x=>{const n=byId[x.o],[px,py,a]=x._p,deg=a*180/Math.PI,left=Math.cos(a)<-1e-6;
+    let lab=n.n.length>maxch?n.n.slice(0,maxch-1)+'…':n.n;
+    const tx=left?-10:10,rot=left?deg+180:deg;
+    s+=`<g class="hit" data-go="${n.id}" transform="translate(${px.toFixed(1)},${py.toFixed(1)})"><title>${esc(n.n)}: ${esc(groupName(x))}</title><circle r="16" fill="transparent"/><circle r="6.5" fill="${col(n.t)}" stroke="#04060b" stroke-width="1.5"/>`+
+      `<text transform="rotate(${rot.toFixed(1)})" x="${tx}" y="${(fs*0.35).toFixed(1)}" font-size="${fs}" text-anchor="${left?'end':'start'}">${esc(lab)}</text></g>`});
+  s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="${col(c.t)}" stroke="#fff" stroke-width="2"/>`;
+  if(all.length>nb.length)s+=`<text x="${cx}" y="${H-8}" font-size="12" text-anchor="middle" fill="#8a97a8">+${all.length-nb.length} more in the list</text>`;
+  svg.innerHTML=s;
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)select(g.dataset.go)});
+if('ResizeObserver' in window)new ResizeObserver(()=>draw()).observe(svg.parentElement);else addEventListener('resize',draw);
+
+// ---------- the detail panel ----------
+function info(){const n=byId[cur],nb=neighbours(cur);
+  const groups=new Map();adj[cur].forEach(x=>{const k=groupKey(x);if(!groups.has(k))groups.set(k,{name:groupName(x),ids:[]});if(!groups.get(k).ids.includes(x.o))groups.get(k).ids.push(x.o)});
+  const tr=trail.slice(-6).map((id,i,a)=>i===a.length-1?`<b style="color:var(--ink)">${esc(byId[id].n)}</b>`:`<button type="button" data-go="${id}">${esc(byId[id].n)}</button> ›`).join(' ');
+  $('#info').innerHTML=`<div class="trail">${tr}</div><h3>${esc(n.n)}</h3><div style="font-size:18px;color:#c3ccd6">${n.d}</div>
+   <span class="kind" style="--k:${col(n.t)}">${T[n.t][0]}</span>${n.w?`<div class="when">${esc(n.w)}</div>`:''}<p>${esc(n.s)}</p>
+   ${n.f.length?`<ul>${n.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+   ${n.href?`<a class="go" href="${n.href}">Open ${esc(n.n)} →</a>`:''}
+   <div class="sub">${nb.length} link${nb.length===1?'':'s'}</div>
+   ${[...groups.values()].map(g=>`<div class="grp"><div>${esc(g.name)}</div><div>${g.ids.sort((p,q)=>byId[p].n.localeCompare(byId[q].n)).map(x=>chip(x)).join('')}</div></div>`).join('')}`;
+}
+function select(id,scroll){if(!byId[id])return;cur=id;if(trail[trail.length-1]!==id)trail.push(id);if(trail.length>30)trail=trail.slice(-30);
+  draw();info();document.querySelectorAll('#shelf .chip').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id?'true':'false'));
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(scroll)$('#explorer').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b){const inExplorer=!!b.closest('#info');select(b.dataset.go,!inExplorer)}});
+
+// ---------- path finder (breadth-first, never through the root unless it is an end) ----------
+const opts=Object.keys(T).map(t=>{const ns=nodes.filter(n=>n.t===t).sort((p,q)=>p.n.localeCompare(q.n));return ns.length?`<optgroup label="${esc(T[t][0])}">${ns.map(n=>`<option value="${n.id}">${esc(n.n)}</option>`).join('')}</optgroup>`:''}).join('');
+$('#pfa').innerHTML=opts;$('#pfb').innerHTML=opts;$('#pfa').value='gayatri';$('#pfb').value='satyameva';
+function path(a,b){if(a===b)return [a];const prev={[a]:null},q=[a];
+  while(q.length){const u=q.shift();for(const x of adj[u]){if(x.o in prev)continue;if(x.o==='veda'&&b!=='veda')continue;prev[x.o]={u,x};if(x.o===b){const out=[b];let k=b;while(prev[k]){out.unshift(prev[k]);out.unshift(prev[k].u);k=prev[k].u}return out}q.push(x.o)}}return null}
+function showPath(){const a=$('#pfa').value,b=$('#pfb').value,p=path(a,b);
+  if(!p){$('#chain').innerHTML='<span class="sub">No chain found.</span>';return}
+  let h='';for(let i=0;i<p.length;i++){const s=p[i];if(typeof s==='string')h+=chip(s);else{const x=s.x;h+=`<span class="rel">${esc(x.dir>0?REL[x.r][0]:'← '+REL[x.r][0])}</span>`}}
+  const hops=(p.length-1)/2;$('#chain').innerHTML=h+`<div class="sub" style="flex-basis:100%">${hops} link${hops===1?'':'s'} apart. Arrows pointing back mean the link is read the other way round.</div>`}
+$('#pfgo').onclick=showPath;
+$('#pfr').onclick=()=>{const pool=nodes.filter(n=>n.t!=='root');$('#pfa').value=pool[Math.floor(Math.random()*pool.length)].id;$('#pfb').value=pool[Math.floor(Math.random()*pool.length)].id;showPath()};
+
+// ---------- six limbs ----------
+const BODY={chandas:'Feet',kalpa:'Hands',jyotisha:'Eyes',nirukta:'Ears',shiksha:'Nose',vyakarana:'Mouth'};
+$('#limbs').innerHTML=Object.entries(BODY).map(([id,part])=>{const n=byId[id],texts=of(id,'text').map(x=>byId[x].n);
+  return `<button type="button" class="limb" data-go="${id}"><em>${part}</em><b>${esc(n.n)} <span style="display:inline;color:#c3ccd6;font:400 15px var(--body)">${n.d}</span></b><span>${esc(n.s.split('.')[0])}.</span><span>${texts.length?esc(texts.slice(0,3).join(', '))+(texts.length>3?' …':''):esc(of(id,'kalpa').length+' manuals')}</span></button>`}).join('');
+
+// ---------- sky and time ----------
+$('#sky').innerHTML=nodes.filter(n=>n.t==='sky').map(n=>{const where=adj[n.id].filter(x=>x.r==='in'&&x.dir>0).map(x=>x.o),labs=adj[n.id].filter(x=>x.r==='lab'&&x.dir>0).map(x=>byId[x.o]);
+  return `<div class="card"><h3>${esc(n.n)}</h3><div class="sub">${n.d}${n.w?` · <span style="color:var(--gold)">${esc(n.w)}</span>`:''}</div><p>${esc(n.s)}</p>
+   ${where.length?`<div class="where">Found in</div><div>${where.map(x=>chip(x)).join('')}</div>`:''}
+   ${labs.length?`<div class="where">Check it in</div><div>${labs.map(l=>`<a class="go" style="margin-right:6px" href="${l.href}">${esc(l.n)} →</a>`).join('')}</div>`:''}
+   <button type="button" class="chip" data-go="${n.id}" style="--k:${col('sky')};margin-top:6px">Show on the map</button></div>`}).join('');
+
+// ---------- the map checks itself ----------
+(function(){const rows=[];const ok=(name,pass,detail)=>rows.push([name,pass,detail]);
+  ok('Every link points at a real point',BAD.length===0,BAD.length?'Broken: '+BAD.join('; '):EDGES.length+' links, all valid');
+  const seen=new Set(['veda']),q=['veda'];while(q.length){const u=q.shift();adj[u].forEach(x=>{if(!seen.has(x.o)){seen.add(x.o);q.push(x.o)}})}
+  const lost=nodes.filter(n=>!seen.has(n.id)).map(n=>n.id);ok('Every point is reachable from "the Veda"',lost.length===0,lost.length?'Cut off: '+lost.join(', '):nodes.length+' of '+nodes.length+' reachable');
+  const vedaOf=id=>adj[id].filter(x=>x.r==='upanishad'&&x.dir>0).map(x=>x.o);
+  const ups=nodes.filter(n=>n.t==='upanishad'),odd=ups.filter(n=>vedaOf(n.id).length!==1).map(n=>n.n);
+  ok('Each principal Upanishad belongs to exactly one Veda',odd.length===0,odd.length?odd.join(', '):ups.length+' Upanishads');
+  const noSam=['rig','sama','shukla','krishna','atharva'].filter(v=>!of(v,'samhita').length);ok('Each Veda (both Yajur branches) has a Samhita',noSam.length===0,noSam.join(', ')||'5 of 5');
+  const hymns=nodes.filter(n=>n.t==='book').reduce((s,n)=>s+(+(n.s.match(/^(\d+) hymns/)||[0,0])[1]),0);ok('Rigveda book hymn counts add to 1,028',hymns===1028,hymns+' hymns');
+  const mv=['rig','yajur','sama','atharva'].map(v=>{const up=of('mahavakyas','one').map(i=>adj[i].find(x=>x.r==='in'&&x.dir>0).o);return up.some(u=>{const vs=vedaOf(u);return vs.includes(v)||vs.some(w=>adj[w].some(x=>x.r==='branch'&&x.o===v))})});
+  ok('The four great sayings come one from each Veda',mv.every(Boolean),mv.filter(Boolean).length+' of 4 Vedas');
+  const yuga=1830/62,true_sm=29.530589;ok('Five-year yuga: Moon month within 1% of the true 29.53 days',Math.abs(yuga-true_sm)/true_sm<0.01,'1,830 days ÷ 62 = '+yuga.toFixed(3)+' days');
+  const s2=1+1/3+1/12-1/(12*34);ok('Shulba √2 matches to 5 decimal places',Math.abs(s2-Math.SQRT2)<1e-5,s2.toFixed(7)+' vs '+Math.SQRT2.toFixed(7));
+  ok('10,800 bricks = 360 days × 30 muhurtas',360*30===10800,'360 × 30 = '+(360*30));
+  $('#vedachk tbody').innerHTML=rows.map(([n,p,d])=>`<tr><td>${esc(n)}</td><td class="${p?'ok':'bad'}">${p?'Pass':'Fail'} · ${esc(d)}</td></tr>`).join('');
+})();
+
+// ---------- start ----------
+const h=decodeURIComponent(location.hash.slice(1));trail=[];select(byId[h]?h:'veda',false);
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=vedas.html&amp;title=Mistake%20on%20vedas.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

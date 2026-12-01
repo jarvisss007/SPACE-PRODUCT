@@ -68,6 +68,7 @@ PAGES = [
     ("reading-test.html", "Reading test", "K6rUB5qQc5PdkKot6hzHoQ"),
     ("aryabhata-lab.html", "Aryabhata", "LaFFtHTwWZh7EiU6gL9F8Z"),
     ("indian-astronomy.html", "Indian astronomy", "Ud4noTfngQSDCp9kByDHYY"),
+    ("vedas.html", "Vedas map", None),
     ("nalanda.html", "Nalanda", "9GzdyyvJ8zRcBAznWXM37B"),
     ("starship-through-time.html", "Through time", "4jbD63EEZBxcEbE7WXseMN"),
     ("clues-in-old-books.html", "Old books", "RHr7yep3A95fUrPY78nS57"),
@@ -199,6 +200,7 @@ RELATED = {
     "nalanda.html": ["aryabhata-lab.html", "indian-astronomy.html", "clues-in-old-books.html"],
     "starship-through-time.html": ["aryabhata-lab.html", "mars-campaign.html", "indian-astronomy.html"],
     "clues-in-old-books.html": ["indian-astronomy.html", "eclipse-lab.html", "comets.html"],
+    "vedas.html": ["indian-astronomy.html", "kundli.html", "me.html"],
 }
 EXPLORE_CSS = ("<style>.gk{min-width:0;margin-top:8px}"
                ".gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}"

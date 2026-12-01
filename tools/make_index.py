@@ -61,6 +61,7 @@ LABS = [
     ("moon-sites.html","Moon Landing Sites","Every soft landing and crash on the Moon since 1966 on one globe you can turn, including the far side, with a tool to measure distances between sites.","india mission learn","maths",'#b4b6ba'),
     ("space-startups.html","India's Space Startups","Skyroot, Agnikul, Pixxel, Digantara, GalaxEye and more: who builds, launches and watches, what has really flown, the money going in, and the road to $44 billion by 2033.","india","",'#ff9933'),
  ("aryabhata-lab.html","Aryabhata Lab","Aryabhata's spinning Earth, value of π and table of sines, implemented from his verses and put to work on space problems.","ancient india learn","maths night",'#e8c46a'),
+ ("vedas.html","The Vedas, Mapped","All four Vedas on one connected map: every Samhita, Brahmana, Aranyaka and Upanishad, the six limbs, the teachers, the great sayings, and the sky and calendar passages you can check in the labs.","ancient india learn","",'#ff9f5a'),
  ("indian-astronomy.html","Indian Astronomy Through Time","3,000 years on one map: Lagadha's calendar, Aryabhata, Brahmagupta's zero, the Kerala school, Jai Singh's stone sundials, Kodaikanal and today's missions, with how close the old numbers came.","ancient india learn","maths night",'#e8c46a'),
  ("nalanda.html","Nalanda","A working rebuild of Nalanda's water clock from an eyewitness account, and the manuscripts that survived.","ancient india","maths",'#c4623f'),
  ("starship-through-time.html","Starship Through Time","Hand a spacecraft to Aryabhata or Brahmagupta and fly to Mars on their own planetary numbers.","ancient india","orbits",'#e8c46a'),
@@ -112,6 +113,7 @@ PATHS = [
    ("space-weather.html","The Sun's storms, live, and what they can knock out."),
  ]),
  ("ancient","3,000 years of Indian astronomy","From the Vedanga Jyotisha to Aryabhata, Nalanda and today.",'#e8c46a',[
+   ("vedas.html","Where it starts: the Vedas and their six limbs, all connected."),
    ("indian-astronomy.html","The whole story on one map and timeline."),
    ("aryabhata-lab.html","Aryabhata's spinning Earth and his value of π."),
    ("nalanda.html","The water clock that ran a great university's day."),
