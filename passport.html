@@ -47,6 +47,7 @@ progress{width:100%;height:10px;accent-color:var(--gold)}
 .when{color:var(--dim);font-size:12.5px}
 .seen{color:var(--gold)!important}.seen q{color:#c3ccd6}
 .tile .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tile.hl{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.tile:focus{outline:none}.tile:focus-visible{outline:2px solid var(--met);outline-offset:2px}
 .form{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim)}
 .safety{color:#ffd0a8!important}
@@ -64,7 +65,7 @@ footer{font-size:12.5px;color:var(--dim);line-height:1.6}
   .wrap{padding:0;gap:10px}.card{border:1px solid #bbb;break-inside:avoid-page}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{break-inside:avoid;grid-template-columns:72px minmax(0,1fr);padding:8px}
   .slot svg{width:72px;height:72px}.tile p{font-size:10.5px}.how{display:none}.tags{font-size:10px}
-  .tag{color:#000!important}progress{display:none}
+  .tag{color:#000!important}progress{display:none}.tile.hl{box-shadow:none}
 }
 </style>
 
@@ -309,6 +310,13 @@ $('bPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 
 storeNote();drawAll();
 
+// ---------- deep links: passport.html#<stamp id> (e.g. from Tonight's Sky) scrolls to that stamp and marks it ----------
+const hashId=h=>{let id='';try{id=decodeURIComponent(String(h||'').replace(/^#/,''))}catch(e){return null}return IDS.has(id)?id:null};
+function goHash(){const id=hashId(location.hash);if(!id)return;const t=$('tile-'+id);if(!t)return;
+  document.querySelectorAll('.tile.hl').forEach(x=>x.classList.remove('hl'));drawTile(id);t.classList.add('hl');t.setAttribute('tabindex','-1');
+  try{t.scrollIntoView({block:'center'})}catch(e){}try{t.focus({preventScroll:true})}catch(e){}}
+addEventListener('hashchange',goHash);goHash();
+
 // ---------- checks (no network) ----------
 (function(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
   c('Every stamp id is unique','Internal consistency: 30 stamps, 30 different ids',`${N} stamps, ${IDS.size} ids`,N===30&&IDS.size===N);
@@ -333,6 +341,7 @@ storeNote();drawAll();
   const nm=[['pleiades','Krittika'],['orion','Mṛgaśīrṣa'],['polaris','Dhruva'],['saptarishi','Seven Sages']].every(([i,w])=>(BYID[i].name+BYID[i].how).includes(w));
   c('Indian names used','Wikipedia: Pleiades = Kṛttikā; Mrigashira = λ, φ¹, φ² Orionis (Orion’s head); Polaris = Dhruva; Big Dipper = Saptarishi',nm?'Krittika, Mrigashira (Orion’s head), Dhruva, Saptarishi':'missing',nm);
   c('Solar eclipse safety note','AAS: ISO 12312-2 filters or pinhole projection; no filter only during totality',BYID['eclipse-solar'].how.includes('ISO 12312-2')&&BYID['eclipse-solar'].how.includes('pinhole')?'stated on the stamp':'missing',BYID['eclipse-solar'].how.includes('ISO 12312-2')&&BYID['eclipse-solar'].how.includes('pinhole'));
+  const hj=hashId('#jupiter'),hn=hashId('#nope'),he=hashId('#');c('Links to one stamp (passport.html#id)','#jupiter opens the Jupiter stamp; #nope and an empty # do nothing',`#jupiter → ${hj&&$('tile-'+hj)?BYID[hj].name:'nothing'}; #nope → ${hn||'nothing'}; # → ${he||'nothing'}`,hj==='jupiter'&&!!$('tile-jupiter')&&hn===null&&he===null);
   $('passchk').querySelector('tbody').innerHTML=rows.join('')})();
 })();
 </script>

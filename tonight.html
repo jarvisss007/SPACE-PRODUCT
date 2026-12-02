@@ -35,6 +35,9 @@ footer{color:var(--dim);font-size:12.5px;max-width:100ch}
 .gbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px;margin:8px 0 4px}.gbar div{background:var(--panel2);border-radius:6px;padding:5px 2px 4px;text-align:center;font-size:11.5px;color:var(--dim);border-bottom:4px solid #3a4656}.gbar b{display:block;font:700 20px/1.1 var(--display);color:var(--ink)}
 .gbar .g3{border-bottom-color:var(--ok)}.gbar .g2{border-bottom-color:var(--gold)}
 .why{margin:8px 0;padding-left:20px;font-size:14px;color:#c3ccd6}.why li{margin:3px 0}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.tl li{background:var(--panel2);border-radius:8px;padding:10px 12px;border-left:4px solid var(--line);font-size:14px;color:#c3ccd6;overflow-wrap:anywhere;min-width:0}
+.tl li.tl-new{border-left-color:var(--gold)}.tl li.tl-got{border-left-color:var(--ok)}.tl b{font-family:var(--display);font-size:19px;color:var(--ink);letter-spacing:.02em;margin-right:8px}
+.tl .tl-t{font-family:var(--display);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}.tl-new .tl-t{color:var(--gold)}.tl-got .tl-t{color:var(--ok)}.tl .tl-w{color:var(--ink)}
 </style>
 
 <div class="wrap">
@@ -83,6 +86,13 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
     <p class="note" id="gazeSrc"></p>
   </section>
 
+  <section class="card" id="tlist" aria-labelledby="tlist-h">
+    <h2 id="tlist-h">Your list for tonight</h2>
+    <p id="tlistV"></p>
+    <ul class="tl" id="tlistL"></ul>
+    <p class="note" style="margin-top:8px">Times are worked out for your place and are good to a few minutes. A bright Moon's glow hides faint things. Each link opens that stamp in your <a href="passport.html">Sky Passport</a>; your stamps are read on this phone only.</p>
+  </section>
+
   <div class="two">
     <section class="card">
       <h2>The sky map</h2>
@@ -117,6 +127,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
 
   <details class="card gx"><summary>For experts: Checks</summary>
     <div class="scroll"><table id="check"></table></div>
+    <div class="scroll" style="margin-top:14px" tabindex="0" role="region" aria-label="Checks for your list for tonight"><table id="tonchk"><caption class="note" style="text-align:left;caption-side:top;padding-bottom:6px">Your list for tonight: fixed inputs, no network</caption><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
   </details>
 
   <!-- golapada-quiz:start -->
@@ -180,12 +191,13 @@ let N=null,tf,df;
 // times are shown in the chosen place's own time zone; a typed position gets local solar time
 function zone(){const c=CITIES[$('city').value];if(c){const a=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',timeZone:c[3]}),b=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:c[3]});tf=a;df=b;return}const off=Math.round((+$('lon').value||0)/15)*3600000,a=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',timeZone:'UTC'}),b=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});tf={format:t=>a.format(new Date(+t+off))+' local'};df={format:t=>b.format(new Date(+t+off))+' local'}}
 function crossing(f,t0,t1,level,dirUp){let prev=f(t0),s=t0;for(let t=t0+300000;t<=t1;t+=300000){const v=f(t);if((dirUp?prev<level&&v>=level:prev>=level&&v<level)){let a=t-300000,b=t;for(let i=0;i<20;i++){const m=(a+b)/2,fm=f(m);if(dirUp?fm<level:fm>=level)a=m;else b=m}return (a+b)/2}prev=v}return null}
-function run(){zone();const lat=+$('lat').value||0,lon=+$('lon').value||0,[y,mo,d]=$('day').value.split('-').map(Number);
-  // the chosen place's own midday (local solar noon) to the next one: the whole evening, night and dawn
-  const noon=Date.UTC(y,mo-1,d,12)-lon/15*3600000,end=noon+86400000;
+// the chosen place's own midday (local solar noon) to the next one: the whole evening, night and dawn
+function nightOf(lat,lon,y,mo,d){const noon=Date.UTC(y,mo-1,d,12)-lon/15*3600000,end=noon+86400000;
   const sunAlt=t=>altaz(sun(jdOf(t)),jdOf(t),lat,lon).alt;
   const set=crossing(sunAlt,noon,end,-0.833,false),dusk=crossing(sunAlt,noon,end,-12,false),dark=crossing(sunAlt,noon,end,-18,false),dawn=crossing(sunAlt,noon,end,-12,true),rise=crossing(sunAlt,noon,end,-0.833,true);
-  const t0=set??noon+6*3600000,t1=rise??end-6*3600000,ev=(dusk??t0)+30*60000;
+  const t0=set??noon+6*3600000,t1=rise??end-6*3600000;return {noon,end,sunAlt,set,dusk,dark,dawn,rise,t0,t1}}
+function run(){zone();const lat=+$('lat').value||0,lon=+$('lon').value||0,[y,mo,d]=$('day').value.split('-').map(Number);
+  const {noon,end,sunAlt,set,dusk,dark,dawn,rise,t0,t1}=nightOf(lat,lon,y,mo,d),ev=(dusk??t0)+30*60000;
   const ph=moonPhase(jdOf(ev)),mAlt=t=>altaz(moon(jdOf(t)),jdOf(t),lat,lon).alt,mrise=crossing(mAlt,noon,end,0.125,true),mset=crossing(mAlt,noon,end,0.125,false);
   const phaseName=ph.el<10||ph.el>350?'New Moon':ph.el<80?'Waxing crescent':ph.el<100?'First quarter':ph.el<170?'Waxing gibbous':ph.el<190?'Full Moon':ph.el<260?'Waning gibbous':ph.el<280?'Last quarter':'Waning crescent';
   // planets: best moment between dusk and dawn
@@ -202,15 +214,16 @@ function run(){zone();const lat=+$('lat').value||0,lon=+$('lon').value||0,[y,mo,
   cards+=vis.filter(v=>!v.best).map(v=>`<div class="obj dim"><b>${v.name}</b><span>Not well placed tonight: ${v.ev.alt>0?'too close to the Sun’s glare':'below the horizon during darkness'}.</span></div>`).join('');
   $('see').innerHTML=cards;
   $('night').innerHTML=`<span>Sunset</span><b>${set?df.format(set):'no sunset'}</b><span>Dark enough for stars</span><b>${dusk?df.format(dusk):'—'}</b><span>Fully dark</span><b>${dark?df.format(dark):'never fully dark'}</b><span>Dawn begins</span><b>${dawn?df.format(dawn):'—'}</b><span>Sunrise</span><b>${rise?df.format(rise):'no sunrise'}</b><span>Moon</span><b>${phaseName}, ${Math.round(ph.k*100)}% lit</b>`;
-  passes();drawSky();gazeSoon()}
+  GZS={k:'wait'};passes();renderList();drawSky();gazeSoon()}
 // ---- satellites ----
 const SAT=(typeof TLE!=='undefined'&&window.satellite)?TLE.filter(t=>t[3]==='station'||t[3]==='science').map(t=>({name:t[0]==='ISS (ZARYA)'?'Space station (ISS)':t[0]==='CSS (TIANHE)'?'China’s Tiangong':t[0]==='HST'?'Hubble':t[0],rec:satellite.twoline2satrec(t[1],t[2])})):[];
 function sunVec(date){const s=sun(jdOf(date.getTime()));return [Math.cos(s.dec)*Math.cos(s.ra),Math.cos(s.dec)*Math.sin(s.ra),Math.sin(s.dec)]}
-function passes(){if(!SAT.length){$('passes').innerHTML='<tr><td>Satellite data did not load.</td></tr>';return}const out=[];const o={latitude:N.lat*D,longitude:N.lon*D,height:0};
+let LASTP=[];
+function passes(){LASTP=[];if(!SAT.length){$('passes').innerHTML='<tr><td>Satellite data did not load.</td></tr>';return}const out=[];const o={latitude:N.lat*D,longitude:N.lon*D,height:0};
   for(const s of SAT){let up=null;for(let t=N.t0;t<=N.t1;t+=20000){const dt=new Date(t),pv=satellite.propagate(s.rec,dt);if(!pv||!pv.position||typeof pv.position!=='object')continue;const gm=satellite.gstime(dt),la=satellite.ecfToLookAngles(o,satellite.eciToEcf(pv.position,gm)),el=la.elevation/D;
       const sv=sunVec(dt),p=pv.position,dd=p.x*sv[0]+p.y*sv[1]+p.z*sv[2],lit=dd>0||Math.hypot(p.x-dd*sv[0],p.y-dd*sv[1],p.z-dd*sv[2])>6378;const darkSky=altaz(sun(jdOf(t)),jdOf(t),N.lat,N.lon).alt<-6;
       if(el>10&&!up)up={s,start:t,max:el,az0:la.azimuth/D,vis:false};if(up){up.max=Math.max(up.max,el);if(lit&&darkSky)up.vis=true;if(el<10){up.end=t;up.az1=la.azimuth/D;if(up.vis)out.push(up);up=null}}}}
-  out.sort((a,b)=>a.start-b.start);$('passes').innerHTML=out.length?'<tr><th>What</th><th>When</th><th class="n">Highest</th><th>From → to</th></tr>'+out.slice(0,8).map(p=>`<tr><td>${p.s.name}</td><td>${df.format(p.start)}</td><td class="n">${Math.round(p.max)}°</td><td>${dir(p.az0)} → ${dir(p.az1)}</td></tr>`).join(''):'<tr><td>No visible passes tonight from here. They come in runs of a few days; try another night.</td></tr>'}
+  out.sort((a,b)=>a.start-b.start);LASTP=out.map(p=>({name:p.s.name,start:p.start,max:p.max,az0:p.az0,az1:p.az1}));$('passes').innerHTML=out.length?'<tr><th>What</th><th>When</th><th class="n">Highest</th><th>From → to</th></tr>'+out.slice(0,8).map(p=>`<tr><td>${p.s.name}</td><td>${df.format(p.start)}</td><td class="n">${Math.round(p.max)}°</td><td>${dir(p.az0)} → ${dir(p.az1)}</td></tr>`).join(''):'<tr><td>No visible passes tonight from here. They come in runs of a few days; try another night.</td></tr>'}
 // ---- sky map ----
 function size(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth;c.width=Math.round(w*r);c.height=Math.round(w*r);c.getContext('2d').setTransform(r,0,0,r,0,0)}
 function drawSky(){if(!N)return;const c=$('sky'),g=c.getContext('2d'),w=c.clientWidth;if(w<40)return;const R=w/2-6,cx=w/2,cy=w/2,t=N.t0+(N.t1-N.t0)*(+$('iT').value/1000),jd=jdOf(t);$('oT').textContent=df.format(t);
@@ -328,14 +341,14 @@ const OMF='https://api.open-meteo.com/v1/forecast',r1=x=>Math.round(x*10)/10;
 // 0-10 for one hour: darkness x clear sky x moonlight x haze. City lights are not known, so not counted.
 function gazeScore(o){const dark=o.sa<=-18?1:o.sa<=-12?0.7:o.sa<=-6?0.3:0,clear=1-Math.min(100,Math.max(0,o.cloud))/100,
   moon=o.mAlt>0?1-0.6*o.mk*Math.min(1,(o.mAlt+5)/35):1,haze=o.vis==null?1:o.vis<5000?0.5:o.vis<15000?0.8:1;return Math.round(10*dark*clear*moon*haze)}
-let gzT=null,GZ=null;
+let gzT=null,GZ=null,GZS={k:'wait'};
 const gzAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
 function gazeSoon(){clearTimeout(gzT);gzT=setTimeout(gaze,500)}
 async function gaze(){if(!N)return;const sunA=t=>altaz(sun(jdOf(t)),jdOf(t),N.lat,N.lon).alt,hrs=[];
   for(let t=Math.ceil(N.t0/36e5)*36e5;t<=N.t1;t+=36e5)if(sunA(t)<-6)hrs.push(t);
   const la=r1(N.lat),lo=r1(N.lon);$('gazeSrc').textContent='';
-  if(!hrs.length){GZ=null;$('gazeV').textContent='No real darkness tonight here: the Sun never sinks far enough below the horizon.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
-  if(hrs[0]>Date.now()+15*864e5||hrs[hrs.length-1]<Date.now()-88*864e5){GZ=null;$('gazeV').textContent='The cloud forecast covers the last three months and the next 15 days. Pick a night in that range to score it.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
+  if(!hrs.length){GZ=null;GZS={k:'nodark'};renderList();$('gazeV').textContent='No real darkness tonight here: the Sun never sinks far enough below the horizon.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
+  if(hrs[0]>Date.now()+15*864e5||hrs[hrs.length-1]<Date.now()-88*864e5){GZ=null;GZS={k:'range'};renderList();$('gazeV').textContent='The cloud forecast covers the last three months and the next 15 days. Pick a night in that range to score it.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
   const d0=new Date(hrs[0]).toISOString().slice(0,10),d1=new Date(hrs[hrs.length-1]).toISOString().slice(0,10);
   const url=`${OMF}?latitude=${la}&longitude=${lo}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,relative_humidity_2m&timezone=GMT&start_date=${d0}&end_date=${d1}`;
   if(GZ&&GZ.k===url){GZ.hrs=hrs;gazeRender();return}
@@ -344,13 +357,14 @@ async function gaze(){if(!N)return;const sunA=t=>altaz(sun(jdOf(t)),jdOf(t),N.la
   try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000),r=await fetch(url,{signal:c.signal});clearTimeout(tm);if(!r.ok)throw 0;f=await r.json();try{localStorage.setItem('gp-stargaze-last',JSON.stringify({k:url,t:at,f}))}catch(e){}}
   catch(e){try{const c=JSON.parse(localStorage.getItem('gp-stargaze-last')||'null');if(c&&c.k===url){f=c.f;at=c.t;cached=true}}catch(e2){}}
   if(!N||r1(N.lat)!==la||r1(N.lon)!==lo)return;
-  if(!f){GZ=null;$('gazeV').textContent='The cloud forecast did not load. Darkness and the Moon above still hold; check the connection and reload for clouds.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
+  if(!f){GZ=null;GZS={k:'fail'};renderList();$('gazeV').textContent='The cloud forecast did not load. Darkness and the Moon above still hold; check the connection and reload for clouds.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
   GZ={k:url,f,at,cached,hrs,la,lo};gazeRender()}
 function gazeRender(){const {f,hrs,at,cached,la,lo}=GZ,T=f.hourly.time,rows=[];
   for(const t of hrs){const i=T.indexOf(new Date(t).toISOString().slice(0,13)+':00');if(i<0)continue;const jd=jdOf(t),mh=altaz(moon(jd),jd,N.lat,N.lon),o={t,sa:altaz(sun(jd),jd,N.lat,N.lon).alt,cloud:f.hourly.cloud_cover[i],hi:f.hourly.cloud_cover_high[i],lowmid:Math.max(f.hourly.cloud_cover_low[i],f.hourly.cloud_cover_mid[i]),vis:f.hourly.visibility[i],rh:f.hourly.relative_humidity_2m[i],mAlt:mh.alt,mk:moonPhase(jd).k};
     if(o.cloud==null)continue;o.s=gazeScore(o);rows.push(o)}
-  if(!rows.length){$('gazeV').textContent='No cloud forecast for these hours yet.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
+  if(!rows.length){GZS={k:'none'};renderList();$('gazeV').textContent='No cloud forecast for these hours yet.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
   const best=Math.max(...rows.map(r=>r.s)),bi=rows.findIndex(r=>r.s===best);let a=bi,b=bi;while(a>0&&rows[a-1].s>=best-1)a--;while(b<rows.length-1&&rows[b+1].s>=best-1)b++;
+  GZS={k:'ok',best};renderList();
   const verdict=best>=7?['A good night for stars','var(--ok)']:best>=4?['Patchy: some good spells','var(--gold)']:best>=1?['A poor night for stars','var(--bad)']:['Clouded out','var(--bad)'];
   $('gazeV').innerHTML=`<b style="color:${verdict[1]}">${verdict[0]}</b>${best?` · best ${best}/10, ${a===b?'around '+tf.format(rows[a].t):'from '+tf.format(rows[a].t)+' to '+tf.format(rows[b].t+36e5)}`:''}`;
   $('gazeBar').innerHTML=rows.map(r=>`<div class="${r.s>=7?'g3':r.s>=4?'g2':'g1'}"><b>${r.s}</b>${tf.format(r.t).replace(/:00| local/g,'')}</div>`).join('');
@@ -369,8 +383,77 @@ function gazeRender(){const {f,hrs,at,cached,la,lo}=GZ,T=f.hourly.time,rows=[];
 // checks for the score
 (()=>{const row=(n,e,g)=>`<tr><td>${n}</td><td>${e}</td><td>${g}</td><td class="n ${String(e)===String(g)?'ok':'bad'}">${String(e)===String(g)?'match':'differs'}</td></tr>`,base={sa:-30,cloud:0,mAlt:-10,mk:0,vis:30000},S=o=>gazeScore(Object.assign({},base,o));
   $('check').insertAdjacentHTML('beforeend',row('Stargazing score: dark, clear, no Moon','10 (rule)',S({})+' (rule)')+row('Stargazing score: fully cloudy','0 (rule)',S({cloud:100})+' (rule)')+row('Stargazing score: full Moon high up','4 (rule)',S({mAlt:60,mk:1})+' (rule)')+row('Stargazing score: Sun 8° down (twilight)','3 (rule)',S({sa:-8})+' (rule)')+row('Stargazing score: 3 km haze','5 (rule)',S({vis:3000})+' (rule)'))})();
+// ---- your list for tonight: what to find, when, where, and whether it is in your Sky Passport ----
+// targets not in STARS above: J2000 positions from SIMBAD, degrees
+const XS={belt:[84.053,-1.202]/*Alnilam, middle of Orion's belt*/,m45:[56.871,24.105]/*Alcyone, Pleiades*/,m42:[83.822,-5.391]/*M42*/,m31:[10.685,41.269]/*M31*/,bowl:[183.857,57.033]/*Megrez, where the Big Dipper's handle meets the bowl*/};
+const XO=k=>({ra:XS[k][0]*D,dec:XS[k][1]*D}),SN=n=>STARS.find(s=>s.n===n);
+const TL=[
+  {id:'venus',p:'venus',name:'Venus',what:'The brightest planet, brighter than any star.'},
+  {id:'jupiter',p:'jupiter',name:'Jupiter',what:'The biggest planet: a bright, steady, cream-coloured light.'},
+  {id:'mars',p:'mars',name:'Mars',what:'The red planet: a steady orange-red light.'},
+  {id:'saturn',p:'saturn',name:'Saturn',what:'The ringed planet: a steady, pale yellow light. You need a telescope for the rings.'},
+  {id:'mercury',p:'mercury',name:'Mercury',what:'The smallest planet, always close to the Sun. Look low, near the horizon.'},
+  {id:'sirius',o:SN('Sirius'),pr:2,name:'Sirius',what:'The brightest star in the night sky. It twinkles in many colours when low.'},
+  {id:'orion',o:XO('belt'),pr:2,name:'Orion',what:'The Hunter: look for three stars in a short straight row, his belt.'},
+  {id:'polaris',o:SN('Polaris'),pr:2,early:true,north:true,name:'Polaris',what:'Dhruva, the Pole Star. It stays put while the whole sky turns around it.'},
+  {id:'saptarishi',o:XO('bowl'),pr:2,min:20,name:'Saptarishi',what:'The Big Dipper: seven bright stars in the shape of a ladle.'},
+  {id:'red-blue',o:SN('Betelgeuse'),o2:SN('Rigel'),pr:3,min:15,name:'Red and blue stars',what:'Orange-red Betelgeuse and blue-white Rigel, at opposite corners of Orion. Compare their colours.'},
+  {id:'pleiades',o:XO('m45'),pr:3,min:20,sun:-12,faint:true,name:'Pleiades',what:'Krittika: a tiny, misty group of six or seven stars.'},
+  {id:'orion-nebula',o:XO('m42'),pr:4,min:20,sun:-12,faint:true,name:'Orion Nebula',what:'A faint misty patch below Orion’s belt, where new stars are forming. Binoculars help.'},
+  {id:'andromeda',o:XO('m31'),pr:4,min:25,sun:-12,faint:true,name:'Andromeda Galaxy',what:'A faint oval smudge: another galaxy, about 2.5 million light-years away. Needs a dark sky.'}];
+const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+// the Moon as a passport stamp, from its phase (el = degrees from the Sun, k = fraction lit)
+function moonPick(ph){const pct=Math.round(ph.k*100),dn=Math.min(ph.el,360-ph.el)/12.19;
+  if(ph.k>=0.9)return {id:'moon-full',st:'Full Moon',what:`The Moon, ${pct}% lit: full or nearly full.`};
+  if(ph.k<0.15)return {id:'moon-crescent',st:'A thin crescent',what:`A thin crescent Moon, ${pct}% lit.`};
+  if(dn<=5)return {id:'moon-earthshine',st:'Earthshine',what:`A crescent Moon, ${pct}% lit. Look for the dark part glowing faintly: sunlight bounced off the Earth.`};
+  return {id:'moon-craters',st:'Craters on the terminator',what:`The Moon, ${pct}% lit. Binoculars show craters along the edge of the shadow.`}}
+// pure: place, night {t0,t1} (sunset to sunrise, ms), passport stamps object, visible satellite passes -> at most 8 items in time order
+function buildList(lat,lon,night,stamps,passes){const st=stamps&&typeof stamps==='object'?stamps:{},S=[],out=[];
+  for(let t=night.t0;t<=night.t1;t+=6e5){const jd=jdOf(t);S.push({t,jd,sa:altaz(sun(jd),jd,lat,lon).alt})}
+  const best=(f,sunMax,min,early)=>{let b=null;for(const s of S){if(s.sa>=sunMax)continue;const a=f(s.jd);if(a.alt<min)continue;if(!b||a.alt>b.alt)b={t:s.t,jd:s.jd,alt:a.alt,az:a.az};if(early)break}return b};
+  for(const x of TL){if(x.north&&lat<=5)continue;
+    const f=x.p?jd=>altaz(planet(x.p,jd),jd,lat,lon):x.o2?jd=>{const a=altaz(x.o,jd,lat,lon),b=altaz(x.o2,jd,lat,lon);return {alt:Math.min(a.alt,b.alt),az:a.az}}:jd=>altaz(x.o,jd,lat,lon);
+    const b=best(f,x.sun??-6,x.min??10,x.early);if(!b)continue;
+    let glare=false;if(x.faint){const m=altaz(moon(b.jd),b.jd,lat,lon);glare=m.alt>0&&moonPhase(b.jd).k>0.5}
+    out.push({id:x.id,name:x.name,st:x.name,what:x.what,pr:x.pr||1,t:b.t,alt:b.alt,az:b.az,glare,early:!!x.early})}
+  const mb=best(jd=>altaz(moon(jd),jd,lat,lon),-6,10);
+  if(mb){const ph=moonPhase(mb.jd);if(ph.k>=0.03){const m=moonPick(ph);out.push({id:m.id,name:'The Moon',st:m.st,what:m.what,pr:1,t:mb.t,alt:mb.alt,az:mb.az})}}
+  const iss=(Array.isArray(passes)?passes:[]).filter(p=>p&&/ISS/.test(p.name)&&p.start>=night.t0&&p.start<=night.t1).sort((a,b)=>a.start-b.start)[0];
+  if(iss)out.push({id:'iss',name:'Space station',st:'The Space Station',what:'The ISS: a bright, steady light that crosses the sky in a few minutes. No blinking.',pr:1,t:iss.start,alt:iss.max,az:iss.az0,az1:iss.az1,pass:true});
+  for(const i of out)i.stamped=hasOwn(st,i.id);
+  return out.sort((a,b)=>a.pr-b.pr||a.t-b.t).slice(0,8).sort((a,b)=>a.t-b.t)}
+// gp-passport is read only, never written here; anything malformed reads as "no stamps"
+function readStamps(raw){try{const o=JSON.parse(raw);if(o&&typeof o==='object'&&o.v===1&&o.stamps&&typeof o.stamps==='object'&&!Array.isArray(o.stamps))return o.stamps}catch(e){}return {}}
+function myStamps(){try{return readStamps(localStorage.getItem('gp-passport'))}catch(e){return {}}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderList(){if(!N||!tf)return;const L=buildList(N.lat,N.lon,N,myStamps(),LASTP),g=GZS||{k:'wait'};
+  const v=g.k==='ok'?(g.best>=7?['Clear enough to go out.','var(--ok)']:g.best>=4?['Some clear spells tonight: aim for the best hours shown above.','var(--gold)']:['Cloudy tonight: the list is still right, the sky may not be.','var(--bad)'])
+    :g.k==='wait'?['Checking the cloud forecast…','var(--dim)']:g.k==='nodark'?['No real darkness here tonight, so little is on the list.','var(--gold)']
+    :g.k==='range'?['No cloud forecast for this date: look at the sky before you go out.','var(--gold)']:['No cloud forecast yet: look at the sky before you go out.','var(--gold)'];
+  $('tlistV').innerHTML=`<b style="color:${v[1]}">${v[0]}</b> <span class="note">Cloud forecast: see Stargazing tonight above.</span>`;
+  $('tlistL').innerHTML=L.length?L.map(i=>`<li class="${i.stamped?'tl-got':'tl-new'}"><b>${esc(i.name)}</b> <span class="tl-t">${i.stamped?'Stamped':'New for your passport'}</span><br>${esc(i.what)}<br><span class="tl-w">${i.pass?`Around ${tf.format(i.t)}: it appears in the ${dir(i.az)}, is ${height(i.alt)} at its highest, and fades in the ${dir(i.az1)}.`:`${i.early?'From about':'Best around'} ${tf.format(i.t)}: ${dir(i.az)}, ${height(i.alt)}.`}</span>${i.glare?' The bright Moon may hide it.':''} <a href="passport.html#${i.id}">Passport: ${esc(i.st)}</a></li>`).join('')
+    :'<li>Nothing on the list is well placed in darkness from here tonight. Try another night.</li>'}
+// checks for the list, on fixed inputs (no network, no real passport)
+(()=>{const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  const dn=nightOf(28.61,77.21,2026,12,2),dl=buildList(28.61,77.21,dn,{},[]),ids=dl.map(i=>i.id);
+  c('Delhi, night of 2 Dec 2026: Saturn on the list','Saturn listed: it is in the evening sky',ids.includes('saturn')?'listed':'missing',ids.includes('saturn'));
+  c('Delhi, night of 2 Dec 2026: Mercury not on the list','Mercury left out: too close to the Sun to see in darkness',ids.includes('mercury')?'listed':'left out',!ids.includes('mercury'));
+  const dw=[0,90,135,270].map(dir);c('Direction words','north, east, south-east, west for 0°, 90°, 135°, 270°',dw.join(', '),dw.join()==='north,east,south-east,west');
+  const sl=buildList(-33.87,151.21,nightOf(-33.87,151.21,2026,12,2),{},[]).map(i=>i.id);
+  c('Pole Star from Sydney (33.9° S)','Polaris left out: it never rises south of the equator',sl.includes('polaris')?'listed':'left out',!sl.includes('polaris'));
+  c('Pole Star from Delhi (28.6° N)','Polaris listed',ids.includes('polaris')?'listed':'missing',ids.includes('polaris'));
+  const fk=readStamps('{"v":1,"stamps":{"saturn":{"d":"2026-01-05","note":""}}}'),fl=buildList(28.61,77.21,dn,fk,[]),sat=fl.find(i=>i.id==='saturn'),oth=fl.filter(i=>i.id!=='saturn').every(i=>!i.stamped);
+  c('Passport reader marks a stamp','A fake passport with only Saturn: Saturn stamped, the rest new',`Saturn ${sat&&sat.stamped?'stamped':'not stamped'}; others ${oth?'new':'wrongly stamped'}`,!!(sat&&sat.stamped)&&oth);
+  let thrown=false,bad=[];try{bad=['{not json',null,'[]','"x"','{"v":2,"stamps":{}}','{"v":1,"stamps":[1]}','{"v":1}'].map(r=>Object.keys(readStamps(r)).length)}catch(e){thrown=true}
+  c('A broken passport value does not break the page','7 malformed values: no error, read as no stamps',thrown?'threw an error':`no error; ${bad.filter(n=>n===0).length} of 7 read as empty`,!thrown&&bad.length===7&&bad.every(n=>n===0));
+  const ps=[{name:'Space station (ISS)',start:dn.t0+3*36e5,max:60,az0:225,az1:45},{name:'Space station (ISS)',start:dn.t0+36e5,max:30,az0:270,az1:90},{name:'Hubble',start:dn.t0+1800000,max:40,az0:0,az1:180}],
+    pl=buildList(28.61,77.21,dn,{},ps),iss=pl.filter(i=>i.id==='iss');
+  c('Space station: first visible pass only','One ISS item, the earlier pass (from the west); Hubble not listed',iss.length===1?`${iss.length} item, from the ${dir(iss[0].az)}`:`${iss.length} items`,iss.length===1&&iss[0].t===ps[1].start);
+  const so=pl.every((x,i)=>!i||pl[i-1].t<=x.t);c('Short and in time order','At most 8 items, earliest first',`${pl.length} items, ${so?'in time order':'out of order'}`,pl.length<=8&&so);
+  $('tonchk').querySelector('tbody').innerHTML=rows.join('')})();
 const c=$('sky');size(c);new ResizeObserver(()=>{size(c);drawSky()}).observe(c);run();
 if(SKY_INLINE)setSky(SKY_INLINE);else fetch('data/sky.json').then(r=>r.ok?r.json():null).then(d=>{if(d)setSky(d)}).catch(()=>{});
-window.__tn={run,get N(){return N},planet,moon,moonPhase,altaz,sun,moonSid,nakOf,tithiOf,backDir,lookedAt,setPT:p=>{PT=p;ptOn=!!p},nextChange};
+window.__tn={run,get N(){return N},planet,moon,moonPhase,altaz,sun,moonSid,nakOf,tithiOf,backDir,lookedAt,setPT:p=>{PT=p;ptOn=!!p},nextChange,buildList,readStamps,nightOf,dir,height};
 })();
 </script>
