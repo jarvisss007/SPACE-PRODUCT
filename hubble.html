@@ -1,0 +1,285 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>How Far Is a Galaxy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: Leavitt's pulsing stars, a period measured by folding a light curve, a distance from the period;
+   then Hubble's 1929 velocity-distance plot, today's version, and the age of the universe. Everything is worked
+   out on the phone from numbers printed in the page. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--sun:#ffd27a;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+.chap{font-family:var(--display);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--met);margin-bottom:2px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:19px;margin:14px 0 6px;text-transform:uppercase;color:#d5dde6}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);flex:1 1 220px;min-width:0}
+label.f output{color:var(--sun);font:600 15px var(--body)}
+input[type=range]{width:100%;min-width:0;accent-color:#e8c46a;min-height:32px}
+button{font:600 14px var(--body);color:var(--ink);background:var(--panel2);border:1px solid #33465e;border-radius:4px;padding:8px 12px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--met)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin-top:8px}.kv span{color:var(--dim)}
+svg{display:block;width:100%;height:auto}svg.chart{max-width:640px;background:#070b12;border-radius:4px}svg text{font-family:var(--body)}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.res{font:700 26px/1.15 var(--display);margin:10px 0 4px}.res b{color:var(--sun)}.res small{display:block;font:400 14px var(--body);color:#c3ccd6;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--dim);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;vertical-align:middle;margin-right:5px;border-radius:50%}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+details summary{cursor:pointer;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--met)}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Do what they did · Leavitt and Hubble</div>
+  <h1>How far is a galaxy?</h1>
+  <p>A hundred years ago nobody knew whether the faint spirals in the sky were clouds inside our Milky Way or whole other galaxies. Two discoveries settled it. Henrietta Swan Leavitt found a star whose rhythm tells you how bright it really is. Edwin Hubble used such stars to measure the distance to galaxies, and found that the further away a galaxy is, the faster it is moving away from us. Here you can redo both with real published numbers, then work out roughly how old the universe is.</p>
+</header>
+
+<section class="card" aria-labelledby="lea-h">
+  <div class="chap">Chapter 1 · Harvard, 1908 and 1912</div>
+  <h2 id="lea-h">Leavitt: brighter stars pulse slower</h2>
+  <p>Leavitt worked at Harvard College Observatory. In 1908 she published a list of 1,777 variable stars in the Magellanic Clouds (the catalogue is in the Observatory's <i>Annals</i>, vol. 60; some references date it 1907). In it she noticed something odd: the brighter variables took longer to go through one cycle of brightening and fading.</p>
+  <p>In 1912 she followed up with 25 such stars in the Small Magellanic Cloud. The paper was signed by the director, Edward Pickering, but says it was "prepared by Miss Leavitt". The trick: every star in the Cloud is at nearly the same distance from us, so a star that <em>looks</em> brighter really <em>is</em> brighter. These stars are now called Cepheids, after Delta Cephei, whose changes John Goodricke noticed in 1784.</p>
+  <svg id="leaSvg" class="chart" viewBox="0 0 360 250" role="img" aria-label="Leavitt's 25 stars"></svg>
+  <div class="legend"><span><i style="background:#ffd27a"></i>Leavitt's 1912 stars (her periods)</span><span><i style="background:transparent;border:1.5px solid #ffd27a"></i>two longest: brightness in a different band, not in the fit</span><span><i style="background:#9ee7ff;border-radius:0;height:2px"></i>straight-line fit</span></div>
+  <p class="sub" id="leaTxt" role="status" style="margin-top:8px"></p>
+  <p class="note">Honest label: the periods are Leavitt's own; the brightness of each star is today's measurement (an OGLE "Wesenheit" magnitude that cancels most of the dimming by dust), as matched to her stars by Breuval, Huang and Riess (2025). Magnitudes run backwards: a smaller number means a brighter star, so brighter stars are higher on the chart.</p>
+</section>
+
+<section class="card" aria-labelledby="per-h">
+  <div class="chap">Step 1 · Measure a Cepheid's period</div>
+  <h2 id="per-h">Fold the light curve of Delta Cephei</h2>
+  <p>Delta Cephei is a naked-eye star in the constellation Cepheus, seen from India in the northern sky on October and November evenings. Every few days it brightens and fades. Below are 120 nights of brightness measurements. They look like a mess because observers can only look at night, and not every night.</p>
+  <svg id="rawSvg" class="chart" viewBox="0 0 360 200" role="img" aria-label="Delta Cephei brightness over 120 days"></svg>
+  <p>Astronomers find the period by <b>folding</b>: guess a period, cut the record into pieces that long, and stack them. When the guess is right, every cycle lands on top of the others and a clean curve appears. Slide to try.</p>
+  <div class="pick">
+    <label class="f" for="pSl">Your guess for the period: <output id="pOut" for="pSl"></output><input type="range" id="pSl" min="4" max="7" step="0.001" value="4.6"></label>
+    <button type="button" id="pMinus">−0.005 d</button>
+    <button type="button" id="pPlus">+0.005 d</button>
+    <button type="button" id="pBest">Find it for me</button>
+  </div>
+  <svg id="foldSvg" class="chart" viewBox="0 0 360 200" role="img" aria-label="Folded light curve" style="margin-top:10px"></svg>
+  <p class="res" id="foldTxt" role="status"></p>
+  <p class="note">Honest label: these points are <b>made by this page</b>, not real observations. We could not get raw photometry with clear reuse terms, so the page draws a typical Cepheid shape (quick rise, slow fade) using Delta Cephei's published period, 5.366249 days, and brightness range, magnitude 3.48 to 4.37 (General Catalogue of Variable Stars), adds a realistic scatter of 0.03 magnitude, and leaves gaps like real nights. The method is exactly what astronomers do with real data.</p>
+</section>
+
+<section class="card" aria-labelledby="dist-h">
+  <div class="chap">Step 2 · From period to distance</div>
+  <h2 id="dist-h">How far is Delta Cephei?</h2>
+  <p>Leavitt's rule, calibrated today with stars whose distances were measured directly, turns a period into a true brightness. Compare true brightness with how bright the star looks, and you have its distance: a light twice as far away looks four times fainter.</p>
+  <div class="kv" id="distKv"></div>
+  <p class="res" id="distRes" role="status"></p>
+  <svg id="distSvg" class="chart" viewBox="0 0 360 120" role="img" aria-label="Distance comparison"></svg>
+  <p class="note">The rule used is from Benedict et al. (2007), who measured the parallaxes of ten nearby Cepheids with the Hubble Space Telescope: <b>M<sub>V</sub> = −2.43 (log P − 1) − 4.05</b>, with a scatter of about 0.1 magnitude, that is about 5% in distance. The mean brightness (V = 3.960) and dimming by dust (0.23 magnitude) are from the same paper. A caution: Delta Cephei was one of those ten stars, so the check against its Hubble parallax is partly circular. Gaia's parallax of its companion star is an independent check. Gaia's own parallax of Delta Cephei (3.56 ± 0.15 mas, DR3) is flagged as unreliable because the star has a close partner that tugs it about.</p>
+</section>
+
+<section class="card" aria-labelledby="hub-h">
+  <div class="chap">Chapter 2 · Mount Wilson, 1929</div>
+  <h2 id="hub-h">Hubble: the further, the faster</h2>
+  <p>In March 1929 Edwin Hubble published a short paper with 24 galaxies ("nebulae" then) whose distances he could estimate, from Cepheids and other stars inside them. For each he had a speed along our line of sight, from the shift of its spectrum: a shift to the red means moving away. Here is his table, as printed. Fit a straight line through the origin.</p>
+  <svg id="h29Svg" class="chart" viewBox="0 0 360 250" role="img" aria-label="Hubble's 1929 data"></svg>
+  <div class="pick" style="margin-top:8px">
+    <label class="f" for="kSl">Your slope for 1929: <output id="kOut" for="kSl"></output><input type="range" id="kSl" min="0" max="1000" step="5" value="250"></label>
+    <button type="button" id="kBest">Best fit</button>
+  </div>
+  <p class="res" id="h29Txt" role="status"></p>
+  <p class="note">Simplification: this fit uses Hubble's velocities as printed. He also solved for the Sun's own motion through space at the same time, and got 465 ± 50 km/s per million parsecs from the 24 galaxies one by one, and 513 ± 60 from nine groups; he rounded to 500. Our simpler fit lands close to his.</p>
+  <h3>Credit where it is due</h3>
+  <p>Most of the speeds were not Hubble's. Vesto Slipher at Lowell Observatory had measured them: by 1917 he had 25 nebulae, 21 of them moving away. Hubble's paper calls them "previously published" and does not name Slipher; four new ones were by Milton Humason. In 1927 the Belgian priest and physicist Georges Lemaître had already derived a velocity–distance law from Einstein's equations and estimated its slope, 575 to 625 km/s per megaparsec, from Slipher's speeds and Hubble's earlier distances. It appeared in French in a Belgian journal and went largely unnoticed. In 2018 members of the International Astronomical Union voted (78% in favour) to <i>recommend</i> the name "Hubble–Lemaître law"; some historians, such as Helge Kragh, have criticised the resolution's history. And none of it works without Leavitt's period–luminosity rule, which gave Hubble his yardstick.</p>
+  <h3>How wrong were his distances?</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Hubble's distances compared with modern ones"><table id="thenNow"><thead><tr><th>Galaxy</th><th>Hubble 1929</th><th>Modern (HST Key Project)</th><th>Times further</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:6px">His shape was right, but his yardsticks were badly calibrated: real distances are several times larger, so the real slope is several times smaller. (Mpc = megaparsec = 3.26 million light years.)</p>
+</section>
+
+<section class="card" aria-labelledby="mod-h">
+  <div class="chap">Chapter 2, part 2 · Today</div>
+  <h2 id="mod-h">The same plot with modern distances</h2>
+  <p>In 2001 the Hubble Space Telescope Key Project (Wendy Freedman and colleagues) used Cepheids in nearby galaxies to calibrate exploding stars, Type Ia supernovae, that can be seen hundreds of megaparsecs away. Here are their 36 supernovae. Note the scale: Hubble's whole plot would fit in the bottom-left corner, a few pixels across.</p>
+  <svg id="modSvg" class="chart" viewBox="0 0 360 250" role="img" aria-label="Modern supernova data"></svg>
+  <div class="legend"><span><i style="background:#9ee7ff"></i>Type Ia supernovae (Freedman et al. 2001)</span><span><i style="background:#ffd27a;border-radius:0;height:2px"></i>your line</span><span><i style="background:#c9a0ff;border-radius:0;height:2px"></i>67.4 (Planck)</span><span><i style="background:#ff9f80;border-radius:0;height:2px"></i>73.0 (SH0ES)</span></div>
+  <div class="pick" style="margin-top:8px">
+    <label class="f" for="mSl">Your slope for the supernovae: <output id="mOut" for="mSl"></output><input type="range" id="mSl" min="40" max="100" step="0.5" value="50"></label>
+    <button type="button" id="mBest">Best fit</button>
+  </div>
+  <p class="res" id="modTxt" role="status"></p>
+  <h3>The Hubble tension</h3>
+  <p>Today two very different methods disagree. The Planck satellite, reading the afterglow of the Big Bang and assuming the standard model of the universe, predicts <b>67.4 ± 0.5</b> km/s/Mpc (Planck 2018). The SH0ES team, building Leavitt's ladder of Cepheids and supernovae, measures <b>73.04 ± 1.04</b> (Riess et al. 2022), a difference they put at 5 sigma. Either something in the measurements is still off, or something is missing from our model of the universe. Nobody knows yet; it is one of the biggest open questions in cosmology.</p>
+</section>
+
+<section class="card" aria-labelledby="age-h">
+  <div class="chap">Chapter 3 · Run the film backwards</div>
+  <h2 id="age-h">How old is the universe?</h2>
+  <p>If galaxies fly apart at a speed proportional to distance, run the film backwards: they were all together a time 1 ÷ H<sub>0</sub> ago. A galaxy 1 Mpc away moving at 70 km/s took 3.09 × 10<sup>19</sup> km ÷ 70 km/s to get there.</p>
+  <div class="pick">
+    <label class="f" for="aSl">Expansion rate H<sub>0</sub>: <output id="aOut" for="aSl"></output><input type="range" id="aSl" min="40" max="600" step="1" value="70"></label>
+    <button type="button" data-h="500">Hubble 1929 (500)</button>
+    <button type="button" data-h="67.4">Planck (67.4)</button>
+    <button type="button" data-h="73.04">SH0ES (73.0)</button>
+  </div>
+  <p class="res" id="ageRes" role="status"></p>
+  <p class="note">Simplification: 1 ÷ H<sub>0</sub> assumes the expansion has run at a steady speed. It has not: gravity slowed it for billions of years and dark energy has been speeding it up since. With the full model, Planck finds an age of <b>13.787 ± 0.020 billion years</b> (Planck 2018, with BAO); 1 ÷ H<sub>0</sub> for Planck's own 67.4 gives 14.5. The two effects nearly cancel today, which is why the rough answer is so close. Hubble's 500 gives under 2 billion years: far too young, one early sign his distances were off.</p>
+</section>
+
+<details class="card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="hubchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Distance modulus: m − M − A<sub>V</sub> = 5 log<sub>10</sub>(d / 10 pc). The period search is phase-dispersion minimisation (10 phase bins, trial step 0.0005 d, then 0.00002 d). Line fits are least squares through the origin, all points weighted equally. Units: 1 au = 149,597,870.7 km (IAU 2012); 1 pc = 648,000/π au; 1 light year = c × 365.25 days; 1 Gyr = 10<sup>9</sup> × 365.25 days.</p>
+</details>
+
+<footer class="card">
+  <b>Sources and credits.</b> Leavitt's 25 stars, her periods and today's magnitudes: L. Breuval, C. D. Huang, A. G. Riess, <a href="https://arxiv.org/abs/2502.17438">"The Legacy of Henrietta Leavitt" (arXiv:2502.17438)</a>, CC BY 4.0; original paper H. S. Leavitt and E. C. Pickering, <a href="https://ui.adsabs.harvard.edu/abs/1912HarCi.173....1L/abstract">Harvard College Observatory Circular 173 (1912)</a>. Delta Cephei period and range: General Catalogue of Variable Stars, as cited by <a href="https://en.wikipedia.org/wiki/Delta_Cephei">Wikipedia</a>. Period–luminosity rule, mean brightness, dust and HST parallax: G. F. Benedict et al. 2007, <a href="https://arxiv.org/abs/astro-ph/0612465">AJ 133, 1810</a>. Gaia parallaxes (companion, from Kervella et al. 2019; DR3 for the star): as quoted by N. Nardetto et al. 2024, <a href="https://arxiv.org/abs/2404.01851">A&amp;A 684, L9</a>. Hubble's table: E. Hubble, <a href="https://www.pnas.org/doi/10.1073/pnas.15.3.168">PNAS 15, 168 (1929)</a>, read in the <a href="https://www.astro.rug.nl/~weygaert/tim1publication/cosmo2007/literature/hubble.1929.pdf">APOD reproduction</a>. Slipher and Lemaître: H. Nussbaumer, <a href="https://arxiv.org/abs/1303.1814">arXiv:1303.1814</a>; IAU vote: <a href="https://iau.org/news/announcements/detail/ann18048">IAU announcement ann18048</a>; H. Kragh, <a href="https://arxiv.org/abs/1809.02557">arXiv:1809.02557</a>. Supernovae and modern galaxy distances: W. L. Freedman et al. 2001, <a href="https://arxiv.org/abs/astro-ph/0012376">ApJ 553, 47</a>, Tables 4 and 6. Planck: <a href="https://arxiv.org/abs/1807.06209">Planck 2018 results VI</a>. SH0ES: A. G. Riess et al. 2022, <a href="https://arxiv.org/abs/2112.04510">ApJL 934, L7</a>.
+  <br><b>Kept on your phone only:</b> nothing. This page saves nothing, reads nothing about you and asks no server for data; every number is in the page. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const fx=(v,d)=>Number(v).toFixed(d),nf=v=>Math.round(v).toLocaleString('en-IN');
+
+// ---------- constants (see the Checks note) ----------
+const AU=149597870.7,PC=AU*648000/Math.PI,LY=299792.458*86400*365.25,MPC=PC*1e6,GYR=1e9*365.25*86400;
+const pcToLy=PC/LY;
+
+// ---------- data, as published ----------
+// Leavitt & Pickering 1912, via Breuval, Huang & Riess 2025 Table 1: [HV, Leavitt period d, OGLE period d, magnitude, band flag]
+const LEA=[['1505',1.253,1.251,15.960],['1436',1.664,1.656,15.784],['1446',1.762,1.872,15.679],['1506',1.875,1.886,15.634],['1413',2.174,2.154,15.473],['1460',2.913,2.913,14.689],['1422',3.501,3.501,14.930],['842',4.289,4.289,14.506],['1425',4.547,4.547,14.377],['1742',4.987,4.987,14.081],['1646',5.311,5.234,14.038],['1649',5.323,5.324,14.124],['1492',6.293,6.292,13.798],['1400',6.650,6.648,13.760],['1355',7.483,7.482,13.613],['1374',8.397,8.396,13.502],['818',10.336,10.333,13.291],['1610',11.645,11.643,13.052],['1365',12.417,12.409,13.246],['1351',13.080,13.091,12.995],['827',13.470,13.464,12.788],['822',16.750,16.742,12.544],['823',31.940,31.928,11.365],['824',65.800,65.937,10.111,'V'],['821',127.000,128.197,9.315,'V']];
+// Hubble 1929, Table 1: [object, r (Mpc), v (km/s), m_t, M_t (printed without its minus sign)]
+const H29=[['SMC',0.032,170,1.5,16.0],['LMC',0.034,290,0.5,17.2],['NGC 6822',0.214,-130,9.0,12.7],['NGC 598',0.263,-70,7.0,15.1],['NGC 221',0.275,-185,8.8,13.4],['NGC 224',0.275,-220,5.0,17.2],['NGC 5457',0.45,200,9.9,13.3],['NGC 4736',0.5,290,8.4,15.1],['NGC 5194',0.5,270,7.4,16.1],['NGC 4449',0.63,200,9.5,14.5],['NGC 4214',0.8,300,11.3,13.2],['NGC 3031',0.9,-30,8.3,16.4],['NGC 3627',0.9,650,9.1,15.7],['NGC 4826',0.9,150,9.0,15.7],['NGC 5236',0.9,500,10.4,14.4],['NGC 1068',1.0,920,9.1,15.9],['NGC 5055',1.1,450,9.6,15.6],['NGC 7331',1.1,500,10.4,14.8],['NGC 4258',1.4,500,8.7,17.0],['NGC 4151',1.7,960,12.0,14.2],['NGC 4382',2.0,500,10.0,16.5],['NGC 4472',2.0,850,8.8,17.7],['NGC 4486',2.0,800,9.7,16.8],['NGC 4649',2.0,1090,9.5,17.0]];
+// Freedman et al. 2001, Table 6: [SN, V_CMB km/s, D Mpc, listed H0]
+const SN=[['1990O',9065,134.7,67.3],['1990T',12012,158.9,75.6],['1990af',15055,198.6,75.8],['1991S',16687,238.9,69.8],['1991U',9801,117.1,83.7],['1991ag',4124,56.0,73.7],['1992J',13707,183.9,74.5],['1992P',7880,121.5,64.8],['1992ae',22426,274.6,81.6],['1992ag',7765,102.1,76.1],['1992al',4227,58.0,72.8],['1992aq',30253,467.0,64.7],['1992au',18212,262.2,69.4],['1992bc',5935,88.6,67.0],['1992bg',10696,151.4,70.6],['1992bh',13518,202.5,66.7],['1992bk',17371,235.9,73.6],['1992bl',12871,176.8,72.7],['1992bo',5434,77.9,69.7],['1992bp',23646,309.5,76.3],['1992br',26318,391.5,67.2],['1992bs',18997,280.1,67.8],['1993B',21190,303.4,69.8],['1993O',15567,236.1,65.9],['1993ag',15002,215.4,69.6],['1993ah',8604,119.7,71.9],['1993ac',14764,202.3,72.9],['1993ae',5424,71.8,75.6],['1994M',7241,96.7,74.9],['1994Q',8691,127.8,68.0],['1994S',4847,66.8,72.5],['1994T',10715,149.9,71.5],['1995ac',14634,185.6,78.8],['1995ak',6673,82.4,80.9],['1996C',9024,136.0,66.3],['1996bl',10446,132.7,78.7]];
+// Hubble 1929 vs Freedman et al. 2001 Table 4 (metallicity-corrected D0)
+const THEN=[['M31 (NGC 224)',0.275,0.75],['M33 (NGC 598)',0.263,0.82],['M81 (NGC 3031)',0.9,3.55],['M101 (NGC 5457)',0.45,6.70],['NGC 4258',1.4,7.73],['NGC 3627',0.9,9.38]];
+// Delta Cephei
+const DC={P:5.366249,max:3.48,min:4.37,V:3.960,AV:0.23,plxHST:3.66,plxHSTe:0.15,plxComp:3.364,plxCompe:0.049,MVb07:-3.47};
+const PL=logP=>-2.43*(logP-1)-4.05; // Benedict et al. 2007, V band
+const distPc=(V,AV,MV)=>10**((V-AV-MV)/5+1);
+const PLANCK_H0=67.4,SHOES_H0=73.04,PLANCK_AGE=13.787;
+const ageGyr=H=>MPC/H/GYR;
+
+// ---------- small helpers ----------
+function fitOrigin(xs,ys){let a=0,b=0;for(let i=0;i<xs.length;i++){a+=xs[i]*ys[i];b+=xs[i]*xs[i]}return a/b}
+function fitLine(xs,ys){const n=xs.length,mx=xs.reduce((s,v)=>s+v,0)/n,my=ys.reduce((s,v)=>s+v,0)/n;let a=0,b=0;for(let i=0;i<n;i++){a+=(xs[i]-mx)*(ys[i]-my);b+=(xs[i]-mx)**2}const s=a/b;return {s,c:my-s*mx}}
+function axes(o){const W=360,H=o.H||250,L=50,R=12,T=10,B=40,pw=W-L-R,ph=H-T-B;
+  const X=x=>L+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>o.flip?T+(y-o.y0)/(o.y1-o.y0)*ph:T+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  let s=`<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" stroke="#1f2a38"/>`;
+  for(const t of o.xt){s+=`<line x1="${X(t)}" y1="${T}" x2="${X(t)}" y2="${T+ph}" stroke="#141c27"/><text x="${X(t)}" y="${T+ph+14}" font-size="10.5" fill="#8a97a8" text-anchor="middle">${o.xf?o.xf(t):t}</text>`}
+  for(const t of o.yt){s+=`<line x1="${L}" y1="${Y(t)}" x2="${L+pw}" y2="${Y(t)}" stroke="#141c27"/><text x="${L-5}" y="${Y(t)+3.5}" font-size="10.5" fill="#8a97a8" text-anchor="end">${o.yf?o.yf(t):t}</text>`}
+  s+=`<text x="${L+pw/2}" y="${H-6}" font-size="11" fill="#aeb9c6" text-anchor="middle">${o.xl}</text><text x="12" y="${T+ph/2}" font-size="11" fill="#aeb9c6" text-anchor="middle" transform="rotate(-90 12 ${T+ph/2})">${o.yl}</text>`;
+  const clip=`<clipPath id="${o.id}c"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath>`;
+  return {X,Y,s,clip,L,T,pw,ph}}
+
+// ---------- Chapter 1: Leavitt ----------
+const LEAFIT=(function(){const a=axes({id:'lea',x0:0,x1:2.2,y0:9,y1:16.5,flip:true,xt:[0,0.5,1,1.5,2],yt:[10,12,14,16],xl:'period, days (log scale)',yl:'magnitude (brighter ↑)',xf:t=>fx(10**t,t<1?1:0)});
+  const use=LEA.filter(r=>!r[4]),f=fitLine(use.map(r=>Math.log10(r[1])),use.map(r=>r[3]));
+  let s=a.s+`<defs>${a.clip}</defs><g clip-path="url(#leac)"><line x1="${a.X(0)}" y1="${a.Y(f.c)}" x2="${a.X(2.2)}" y2="${a.Y(f.c+2.2*f.s)}" stroke="#9ee7ff" stroke-width="1.5"/></g>`;
+  for(const r of LEA){const x=a.X(Math.log10(r[1])),y=a.Y(r[3]);s+=r[4]?`<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#ffd27a" stroke-width="1.5"/>`:`<circle cx="${x}" cy="${y}" r="3.4" fill="#ffd27a"/>`}
+  $('leaSvg').innerHTML=s;
+  $('leaSvg').setAttribute('aria-label',`Chart of Leavitt's 25 Cepheids: period on a log scale against magnitude. Longer-period stars are brighter; the fitted line falls ${fx(-f.s,2)} magnitudes per tenfold increase in period.`);
+  const ten=10**(-f.s/2.5);
+  $('leaTxt').innerHTML=`Fit to 23 stars: a star with a ten times longer period is <b>${fx(-f.s,2)} magnitudes brighter</b>, about ${fx(ten,0)} times more luminous. A 50-day Cepheid outshines a 5-day one by the same factor, wherever both are.`;
+  return f})();
+
+// ---------- Step 1: synthetic Delta Cephei record ----------
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const shape=ph=>{ph=((ph%1)+1)%1;return ph<0.72?0.5*(1-Math.cos(Math.PI*ph/0.72)):0.5*(1+Math.cos(Math.PI*(ph-0.72)/0.28))}; // 0 at maximum, 1 at minimum
+const OBS=(()=>{const r=rng(1784),out=[],T0=1.9;
+  for(let d=0;d<120;d++){if(r()<0.55){const n=r()<0.25?2:1;for(let k=0;k<n;k++){const t=d+0.25+0.45*r(),g=Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(2*Math.PI*r());
+    out.push([t,DC.max+(DC.min-DC.max)*shape((t-T0)/DC.P)+0.03*g])}}}return out})();
+function theta(P){const nb=10,sum=new Array(nb).fill(0),sq=new Array(nb).fill(0),cnt=new Array(nb).fill(0);let m=0;for(const o of OBS)m+=o[1];m/=OBS.length;let tot=0;
+  for(const o of OBS){const b=Math.floor((((o[0]/P)%1)+1)%1*nb)%nb;sum[b]+=o[1];sq[b]+=o[1]*o[1];cnt[b]++;tot+=(o[1]-m)**2}
+  let w=0,df=0;for(let b=0;b<nb;b++)if(cnt[b]>1){w+=sq[b]-sum[b]*sum[b]/cnt[b];df+=cnt[b]-1}return (w/df)/(tot/(OBS.length-1))}
+function bestPeriod(){let bp=4,bt=9;for(let P=4;P<=7;P+=0.0005){const t=theta(P);if(t<bt){bt=t;bp=P}}
+  const lo=bp-0.002,hi=bp+0.002;for(let P=lo;P<=hi;P+=0.00002){const t=theta(P);if(t<bt){bt=t;bp=P}}return bp}
+const P_BEST=bestPeriod();
+(function(){const a=axes({id:'raw',H:200,x0:0,x1:120,y0:3.3,y1:4.55,flip:true,xt:[0,20,40,60,80,100,120],yt:[3.5,4.0,4.5],xl:'day',yl:'magnitude',yf:t=>fx(t,1)});
+  let s=a.s;for(const o of OBS)s+=`<circle cx="${fx(a.X(o[0]),1)}" cy="${fx(a.Y(o[1]),1)}" r="2" fill="#9ee7ff"/>`;$('rawSvg').innerHTML=s;
+  $('rawSvg').setAttribute('aria-label',`${OBS.length} brightness measurements of Delta Cephei spread over 120 days, between magnitude 3.4 and 4.4, simulated by this page`)})();
+let P_USER=4.6;
+function drawFold(){const P=P_USER,t=theta(P),a=axes({id:'fold',H:200,x0:0,x1:2,y0:3.3,y1:4.55,flip:true,xt:[0,0.5,1,1.5,2],yt:[3.5,4.0,4.5],xl:'phase (two cycles shown)',yl:'magnitude',yf:t=>fx(t,1)});
+  let s=a.s;for(const o of OBS){const ph=(((o[0]/P)%1)+1)%1;for(const k of [0,1])s+=`<circle cx="${fx(a.X(ph+k),1)}" cy="${fx(a.Y(o[1]),1)}" r="2" fill="${t<0.15?'#ffd27a':'#9ee7ff'}"/>`}
+  $('foldSvg').innerHTML=s;$('pOut').textContent=fx(P,3)+' days';
+  const tidy=t<0.06?'The points line up into one clean curve.':t<0.15?'Nearly: the curve is there but smeared.':t<0.5?'Some pattern, but cycles do not stack yet.':'A cloud of points: wrong period.';
+  $('foldTxt').innerHTML=`Your period: <b>${fx(P,3)} days</b><small>${tidy} Spread score ${fx(t,2)} (0 = perfect stacking, 1 = no pattern).${t<0.06?` The published period is 5.366 days; you are ${fx(Math.abs(P-DC.P)*24,1)} hours off.`:''}</small>`;
+  $('foldSvg').setAttribute('aria-label',`Light curve folded at ${fx(P,3)} days; spread score ${fx(t,2)}: ${tidy}`);
+  drawDist()}
+function drawDist(){const P=P_USER,lp=Math.log10(P),MV=PL(lp),d=distPc(DC.V,DC.AV,MV),t=theta(P);
+  $('distKv').innerHTML=`<span>Your period</span><b>${fx(P,3)} days (log P = ${fx(lp,4)})</b><span>True brightness from Leavitt's rule</span><b>M<sub>V</sub> = ${fx(MV,2)}</b><span>How bright it looks, on average</span><b>V = ${fx(DC.V,3)}</b><span>Dimming by dust</span><b>${fx(DC.AV,2)} mag</b><span>Distance modulus</span><b>${fx(DC.V-DC.AV-MV,2)}</b>`;
+  $('distRes').innerHTML=`Delta Cephei is about <b>${nf(d)} parsecs</b> away<small>That is ${nf(d*pcToLy)} light years: the light you see tonight left it around ${Math.round(new Date().getFullYear()-d*pcToLy)} AD.${t>0.15?' Your period guess does not fold the curve cleanly yet, so this distance is not trustworthy.':''} Measured directly by parallax: ${nf(1000/DC.plxHST)} pc (Hubble Space Telescope) and ${nf(1000/DC.plxComp)} pc (Gaia, via its companion).</small>`;
+  const x0=200,x1=340,W=360,X=v=>20+(v-x0)/(x1-x0)*(W-40);
+  const rows=[['Your Cepheid rule',d,d*0.05,'#ffd27a'],['HST parallax',1000/DC.plxHST,1000/DC.plxHST*DC.plxHSTe/DC.plxHST,'#9ee7ff'],['Gaia companion',1000/DC.plxComp,1000/DC.plxComp*DC.plxCompe/DC.plxComp,'#c9a0ff']];
+  let s=`<line x1="20" y1="100" x2="${W-20}" y2="100" stroke="#3a4656"/>`;for(const v of [200,240,280,320])s+=`<line x1="${X(v)}" y1="96" x2="${X(v)}" y2="104" stroke="#3a4656"/><text x="${X(v)}" y="115" font-size="10.5" fill="#8a97a8" text-anchor="middle">${v} pc</text>`;
+  rows.forEach((r,i)=>{const y=22+i*25,c=Math.max(20,Math.min(W-20,X(r[1])));s+=`<line x1="${Math.max(20,X(r[1]-r[2]))}" y1="${y}" x2="${Math.min(W-20,X(r[1]+r[2]))}" y2="${y}" stroke="${r[3]}" stroke-width="2"/><circle cx="${c}" cy="${y}" r="4" fill="${r[3]}"/><text x="${c<180?c+10:c-10}" y="${y-6}" font-size="10.5" fill="#c3ccd6" text-anchor="${c<180?'start':'end'}">${r[0]}: ${Math.round(r[1])}</text>`});
+  $('distSvg').innerHTML=s;$('distSvg').setAttribute('aria-label',`Distance to Delta Cephei: ${Math.round(d)} parsecs from the Cepheid rule, ${Math.round(1000/DC.plxHST)} from the Hubble Space Telescope parallax, ${Math.round(1000/DC.plxComp)} from Gaia's parallax of its companion`)}
+const setP=v=>{P_USER=Math.min(7,Math.max(4,v));$('pSl').value=P_USER;drawFold()};
+$('pSl').addEventListener('input',e=>{P_USER=+e.target.value;drawFold()});
+$('pMinus').addEventListener('click',()=>setP(P_USER-0.005));$('pPlus').addEventListener('click',()=>setP(P_USER+0.005));
+$('pBest').addEventListener('click',()=>setP(Math.round(P_BEST*1000)/1000));
+drawFold();
+
+// ---------- Chapter 2: Hubble 1929 ----------
+const K29=fitOrigin(H29.map(r=>r[1]),H29.map(r=>r[2]));
+function drawH29(){const K=+$('kSl').value,a=axes({id:'h29',x0:0,x1:2.2,y0:-300,y1:1200,xt:[0,0.5,1,1.5,2],yt:[-250,0,250,500,750,1000],xl:'distance, Mpc (Hubble 1929)',yl:'velocity, km/s'});
+  let s=a.s+`<defs>${a.clip}</defs><line x1="${a.X(0)}" y1="${a.Y(0)}" x2="${a.X(2.2)}" y2="${a.Y(0)}" stroke="#3a4656"/><g clip-path="url(#h29c)"><line x1="${a.X(0)}" y1="${a.Y(0)}" x2="${a.X(2.2)}" y2="${a.Y(2.2*K)}" stroke="#9ee7ff" stroke-width="1.8"/></g>`;
+  for(const r of H29)s+=`<circle cx="${fx(a.X(r[1]),1)}" cy="${fx(a.Y(r[2]),1)}" r="3.4" fill="#ffd27a"/>`;
+  $('h29Svg').innerHTML=s;$('kOut').textContent=K+' km/s per Mpc';
+  let rss=0;for(const r of H29)rss+=(r[2]-K*r[1])**2;const rms=Math.sqrt(rss/H29.length);
+  $('h29Txt').innerHTML=`Your slope: <b>${K} km/s per Mpc</b><small>Typical miss: ${Math.round(rms)} km/s. ${Math.abs(K-K29)<8?`That is the best fit (${Math.round(K29)}); Hubble found 465 to 513 and rounded to 500.`:`The best fit is ${Math.round(K29)}: press Best fit or keep sliding.`}</small>`;
+  $('h29Svg').setAttribute('aria-label',`Hubble's 24 galaxies, distance up to 2 megaparsecs against velocity from minus 220 to plus 1090 km/s, with a line of slope ${K} km/s per megaparsec`)}
+$('kSl').addEventListener('input',drawH29);$('kBest').addEventListener('click',()=>{$('kSl').value=Math.round(K29/5)*5;drawH29()});drawH29();
+$('thenNow').querySelector('tbody').innerHTML=THEN.map(r=>`<tr><td>${r[0]}</td><td>${r[1]} Mpc</td><td>${fx(r[2],2)} Mpc</td><td>${fx(r[2]/r[1],1)}×</td></tr>`).join('');
+
+// ---------- Chapter 2b: modern ----------
+const KSN=fitOrigin(SN.map(r=>r[2]),SN.map(r=>r[1]));
+function drawMod(){const K=+$('mSl').value,a=axes({id:'mod',x0:0,x1:500,y0:0,y1:35000,xt:[0,100,200,300,400,500],yt:[0,10000,20000,30000],xl:'distance, Mpc',yl:'velocity, km/s',yf:t=>t?t/1000+'k':'0'});
+  let s=a.s+`<defs>${a.clip}</defs><g clip-path="url(#modc)">`;
+  for(const [h,c] of [[PLANCK_H0,'#c9a0ff'],[SHOES_H0,'#ff9f80']])s+=`<line x1="${a.X(0)}" y1="${a.Y(0)}" x2="${a.X(500)}" y2="${a.Y(500*h)}" stroke="${c}" stroke-width="1" stroke-dasharray="4 3"/>`;
+  s+=`<line x1="${a.X(0)}" y1="${a.Y(0)}" x2="${a.X(500)}" y2="${a.Y(500*K)}" stroke="#ffd27a" stroke-width="1.8"/></g>`;
+  for(const r of SN)s+=`<circle cx="${fx(a.X(r[2]),1)}" cy="${fx(a.Y(r[1]),1)}" r="3.2" fill="#9ee7ff"/>`;
+  $('modSvg').innerHTML=s;$('mOut').textContent=fx(K,1)+' km/s per Mpc';
+  $('modTxt').innerHTML=`Your slope: <b>${fx(K,1)} km/s per Mpc</b><small>${Math.abs(K-KSN)<0.6?`The best fit through these 36 supernovae is ${fx(KSN,1)}, about seven times smaller than Hubble's 500. The Key Project's final answer, combining five methods, was 72 ± 8.`:`The best fit is ${fx(KSN,1)}: press Best fit or keep sliding.`}</small>`;
+  $('modSvg').setAttribute('aria-label',`36 Type Ia supernovae from 56 to 467 megaparsecs, velocities 4,000 to 30,000 km/s, lying close to a straight line; your line has slope ${fx(K,1)} km/s per megaparsec`)}
+$('mSl').addEventListener('input',drawMod);$('mBest').addEventListener('click',()=>{$('mSl').value=Math.round(KSN*2)/2;drawMod()});drawMod();
+
+// ---------- Chapter 3: age ----------
+function drawAge(h){const H=h||+$('aSl').value,t=ageGyr(H);$('aOut').textContent=H+' km/s per Mpc';
+  $('ageRes').innerHTML=`1 ÷ H<sub>0</sub> = <b>${fx(t,2)} billion years</b><small>${H>=200?`Far too young: Planck's full answer is ${PLANCK_AGE} billion years.`:`Planck's full answer: ${PLANCK_AGE} billion years. This rough one is ${fx(Math.abs(t-PLANCK_AGE)/PLANCK_AGE*100,0)}% ${t>PLANCK_AGE?'more':'less'}.`}</small>`}
+$('aSl').addEventListener('input',()=>drawAge());
+for(const b of document.querySelectorAll('button[data-h]'))b.addEventListener('click',()=>{const h=+b.dataset.h;$('aSl').value=h;drawAge(h)});
+drawAge();
+
+// ---------- checks (all offline: every input is in this page) ----------
+(function(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  c('Delta Cephei period, recovered by folding this page’s points','5.366249 d (GCVS); within 0.01 d',fx(P_BEST,4)+' d',Math.abs(P_BEST-DC.P)<0.01);
+  let mn=9,mx=0;for(let i=0;i<=1000;i++){const m=DC.max+(DC.min-DC.max)*shape(i/1000);mn=Math.min(mn,m);mx=Math.max(mx,m)}
+  c('Drawn light curve range (before scatter)','3.48 to 4.37 (GCVS)',`${fx(mn,2)} to ${fx(mx,2)}`,Math.abs(mn-3.48)<0.005&&Math.abs(mx-4.37)<0.005);
+  const MV=PL(Math.log10(DC.P)),d=distPc(DC.V,DC.AV,MV);
+  c('Delta Cephei true brightness from the P–L rule','M<sub>V</sub> = −3.47 ± 0.11 from its HST parallax (Benedict 2007, Table 11); within 0.15',fx(MV,2),Math.abs(MV-DC.MVb07)<0.15);
+  const dH=1000/DC.plxHST;c('P–L distance vs HST parallax (3.66 ± 0.15 mas; partly circular, see note)',`${fx(dH,0)} pc; within 10%`,`${fx(d,0)} pc (${fx((d/dH-1)*100,1)}%)`,Math.abs(d/dH-1)<0.10);
+  const dG=1000/DC.plxComp;c('P–L distance vs Gaia DR2 parallax of the companion (3.364 ± 0.049 mas, Kervella 2019)',`${fx(dG,0)} pc; within 15% (P–L scatter plus dust)`,`${fx(d,0)} pc (${fx((d/dG-1)*100,1)}%)`,Math.abs(d/dG-1)<0.15);
+  const mt=H29.reduce((s,r)=>s+r[4],0)/H29.length;c('Hubble 1929 table transcribed: 24 objects, mean absolute magnitude','24; −15.5 (his Table 1)',`${H29.length}; −${fx(mt,2)}`,H29.length===24&&Math.abs(mt-15.5)<0.05);
+  let worst=0;for(const r of H29)worst=Math.max(worst,Math.abs((r[3]-5*Math.log10(r[1]*1e6)+5)+r[4]));
+  c('Hubble 1929 rows self-consistent: M = m − 5 log(r) + 5','every row within 0.1 mag (rounding)',`worst ${fx(worst,2)} mag`,worst<0.1);
+  c('Slope through Hubble’s 1929 data (no solar-motion terms)','465 ± 50 (his 24-object solution); within his ±50',`${fx(K29,0)} km/s/Mpc`,Math.abs(K29-465)<=50);
+  let sw=0;for(const r of SN)sw=Math.max(sw,Math.abs(r[1]/r[2]-r[3]));
+  c('Supernova table transcribed: V ÷ D equals listed H0 on every row','36 rows; every gap ≤ 0.15 from rounding (Freedman 2001, Table 6); a copying slip would show as a bigger gap',`${SN.length} rows; worst ${fx(sw,2)}`,SN.length===36&&sw<=0.15);
+  c('Slope through the 36 supernovae','72 ± 8 (Key Project, all methods)',`${fx(KSN,1)} km/s/Mpc`,Math.abs(KSN-72)<=8);
+  const a70=ageGyr(70);c('1 ÷ H0 for 70 km/s/Mpc','13.97 Gyr',fx(a70,2)+' Gyr',Math.abs(a70-13.97)<0.005);
+  const aP=ageGyr(PLANCK_H0);c('1 ÷ H0 for Planck’s 67.4 vs Planck’s model age','13.787 ± 0.020 Gyr (Planck 2018); within 6%',`${fx(aP,2)} Gyr (${fx((aP/PLANCK_AGE-1)*100,1)}%)`,Math.abs(aP/PLANCK_AGE-1)<0.06);
+  c('1 parsec in light years','3.2616 (from IAU au and c)',fx(pcToLy,4),Math.abs(pcToLy-3.2616)<0.0001);
+  c('1 Mpc in km','3.0857 × 10<sup>19</sup>',(MPC/1e19).toFixed(4)+' × 10<sup>19</sup>',Math.abs(MPC/1e19-3.0857)<0.0001);
+  c('Parallax 3.66 mas as a distance','273 pc (Benedict 2007)',fx(1000/3.66,1)+' pc',Math.abs(1000/3.66-273.2)<0.1);
+  const close=LEA.filter(r=>Math.abs(r[1]/r[2]-1)<0.01).length;
+  c('Leavitt’s 1912 periods vs today’s OGLE periods','Breuval et al. 2025 Table 1 (internal comparison)',`${close} of 25 within 1%`,close===23);
+  c('Leavitt stars: longer period, brighter','fitted slope negative (internal check)',`${fx(LEAFIT.s,2)} mag per dex`,LEAFIT.s<0);
+  $('hubchk').querySelector('tbody').innerHTML=rows.join('')})();
+})();</script>

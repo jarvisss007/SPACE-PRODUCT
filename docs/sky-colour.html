@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/sky-colour.html">
+<meta name="description" content="Slide through the colours as Rayleigh did, see today&#x27;s sunset colours for your city from real atmospheric physics, and follow C. V. Raman from a 1921 voyage to the Nobel-winning Raman effect.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="Why the Sky Is Blue · Golapada">
+<meta property="og:description" content="Slide through the colours as Rayleigh did, see today&#x27;s sunset colours for your city from real atmospheric physics, and follow C. V. Raman from a 1921 voyage to the Nobel-winning Raman effect.">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/sky-colour.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Why the Sky Is Blue", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/sky-colour.html", "description": "Slide through the colours as Rayleigh did, see today's sunset colours for your city from real atmospheric physics, and follow C. V. Raman from a 1921 voyage to the Nobel-winning Raman effect.", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Why the Sky Is Blue</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: Rayleigh's blue sky with a wavelength slider, today's sunset colours for your city from a small
+   Rayleigh + haze model, then C. V. Raman, the sea and the Raman effect. Everything is worked out on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--sun:#ffd27a;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:19px;margin:14px 0 6px;text-transform:uppercase;color:#d5dde6}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);flex:1 1 140px;min-width:0}
+label.f output{color:var(--ink);font-size:14px}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
+input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--gold)}
+button{font:600 14px var(--body);color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 12px;min-height:40px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.big{font:700 clamp(22px,3.6vw,30px)/1.2 var(--display);color:var(--ink);margin:12px 0 6px}.big b{color:var(--sun)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin-top:8px}.kv span{color:var(--dim)}
+svg{display:block;width:100%;height:auto}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.sw{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.sw div{flex:1 1 90px;min-width:0;font-size:12.5px;color:#c3ccd6}.sw i{display:block;height:44px;border-radius:4px;border:1px solid var(--line);margin-bottom:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+details summary{cursor:pointer;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--met)}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html" aria-current="page">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html" aria-current="page">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Do what they did · Rayleigh and Raman</div>
+  <h1>Why the sky is blue (and the sea too)</h1>
+  <p>Sunlight is every colour at once. On its way down through the air, a little of it bounces off the air's molecules, and blue bounces far more than red. Lord Rayleigh worked out why. Fifty years later, on a ship in the Mediterranean, C. V. Raman looked at the sea and asked whether the same story explained its blue. That question led him to a Nobel Prize.</p>
+</header>
+
+<section class="card" aria-labelledby="r-h">
+  <h2 id="r-h">1 · Rayleigh: small things scatter blue</h2>
+  <p>In 1871 Lord Rayleigh showed that particles much smaller than the wavelength of light scatter it in proportion to <b>1 ÷ wavelength⁴</b>. In 1899 he showed that the molecules of the air themselves are enough to do it: no dust needed. Halve the wavelength and the scattering goes up 2⁴ = 16 times. Blue light at 450 nm is scattered about <b>5.9 times</b> more than red light at 700 nm.</p>
+  <div class="pick"><label class="f">Wavelength: <output id="wlOut" for="wl"></output><input type="range" id="wl" min="380" max="750" step="5" value="450"></label></div>
+  <p class="big" id="wlTxt" role="status"></p>
+  <svg id="specSvg" viewBox="0 0 360 190" role="img" aria-label="Spectrum chart"></svg>
+  <p class="sub">Lines: <span style="color:#ffd27a">sunlight</span> (as a 5,772 K glowing body), <span style="color:#9ee7ff">sunlight after scattering by air</span> (sunlight × 1/λ⁴) and <span style="color:#c3ccd6">the eye's brightness sensitivity</span> (CIE 1931). Each line is scaled to its own peak.</p>
+  <h3>So why is the sky not violet?</h3>
+  <p>Violet is scattered even more than blue, and the scattered light does peak at the violet end. Two honest reasons we still see blue: sunlight carries less violet than blue, and our eyes are far less sensitive to violet. The sky is really a mix of all colours, tilted towards the short end. Our three kinds of colour cone add that mix up to a pale blue. Run the numbers through the standard colour-matching functions and that is exactly what comes out:</p>
+  <div class="sw" id="swatches"></div>
+  <p class="note">These swatches are calculated, not picked: each spectrum is turned into a screen colour with the CIE 1931 colour-matching functions (Wyman, Sloan and Shirley's fit). Colours are balanced so that sunlight above the air looks white, as your eyes would adapt. A real sky is paler near the horizon, because light scattered many times gets whiter, and haze adds white.</p>
+</section>
+
+<section class="card" aria-labelledby="s-h">
+  <h2 id="s-h">2 · Your sky today</h2>
+  <p>At noon sunlight crosses the least air. Near sunset it crosses up to about 38 times as much, so most of its blue is scattered away before it reaches you: the Sun turns orange and red. Pick a time and see the Sun's colour, and the sky facing away from it and towards it.</p>
+  <div class="pick">
+    <label class="f">Your place<select id="place"></select></label>
+    <label class="f">Day<input type="date" id="day"></label>
+    <label class="f">Air<select id="haze"><option value="0">Perfectly clean (molecules only)</option><option value="0.05">Clear, a little haze</option><option value="0.12" selected>Ordinary day</option><option value="0.35">Hazy or smoky</option></select></label>
+  </div>
+  <div class="pick" style="margin-top:10px"><label class="f">Time: <output id="tOut" for="tm"></output><input type="range" id="tm" min="0" max="600" step="1" value="300"></label></div>
+  <div class="btns"><button type="button" id="bNoon">Noon</button><button type="button" id="bHour">1 hour before sunset</button><button type="button" id="bSet">Sunset</button><button type="button" id="bNow">Now</button></div>
+  <p class="big" id="setTxt" role="status"></p>
+  <svg id="skySvg" viewBox="0 0 360 210" role="img" aria-label="Sky away from and towards the Sun"></svg>
+  <div class="kv" id="skyKv"></div>
+  <h3>The Sun's colour through the day</h3>
+  <svg id="daySvg" viewBox="0 0 360 74" role="img" aria-label="Sun colour through the day"></svg>
+  <p class="note"><b>What this model leaves out.</b> The Sun is treated as a 5,772 K glowing body (the real spectrum has dark lines). The air is at sea-level pressure. Light is scattered only once (real skies near the horizon are brighter and whiter). Haze is mixed evenly with the air and follows a simple Ångström law. Ozone is ignored, though its absorption helps keep the evening sky blue, so near sunset the model's sky overhead comes out greyer than the real one. The Sun's height is the geometric one, without bending by the air, and the model holds it at 0° for the last few minutes before sunset. Treat the colours as a fair sketch, not a photograph; the last few minutes before sunset depend most on the real weather. No screen can show the Sun's real brightness, so the disc shows colour only, and the sky's exposure adjusts partly as the light fades, as your eyes do.</p>
+</section>
+
+<section class="card" aria-labelledby="c-h">
+  <h2 id="c-h">3 · C. V. Raman and the colour of the sea</h2>
+  <p><b>September 1921.</b> Chandrasekhara Venkata Raman (born 7 November 1888 in Tiruchirappalli) was sailing home from England on the S.S. <i>Narkunda</i>. Crossing the Mediterranean, he studied the deep blue water. The usual explanation, linked to Rayleigh, was that the sea is blue mostly because it reflects the blue sky. Raman doubted it, tested it with simple optics on deck, and argued that water molecules scatter light themselves, just as air does. His letter "The colour of the sea" appeared in <i>Nature</i> in November 1921.</p>
+  <p><b>28 February 1928.</b> Back in Calcutta, Raman and his co-worker <b>K. S. Krishnan</b> had spent years shining sunlight through liquids. On this day, by Raman's own account, they first saw clear new lines: scattered light of a <i>different colour</i> from the light that went in. Their report, "A New Type of Secondary Radiation", appeared in <i>Nature</i> (vol. 121, pp. 501–502) the same year. Since 1987, India has celebrated 28 February as <b>National Science Day</b>.</p>
+  <p><b>1930.</b> Raman alone received the Nobel Prize in Physics, in part "for the discovery of the effect named after him". He was the first Asian to win a Nobel Prize in a science. He died in Bangalore on 21 November 1970.</p>
+  <h3>The Raman effect, plainly</h3>
+  <p>Almost all scattered light keeps its colour; that is Rayleigh scattering. But roughly one scattered photon in a million trades a little energy with a vibrating molecule and comes out a different colour. The size of the shift depends only on how that molecule's atoms vibrate, so it is a fingerprint. Shine a laser on a rock, a pill or a cell, read the faint shifted colours, and you know what molecules are there without touching it.</p>
+  <div class="pick">
+    <label class="f">Laser<select id="laser"><option value="532">Green 532 nm (SuperCam, on Perseverance's mast)</option><option value="248.6">Deep ultraviolet 248.6 nm (SHERLOC, on its arm)</option><option value="785">Near infrared 785 nm (a common lab laser)</option></select></label>
+    <label class="f">Vibration (Raman shift): <output id="shOut" for="sh"></output><input type="range" id="sh" min="100" max="4000" step="10" value="1000"></label>
+  </div>
+  <p class="big" id="ramTxt" role="status"></p>
+  <svg id="ramSvg" viewBox="0 0 360 96" role="img" aria-label="Raman shift diagram"></svg>
+  <p>On Mars, NASA's <b>Perseverance</b> rover carries two Raman instruments: <b>SuperCam</b>, which fires a green laser from the mast at rocks 2 to 7 metres away, and <b>SHERLOC</b>, a deep-ultraviolet Raman and fluorescence instrument on the robotic arm that looks for organic molecules and minerals. The SuperCam team describe Perseverance as the first mission to attempt Raman spectroscopy on the surface of another planet.</p>
+  <h3>So who was right about the sea?</h3>
+  <p class="note">Both, in part, and neither fully. On the surface, reflected sky does matter. Raman was right that the water itself sends back blue light. But the bigger reason was found later: water molecules weakly <i>absorb</i> red light (through overtones of their own vibrations), so after a few metres of clear water mostly blue is left (Braun and Smirnov, 1993). Plankton, silt and dissolved matter turn real seas green or brown.</p>
+</section>
+
+<details class="card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="skychk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Air mass: Kasten and Young (1989), X = 1 / [cos z + 0.50572 (96.07995° − z)<sup>−1.6364</sup>], z the zenith angle; its maximum error against their table is under 0.5%. Rayleigh optical depth: Bodhaine et al. (1999) Eq. 30 for sea level, 1013.25 hPa, 45°N. Haze: Ångström exponent 1.3, single-scattering albedo 0.9, Henyey–Greenstein phase function with g = 0.7 (typical textbook values, not measured for your city). Sky radiance: single scattering in a plane-parallel atmosphere with the air masses above. Sun's position: NOAA solar calculator equations (after Meeus); sunrise and sunset use the standard 90.833° zenith (refraction plus the Sun's radius), good to about a minute.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="saha.html" style="--k:#ffb36b"><b>Saha&#x27;s Star Thermometer</b><span>Slide a star&#x27;s temperature to see its colour, then find the heat where hydrogen&#x27;s lines blaze brightest, as Meghnad Saha&#x27;s 1920 equation showed, and learn how Cecilia Payne used it to find stars are mostly hydrogen.</span></a><a href="eratosthenes.html" style="--k:#ffd27a"><b>Measure the Earth</b><span>Do what Eratosthenes did: your noon shadow today, your city&#x27;s Zero Shadow Days, and the size of the whole Earth from two shadows in two cities. Just a stick and a ruler.</span></a><a href="weather.html" style="--k:#5aa9ff"><b>Weather and Climate</b><span>Your city&#x27;s weather now with the live satellite picture, 48 hours and 16 days with where the models disagree, the last 30 days against normal, this date since 1940, warming stripes, records, monsoon rain, projections to 2050, and the space weather that reaches GPS.</span></a></div></section>
+<footer class="card">
+  <b>Sources and credits.</b> Rayleigh's papers (1871, 1899) as listed in <a href="https://en.wikipedia.org/wiki/Rayleigh_scattering">Wikipedia: Rayleigh scattering</a>. Rayleigh optical depth: <a href="https://reef.atmos.colostate.edu/~odell/at721/resources/rayleighOpticalDepth.pdf">Bodhaine, Wood, Dutton and Slusser (1999), J. Atmos. Oceanic Technol. 16, 1854–1861</a>. Air mass: Kasten and Young (1989), Applied Optics 28, 4735, via <a href="https://en.wikipedia.org/wiki/Air_mass_(astronomy)">Wikipedia: Air mass (astronomy)</a>. Colour matching: <a href="https://jcgt.org/published/0002/02/01/">Wyman, Sloan and Shirley (2013), JCGT</a>. Sun's temperature: IAU 2015 Resolution B3 (5,772 K). Sun position: <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA Solar Calculator equations</a> (public domain). Sunrise and sunset for checking: <a href="https://www.timeanddate.com/sun/">timeanddate.com</a>. Raman: <a href="https://www.nobelprize.org/prizes/physics/1930/raman/facts/">The Nobel Prize</a>; <a href="https://en.wikipedia.org/wiki/C._V._Raman">Wikipedia: C. V. Raman</a>; <a href="https://www.nature.com/articles/121501c0">Raman and Krishnan (1928), Nature 121, 501</a>; <a href="https://en.wikipedia.org/wiki/National_Science_Day">Wikipedia: National Science Day</a>; <a href="https://en.wikipedia.org/wiki/Raman_scattering">Wikipedia: Raman scattering</a>. Mars: <a href="https://www.jpl.nasa.gov/news/the-detective-aboard-nasas-perseverance-rover/">NASA JPL on SHERLOC</a>; <a href="https://link.springer.com/article/10.1007/s11214-020-00777-5">Wiens et al. (2021), SuperCam, Space Sci. Rev.</a>; <a href="https://link.springer.com/article/10.1007/s11214-021-00812-z">Bhartia et al. (2021), SHERLOC, Space Sci. Rev.</a> Sea colour: <a href="https://www.webexhibits.org/causesofcolor/ref/Braun-Smirnov.html">Braun and Smirnov (1993), J. Chem. Educ. 70, 612</a>.
+  <br><b>Kept on your phone only:</b> nothing new. The page reads the city saved in <a href="me.html">My Space</a>, if any, and sends nothing anywhere. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>(()=>{
+const $=id=>document.getElementById(id),D=Math.PI/180,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const PLACES=[['Delhi',28.61,77.21,'Asia/Kolkata'],['Mumbai',19.08,72.88,'Asia/Kolkata'],['Bengaluru',12.97,77.59,'Asia/Kolkata'],['Chennai',13.08,80.27,'Asia/Kolkata'],['Kolkata',22.57,88.36,'Asia/Kolkata'],['Hyderabad',17.39,78.49,'Asia/Kolkata'],['Guwahati',26.14,91.74,'Asia/Kolkata'],['Thiruvananthapuram',8.52,76.94,'Asia/Kolkata'],
+  ['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['New York',40.71,-74.01,'America/New_York'],['London',51.51,-0.13,'Europe/London'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Sydney',-33.87,151.21,'Australia/Sydney']];
+
+// ---- the Sun (NOAA solar calculator equations, after Meeus; as in eratosthenes.html) ----
+const jdOf=ms=>ms/864e5+2440587.5;
+function sunAt(ms){const T=(jdOf(ms)-2451545)/36525,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const C=Math.sin(M*D)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*D)*(0.019993-0.000101*T)+Math.sin(3*M*D)*0.000289,om=125.04-1934.136*T,lam=L0+C-0.00569-0.00478*Math.sin(om*D);
+  const eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60,eps=eps0+0.00256*Math.cos(om*D),dec=Math.asin(Math.sin(eps*D)*Math.sin(lam*D))/D,y=Math.tan(eps*D/2)**2;
+  const eot=4*(y*Math.sin(2*L0*D)-2*e*Math.sin(M*D)+4*e*y*Math.sin(M*D)*Math.cos(2*L0*D)-0.5*y*y*Math.sin(4*L0*D)-1.25*e*e*Math.sin(2*M*D))/D;return {dec,eot}}
+function noonOf(y,m,d,lon){let t=Date.UTC(y,m-1,d,12)-lon/15*36e5;for(let i=0;i<3;i++){const s=sunAt(t);t=Date.UTC(y,m-1,d)+(720-4*lon-s.eot)*6e4}return t}
+// geometric altitude of the Sun (degrees) at a moment
+function altAt(ms,lat,lon){const s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,ha=(utcMin+s.eot+4*lon)/4-180;
+  return Math.asin(Math.sin(lat*D)*Math.sin(s.dec*D)+Math.cos(lat*D)*Math.cos(s.dec*D)*Math.cos(ha*D))/D}
+// sunrise (sgn=+1) or sunset (sgn=-1) on a calendar day; null if the Sun does not rise/set
+function riseSet(y,m,d,lat,lon,sgn){let t=noonOf(y,m,d,lon);
+  for(let i=0;i<4;i++){const s=sunAt(t),c=(Math.cos(90.833*D)-Math.sin(lat*D)*Math.sin(s.dec*D))/(Math.cos(lat*D)*Math.cos(s.dec*D));if(Math.abs(c)>1)return null;
+    const H=Math.acos(c)/D;t=Date.UTC(y,m-1,d)+(720-4*(lon+sgn*H)-s.eot)*6e4}return t}
+
+// ---- air, light and colour ----
+const airMass=alt=>{const z=90-alt;return 1/(Math.cos(z*D)+0.50572*Math.pow(96.07995-z,-1.6364))}; // Kasten & Young 1989
+const tauR=nm=>{const l=nm/1000,i=1/(l*l),l2=l*l;return 0.0021520*(1.0455996-341.29061*i-0.90230850*l2)/(1+0.0027059889*i-85.968563*l2)}; // Bodhaine 1999 Eq. 30
+const tauA=(nm,b)=>b*Math.pow(nm/550,-1.3);
+const planck=(nm,T)=>Math.pow(nm,-5)/(Math.exp(1.4388e7/(nm*T))-1);
+function cmf(w){const g=(mu,a,b)=>{const t=(w-mu)*(w<mu?a:b);return Math.exp(-0.5*t*t)};  // Wyman, Sloan & Shirley 2013, CIE 1931 multi-lobe fit
+  return [0.362*g(442,0.0624,0.0374)+1.056*g(599.8,0.0264,0.0323)-0.065*g(501.1,0.0490,0.0382),0.821*g(568.8,0.0213,0.0247)+0.286*g(530.9,0.0613,0.0322),1.217*g(437,0.0845,0.0278)+0.681*g(459,0.0385,0.0725)]}
+const WL=[];for(let w=380;w<=780;w+=5)WL.push(w);
+const CM=WL.map(cmf),SUN=WL.map(w=>planck(w,5772)),TR=WL.map(tauR);
+const xyz=f=>{let X=0,Y=0,Z=0;WL.forEach((w,i)=>{const s=f(i,w);X+=s*CM[i][0];Y+=s*CM[i][1];Z+=s*CM[i][2]});return [X,Y,Z]};
+const toLin=([X,Y,Z])=>[3.2406*X-1.5372*Y-0.4986*Z,-0.9689*X+1.8758*Y+0.0415*Z,0.0557*X-0.2040*Y+1.0570*Z];
+const WB=toLin(xyz(i=>SUN[i]));  // white balance: sunlight above the air shows as white
+const bal=f=>{const r=toLin(xyz(f));return r.map((v,k)=>v/WB[k])};
+const gam=v=>{v=Math.max(0,Math.min(1,v));return Math.round(255*(v<=0.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-0.055))};
+const hex=rgb=>'#'+rgb.map(v=>gam(v).toString(16).padStart(2,'0')).join('');
+// colour only: lift out-of-gamut negatives with white, then scale the brightest channel to 1
+const norm=rgb=>{const lo=Math.min(0,...rgb),r=rgb.map(v=>v-lo),m=Math.max(...r)||1;return r.map(v=>v/m)};
+// keep brightness, clip gently if too bright
+const expo=(rgb,k)=>{const r=rgb.map(v=>Math.max(0,v*k)),m=Math.max(...r);if(m<=1)return r;const w=Math.min(1,(m-1)/m);return r.map(v=>v/m*(1-w)+w)};  // too bright: fades to white, like glare
+const lineCol=w=>hex(norm(toLin(cmf(w))));
+// the Sun after its path through the air
+function sunLight(alt,b){const m=airMass(alt),T=i=>Math.exp(-m*(TR[i]+tauA(WL[i],b)));
+  const Y0=xyz(i=>SUN[i])[1],Y=xyz(i=>SUN[i]*T(i))[1];return {m,rgb:norm(bal(i=>SUN[i]*T(i))),lum:Y/Y0}}
+// single-scattering sky radiance at view elevation e, towards the Sun's azimuth or away from it (plane-parallel, Rayleigh + haze)
+function skyLin(e,alt,b,away){const th=(away?180-alt-e:Math.abs(alt-e))*D,c=Math.cos(th),PR=0.75*(1+c*c),g=0.7,PA=(1-g*g)/Math.pow(1+g*g-2*g*c,1.5),ms=airMass(alt),mv=airMass(Math.max(e,0));
+  return bal((i,w)=>{const tr=TR[i],ta=tauA(w,b),t=tr+ta,sc=(tr*PR+0.9*ta*PA)/(4*Math.PI);
+    const k=Math.abs(mv-ms)<1e-6?mv*Math.exp(-t*ms):mv*(Math.exp(-t*ms)-Math.exp(-t*mv))/((mv-ms)*t);return SUN[i]*sc*k})}
+const KEXP=0.9/Math.max(...skyLin(90,60,0));  // exposure: clean zenith sky with the Sun 60° up
+const Yzen=(alt,b)=>{const r=skyLin(90,alt,b);return 0.2126*r[0]+0.7152*r[1]+0.0722*r[2]},YREF=Yzen(60,0);
+const kFor=(alt,b)=>KEXP*Math.min(8,Math.pow(YREF/Yzen(alt,b),0.85));  // the eye adapts, partly, as the sky dims
+
+// ---- Chapter 1 ----
+function ch1(){const w=+$('wl').value,r700=Math.pow(700/w,4),r550=Math.pow(550/w,4);
+  $('wlOut').textContent=w+' nm';
+  $('wlTxt').innerHTML=`Light at <b>${w} nm</b> is scattered <b>${r700.toFixed(2)}×</b> as much as red at 700 nm, and ${r550.toFixed(2)}× as much as green at 550 nm.`;
+  const X=v=>20+(v-380)/(750-380)*325,ws=[];for(let v=380;v<=750;v+=5)ws.push(v);
+  const curve=(f,col)=>{const ys=ws.map(f),mx=Math.max(...ys);return `<polyline fill="none" stroke="${col}" stroke-width="2" points="${ws.map((v,i)=>X(v).toFixed(1)+','+(140-ys[i]/mx*120).toFixed(1)).join(' ')}"/>`};
+  const band=ws.slice(0,-1).map(v=>`<rect x="${X(v).toFixed(1)}" y="146" width="${(X(v+5)-X(v)+0.6).toFixed(1)}" height="12" fill="${lineCol(v+2.5)}"/>`).join('');
+  $('specSvg').innerHTML=`<line x1="20" y1="140" x2="345" y2="140" stroke="#3a4656"/>${band}
+    ${curve(v=>planck(v,5772),'#ffd27a')}${curve(v=>planck(v,5772)*Math.pow(v,-4),'#9ee7ff')}${curve(v=>cmf(v)[1],'#c3ccd6')}
+    <line x1="${X(w)}" y1="14" x2="${X(w)}" y2="160" stroke="#e8c46a" stroke-dasharray="3 3"/>
+    ${[400,500,600,700].map(v=>`<text x="${X(v)-10}" y="176" font-size="11" fill="#8a97a8">${v}</text>`).join('')}<text x="300" y="188" font-size="11" fill="#8a97a8">nm</text>`;
+  $('specSvg').setAttribute('aria-label',`Spectrum from 380 to 750 nanometres: sunlight peaks near 500 nm, air-scattered sunlight rises towards violet, the eye is most sensitive near 555 nm. Marker at ${w} nm, scattered ${r700.toFixed(2)} times as much as 700 nm red.`)}
+$('wl').addEventListener('input',ch1);ch1();
+const swSky=hex(norm(bal(i=>SUN[i]*Math.pow(WL[i],-4)))),swSun=hex(norm(bal(i=>SUN[i]))),swV=lineCol(410),swB=lineCol(470);
+$('swatches').innerHTML=[[swSun,'Sunlight above the air'],[swSky,'Sunlight × 1/λ⁴: the sky'],[swB,'Pure 470 nm blue'],[swV,'Pure 410 nm violet']].map(([c,t])=>`<div><i style="background:${c}" role="img" aria-label="${esc(t)} colour swatch, ${c}"></i>${esc(t)}</div>`).join('');
+
+// ---- Chapter 2 ----
+const opt=(c,i)=>`<option value="${i}">${esc(c[0])}</option>`;
+const saved=getJ('golapada-place');
+if(saved&&typeof saved.lat==='number'&&typeof saved.lon==='number'){const i=PLACES.findIndex(c=>c[0]===saved.n||(Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05));
+  $('place').innerHTML=PLACES.map(opt).join('');
+  if(i>=0)$('place').value=i;else{PLACES.unshift([saved.n||'Your place',saved.lat,saved.lon,saved.tz||'UTC']);$('place').innerHTML=PLACES.map(opt).join('');$('place').value=0}}
+else{$('place').innerHTML=PLACES.map(opt).join('');$('place').value=0}
+const ymdIn=(ms,tz)=>{try{return new Date(ms).toLocaleDateString('en-CA',{timeZone:tz})}catch(e){return new Date(ms).toISOString().slice(0,10)}};
+const tfmt=(ms,tz)=>{try{return new Date(ms).toLocaleTimeString('en-IN',{timeZone:tz,hour:'numeric',minute:'2-digit'})}catch(e){return new Date(ms).toISOString().slice(11,16)+' UTC'}};
+let P=PLACES[+$('place').value],RS=null;
+$('day').value=ymdIn(Date.now(),P[3]);
+function setDay(){P=PLACES[+$('place').value];const [y,m,d]=$('day').value.split('-').map(Number);if(!y){RS=null;return}
+  const r=riseSet(y,m,d,P[1],P[2],1),s=riseSet(y,m,d,P[1],P[2],-1),n=noonOf(y,m,d,P[2]);RS={r,s,n};
+  if(r&&s){const span=Math.round((s-r)/6e4);$('tm').max=span;$('tm').disabled=false}else{$('tm').max=0;$('tm').disabled=true}}
+function setTime(ms){if(!RS||!RS.r)return;$('tm').value=Math.max(0,Math.min(+$('tm').max,Math.round((ms-RS.r)/6e4)));ch2()}
+const SKY_E=[0,1,2,3,5,7,10,14,20,28,38,50,65,80,90];
+const yOf=e=>176-e/90*164;
+function ch2(){if(!RS){return}
+  const b=+$('haze').value;
+  if(!RS.r||!RS.s){const up=altAt(RS.n,P[1],P[2])>-0.833;$('setTxt').innerHTML=up?`The Sun does not set in ${esc(P[0])} on this day.`:`The Sun does not rise in ${esc(P[0])} on this day.`;$('skySvg').innerHTML='';$('daySvg').innerHTML='';$('skyKv').innerHTML='';$('tOut').textContent='';$('skySvg').setAttribute('aria-label','No sunrise or sunset on this day');$('daySvg').setAttribute('aria-label','No sunrise or sunset on this day');return}
+  const t=RS.r+(+$('tm').value)*6e4,alt=Math.max(0,altAt(t,P[1],P[2])),S=sunLight(alt,b);
+  $('tOut').textContent=tfmt(t,P[3]);
+  $('setTxt').innerHTML=`Sunset in ${esc(P[0])}: <b>${tfmt(RS.s,P[3])}</b> <span class="sub">(sunrise ${tfmt(RS.r,P[3])}, noon ${tfmt(RS.n,P[3])})</span>`;
+  const K=kFor(alt,b),stops=away=>SKY_E.map(e=>`<stop offset="${(1-e/90).toFixed(3)}" stop-color="${hex(expo(skyLin(e,alt,b,away),K))}"/>`).reverse().join('');
+  const sc=hex(S.rgb),sy=yOf(alt),r=11;
+  $('skySvg').innerHTML=`<defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">${stops(true)}</linearGradient><linearGradient id="skyT" x1="0" y1="0" x2="0" y2="1">${stops(false)}</linearGradient><radialGradient id="glow"><stop offset="0" stop-color="${sc}" stop-opacity=".55"/><stop offset="1" stop-color="${sc}" stop-opacity="0"/></radialGradient></defs>
+    <rect x="0" y="12" width="176" height="164" fill="url(#skyA)"/><rect x="184" y="12" width="176" height="164" fill="url(#skyT)"/>
+    <circle cx="272" cy="${sy.toFixed(1)}" r="${r*3}" fill="url(#glow)"/><circle cx="272" cy="${sy.toFixed(1)}" r="${r}" fill="${sc}"/>
+    <rect x="0" y="176" width="360" height="34" fill="#0b1017"/><rect x="0" y="0" width="360" height="12" fill="#0b1017"/><line x1="0" y1="176" x2="360" y2="176" stroke="#3a4656"/>
+    <text x="4" y="192" font-size="11" fill="#c3ccd6">Away from the Sun</text><text x="188" y="192" font-size="11" fill="#c3ccd6">Towards the Sun</text><text x="4" y="206" font-size="11" fill="#8a97a8">horizon at the bottom, overhead at the top · Sun not to scale</text>`;
+  const T=w=>Math.exp(-S.m*(tauR(w)+tauA(w,b)));
+  $('skySvg').setAttribute('aria-label',`Sky away from and towards the Sun at ${tfmt(t,P[3])} in ${P[0]}: Sun ${alt.toFixed(1)} degrees up, colour ${sc}; ${Math.round(T(450)*100)} percent of blue and ${Math.round(T(700)*100)} percent of red light gets through.`);
+  $('skyKv').innerHTML=`<span>Sun's height</span><b>${alt.toFixed(1)}° above the horizon</b><span>Air crossed</span><b>${S.m.toFixed(2)} × the air straight overhead</b><span>Blue (450 nm) getting through</span><b>${(T(450)*100).toFixed(T(450)<0.01?2:0)}%</b><span>Red (700 nm) getting through</span><b>${(T(700)*100).toFixed(0)}%</b><span>Sun's colour</span><b><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${sc};vertical-align:-2px;margin-right:6px"></span>${sc}</b>`;
+  // the Sun's colour through the day
+  const N=7,pts=[];for(let k=0;k<N;k++){const tk=RS.r+(RS.s-RS.r)*k/(N-1),ak=Math.max(0,altAt(tk,P[1],P[2]));pts.push([tk,hex(sunLight(ak,b).rgb)])}
+  $('daySvg').innerHTML=pts.map(([tk,c],k)=>{const x=24+k*52;return `<circle cx="${x}" cy="24" r="16" fill="${c}"/><text x="${x}" y="62" font-size="11" fill="#c3ccd6" text-anchor="middle">${esc(tfmt(tk,P[3]))}</text>`}).join('');
+  $('daySvg').setAttribute('aria-label',`Sun colour from sunrise to sunset: ${pts.map(([tk,c])=>tfmt(tk,P[3])+' '+c).join(', ')}`)}
+const now=()=>{if(!RS||!RS.r){ch2();return}const t=Date.now();setTime(t<RS.r||t>RS.s?RS.s-3600e3:t)};
+$('place').addEventListener('change',()=>{P=PLACES[+$('place').value];$('day').value=ymdIn(Date.now(),P[3]);setDay();now()});
+$('day').addEventListener('change',()=>{setDay();if(RS&&RS.r)setTime(RS.s-3600e3);else ch2()});
+$('haze').addEventListener('change',ch2);$('tm').addEventListener('input',ch2);
+$('bNoon').addEventListener('click',()=>RS&&setTime(RS.n));$('bHour').addEventListener('click',()=>RS&&setTime(RS.s-3600e3));
+$('bSet').addEventListener('click',()=>RS&&setTime(RS.s));$('bNow').addEventListener('click',()=>{$('day').value=ymdIn(Date.now(),P[3]);setDay();now()});
+setDay();if(RS&&RS.r)now();else ch2();
+
+// ---- Chapter 3: Raman shift ----
+const ramanOut=(nm,cm)=>1e7/(1e7/nm-cm);
+function ch3(){const L=+$('laser').value,s=+$('sh').value,o=ramanOut(L,s),vis=v=>v>=380&&v<=750;
+  $('shOut').textContent=s+' cm⁻¹';
+  $('ramTxt').innerHTML=`${L} nm in → most comes out at ${L} nm; about one photon in a million at <b>${o.toFixed(1)} nm</b>`;
+  const cL=vis(L)?lineCol(L):'#b48cff',cO=vis(o)?lineCol(o):(o<380?'#b48cff':'#8a3a3a');
+  $('ramSvg').innerHTML=`<line x1="10" y1="40" x2="140" y2="40" stroke="${cL}" stroke-width="5"/><text x="10" y="24" font-size="12" fill="#c3ccd6">laser ${L} nm${vis(L)?'':' (invisible)'}</text>
+    <circle cx="166" cy="40" r="24" fill="#1f2a38" stroke="#8a97a8"/><text x="166" y="44" font-size="10" fill="#e7edf3" text-anchor="middle">molecule</text>
+    <line x1="192" y1="34" x2="350" y2="16" stroke="${cL}" stroke-width="5"/><text x="350" y="34" font-size="11" fill="#c3ccd6" text-anchor="end">same colour</text>
+    <line x1="192" y1="48" x2="350" y2="70" stroke="${cO}" stroke-width="1.6" stroke-dasharray="4 3"/><text x="200" y="88" font-size="11" fill="#c3ccd6">shifted: ${o.toFixed(1)} nm${vis(o)?'':' (invisible)'}</text>`;
+  $('ramSvg').setAttribute('aria-label',`A ${L} nanometre laser hits a molecule; most light leaves at ${L} nm, a tiny fraction leaves shifted to ${o.toFixed(1)} nm for a ${s} per centimetre vibration.`)}
+$('laser').addEventListener('change',ch3);$('sh').addEventListener('input',ch3);ch3();
+
+// ---------- checks that need no network ----------
+(function(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  const r=Math.pow(700/450,4);c('Blue 450 nm vs red 700 nm scattering, (700/450)⁴','5.86 (Rayleigh’s 1/λ⁴ law; arithmetic)',r.toFixed(3)+'×',Math.abs(r-5.855)<0.005);
+  const a90=airMass(90),a30=airMass(30),a0=airMass(0);
+  c('Kasten–Young air mass, Sun overhead (90°)','1.000 by definition (±0.001)',a90.toFixed(4),Math.abs(a90-1)<0.001);
+  c('Kasten–Young air mass, Sun 30° up','≈2: sec 60° = 2 for a flat atmosphere, “approximately 2” (Wikipedia, Air mass); ±0.01',a30.toFixed(3),Math.abs(a30-2)<0.01);
+  c('Kasten–Young air mass at the horizon (0°)','“approximately 38” (Kasten &amp; Young via Wikipedia); ±0.3',a0.toFixed(2),Math.abs(a0-38)<0.3);
+  const t5=tauR(550);c('Rayleigh optical depth at 550 nm, sea level','0.097069 (Bodhaine et al. 1999, Table 3, 45°N, 1013.25 hPa); ±0.0005',t5.toFixed(5),Math.abs(t5-0.097069)<0.0005);
+  const t4=tauR(450),t7=tauR(700);c('Rayleigh optical depth at 450 and 700 nm','0.22111 and 0.036424 (Bodhaine et al. 1999, Table 3); ±0.5%',t4.toFixed(5)+' and '+t7.toFixed(6),Math.abs(t4/0.22111-1)<0.005&&Math.abs(t7/0.036424-1)<0.005);
+  c('Real air vs the pure 1/λ⁴ law, τ(450)/τ(700)','a little above 5.86, since air’s refractive index varies with colour (Bodhaine Table 3: 6.07)',(t4/t7).toFixed(2),Math.abs(t4/t7-0.22111/0.036424)<0.03&&t4/t7>5.86);
+  const y555=cmf(555)[1];c('Eye sensitivity fit at 555 nm, ȳ(555)','1.000 (CIE 1931; Wyman et al. fit); ±0.01',y555.toFixed(3),Math.abs(y555-1)<0.01);
+  const sky=bal(i=>SUN[i]*Math.pow(WL[i],-4));c('Rayleigh-scattered sunlight comes out blue','internal check: blue > green > red after the CIE conversion','R:G:B = '+norm(sky).map(v=>v.toFixed(2)).join(':'),sky[2]>sky[1]&&sky[1]>sky[0]);
+  const sunset=sunLight(0,0.2).rgb,noon=sunLight(70,0.2).rgb;c('The model’s Sun reddens towards the horizon','internal check: blue/red at 0° below blue/red at 70°',(sunset[2]/sunset[0]).toFixed(2)+' vs '+(noon[2]/noon[0]).toFixed(2),sunset[2]/sunset[0]<noon[2]/noon[0]&&sunset[2]/sunset[0]<0.3);
+  const et=sunAt(Date.UTC(2026,10,3,12)).eot;c('Equation of time, 3 November (as in eratosthenes.html)','+16.4 min (NOAA)',et.toFixed(1)+' min',Math.abs(et-16.4)<0.2);
+  const sol=sunAt(Date.UTC(2026,5,21,8,24)).dec;c('Sun over the Tropic of Cancer, June solstice 2026','+23.44°',sol.toFixed(3)+'°',Math.abs(sol-23.436)<0.01);
+  const hm=(ms,tz)=>{const s=new Date(ms).toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}),[h,m]=s.split(':').map(Number);return {s,v:h*60+m}};
+  for(const [n,lat,lon,tz,y,m,d,sg,pub,pm] of [['Delhi sunset, 2 Dec 2026',28.61,77.21,'Asia/Kolkata',2026,12,2,-1,'17:23 IST (timeanddate.com)',17*60+23],['Delhi sunrise, 2 Dec 2026',28.61,77.21,'Asia/Kolkata',2026,12,2,1,'06:56 IST (timeanddate.com)',6*60+56],['London sunset, 21 Jun 2026',51.51,-0.13,'Europe/London',2026,6,21,-1,'21:21 BST (timeanddate.com)',21*60+21]]){
+    const t=hm(riseSet(y,m,d,lat,lon,sg),tz);c(n,pub+'; ±2 min (different coordinates and rounding)',t.s,Math.abs(t.v-pm)<=2)}
+  const ro=ramanOut(532,1332);c('Raman shift arithmetic: 532 nm laser, 1332 cm⁻¹ shift','572.6 nm (internal check: 1/λ′ = 1/λ − shift)',ro.toFixed(1)+' nm',Math.abs(ro-572.6)<0.1);
+  const facts=[['Raman’s Nobel Prize in Physics','1930, sole laureate (nobelprize.org)','1930'],['Raman born / died','7 Nov 1888, Tiruchirappalli / 21 Nov 1970, Bangalore (nobelprize.org)','7 Nov 1888 / 21 Nov 1970'],['First sight of the new lines','28 Feb 1928 (Raman’s own account; Wikipedia, C. V. Raman); nobelprize.org gives only “1928”','28 Feb 1928'],['Voyage on the S.S. Narkunda','September 1921; “The colour of the sea”, Nature, November 1921 (Wikipedia, C. V. Raman)','Sep 1921 / Nov 1921']];
+  const txt=document.querySelector('#c-h').parentNode.textContent;
+  const has=[/1930[^]*Nobel Prize in Physics/,/7 November 1888/,/21 November 1970/,/28 February 1928/,/September 1921/,/November 1921/].map(re=>re.test(txt));
+  facts.forEach((f,i)=>{const ok=i===0?has[0]:i===1?has[1]&&has[2]:i===2?has[3]:has[4]&&has[5];c(f[0],f[1],'page says '+f[2],ok)});
+  $('skychk').querySelector('tbody').innerHTML=rows.join('')})();
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=sky-colour.html&amp;title=Mistake%20on%20sky-colour.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

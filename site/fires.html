@@ -1,0 +1,293 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Fire and Smoke from Space</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: hot spots seen by the VIIRS satellites around your place (newest pass and the day before), then a 3-day
+   smoke, haze and dust outlook from the CAMS model. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--fire:#ff7a45;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:19px;margin:14px 0 6px;text-transform:uppercase;color:#d5dde6}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);flex:1 1 140px;min-width:0}
+select,input,.btn{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
+.btn{font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;width:auto;flex:0 0 auto}.btn:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.big{font:700 clamp(22px,3.6vw,30px)/1.2 var(--display);color:var(--ink);margin:12px 0 6px}.big b{color:var(--fire)}
+svg{display:block;width:100%;height:auto}svg text{font-family:var(--body);fill:#aeb9c6}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.banner{display:none;border:1px solid var(--warn);background:#2a1d08;color:#ffd9a0;border-radius:6px;padding:10px 12px;font-size:14px}
+.warnbox{border:1px solid var(--bad);background:#24100e;border-radius:6px;padding:12px 14px}
+.warnbox p{color:#f1d2cd}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:#aeb9c6;margin-top:6px}
+.sat{position:relative;width:100%;max-width:512px;aspect-ratio:1/1;background:#000;border-radius:4px;overflow:hidden}
+.sat img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.sat .pin{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid var(--met);border-radius:50%;box-shadow:0 0 0 2px #000}
+.tag{display:inline-block;font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+details summary{cursor:pointer;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--met)}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+ul{margin:4px 0 10px;padding-left:20px;color:#c3ccd6}li{margin:3px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html" aria-current="page">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html" aria-current="page">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Earth from above · Fire and smoke</div>
+  <h1>Fire and smoke from space</h1>
+  <p>Twice a day, weather satellites pass over every place on Earth and feel the heat of fires below. See the hot spots they found near you, on top of the satellite's own colour photo, and what the air may carry over the next three days.</p>
+</header>
+
+<section class="card" aria-labelledby="place-h">
+  <h2 id="place-h">Your place</h2>
+  <div class="pick">
+    <label class="f">City<select id="city"></select></label>
+    <button class="btn" id="gps" type="button">Use my location</button>
+  </div>
+  <p class="sub" id="privacy" style="margin-top:8px"></p>
+</section>
+
+<div class="banner" id="offline" role="status"></div>
+
+<section class="card" aria-labelledby="fire-h">
+  <h2 id="fire-h">Hot spots seen from space</h2>
+  <p>Each <b style="color:var(--fire)">orange-red dot</b> is a spot the VIIRS instrument found much hotter than its surroundings during the satellite's day or night pass. The blue ring marks your place (rounded). Grey or black patches are areas with no picture yet, or where the satellite's swath did not reach.</p>
+  <div class="pick"><label class="f" style="max-width:260px">Area around you<select id="box">
+    <option value="1">±1° (about 220 km across)</option>
+    <option value="3" selected>±3° (about 670 km across)</option>
+    <option value="8">±8° (about 1,800 km across)</option></select></label></div>
+  <p class="big" id="fireTxt" role="status" style="margin-top:14px"></p>
+  <div class="two" style="margin-top:10px">
+    <figure><span class="tag">Newest pass</span>
+      <div class="sat"><img id="img0" alt="Satellite colour picture with fire hot spots: newest pass" width="512" height="512"><img id="ov0" alt="" width="512" height="512"><span class="pin" title="Your place (rounded)"></span></div>
+      <figcaption id="cap0">Loading…</figcaption></figure>
+    <figure><span class="tag">The day before</span>
+      <div class="sat"><img id="img1" alt="Satellite colour picture with fire hot spots: the day before" width="512" height="512"><img id="ov1" alt="" width="512" height="512"><span class="pin" title="Your place (rounded)"></span></div>
+      <figcaption id="cap1">Loading…</figcaption></figure>
+  </div>
+  <p class="note">A hot spot is <b>not</b> a confirmed wildfire. It can be a farmer burning crop stubble (Punjab and Haryana in October and November), a factory, a gas flare, a brick kiln or a volcano. Each VIIRS pixel is about 375 m wide, so one dot can be a single burning field or part of a large front, and small or short fires between passes are missed. Thick cloud and smoke can hide fires completely.</p>
+  <p class="sub" id="season" style="margin-top:10px"></p>
+</section>
+
+<section class="card" aria-labelledby="smoke-h">
+  <h2 id="smoke-h">Smoke, haze and dust: the next 3 days</h2>
+  <p class="big" id="smokeTxt" role="status">Loading the air forecast…</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Smoke outlook by day"><table id="smokeTbl"><thead><tr><th>Day</th><th>Fine particles (PM2.5, day average)</th><th>Haze (aerosol optical depth, highest)</th><th>Dust (highest)</th></tr></thead><tbody></tbody></table></div>
+  <h3>Hour by hour: fine particles (PM2.5)</h3>
+  <svg id="pmSvg" viewBox="0 0 600 220" role="img" aria-label="Hourly PM2.5 forecast chart"></svg>
+  <p class="sub" id="srcAQ" style="margin-top:8px"></p>
+  <p class="note">The forecast model (CAMS) cannot tell smoke from fires apart from car, factory or cooking pollution in these numbers: PM2.5 counts all tiny particles. Haze uses aerosol optical depth: how much the particles in the whole column of air dim the sunlight. The words for haze (below 0.3 light, 0.3 to 0.6 some, 0.6 to 1.0 thick, above 1.0 very thick) are Golapada's own rough guide, not an official scale. Health categories for PM2.5 follow India's CPCB National Air Quality Index bands, applied to the model's day average.</p>
+</section>
+
+<section class="card warnbox" aria-labelledby="warn-h">
+  <h2 id="warn-h">Not an official warning</h2>
+  <p>This page is for learning. It can be hours old, miss fires under cloud, and the air forecast is a model, not a measurement. For a fire near you, follow your local fire service and these agencies:</p>
+  <ul>
+    <li>California: <a href="https://www.fire.ca.gov/incidents">CAL FIRE incidents</a></li>
+    <li>United States: <a href="https://inciweb.wildfire.gov/">InciWeb</a> and the <a href="https://fire.airnow.gov/">AirNow Fire and Smoke Map</a></li>
+    <li>India: <a href="https://fsiforestfire.gov.in/">Forest Survey of India fire alerts</a> and <a href="https://cpcb.nic.in/">CPCB</a> (air quality)</li>
+  </ul>
+</section>
+
+<details class="card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="firechk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Pictures: NASA GIBS WMS 1.3.0 in EPSG:4326, so the box is given as south latitude, west longitude, north latitude, east longitude. The box is square in degrees, so far from the equator it is squeezed east to west (a simplification). Which day counts as "newest": the VIIRS afternoon pass is taken as 1:30 pm local solar time (13.5 h − longitude/15 in UTC) plus about 3 hours before the picture is ready; this is an estimate, and the real pass can be up to about an hour and a half either side. GIBS daily pictures are labelled by UTC date. Hot-spot clusters are counted from the overlay picture: touching dots merge, so the count is a lower bound and not a fire count. True colour comes from NOAA-20 VIIRS (NOAA-21 if that fails); hot spots from NOAA-20 and NOAA-21 together. Suomi NPP is left out because its fire layer did not load from GIBS when this page was built (December 2026), and Terra MODIS ended on 1 December 2026 (NASA Earthdata).</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="outdoors.html" style="--k:#7ee0a0"><b>Best Hour Outdoors</b><span>When are air, Sun and heat kindest today and tomorrow? Hourly scores for walking, running and children&#x27;s play, with AQI, UV, wet-bulb heat stress and a clear rest-in-the-shade signal.</span></a><a href="earth-from-above.html" style="--k:#6ec3ff"><b>Earth from Above</b><span>Today&#x27;s photographs of the whole sunlit Earth from NASA&#x27;s camera 1.5 million km away. Spin the day and find India.</span></a><a href="weather.html" style="--k:#5aa9ff"><b>Weather and Climate</b><span>Your city&#x27;s weather now with the live satellite picture, 48 hours and 16 days with where the models disagree, the last 30 days against normal, this date since 1940, warming stripes, records, monsoon rain, projections to 2050, and the space weather that reaches GPS.</span></a></div></section>
+<footer class="card">
+  <b>Sources and credits.</b> Satellite pictures and hot spots: <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api">NASA Global Imagery Browse Services (GIBS)</a>, part of NASA's Earth Science Data and Information System; VIIRS corrected reflectance and the VIIRS 375 m active fire product (NOAA-20, NOAA-21) from <a href="https://www.earthdata.nasa.gov/data/tools/firms">NASA FIRMS / LANCE</a>. Air forecast: <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo air-quality API</a> (CC BY 4.0), from the Copernicus Atmosphere Monitoring Service (CAMS) global model. Facts checked: <a href="https://www.earthdata.nasa.gov/data/tools/firms/faq">FIRMS FAQ</a> and <a href="https://www.earthdata.nasa.gov/data/instruments/viirs/viirs-i-band-375-m-active-fire-data">VIIRS 375 m active fire page</a> (NASA Earthdata); India AQI bands from <a href="https://ies.gov.in/arthapedia/concept/national-air-quality-index">Arthapedia (Indian Economic Service)</a>, after CPCB 2014; Punjab season dates from <a href="https://www.tribuneindia.com/news/punjab/heart-of-punjab-state-reports-54-drop-in-stubble-burning-tarn-taran-overtakes-sangrur">The Tribune, 8 December 2025</a>, citing officials.
+  <br><b>Kept on your phone only:</b> the last good air forecast for your rounded position (so the smoke outlook still works offline). The page reads the city saved in <a href="me.html">My Space</a>, if any, and never changes it. Satellite pictures are not saved. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>(()=>{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const GIBS='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi',AQ='https://air-quality-api.open-meteo.com/v1/air-quality';
+const round1=x=>Math.round(x*10)/10;   // about 11 km: the only position that ever leaves the phone
+const fx=(x,d=0)=>x==null||isNaN(x)?'–':(+x).toFixed(d);
+function ago(ms){const m=Math.round(ms/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+async function getJSON(url,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const CITY=[['Delhi',28.61,77.21,'Asia/Kolkata'],['Mumbai',19.08,72.88,'Asia/Kolkata'],['Bengaluru',12.97,77.59,'Asia/Kolkata'],['Chennai',13.08,80.27,'Asia/Kolkata'],['Kolkata',22.57,88.36,'Asia/Kolkata'],['Hyderabad',17.39,78.49,'Asia/Kolkata'],['Guwahati',26.14,91.74,'Asia/Kolkata'],['Thiruvananthapuram',8.52,76.94,'Asia/Kolkata'],
+  ['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['New York',40.71,-74.01,'America/New_York'],['London',51.51,-0.13,'Europe/London'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Sydney',-33.87,151.21,'Australia/Sydney']];
+
+// ---------- the rules (all checked below on fixed inputs) ----------
+const VIIRS_M=375;                 // VIIRS I-band active fire pixel at nadir, metres (NASA FIRMS)
+const PASS_LST=13.5,LATENCY_H=3;   // afternoon pass at ~13:30 local solar time; ~3 h until GIBS has the picture
+const FIRE_LAYERS='VIIRS_NOAA20_Thermal_Anomalies_375m_All,VIIRS_NOAA21_Thermal_Anomalies_375m_All';
+const BASE_LAYERS=['VIIRS_NOAA20_CorrectedReflectance_TrueColor','VIIRS_NOAA21_CorrectedReflectance_TrueColor'];
+// WMS 1.3.0 + EPSG:4326 wants the box as minLat,minLon,maxLat,maxLon; only rounded numbers go in
+function bboxFor(lat,lon,d){lat=round1(lat);lon=round1(lon);const cl=(v,a)=>Math.max(-a,Math.min(a,v));
+  return [cl(lat-d,90),cl(lon-d,180),cl(lat+d,90),cl(lon+d,180)].map(v=>v.toFixed(1)).join(',')}
+function wmsURL(layers,lat,lon,d,day,png){return `${GIBS}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=${bboxFor(lat,lon,d)}&WIDTH=512&HEIGHT=512&FORMAT=${png?'image/png&TRANSPARENT=TRUE':'image/jpeg'}&LAYERS=${layers}&TIME=${day}`}
+const passUTCh=lon=>{let h=PASS_LST-lon/15;if(h>=24)h-=24;if(h<0)h+=24;return h};
+const isoDay=ms=>new Date(ms).toISOString().slice(0,10);
+// the newest UTC date whose afternoon pass over this longitude should already be in GIBS, and the day before
+function pickDays(nowMs,lon){const h=passUTCh(lon),d0=Math.floor(nowMs/864e5)*864e5;
+  for(let k=0;k<4;k++){const d=d0-k*864e5;if(d+(h+LATENCY_H)*36e5<=nowMs)return [isoDay(d),isoDay(d-864e5)]}return [isoDay(d0-4*864e5),isoDay(d0-5*864e5)]}
+// India's CPCB AQI bands for 24-hour PM2.5 (µg/m³)
+const CPCB=[[30,'Good','#5fd6a0'],[60,'Satisfactory','#a8dc6a'],[90,'Moderately polluted','#e8d35a'],[120,'Poor','#ffb347'],[250,'Very poor','#ff6b5e'],[Infinity,'Severe','#ff8fd0']];
+const cpcbCat=pm=>{const v=Math.round(pm);for(let i=0;i<CPCB.length;i++)if(v<=CPCB[i][0])return {i,name:CPCB[i][1],col:CPCB[i][2]}};
+const hazeWord=a=>a==null?'no data':a<0.3?'light haze':a<0.6?'some haze':a<1?'thick haze':'very thick haze';
+const dustWord=d=>d==null?'no data':d>=100?'dusty':d>=50?'some dust':'little dust';
+// one day's outlook from its hourly values
+function dayOutlook(pm,aod,dust){const v=a=>a.filter(x=>x!=null&&!isNaN(x));const p=v(pm),a=v(aod),u=v(dust);
+  const mean=p.length?p.reduce((s,x)=>s+x,0)/p.length:null,amax=a.length?Math.max(...a):null,umax=u.length?Math.max(...u):null,cat=mean==null?null:cpcbCat(mean);
+  const cause=umax!=null&&umax>=100?'dust':cat&&cat.i>=3?'smoke or other fine-particle pollution':amax!=null&&amax>=0.6?'haze':'none';
+  return {mean,amax,umax,cat,haze:hazeWord(amax),dust:dustWord(umax),cause}}
+function sentence(o){if(!o.cat)return 'No forecast numbers for this day.';
+  const c=o.cause==='dust'?'Dust is the main worry.':o.cause==='none'?'Mostly clear air expected.':o.cause==='haze'?'Hazy skies, but fine particles near the ground stay moderate.':'Expect smoky, hazy air: fine particles are high (the model cannot say how much is fire smoke).';
+  return `${o.cat.name} (PM2.5 about ${Math.round(o.mean)} µg/m³), ${o.haze}, ${o.dust}. ${c}`}
+// Punjab's stubble-burning season (Sep 15 to Nov 30; Oct 15 to Nov 15 the busiest window)
+const md=(m,d)=>m*100+d,punjabSeason=(m,d)=>{const x=md(m,d);return x>=md(10,15)&&x<=md(11,15)?'peak':x>=md(9,15)&&x<=md(11,30)?'season':'off'};
+// count separate hot-spot clusters in an RGBA overlay (alpha > 64); touching dots merge into one
+function countBlobs(data,w,h){const seen=new Uint8Array(w*h),st=[];let n=0;
+  for(let i=0;i<w*h;i++){if(seen[i]||data[i*4+3]<=64)continue;n++;seen[i]=1;st.push(i);
+    while(st.length){const j=st.pop(),x=j%w,y=(j-x)/w;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const q=Y*w+X;if(!seen[q]&&data[q*4+3]>64){seen[q]=1;st.push(q)}}}}
+  return n}
+
+// ---------- the place (read only: this page never writes golapada-place) ----------
+$('city').innerHTML='<optgroup label="India">'+CITY.map((c,i)=>c[3]==='Asia/Kolkata'?`<option value="${i}">${c[0]}</option>`:'').join('')+'</optgroup><optgroup label="Elsewhere">'+CITY.map((c,i)=>c[3]!=='Asia/Kolkata'?`<option value="${i}">${c[0]}</option>`:'').join('')+'</optgroup><option value="gps" hidden>My location (rounded)</option>';
+let P;{const p=getJ('golapada-place');const i=p?CITY.findIndex(c=>c[0]===p.n):-1;
+  if(i>=0)P={n:CITY[i][0],lat:CITY[i][1],lon:CITY[i][2],tz:CITY[i][3]};
+  else if(p&&isFinite(p.lat)&&isFinite(p.lon))P={n:p.n||'My location',lat:round1(p.lat),lon:round1(p.lon),tz:p.tz||'UTC',gps:true};
+  else P={n:CITY[0][0],lat:CITY[0][1],lon:CITY[0][2],tz:CITY[0][3]};
+  $('city').value=P.gps?'gps':String(CITY.findIndex(c=>c[0]===P.n))}
+$('city').addEventListener('change',()=>{if($('city').value==='gps')return;const c=CITY[+$('city').value];P={n:c[0],lat:c[1],lon:c[2],tz:c[3]};loadAll()});
+$('gps').addEventListener('click',()=>{if(!navigator.geolocation){$('gps').textContent='Location not available';return}
+  $('gps').textContent='Finding you…';navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=round1(pos.coords.latitude),lon=round1(pos.coords.longitude); // rounded before anything else touches it
+    P={n:'My location',lat,lon,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',gps:true};$('city').value='gps';$('gps').textContent='Use my location';loadAll()},
+   ()=>{$('gps').textContent='Location refused: pick a city'},{enableHighAccuracy:false,timeout:15000,maximumAge:6e5})});
+$('box').addEventListener('change',()=>loadFires());
+const pos=()=>`${round1(P.lat).toFixed(1)}°, ${round1(P.lon).toFixed(1)}°`;
+
+// ---------- fires ----------
+let fireGen=0;const blobs=[null,null];
+function loadFires(){const gen=++fireGen,d=+$('box').value,days=pickDays(Date.now(),P.lon),h=passUTCh(round1(P.lon));
+  $('fireTxt').innerHTML='Looking for hot spots…';blobs[0]=blobs[1]=null;
+  days.forEach((day,k)=>{let b=0;const img=$('img'+k),ov=$('ov'+k),cap=$('cap'+k),passMs=Date.parse(day+'T00:00Z')+h*36e5;
+    const dm=`${+day.slice(8)} ${MON[+day.slice(5,7)-1]}`;
+    img.onerror=()=>{if(gen!==fireGen)return;if(++b<BASE_LAYERS.length)img.src=wmsURL(BASE_LAYERS[b],P.lat,P.lon,d,day,false);else cap.textContent=`The colour picture for ${dm} could not be loaded just now.`};
+    img.onload=()=>{if(gen!==fireGen)return;img.alt=`Satellite colour picture, ${dm} (UTC date), ${2*d} degrees square around ${P.n}`};
+    img.src=wmsURL(BASE_LAYERS[0],P.lat,P.lon,d,day,false);
+    ov.crossOrigin='anonymous';
+    ov.onerror=()=>{if(gen!==fireGen)return;cap.innerHTML=`The hot-spot layer for ${dm} could not be loaded just now.`;blobs[k]=-1;fireSummary(days)};
+    ov.onload=()=>{if(gen!==fireGen)return;let n=null;try{const cv=document.createElement('canvas');cv.width=512;cv.height=512;const g=cv.getContext('2d');g.drawImage(ov,0,0,512,512);n=countBlobs(g.getImageData(0,0,512,512).data,512,512)}catch(e){n=null}
+      blobs[k]=n;cap.innerHTML=`<b>${dm}</b> (UTC date). VIIRS on NOAA-20 and NOAA-21; afternoon pass about ${ago(Date.now()-passMs)}, hot spots from day and night passes. ${n==null?'':`About <b>${n}</b> separate hot-spot cluster${n===1?'':'s'} in this box. `}Area: ${2*d}° × ${2*d}°. Source: NASA GIBS / FIRMS.`;
+      fireSummary(days)};
+    ov.src=wmsURL(FIRE_LAYERS,P.lat,P.lon,d,day,true)});
+  const [m,dd]=[+days[0].slice(5,7),+days[0].slice(8)],ps=punjabSeason(m,dd);
+  $('season').innerHTML=P.tz==='Asia/Kolkata'?(ps==='off'?`Punjab and Haryana's stubble-burning season (15 September to 30 November) is over for this year; hot spots in north India now are more often industry, kilns or forest fires.`:`It is ${ps==='peak'?'the <b>busiest window</b> (15 October to 15 November)':'<b>within</b>'} of Punjab's stubble-burning season (15 September to 30 November, as reported from officials). Many dots across Punjab and Haryana now are burning paddy fields.`)
+    :'Farm burning, prescribed burns and wildfires all show up the same way; your local fire agency (links below) knows which is which.'}
+function fireSummary(days){const n=blobs[0];if(n==null)return;
+  $('fireTxt').innerHTML=n<0?'The hot-spot layer did not load just now.':n===0?`No hot spots in this box on ${+days[0].slice(8)} ${MON[+days[0].slice(5,7)-1]} (UTC). Cloud can hide fires.`:`<b>${n}</b> hot-spot cluster${n===1?'':'s'} near you on the newest pass${blobs[1]!=null&&blobs[1]>=0?`, against ${blobs[1]} the day before`:''}.`}
+
+// ---------- smoke ----------
+let aqGen=0;
+async function loadSmoke(){const gen=++aqGen,lat=round1(P.lat),lon=round1(P.lon),k=lat+','+lon;
+  const url=`${AQ}?latitude=${lat}&longitude=${lon}&hourly=pm2_5,aerosol_optical_depth,dust&forecast_days=3&timezone=auto`;
+  let data=null,t=Date.now(),cached=false;
+  try{data=await getJSON(url);if(!data||!data.hourly||!data.hourly.time)throw new Error('no data');put('gp-fires-last',{k,t,d:data})}
+  catch(e){const c=getJ('gp-fires-last');if(c&&c.k===k&&c.d&&c.d.hourly){data=c.d;t=c.t;cached=true}}
+  if(gen!==aqGen)return;
+  if(!data){$('smokeTxt').textContent='The air forecast could not be loaded just now, and there is no saved copy for this place.';$('srcAQ').textContent='';$('smokeTbl').querySelector('tbody').innerHTML='';$('pmSvg').innerHTML='';return}
+  $('offline').style.display=cached?'block':'none';
+  if(cached)$('offline').textContent=`Offline or the air-quality service did not answer. Showing the saved copy from ${ago(Date.now()-t)} (fetched ${new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}).`;
+  renderSmoke(data,t,cached)}
+function renderSmoke(f,t,cached){const h=f.hourly,days={};
+  h.time.forEach((s,i)=>{const d=s.slice(0,10);(days[d]=days[d]||{pm:[],aod:[],dust:[]});days[d].pm.push(h.pm2_5[i]);days[d].aod.push(h.aerosol_optical_depth[i]);days[d].dust.push(h.dust[i])});
+  const rows=Object.keys(days).sort().map(d=>{const o=dayOutlook(days[d].pm,days[d].aod,days[d].dust),[y,m,dd]=d.split('-').map(Number);return {d,lab:`${WD[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]} ${dd} ${MON[m-1]}`,o}});
+  const worst=rows.filter(r=>r.o.cat).sort((a,b)=>b.o.mean-a.o.mean)[0];
+  $('smokeTxt').innerHTML=worst?`Worst day: <b style="color:${worst.o.cat.col}">${worst.lab}</b>. ${esc(sentence(worst.o))}`:'No forecast numbers came back.';
+  $('smokeTbl').querySelector('tbody').innerHTML=rows.map(r=>`<tr><td>${r.lab}</td><td>${r.o.cat?`<b style="color:${r.o.cat.col}">${fx(r.o.mean)} µg/m³</b> · ${r.o.cat.name}`:'–'}</td><td>${fx(r.o.amax,2)} · ${r.o.haze}</td><td>${fx(r.o.umax)} µg/m³ · ${r.o.dust}</td></tr>`).join('');
+  // hourly chart
+  const pm=h.pm2_5,n=pm.length,W=600,H=220,pl=40,pr=10,pt=10,pb=30,vals=pm.filter(x=>x!=null),top=Math.max(130,...vals)*1.1;
+  const X=i=>pl+(W-pl-pr)*i/Math.max(1,n-1),Y=v=>pt+(H-pt-pb)*(1-v/top);
+  let s=`<rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="#0e141d"/>`;
+  for(const [v,lab] of [[60,'60: Satisfactory ends'],[120,'120: Poor ends']])if(v<top)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#4a5868" stroke-dasharray="4 3"/><text x="${pl+4}" y="${Y(v)-3}" font-size="11">${lab}</text>`;
+  h.time.forEach((s0,i)=>{if(s0.slice(11,13)==='00'){s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${H-pb}" stroke="#1f2a38"/><text x="${X(i)+3}" y="${H-pb+16}" font-size="11">${+s0.slice(8,10)} ${MON[+s0.slice(5,7)-1]}</text>`}});
+  s+=`<text x="4" y="${pt+10}" font-size="11">µg/m³</text><text x="4" y="${H-pb}" font-size="11">0</text><text x="4" y="${Y(Math.round(top*0.9/10)*10)+4}" font-size="11">${Math.round(top*0.9/10)*10}</text>`;
+  let dpath='',pen=false;pm.forEach((v,i)=>{if(v==null){pen=false;return}dpath+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
+  s+=`<path d="${dpath}" fill="none" stroke="#ff7a45" stroke-width="2"/>`;
+  $('pmSvg').innerHTML=s;
+  $('pmSvg').setAttribute('aria-label',`Hourly PM2.5 forecast for ${pos()}: ${rows.map(r=>r.o.cat?`${r.lab} averages ${Math.round(r.o.mean)} micrograms per cubic metre (${r.o.cat.name})`:'').filter(Boolean).join('; ')}`);
+  $('srcAQ').innerHTML=`<b>Source:</b> CAMS global atmospheric composition forecast (about 45 km grid) via the Open-Meteo air-quality API, for the grid point at ${fx(f.latitude,2)}°, ${fx(f.longitude,2)}°. Times are local (${esc(f.timezone||'')}); day 1 starts at midnight, so it includes hours already past. Fetched ${ago(Date.now()-t)}${cached?' (saved copy)':''}. These are model values, not a measurement.`}
+
+function loadAll(){$('privacy').textContent=`Privacy: only the rounded position ${pos()} (or a box around it) is sent, to NASA GIBS and Open-Meteo. No name, no ID.`;loadFires();loadSmoke()}
+loadAll();
+
+// ---------- checks that need no network ----------
+(function(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  const bb=bboxFor(28.6139,77.209,3);c('WMS box for Delhi (28.6139, 77.209), ±3°','25.6,74.2,31.6,80.2 (rounded first; lat,lon order for WMS 1.3.0 EPSG:4326)',bb,bb==='25.6,74.2,31.6,80.2');
+  const bw=bboxFor(-33.87,151.21,8);c('WMS box for Sydney, ±8°','-41.9,143.2,-25.9,159.2',bw,bw==='-41.9,143.2,-25.9,159.2');
+  const be=bboxFor(37.77,175.5,8);c('Box is clipped at the 180° line','29.8,167.5,45.8,180.0',be,be==='29.8,167.5,45.8,180.0');
+  const u=wmsURL(FIRE_LAYERS,28.6139,77.209,1,'2026-12-02',true);const uok=/VERSION=1\.3\.0/.test(u)&&/CRS=EPSG:4326/.test(u)&&/TIME=2026-12-02/.test(u)&&/BBOX=27\.6,76\.2,29\.6,78\.2/.test(u)&&!/28\.61|77\.20/.test(u)&&u.startsWith('https://gibs.earthdata.nasa.gov/');
+  c('Fire URL: GIBS host, WMS 1.3.0, EPSG:4326, TIME set, no unrounded position','all true',uok?'all true':'failed',uok);
+  const d1=pickDays(Date.parse('2026-12-02T19:40Z'),77.2).join(' / ');c('Newest day for Delhi at 19:40 UTC, 2 Dec 2026','2026-12-02 / 2026-12-01 (pass ~08:21 UTC + 3 h already done)',d1,d1==='2026-12-02 / 2026-12-01');
+  const d2=pickDays(Date.parse('2026-12-02T06:00Z'),77.2).join(' / ');c('Newest day for Delhi at 06:00 UTC, 2 Dec 2026','2026-12-01 / 2026-11-30 (today’s pass not ready)',d2,d2==='2026-12-01 / 2026-11-30');
+  const d3=pickDays(Date.parse('2026-12-02T19:40Z'),-117.4).join(' / ');c('Newest day for Riverside at 19:40 UTC, 2 Dec 2026','2026-12-01 / 2026-11-30 (pass ~21:20 UTC not yet)',d3,d3==='2026-12-01 / 2026-11-30');
+  const o1=dayOutlook([140,150,130],[0.5,0.84,0.7],[2,5,3]);c('Smoke rule: PM2.5 140, AOD up to 0.84, dust 5','Very poor, thick haze, little dust, smoke or fine-particle pollution',`${o1.cat.name}, ${o1.haze}, ${o1.dust}, ${o1.cause}`,o1.cat.name==='Very poor'&&o1.haze==='thick haze'&&o1.dust==='little dust'&&o1.cause==='smoke or other fine-particle pollution');
+  const o2=dayOutlook([50,null,52],[0.4,0.5],[90,160]);c('Smoke rule: PM2.5 51, dust 160 (a dust storm)','Satisfactory, dusty, cause dust (missing hours skipped)',`${o2.cat.name}, ${o2.dust}, ${o2.cause}`,o2.cat.name==='Satisfactory'&&o2.dust==='dusty'&&o2.cause==='dust');
+  const o3=dayOutlook([8,10],[0.05,0.1],[0,1]);c('Smoke rule: clean air','Good, light haze, cause none',`${o3.cat.name}, ${o3.haze}, ${o3.cause}`,o3.cat.name==='Good'&&o3.haze==='light haze'&&o3.cause==='none');
+  const g=new Uint8ClampedArray(10*10*4);[[1,1],[2,1],[1,2],[6,6],[8,2]].forEach(([x,y])=>{g[(y*10+x)*4+3]=255});const nb=countBlobs(g,10,10);c('Cluster counter on a 10×10 test picture','3 clusters (two lone dots, one group of 3)',String(nb),nb===3);
+  // published facts (fetched December 2026)
+  const cp=[30,31,60,61,90,91,120,121,250,251].map(v=>cpcbCat(v).name.split(' ')[0]).join(', ');
+  c('<b>Published:</b> India AQI PM2.5 bands at the band edges','Good 0–30, Satisfactory 31–60, Moderately polluted 61–90, Poor 91–120, Very poor 121–250, Severe 250+ (CPCB 2014, via Arthapedia)',cp,cp==='Good, Satisfactory, Satisfactory, Moderately, Moderately, Poor, Poor, Very, Very, Severe');
+  c('<b>Published:</b> VIIRS fire pixel size','“approximately 375 m” (NASA FIRMS FAQ)',VIIRS_M+' m',VIIRS_M===375);
+  c('<b>Published:</b> VIIRS afternoon equator crossing','about 13:30 local (NASA Earthdata, VIIRS 375 m page)',`${Math.floor(PASS_LST)}:${String(Math.round(PASS_LST%1*60)).padStart(2,'0')}`,PASS_LST===13.5);
+  const ps=[[9,14],[9,15],[10,15],[11,15],[11,16],[11,30],[12,1]].map(([m,d])=>punjabSeason(m,d)).join(', ');
+  c('<b>Published:</b> Punjab stubble-burning season','15 Sep to 30 Nov, busiest 15 Oct to 15 Nov (The Tribune, 8 Dec 2025, citing officials)',ps,ps==='off, season, peak, peak, season, season, off');
+  $('firechk').querySelector('tbody').innerHTML=rows.join('')})();
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=fires.html&amp;title=Mistake%20on%20fires.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

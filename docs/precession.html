@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/precession.html">
+<meta name="description" content="Earth&#x27;s axis wobbles once every 25,800 years. Watch the pole drift from Thuban to Polaris to Vega, redo Hipparchus&#x27;s discovery, and see why Indian and Western zodiacs now differ by 24°.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="The Wobbling Earth · Golapada">
+<meta property="og:description" content="Earth&#x27;s axis wobbles once every 25,800 years. Watch the pole drift from Thuban to Polaris to Vega, redo Hipparchus&#x27;s discovery, and see why Indian and Western zodiacs now differ by 24°.">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/precession.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The Wobbling Earth", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/precession.html", "description": "Earth's axis wobbles once every 25,800 years. Watch the pole drift from Thuban to Polaris to Vega, redo Hipparchus's discovery, and see why Indian and Western zodiacs now differ by 24°.", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Wobbling Earth</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: precession of the equinoxes in three chapters. 1: the north celestial pole walking among real stars.
+   2: Hipparchus's comparison with Timocharis, redone. 3: Varahamihira, the ayanamsha and Makar Sankranti.
+   Everything is worked out on the phone from the Vondrak et al. (2011) long-term precession model. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--sun:#ffd27a;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:19px;margin:14px 0 6px;text-transform:uppercase;color:#d5dde6}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);flex:1 1 140px;min-width:0}
+label.f output{color:var(--ink);font:600 15px var(--display);letter-spacing:.04em}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
+input[type=range]{padding:0;accent-color:var(--gold)}
+.btn{font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:40px;cursor:pointer}.btn:hover{border-color:var(--gold)}.btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.big{font:700 clamp(22px,3.6vw,30px)/1.2 var(--display);color:var(--ink);margin:12px 0 6px}.big b{color:var(--sun)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin-top:8px}.kv span{color:var(--dim)}
+svg{display:block;width:100%;height:auto}
+.skybox{max-width:560px;margin:0 auto;width:100%}canvas{display:block;width:100%;aspect-ratio:1/1;background:#060a12;border:1px solid var(--line);border-radius:50%}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--met);background:#0e141d;color:#d5dde6;font-style:italic;max-width:76ch}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+details summary{cursor:pointer;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--met)}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html" aria-current="page">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html" aria-current="page">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Do what they did · Hipparchus and Varāhamihira</div>
+  <h1>The wobbling Earth</h1>
+  <p>Earth spins like a top, and like a top its axis slowly wobbles. Over thousands of years the point the sky turns around drifts from star to star, and the start of the zodiac slides along the stars. Two astronomers, one Greek and one Indian, noticed. Here you can repeat what they did.</p>
+</header>
+
+<section class="card" aria-labelledby="c1-h">
+  <h2 id="c1-h">1 · The pole star is not forever</h2>
+  <p>Earth's axis points at a spot in the sky, the north celestial pole. Every star seems to circle it each night. Today Polaris sits almost on it. But the Sun and Moon pull on Earth's bulging middle and swing the axis round a slow circle, <b>23.4°</b> from its centre (about 47° across), once every <b>25,800 years or so</b>. That is about <b>50.3 arcseconds a year</b>: the width of the full Moon every 36 years.</p>
+  <div class="two">
+    <div>
+      <div class="skybox"><canvas id="sky" width="560" height="560" role="img" aria-label="Map of the northern sky with the path of the celestial pole"></canvas></div>
+      <p class="sub" style="margin-top:6px">The sky around the pole as you see it looking up, east to the left. Gold track: where the pole has been and will go; the dot is the pole in the chosen year.</p>
+    </div>
+    <div>
+      <div class="pick">
+        <label class="f">Year <output id="yOut" for="year"></output><input type="range" id="year" min="-5000" max="15000" step="10" value="2026"></label>
+        <button class="btn" type="button" id="play" aria-pressed="false">Play</button>
+      </div>
+      <div class="chips" role="group" aria-label="Jump to a year">
+        <button class="btn" type="button" data-y="-2796">Thuban · 2800 BC</button>
+        <button class="btn" type="button" data-y="2026">Today</button>
+        <button class="btn" type="button" data-y="2102">Polaris · 2102</button>
+        <button class="btn" type="button" data-y="13600">Vega · 13,600</button>
+      </div>
+      <p class="big" id="poleTxt" role="status"></p>
+      <div class="kv" id="poleKv"></div>
+      <p class="sub" id="skyMsg"></p>
+    </div>
+  </div>
+  <p class="note">About 4,800 years ago, when the pyramids of Giza were young, the pole star was Thuban in the Dragon. Polaris will be closest just after 2100, less than half a degree away. In about 12,000 years bright Vega takes over, though it never gets nearer than about 5.7°. Simplifications: the pole drawn is the <i>mean</i> pole, without the small 18.6-year nodding (nutation, under 20″); background stars are shown where they were in 2000, and only the labelled stars move by their own measured motion.</p>
+</section>
+
+<section class="card" aria-labelledby="c2-h">
+  <h2 id="c2-h">2 · Hipparchus spots the drift (about 130 BC)</h2>
+  <p>Hipparchus, working on Rhodes, measured where the bright star Spica stood along the Sun's path, the ecliptic. He used lunar eclipses (in 146 and 135 BC) to tie the star to the Sun, and found Spica about <b>6° west of the autumn equinox</b>. Then he looked at older measurements by Timocharis of Alexandria, from the early 3rd century BC, about 150 years before. Spica now sat about <b>2°</b> closer to the equinox. The star had not moved: the equinox had. He concluded the equinoxes shift by <b>at least 1° a century</b>.</p>
+  <p>Do it yourself: pick a star and a year, then compare with an observer some years earlier.</p>
+  <div class="pick">
+    <label class="f">Star<select id="hStar"></select></label>
+    <label class="f">Your year (negative = BC, 0 = 1 BC)<input type="number" id="hYear" value="-128" min="-5000" max="5000" step="1" inputmode="numeric"></label>
+    <label class="f">Earlier observer, years before<input type="number" id="hGap" value="150" min="10" max="2000" step="1" inputmode="numeric"></label>
+  </div>
+  <div class="chips" role="group" aria-label="Presets">
+    <button class="btn" type="button" id="hHip">Hipparchus vs Timocharis</button>
+    <button class="btn" type="button" id="hNow">Today vs 150 years ago</button>
+  </div>
+  <p class="big" id="hTxt" role="status"></p>
+  <svg id="hSvg" viewBox="0 0 360 110" role="img" aria-label="The star's place along the ecliptic at two dates"></svg>
+  <div class="kv" id="hKv"></div>
+  <p class="note">Hipparchus was right about the direction and his lower limit. Three centuries later Ptolemy adopted exactly 1° a century, which is too slow: the true rate is about 1° in 72 years. Positions here are the mean ecliptic longitudes of the date from the Vondrák (2011) model, Spica's own motion ignored (it is about 2′ in 2,000 years).</p>
+</section>
+
+<section class="card" aria-labelledby="c3-h">
+  <h2 id="c3-h">3 · India: the moving solstice and the ayanāṃśa</h2>
+  <p>In the 6th century, Varāhamihira of Ujjain began a chapter of his <i>Bṛhat Saṃhitā</i> (3.1–2) with a comparison. Ancient books, he says, put the Sun's southward turn (the June solstice) at the middle of the nakṣatra Āśleṣā, and its northward turn (the December solstice) at the beginning of Dhaniṣṭhā. That is what the <i>Vedāṅga Jyotiṣa</i> says. But in his own day:</p>
+  <blockquote>“At present the Solsticial points coincide with the beginning of Karkataka” (and of Makara) <br><span class="sub" style="font-style:normal">Bṛhat Saṃhitā 3.2, tr. N. Chidambaram Iyer, 1884</span></blockquote>
+  <p>He also told readers to check it themselves, by watching where the Sun rises on the horizon or by the shadow of an upright rod. So the solstices had slid back by more than a whole nakṣatra (13⅓°) since the old texts. Indian astronomers of the period mostly described this as a slow back-and-forth swing (trepidation) rather than a steady turn.</p>
+  <h3>Two zodiacs, one sky</h3>
+  <p>The <b>tropical</b> zodiac used in the West starts at the March equinox, so it stays tied to the seasons. The <b>sidereal</b> zodiac used in Indian calendars and jyotiṣa starts from a point fixed among the stars. Precession pulls them apart; the gap is the <b>ayanāṃśa</b>. India's official choice (the Calendar Reform Committee, 1955, chaired by N. C. Lahiri) puts the star Chitrā (Spica) near 180°. Golapada's <a href="kundli.html">Kundli Lab</a> and <a href="tonight.html">Tonight</a> page use this Lahiri ayanāṃśa.</p>
+  <div class="two">
+    <div><svg id="wheel" viewBox="0 0 320 320" role="img" aria-label="Tropical and sidereal zodiac wheels"></svg></div>
+    <div>
+      <div class="pick"><label class="f">Year <output id="aOut" for="aYear"></output><input type="range" id="aYear" min="-1500" max="3000" step="1" value="2026"></label></div>
+      <div class="chips" role="group" aria-label="Jump to an era">
+        <button class="btn" type="button" data-a="-1410">Vedāṅga Jyotiṣa</button>
+        <button class="btn" type="button" data-a="286">Zodiacs agree</button>
+        <button class="btn" type="button" data-a="550">Varāhamihira</button>
+        <button class="btn" type="button" data-a="2026">Today</button>
+      </div>
+      <p class="big" id="aTxt" role="status"></p>
+      <div class="kv" id="aKv"></div>
+    </div>
+  </div>
+  <h3>Makar Sankranti and the winter solstice</h3>
+  <p>Makar Sankranti is the moment the Sun enters sidereal Makara (Capricorn). Around AD 285 to 291 that was also the December solstice, the start of uttarāyaṇa. Precession has since moved it about 24 days later, to 14 or 15 January. It slips about one day every 70 years: the first 16 January Sankranti comes in 2102.</p>
+  <div class="pick"><label class="f">Year (1900 to 2300)<input type="number" id="sYear" value="2026" min="1900" max="2300" step="1" inputmode="numeric"></label></div>
+  <p class="big" id="sTxt" role="status"></p>
+  <p class="note">This page explains where each zodiac starts; it takes no side on astrology, which is a matter of belief, not measurement. Dating texts from star positions is also debated: the Vedāṅga Jyotiṣa's solstice points to about 1400 BC if Dhaniṣṭhā began where the equal 13⅓° nakṣatras put it, but some scholars (Witzel, for one) date the text itself much later, and David Pingree put the observation near 1180 BC.</p>
+</section>
+
+<details class="card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="prechk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Precession: the long-term model of Vondrák, Capitaine and Wallace (2011, with the 2012 corrigendum), coded from the coefficients in ERFA's <code>ltpequ</code> and <code>ltpecl</code>. It agrees with IAU 2006 precession to 0.0001″ in the 20th and 21st centuries, is good to a few arcseconds over recorded history, and stays usable (a few tenths of a degree) to ±200,000 years, so −5000 to +15,000 is well inside it. Star motions: Hipparcos proper motions, applied in a straight line on the sky (radial velocity ignored). Ayanāṃśa: the Lahiri definition, 23°15′00.658″ (true, with nutation) at 1956 March 21 0h TT, turned into a mean value with a 4-term nutation series and carried along the moving ecliptic with the same model. The Sun for Makar Sankranti: the NOAA/Meeus solar equations, good to about 0.01° (15 minutes of time) near the present; ΔT ignored.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="stars.html" style="--k:#74c7ff"><b>Connect the Stars</b><span>Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.</span></a><a href="kundli.html" style="--k:#ff9933"><b>Kundli Lab</b><span>A precise janma kundli in North and South Indian styles, checked against NASA: lagna, rashis, nakshatras, panchang, dashas and the real sky at birth, with honest border warnings and no predictions.</span></a><a href="indian-astronomy.html" style="--k:#e8c46a"><b>Indian Astronomy Through Time</b><span>3,000 years on one map: Lagadha&#x27;s calendar, Aryabhata, Brahmagupta&#x27;s zero, the Kerala school, Jai Singh&#x27;s stone sundials, Kodaikanal and today&#x27;s missions, with how close the old numbers came.</span></a></div></section>
+<footer class="card">
+  <b>Sources and credits.</b> Precession model: J. Vondrák, N. Capitaine, P. Wallace, <a href="https://doi.org/10.1051/0004-6361/201117274">A&amp;A 534, A22 (2011)</a> and corrigendum A&amp;A 541, C1 (2012); coefficients as coded in <a href="https://github.com/liberfa/erfa">ERFA</a> (BSD 3-Clause, derived from IAU SOFA). Background stars: Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren, 1991; public domain), with figures from <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> by Olaf Frohn (BSD 3-Clause). Positions and proper motions of the labelled stars (Hipparcos, van Leeuwen 2007, and Gaia DR3), pole-star dates and Hipparchus: Wikipedia articles <a href="https://en.wikipedia.org/wiki/Polaris">Polaris</a> (citing J. Meeus, JBAA 100, 212, 1990), <a href="https://en.wikipedia.org/wiki/Thuban">Thuban</a> (citing P. Moore, <i>The Observer's Year</i>, 1998), <a href="https://en.wikipedia.org/wiki/Vega">Vega</a>, <a href="https://en.wikipedia.org/wiki/Axial_precession">Axial precession</a>, <a href="https://en.wikipedia.org/wiki/Vedanga_Jyotisha">Vedanga Jyotisha</a> and <a href="https://en.wikipedia.org/wiki/Makar_Sankranti">Makar Sankranti</a> (CC BY-SA 4.0). Varāhamihira: <i>Bṛhat Saṃhitā</i> ch. 3, translated by N. Chidambaram Iyer (1884, public domain), read at <a href="https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc226715.html">Wisdom Library</a>. Lahiri ayanāṃśa definition and history: the <a href="https://www.astro.com/swisseph/swisseph.htm">Swiss Ephemeris documentation</a> (Astrodienst), quoting the Indian Astronomical Ephemeris. Sun: <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA Solar Calculator equations</a> (public domain).
+  <br><b>Kept on your phone only:</b> nothing. This page stores nothing and sends nothing; it only loads Golapada's own star file. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>(()=>{
+const SKY_INLINE=/*golapada-data:sky*/null;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D=Math.PI/180,AS=D/3600,norm=a=>(a%360+360)%360,wrap180=a=>{a=norm(a);return a>180?a-360:a};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
+const vec=(ra,dec)=>[Math.cos(dec*D)*Math.cos(ra*D),Math.cos(dec*D)*Math.sin(ra*D),Math.sin(dec*D)];
+const sep=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b))))/D;
+
+// ---- Vondrák, Capitaine & Wallace (2011, 2012) long-term precession, as coded in ERFA ltpequ / ltpecl ----
+const XYP=[[5453.282155,0.4252841,-0.00037173,-0.000000152],[-73750.930350,-0.7675452,-0.00018725,0.000000231]];
+const XYT=[[256.75,-819.940624,75004.344875,81491.287984,1558.515853],[708.15,-8444.676815,624.033993,787.163481,7774.939698],[274.20,2600.009459,1251.136893,1251.296102,-2219.534038],[241.45,2755.175630,-1102.212834,-1257.950837,-2523.969396],[2309.00,-167.659835,-2660.664980,-2966.799730,247.850422],[492.20,871.855056,699.291817,639.744522,-846.485643],[396.10,44.769698,153.167220,131.600209,-1393.124055],[288.90,-512.313065,-950.865637,-445.040117,368.526116],[231.10,-819.415595,499.754645,584.522874,749.045012],[1610.00,-538.071099,-145.188210,-89.756563,444.704518],[620.00,-189.793622,558.116553,524.429630,235.934465],[157.87,-402.922932,-23.923029,-13.549067,374.049623],[220.30,179.516345,-165.405086,-210.157124,-171.330180],[1200.00,-9.814756,9.344131,-44.919798,-22.899655]];
+const PQP=[[5851.607687,-0.1189000,-0.00028913,0.000000101],[-1600.886300,1.1689818,-0.00000020,-0.000000437]];
+const PQT=[[708.15,-5486.751211,-684.661560,667.666730,-5523.863691],[2309.00,-17.127623,2446.283880,-2354.886252,-549.747450],[1620.00,-617.517403,399.671049,-428.152441,-310.998056],[492.20,413.442940,-356.652376,376.202861,421.535876],[1183.00,78.614193,-186.387003,184.778874,-36.776172],[622.00,-180.732815,-316.800070,335.321713,-145.278396],[882.00,-87.676083,198.296701,-185.138669,-34.744450],[547.00,46.140315,101.135679,-120.972830,22.885731]];
+function series(ep,P,T){const t=(ep-2000)/100,w=2*Math.PI*t;let a=0,b=0;for(const r of T){const g=w/r[0],s=Math.sin(g),c=Math.cos(g);a+=c*r[1]+s*r[3];b+=c*r[2]+s*r[4]}let k=1;for(let i=0;i<4;i++){a+=P[0][i]*k;b+=P[1][i]*k;k*=t}return [a*AS,b*AS]}
+// ep: Julian epoch (year); vectors are in the J2000 mean equator and equinox frame
+const poleEq=ep=>{const [x,y]=series(ep,XYP,XYT);return [x,y,Math.sqrt(Math.max(0,1-x*x-y*y))]};
+const EPS0=84381.406*AS;
+const poleEcl=ep=>{const [p,q]=series(ep,PQP,PQT),w=Math.sqrt(Math.max(0,1-p*p-q*q)),s=Math.sin(EPS0),c=Math.cos(EPS0);return [p,-q*c-w*s,-q*s+w*c]};
+function eclFrame(ep){const z=poleEcl(ep),x=unit(cross(poleEq(ep),z)),y=cross(z,x);return {x,y,z}}
+const lonOf=(v,ep)=>{const f=eclFrame(ep);return norm(Math.atan2(dot(v,f.y),dot(v,f.x))/D)};
+const rateAt=ep=>{const v=vec(180,0);return wrap180(lonOf(v,ep+0.01)-lonOf(v,ep-0.01))/0.02*3600}; // arcsec per year
+
+// ---- stars with measured proper motions (J2000 position, mas/yr in RA·cos dec and Dec) ----
+const hms=(h,m,s)=>(h+m/60+s/3600)*15,dms=(d,m,s)=>(d<0?-1:1)*(Math.abs(d)+m/60+s/3600);
+const FEAT=[['Polaris','α UMi',hms(2,31,49.09),dms(89,15,50.8),44.48,-11.85,1],['Thuban','α Dra',hms(14,4,23.35),dms(64,22,33.062),-56.34,17.21,1],['Vega','α Lyr',hms(18,36,56.33635),dms(38,47,1.2802),200.94,286.23,1],
+  ['Kochab','β UMi',hms(14,50,42.3258),dms(74,9,19.8142),-32.61,11.42,0],['Alderamin','α Cep',hms(21,18,34.7723),dms(62,35,8.069),150.55,49.09,1],['Errai','γ Cep',hms(23,39,20.91),dms(77,37,56.51),-64.86,171.159,1],
+  ['Deneb','α Cyg',hms(20,41,25.9),dms(45,16,49),1.99,1.95,1],['δ Cygni','δ Cyg',hms(19,44,58.47854),dms(45,7,50.9161),44.07,48.66,1],['ι Herculis','ι Her',hms(17,39,27.8864),dms(46,0,22.795),7.48,4.53,1],
+  ['τ Herculis','τ Her',hms(16,19,44.43666),dms(46,18,48.1123),-13.33,38.48,1],['κ Draconis','κ Dra',hms(12,33,28.943),dms(69,47,17.66),-58.571,10.11,1]]
+  .map(([n,b,ra,dec,pa,pd,pole])=>{const v=vec(ra,dec),er=[-Math.sin(ra*D),Math.cos(ra*D),0],ed=[-Math.sin(dec*D)*Math.cos(ra*D),-Math.sin(dec*D)*Math.sin(ra*D),Math.cos(dec*D)];return {n,b,v,er,ed,pa,pd,pole,mag:3}});
+const starAt=(s,ep)=>{const k=(ep-2000)/1000*AS;return unit([0,1,2].map(i=>s.v[i]+k*(s.pa*s.er[i]+s.pd*s.ed[i])))};
+const F=n=>FEAT.find(s=>s.n===n);
+function closest(s,a,b,step){let best={d:1e9,y:a};for(let y=a;y<=b;y+=step){const d=sep(poleEq(y),starAt(s,y));if(d<best.d)best={d,y}}
+  if(step>0.25){const r=closest(s,best.y-step,best.y+step,step/10);return r}return best}
+
+// ---- formatting ----
+const big_=n=>n>=10000?n.toLocaleString('en'):String(n),fmtY=y=>{y=Math.round(y);return y<=0?`${big_(1-y)} BC`:y<1000?`AD ${y}`:big_(y)};
+const dm=x=>{const s=x<0?'−':'',a=Math.abs(x),d=Math.floor(a),m=(a-d)*60;return `${s}${d}°${m.toFixed(0).padStart(2,'0')}′`.replace(/(\d+)°60′/,(q,dd)=>`${+dd+1}°00′`)};
+const dms_=x=>{const a=Math.abs(x),d=Math.floor(a),m=Math.floor((a-d)*60),s=((a-d)*60-m)*60;return `${x<0?'−':''}${d}°${String(m).padStart(2,'0')}′${s.toFixed(1).padStart(4,'0')}″`};
+const angTxt=d=>d<1?`${(d*60).toFixed(0)}′`:`${d.toFixed(1)}°`;
+const reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// ================= Chapter 1: the pole among the stars =================
+const EP=poleEcl(2000); // centre of the pole's circle (J2000 ecliptic pole)
+const eX=unit(cross([0,0,1],EP)),nY=cross(EP,eX),R=38; // map radius in degrees
+const proj=v=>{const r=sep(v,EP);if(r>R)return null;const a=Math.atan2(dot(v,nY),-dot(v,eX));return [r/R*Math.cos(a),r/R*Math.sin(a)]};
+let SKY=null,BG=[],LINES=[];
+const PATH=[];for(let y=-13000;y<=15000;y+=50)PATH.push([y,proj(poleEq(y))]);
+const cv=$('sky'),g=cv.getContext&&cv.getContext('2d');
+let year=2026;
+function drawSky(){if(!g)return;const W=cv.width,c=W/2,s=W/2-8,P=p=>[c+p[0]*s,c-p[1]*s],K=Math.max(1,W/(cv.clientWidth||W));
+  g.clearRect(0,0,W,W);g.fillStyle='#060a12';g.beginPath();g.arc(c,c,W/2,0,7);g.fill();
+  g.strokeStyle='rgba(138,151,168,.25)';g.lineWidth=1;for(const L of LINES){g.beginPath();g.moveTo(...P(L[0]));g.lineTo(...P(L[1]));g.stroke()}
+  for(const b of BG){const [x,y]=P(b.p),r=Math.max(0.7,3.4-0.55*b.m)*K;g.fillStyle=b.col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  // the whole track, dim, then the part walked from -5000 to the chosen year
+  g.setLineDash([3,4]);g.strokeStyle='rgba(232,196,106,.35)';g.beginPath();let pen=false;for(const [,p] of PATH){if(!p){pen=false;continue}const q=P(p);pen?g.lineTo(...q):g.moveTo(...q);pen=true}g.stroke();g.setLineDash([]);
+  g.strokeStyle='#e8c46a';g.lineWidth=2*K;g.beginPath();pen=false;for(const [y,p] of PATH){if(y<-5000||y>year||!p)continue;const q=P(p);pen?g.lineTo(...q):g.moveTo(...q);pen=true}const pn=proj(poleEq(year));if(pn&&pen)g.lineTo(...P(pn));g.stroke();g.lineWidth=1;
+  g.font=Math.round(12*K)+'px "IBM Plex Sans",sans-serif';g.fillStyle='rgba(232,196,106,.85)';
+  for(const ty of [-3999,-1999,1,2000,4000,6000,8000,10000,12000,14000]){const p=proj(poleEq(ty));if(!p)continue;const [x,y]=P(p),k=1.08;g.beginPath();g.arc(x,y,2*K,0,7);g.fill();const [lx,ly]=P([p[0]*k,p[1]*k]);g.textAlign=p[0]<0?'right':'left';g.fillText(ty>0&&ty<10000?'AD '+ty:fmtY(ty),lx,ly+4*K)}
+  for(const f of FEAT){const p=proj(starAt(f,year));if(!p)continue;const [x,y]=P(p),r=Math.max(1.2,3.6-0.55*f.mag)*K;g.fillStyle='#fff';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#9ee7ff';g.textAlign='left';g.fillText(f.n,x+r+3,y-r-1)}
+  if(pn){const [x,y]=P(pn);g.strokeStyle='#ffd27a';g.lineWidth=2*K;g.beginPath();g.arc(x,y,7*K,0,7);g.stroke();g.beginPath();g.moveTo(x-12*K,y);g.lineTo(x-4*K,y);g.moveTo(x+4*K,y);g.lineTo(x+12*K,y);g.moveTo(x,y-12*K);g.lineTo(x,y-4*K);g.moveTo(x,y+4*K);g.lineTo(x,y+12*K);g.stroke();g.lineWidth=1}}
+function poleInfo(){const pe=poleEq(year),list=FEAT.map(f=>({f,d:sep(pe,starAt(f,year))})).sort((a,b)=>a.d-b.d),best=list[0];
+  $('yOut').textContent=fmtY(year);
+  const near=best.d<1.5?`<b>${esc(best.f.n)}</b> is the pole star, just ${angTxt(best.d)} from the pole`:best.d<5?`<b>${esc(best.f.n)}</b> is the nearest bright star, ${angTxt(best.d)} from the pole`:`No bright pole star: the nearest is ${esc(best.f.n)}, ${angTxt(best.d)} away`;
+  $('poleTxt').innerHTML=`${fmtY(year)}: ${near}.`;
+  $('poleKv').innerHTML=['Polaris','Thuban','Vega'].map(n=>`<span>${n} to the pole</span><b>${angTxt(sep(pe,starAt(F(n),year)))}</b>`).join('')+`<span>Way round its circle</span><b>${Math.abs(year-2026)<20?'today’s place':`about ${Math.abs((year-2026)*50.29/3600).toFixed(0)}° ${year<2026?'back from':'on from'} today’s place`}</b>`;
+  cv.setAttribute('aria-label',`Map of the northern sky in ${fmtY(year)}. The celestial pole is ${angTxt(best.d)} from ${best.f.n}; Polaris is ${angTxt(sep(pe,starAt(F('Polaris'),year)))} away, Thuban ${angTxt(sep(pe,starAt(F('Thuban'),year)))}, Vega ${angTxt(sep(pe,starAt(F('Vega'),year)))}.`)}
+function setYear(y){year=Math.max(-5000,Math.min(15000,Math.round(y)));$('year').value=year;poleInfo();drawSky()}
+$('year').addEventListener('input',()=>{stop();setYear(+$('year').value)});
+for(const b of document.querySelectorAll('[data-y]'))b.addEventListener('click',()=>{stop();setYear(+b.dataset.y)});
+let raf=0,timer=0,last=0;
+function stop(){if(raf)cancelAnimationFrame(raf);if(timer)clearInterval(timer);raf=timer=0;$('play').setAttribute('aria-pressed','false');$('play').textContent='Play'}
+function step(t){if(!last)last=t;const dt=Math.min(0.1,(t-last)/1000);last=t;let y=year+dt*600;if(y>15000)y=-5000;setYear(y);raf=requestAnimationFrame(step)}
+$('play').addEventListener('click',()=>{if(raf||timer){stop();return}$('play').setAttribute('aria-pressed','true');$('play').textContent='Pause';
+  if(reduce)timer=setInterval(()=>setYear(year+500>15000?-5000:year+500),900);else{last=0;raf=requestAnimationFrame(step)}});
+function fitCanvas(){const w=Math.round(Math.min(560,(cv.clientWidth||360))*Math.min(2,window.devicePixelRatio||1));if(w>100&&w!==cv.width){cv.width=cv.height=w}drawSky()}
+window.addEventListener('resize',fitCanvas);
+
+function startSky(d){SKY=d;const col=bv=>bv<0?'#cfe0ff':bv<0.6?'#f2f5ff':bv<1.2?'#ffe9c4':'#ffc89a';
+  const used=new Set(),pos=d.s.map(s=>vec(s[0],s[1]));
+  for(const f of FEAT){let bi=-1,bd=1;pos.forEach((v,i)=>{const a=sep(v,f.v);if(a<bd){bd=a;bi=i}});if(bi>=0&&bd<0.2){f.mag=d.s[bi][2];used.add(bi)}}
+  BG=[];d.s.forEach((s,i)=>{if(used.has(i))return;const p=proj(pos[i]);if(p)BG.push({p,m:s[2],col:col(s[3])})});
+  LINES=[];for(const c of d.c||[])for(const L of c.l)for(let i=1;i<L.length;i++){const a=d.s[L[i-1]],b=d.s[L[i]];if(!a||!b)continue;const pa=proj(vec(a[0],a[1])),pb=proj(vec(b[0],b[1]));if(pa&&pb)LINES.push([pa,pb])}
+  $('skyMsg').textContent=`${BG.length+FEAT.length} stars shown, to magnitude 5.`;fitCanvas();hStars()}
+setYear(2026);fitCanvas();
+
+// ================= Chapter 2: Hipparchus =================
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpius','Sagittarius','Capricornus','Aquarius','Pisces'];
+const RASHI=['Mesha','Vṛṣabha','Mithuna','Karka','Siṃha','Kanyā','Tulā','Vṛścika','Dhanu','Makara','Kumbha','Mīna'];
+const NAK=['Aśvinī','Bharaṇī','Kṛttikā','Rohiṇī','Mṛgaśirā','Ārdrā','Punarvasu','Puṣya','Āśleṣā','Maghā','Pūrva Phalgunī','Uttara Phalgunī','Hasta','Citrā','Svātī','Viśākhā','Anurādhā','Jyeṣṭhā','Mūla','Pūrva Āṣāḍhā','Uttara Āṣāḍhā','Śravaṇa','Dhaniṣṭhā','Śatabhiṣā','Pūrva Bhādrapadā','Uttara Bhādrapadā','Revatī'];
+let HST=[['Spica',hms(13,25,11.579),-dms(11,9,40.75)],['Regulus',152.09,11.97],['Aldebaran',68.98,16.51],['Antares',247.35,-26.43],['Pollux',116.33,28.03]];
+function hStars(){if(SKY&&SKY.n){const extra=Object.entries(SKY.n).map(([i,n])=>[n,SKY.s[+i][0],SKY.s[+i][1]]).filter(x=>!HST.some(h=>h[0]===x[0]));HST=HST.concat(extra.sort((a,b)=>a[0].localeCompare(b[0])))}
+  const cur=$('hStar').value;$('hStar').innerHTML=HST.map((h,i)=>`<option value="${i}">${esc(h[0])}</option>`).join('');const k=HST.findIndex(h=>h[0]===(HST[+cur]||HST[0])[0]);$('hStar').value=k<0?0:k;hip()}
+const signTxt=l=>`${(l%30).toFixed(1)}° ${SIGNS[Math.floor(l/30)]}`;
+function hip(){const h=HST[+$('hStar').value]||HST[0],v=vec(h[1],h[2]);let y=Math.round(+$('hYear').value),gap=Math.round(+$('hGap').value);
+  if(!isFinite(y)||y<-5000||y>5000||!isFinite(gap)||gap<1||gap>3000){$('hTxt').textContent='Choose a year between −5000 and 5000 and a gap of 1 to 3,000 years.';return}
+  const l1=lonOf(v,y-gap),l2=lonOf(v,y),sh=wrap180(l2-l1),per=gap/sh;
+  $('hTxt').innerHTML=`${esc(h[0])} moved <b>${dm(sh)}</b> along the zodiac in ${gap} years: 1° every ${Math.abs(per).toFixed(0)} years.`;
+  $('hKv').innerHTML=`<span>${fmtY(y-gap)}</span><b>${signTxt(l1)} (longitude ${l1.toFixed(2)}°)</b><span>${fmtY(y)}</span><b>${signTxt(l2)} (longitude ${l2.toFixed(2)}°)</b><span>From the autumn equinox</span><b>${Math.abs(wrap180(l2-180)).toFixed(1)}° ${wrap180(l2-180)<0?'west':'east'} of it in ${fmtY(y)} (it was ${Math.abs(wrap180(l1-180)).toFixed(1)}°)</b><span>Rate</span><b>${(sh/gap*100).toFixed(2)}° per century (${(sh/gap*3600).toFixed(1)}″ a year)</b>`;
+  // strip: 12° window around the star, the equinox-based scale slides under the fixed star
+  const mid=(l1+l2)/2,X=l=>180+wrap180(l-mid)*24;let t='';
+  for(let d=Math.ceil(mid-7);d<=mid+7;d++){const x=X(d);if(x<10||x>350)continue;const big=norm(d)%30===0;t+=`<line x1="${x}" y1="${big?40:50}" x2="${x}" y2="62" stroke="${big?'#e8c46a':'#3a4656'}"/>`;if(big)t+=`<text x="${Math.min(325,Math.max(35,x))}" y="34" font-size="11" fill="#e8c46a" text-anchor="middle">${esc(SIGNS[Math.floor(norm(d)/30)])} 0°</text>`}
+  t+=`<line x1="10" y1="62" x2="350" y2="62" stroke="#3a4656"/><circle cx="${X(l1)}" cy="62" r="5" fill="#8a97a8"/><circle cx="${X(l2)}" cy="62" r="6" fill="#ffd27a"/>`+
+    `<text x="${X(l1)}" y="84" font-size="11" fill="#c3ccd6" text-anchor="middle">${esc(fmtY(y-gap))}</text><text x="${X(l2)}" y="100" font-size="11" fill="#ffd27a" text-anchor="middle">${esc(fmtY(y))}</text>`;
+  $('hSvg').innerHTML=t;$('hSvg').setAttribute('aria-label',`${h[0]} at ecliptic longitude ${l1.toFixed(1)} degrees in ${fmtY(y-gap)} and ${l2.toFixed(1)} degrees in ${fmtY(y)}: a shift of ${sh.toFixed(2)} degrees`)}
+for(const id of ['hStar','hYear','hGap'])$(id).addEventListener(id==='hStar'?'change':'input',hip);
+$('hHip').addEventListener('click',()=>{$('hStar').value=0;$('hYear').value=-128;$('hGap').value=150;hip()});
+$('hNow').addEventListener('click',()=>{$('hYear').value=new Date().getFullYear();$('hGap').value=150;hip()});
+hStars();
+
+// ================= Chapter 3: the ayanāṃśa =================
+const dpsi=jd=>{const T=(jd-2451545)/36525,O=(125.04452-1934.136261*T)*D;return (-17.20*Math.sin(O)-1.32*Math.sin(2*(280.4665+36000.7698*T)*D)-0.23*Math.sin(2*(218.3165+481267.8813*T)*D)+0.21*Math.sin(2*O))/3600};
+const JD56=2435553.5,EP56=2000+(JD56-2451545)/365.25,A56=23+15/60+0.658/3600-dpsi(JD56); // mean Lahiri value on 1956 March 21 0h TT
+const ORIGIN=(()=>{const f=eclFrame(EP56);return [0,1,2].map(i=>Math.cos(A56*D)*f.x[i]+Math.sin(A56*D)*f.y[i])})(); // sidereal 0°, fixed in the J2000 frame
+const ayan=ep=>wrap180(lonOf(ORIGIN,ep)); // mean ayanāṃśa, degrees
+function zeroYear(){let a=0,b=1000;for(let i=0;i<50;i++){const m=(a+b)/2;ayan(m)>0?b=m:a=m}return a}
+function yearForAyan(A){let a=-4000,b=0;for(let i=0;i<50;i++){const m=(a+b)/2;ayan(m)>A?b=m:a=m}return a}
+// the Sun (NOAA / Meeus) and Makar Sankranti
+function sunLam(jd){const T=(jd-2451545)/36525,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T);
+  const C=Math.sin(M*D)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*D)*(0.019993-0.000101*T)+Math.sin(3*M*D)*0.000289,om=125.04-1934.136*T;return L0+C-0.00569-0.00478*Math.sin(om*D)}
+const sunSid=jd=>norm(sunLam(jd)-ayan(2000+(jd-2451545)/365.25)-dpsi(jd));
+function sankranti(y){let a=Date.UTC(y,0,4)/864e5+2440587.5,b=a+20;for(let i=0;i<50;i++){const m=(a+b)/2;wrap180(sunSid(m)-270)<0?a=m:b=m}return (a-2440587.5)*864e5}
+const istDate=ms=>new Date(ms).toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric'}),istTime=ms=>new Date(ms).toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+
+function wheel(A){const c=160,ro=150,rm=118,ri=86,P=(r,lon)=>{const a=(180-lon)*D;return [c+r*Math.cos(a),c-r*Math.sin(a)]};let t='';
+  // longitude 0 (the March equinox) on the left, increasing counter-clockwise as on a sky chart seen from the north
+  t+=`<circle cx="${c}" cy="${c}" r="${ro}" fill="#0b1422" stroke="#2c4a6b"/><circle cx="${c}" cy="${c}" r="${rm}" fill="#101a28" stroke="#2c4a6b"/><circle cx="${c}" cy="${c}" r="${ri}" fill="#0b1017" stroke="#2c4a6b"/>`;
+  for(let i=0;i<12;i++){const [x1,y1]=P(rm,i*30),[x2,y2]=P(ro,i*30),[tx,ty]=P((ro+rm)/2,i*30+15);t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2c4a6b"/><text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" font-size="10" fill="#c3ccd6" text-anchor="middle">${SIGNS[i].slice(0,3)}</text>`;
+    const [s1,u1]=P(ri,i*30+A),[s2,u2]=P(rm,i*30+A),[sx,sy]=P((ri+rm)/2,i*30+15+A);t+=`<line x1="${s1.toFixed(1)}" y1="${u1.toFixed(1)}" x2="${s2.toFixed(1)}" y2="${u2.toFixed(1)}" stroke="${i===0?'#e8c46a':'#3a4656'}" stroke-width="${i===0?2:1}"/><text x="${sx.toFixed(1)}" y="${(sy+4).toFixed(1)}" font-size="10" fill="#e8c46a" text-anchor="middle">${RASHI[i].slice(0,4)}</text>`}
+  const [ex,ey]=P(ro+6,0),[wx,wy]=P(ri-4,270),[wx2,wy2]=P(ro+4,270);
+  t+=`<line x1="${c}" y1="${c}" x2="${wx2.toFixed(1)}" y2="${wy2.toFixed(1)}" stroke="#9ee7ff" stroke-dasharray="3 3"/><text x="${c+6}" y="${(wy2+16).toFixed(1)}" font-size="10" fill="#9ee7ff">Dec solstice</text>`;
+  t+=`<line x1="${c}" y1="${c}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#ffd27a" stroke-dasharray="3 3"/><text x="${c-8}" y="${c-6}" font-size="10" fill="#ffd27a" text-anchor="end">March equinox</text>`;
+  t+=`<text x="${c+6}" y="${c-28}" font-size="11" fill="#c3ccd6">outer: tropical</text><text x="${c+6}" y="${c-14}" font-size="11" fill="#e8c46a">inner: sidereal</text>`;
+  $('wheel').innerHTML=t;$('wheel').setAttribute('aria-label',`Two zodiac wheels: the sidereal wheel is turned ${Math.abs(A).toFixed(1)} degrees ${A>=0?'ahead of':'behind'} the tropical wheel`)}
+function ayanUI(){const y=+$('aYear').value,A=ayan(y),wsSid=norm(Math.round((270-A)*10)/10),nk=Math.floor(wsSid/(360/27)),inNk=(wsSid%(360/27))/(360/27),ssSid=norm(Math.round((90-A)*10)/10),nk2=Math.floor(ssSid/(360/27));
+  $('aOut').textContent=fmtY(y);
+  $('aTxt').innerHTML=Math.abs(A)<0.05?`${fmtY(y)}: the two zodiacs <b>agree</b>.`:`${fmtY(y)}: ayanāṃśa <b>${dm(A)}</b>. Sidereal signs sit ${Math.abs(A).toFixed(1)}° ${A>0?'behind':'ahead of'} the tropical ones.`;
+  const days=A/1.019;
+  $('aKv').innerHTML=`<span>December solstice</span><b>sidereal ${(wsSid%30).toFixed(1)}° ${RASHI[Math.floor(wsSid/30)]}, ${inNk<0.15?'at the start of':inNk>0.85?'near the end of':inNk<0.4?'early in':inNk>0.6?'late in':'in the middle of'} ${NAK[nk]}</b><span>June solstice</span><b>sidereal ${(ssSid%30).toFixed(1)}° ${RASHI[Math.floor(ssSid/30)]}, in ${NAK[nk2]}</b><span>Makar Sankranti</span><b>${Math.abs(days)<0.5?'on the solstice':`about ${Math.abs(days).toFixed(0)} days ${days>0?'after':'before'} the December solstice`}</b>`;
+  wheel(A)}
+$('aYear').addEventListener('input',ayanUI);for(const b of document.querySelectorAll('[data-a]'))b.addEventListener('click',()=>{$('aYear').value=b.dataset.a;ayanUI()});ayanUI();
+function sankUI(){const y=Math.round(+$('sYear').value);if(!(y>=1900&&y<=2300)){$('sTxt').textContent='Choose a year from 1900 to 2300.';return}
+  const t=sankranti(y);$('sTxt').innerHTML=`Makar Sankranti ${y}: <b>${istDate(t)}</b>, about ${istTime(t)} IST (±15 min).`}
+$('sYear').addEventListener('input',sankUI);sankUI();
+
+// ---- load the stars ----
+if(SKY_INLINE)startSky(SKY_INLINE);
+else fetch('data/sky.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(startSky).catch(()=>{$('skyMsg').textContent='The star catalogue did not load, so only the labelled stars are shown. Check the connection and reload.'});
+
+// ---------- checks (no network needed) ----------
+(function(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  const pe=poleEq(2000);c('Model reproduces the J2000 pole (internal)','0.0″ from the J2000 pole',`${(sep(pe,[0,0,1])*3600).toFixed(3)}″`,sep(pe,[0,0,1])*3600<0.05);
+  const r=rateAt(2000);c('Precession rate at J2000','50.288″ a year (IAU 2006: 5,028.796″ per century; Wikipedia, Axial precession)',`${r.toFixed(3)}″ a year`,Math.abs(r-50.288)<0.005);
+  const per=1296000/r;c('One full turn at today’s rate','about 25,772 years (Wikipedia, Axial precession)',`${Math.round(per).toLocaleString('en')} years`,Math.abs(per-25772)<15);
+  const po=closest(F('Polaris'),2050,2200,1);c('Polaris closest to the pole','soon after 2100, about 0.45° (27′) (J. Meeus 1990, via Wikipedia)',`${fmtY(po.y)}, ${(po.d*60).toFixed(1)}′`,po.y>=2100&&po.y<=2110&&Math.abs(po.d-0.45)<0.02);
+  const p18=sep(poleEq(2018.5),starAt(F('Polaris'),2018.5));c('Polaris from the pole in 2018','0.66° (Wikipedia, Polaris)',`${p18.toFixed(3)}°`,Math.abs(p18-0.66)<0.01);
+  const th=closest(F('Thuban'),-3500,-2000,10);c('Thuban as pole star: closest approach','2830 BC, under 10′ (P. Moore 1998, via Wikipedia)',`${fmtY(th.y)}, ${(th.d*60).toFixed(1)}′`,Math.abs(th.y-(-2829))<=60&&th.d*60<10);
+  const ve=closest(F('Vega'),12000,16000,10),vd=90-ve.d;c('Vega nearest the pole','around AD 13,724 at declination +84°14′ (Stellarium, via Wikipedia; the minimum is very flat)',`${fmtY(ve.y)}, +${dm(vd)}`,Math.abs(ve.y-13724)<=200&&Math.abs(vd-(84+14/60))<10/60);
+  const a2=ayan(2000);c('Lahiri ayanāṃśa at J2000 (mean), from the 1956 definition (23°15′00.658″, Swiss Ephemeris docs quoting the IAE) carried by this model','23°51′25.5″ (the value Tonight and the Kundli Lab use, 23.857092°; the IAE’s own J2000 figure was not fetched)',dms_(a2),Math.abs(a2-23.857092)*3600<1.5);
+  const z=zeroYear();c('Year the two zodiacs agreed (ayanāṃśa 0)','AD 285 (Lahiri’s 1972 definition, Swiss Ephemeris docs); 291 (Wikipedia, Makar Sankranti)',fmtY(z),z>=280&&z<=295);
+  const s26=sankranti(2026);c('Makar Sankranti 2026 (IST date)','14 January (Wikipedia: “typically celebrated on 14 January”)',istDate(s26),istDate(s26).startsWith('14 January'));
+  let f16=0;for(let y=2026;y<=2200&&!f16;y++)if(+new Date(sankranti(y)).toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',day:'numeric'})>=16)f16=y;c('First Makar Sankranti on 16 January','2102 (Wikipedia, Makar Sankranti)',String(f16),f16===2102);
+  const sp=vec(hms(13,25,11.579),-dms(11,9,40.75)),hs=lonOf(sp,-128)-lonOf(sp,-278);c('Hipparchus vs Timocharis: Spica’s shift, about 150 years (279 BC to 129 BC)','about 2° (Wikipedia, Axial precession)',`${dm(hs)}`,Math.abs(hs-2)<0.4);
+  c('Hipparchus’s lower limit for the rate','at least 1° per century',`${(hs/150*100).toFixed(2)}° per century`,hs/150*100>=1);
+  const hw=180-lonOf(sp,-140);c('Spica in Hipparchus’s time (146–135 BC)','about 6° west of the autumn equinox (Wikipedia, Axial precession)',`${hw.toFixed(1)}° west`,Math.abs(hw-6)<0.6);
+  const v5=norm(270-ayan(550));c('Varāhamihira (about AD 550): December solstice at the start of Makara (Bṛhat Saṃhitā 3.2)','within 5° of sidereal 270° (internal consistency)',`${v5.toFixed(1)}°`,Math.abs(v5-270)<5);
+  const vj=yearForAyan(270-(22*360/27));c('Vedāṅga Jyotiṣa: December solstice at the start of Dhaniṣṭhā (equal nakṣatras)','1400–1200 BC proposed by some scholars; Pingree about 1180 BC (Wikipedia; disputed)',fmtY(vj),vj<=-1150&&vj>=-1450);
+  $('prechk').querySelector('tbody').innerHTML=rows.join('')})();
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=precession.html&amp;title=Mistake%20on%20precession.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

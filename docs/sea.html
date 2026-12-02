@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/sea.html">
+<meta name="description" content="Waves off 15 beaches in India, California, Sydney and Brighton, now and for 7 days: swell and wind waves explained, sea temperature against recent years, a cautious swimming reading, and links to…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="Coast and Sea · Golapada">
+<meta property="og:description" content="Waves off 15 beaches in India, California, Sydney and Brighton, now and for 7 days: swell and wind waves explained, sea temperature against recent years, a cautious swimming reading, and links to…">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/sea.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Coast and Sea", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/sea.html", "description": "Waves off 15 beaches in India, California, Sydney and Brighton, now and for 7 days: swell and wind waves explained, sea temperature against recent years, a cautious swimming reading, and links to…", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coast and Sea</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: pick a coast point; waves now and for 7 days (chart + day table), swell vs wind waves, sea temperature
+   against the same week in recent years, a swimming reading, why there are no tides, the monsoon note, and the
+   official agencies. Every live block names its source and age. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--wind:#ff8a5c;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:19px;margin:14px 0 6px;text-transform:uppercase;color:#d5dde6}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px;flex:1 1 220px;min-width:0}
+select:focus-visible,a:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.note.red{border-color:var(--bad)}
+.banner{display:none;border:1px solid var(--warn);background:#2a1d08;color:#ffd9a0;border-radius:6px;padding:10px 12px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.tile small{display:block;font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.tile b{display:block;font:700 26px/1.1 var(--display);font-variant-numeric:tabular-nums;margin:2px 0}
+.tile span{font-size:12.5px;color:#aeb9c6}
+.verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 28px/1.15 var(--display);margin:6px 0 4px;text-transform:uppercase}
+.tag{display:inline-block;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#1b1404;background:var(--warn);border-radius:3px;padding:1px 7px}
+.tag.l0{background:var(--ok)}.tag.l1{background:var(--gold)}.tag.l2{background:var(--warn)}.tag.l3{background:var(--bad)}
+.src{font-size:12.5px;color:var(--dim);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.src b{color:#aeb9c6;font-weight:600}
+.chartbox{width:100%;overflow:hidden}svg text{font-family:var(--body);fill:#aeb9c6}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#c3ccd6;margin:4px 0 0}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}
+.tablewrap{overflow-x:auto}
+.rules{margin:6px 0 0;padding-left:20px;font-size:14px;color:#c3ccd6}.rules li{margin:3px 0}
+.links{margin:6px 0 0;padding-left:20px;font-size:14.5px}.links li{margin:4px 0}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html" aria-current="page">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html" aria-current="page">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Coast and Sea</div>
+  <h1>Coast and sea</h1>
+  <p>How big the waves are off a beach right now and for the next 7 days, where they come from, how warm the water is, and a plain reading for swimmers.</p>
+  <div class="pick">
+    <label for="coast" class="sub" style="flex-basis:100%">Coast point (just offshore)</label>
+    <select id="coast"></select>
+  </div>
+  <p class="sub" id="pre" style="margin-top:8px"></p>
+  <p class="note" id="privacy">Privacy: only the coast point's fixed position is sent.</p>
+  <p class="note red"><b>Not an official warning.</b> This page shows a computer model of the open sea a few kilometres offshore. Before going in the water or out in a boat, check the official forecast for that coast (links below) and do what the lifeguards say.</p>
+</header>
+
+<div class="banner" id="offline" role="status"></div>
+
+<section class="card" id="now" aria-labelledby="now-h">
+  <h2 id="now-h">Waves now</h2>
+  <div class="verdict" id="verdict" role="status">Loading…</div>
+  <p id="verdictWhy"></p>
+  <div class="tiles" id="nowTiles"></div>
+  <div class="src" id="srcNow"></div>
+</section>
+
+<section class="card" id="week" aria-labelledby="week-h">
+  <h2 id="week-h">The next 7 days</h2>
+  <p class="sub">Wave height through the past 3 days and the next 7. The dashed lines mark Golapada's swimming bands (0.5, 1.0 and 1.5 m). The grey area is the past; the white line is now. Times are local to the coast.</p>
+  <div class="chartbox" id="chart"></div>
+  <div class="legend" aria-hidden="true"><span><i style="border-color:var(--met)"></i>All waves (significant height)</span><span><i style="border-color:var(--gold);border-top-style:dashed"></i>Swell</span><span><i style="border-color:var(--wind);border-top-style:dotted"></i>Wind waves</span></div>
+  <h3>Day by day</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Seven-day wave table, scrolls sideways"><table id="days"></table></div>
+  <div class="src" id="srcWeek"></div>
+</section>
+
+<section class="card" id="explain" aria-labelledby="explain-h">
+  <h2 id="explain-h">Swell and wind waves</h2>
+  <p><b>Wind waves</b> are made by the wind blowing here and now. They are short, steep and messy, with only a few seconds between crests. <b>Swell</b> is made by a storm far away, sometimes thousands of kilometres off. By the time it arrives it is smooth and regular, with long gaps between crests (often 10 to 20 seconds), and it carries far more push than its height suggests: a wave's energy grows with its height squared times its period.</p>
+  <p id="mix"></p>
+  <p><b>Significant wave height</b> is the average height of the highest third of the waves, roughly what a trained observer would call "the wave height". Single waves come bigger: in about 1,000 waves (2 to 3 hours of surf) the biggest is typically close to twice the significant height. This page shows that as "biggest likely".</p>
+  <p class="sub">Simplification: the model point is a few kilometres out at sea, on a grid about 8 km across. At the beach, waves can grow as they reach shallow water, or be much smaller in a sheltered bay. Rip currents, which drown the most swimmers, are not in any of these numbers and can run on calm days too.</p>
+</section>
+
+<section class="card" id="temp" aria-labelledby="temp-h">
+  <h2 id="temp-h">Sea temperature</h2>
+  <div class="tiles" id="sstTiles"></div>
+  <p id="sstTxt" style="margin-top:10px"></p>
+  <p class="sub">No 30-year normal here: the sea-temperature model behind this page only goes back to January 2022, so the comparison is with the same week in each year since then, from the same model. That is a "recent years" baseline, not a climate normal, and four years is a short record.</p>
+  <div class="src" id="srcSst"></div>
+</section>
+
+<section class="card" id="reading" aria-labelledby="reading-h">
+  <h2 id="reading-h">How the swimming reading works</h2>
+  <p>Golapada's own rules of thumb, for a reasonably fit adult swimmer near a beach. They are not from any agency, and they are deliberately cautious.</p>
+  <ul class="rules">
+    <li><span class="tag l0">Calm</span> waves under 0.5 m.</li>
+    <li><span class="tag l1">Choppy</span> 0.5 m to under 1.0 m.</li>
+    <li><span class="tag l2">Rough</span> 1.0 m to under 1.5 m.</li>
+    <li><span class="tag l3">Dangerous for swimming</span> 1.5 m or more.</li>
+    <li>Heights are judged as shown, to 0.1 m.</li>
+    <li>One step worse when the swell is long (12 seconds or more) and the waves are at least 0.8 m: long swell surges far up the beach and pulls back hard.</li>
+  </ul>
+  <p class="sub" style="margin-top:8px">Beside it the page gives the international sea-state name for the same height (WMO code 3700: smooth under 0.5 m, slight to 1.25 m, moderate to 2.5 m, rough to 4 m, as listed by NOAA's National Centers for Environmental Information). That scale is for sailors in open water, which is why "slight" seas can already be choppy for a swimmer.</p>
+</section>
+
+<section class="card" id="monsoon" aria-labelledby="monsoon-h">
+  <h2 id="monsoon-h">Monsoon on India's west coast</h2>
+  <p id="monsoonNow"></p>
+  <p>Every year India bans fishing by boats beyond territorial waters on the west coast, including Lakshadweep, for 61 days: <b>1 June to 31 July</b> in 2026, both days included (<a href="https://lakshadweep.gov.in/notice/department-of-fisheries-utla-the-president-of-india-is-pleased-to-impose-a-uniform-ban-on-fishing-vessels-in-the-indian-eez-beyond-territorial-waters-on-the-west-coast-including-lakshadweep-islands/">Lakshadweep administration notice</a>). States add their own coastal rules and dates. The east coast has a separate ban in spring.</p>
+  <p>Beaches stay open to walk on, but swimming is the problem. In Goa, the state's lifeguard agency Drishti Marine puts red flags along the beaches each monsoon, advises everyone to stay out of the sea, and stops water sports (<a href="https://theprint.in/india/dont-venture-into-sea-during-monsoon-goas-lifesaving-agency-advises-citizens/2959126/">PTI report in ThePrint, 13 June 2026</a>). Other coastal states issue their own advisories: follow the local lifeguards and police.</p>
+</section>
+
+<section class="card" id="tides" aria-labelledby="tides-h">
+  <h2 id="tides-h">Why no tides?</h2>
+  <p>Tide times matter for every beach walk, but this page does not show them. There is no free, openly licensed source of tide predictions for coasts worldwide. Open-Meteo does offer a modelled sea level that includes tides, but its own documentation says it is computed on an 8 km grid, that accuracy at the coast is limited, and that it is "not suitable for coastal navigation". A wrong tide time is worse than none, so use the official tables:</p>
+  <ul class="links">
+    <li>India: <a href="https://surveyofindia.gov.in/pages/tidal">Survey of India tidal prediction data</a> (monthly, for Indian ports).</li>
+    <li>USA: <a href="https://tidesandcurrents.noaa.gov/">NOAA Tides &amp; Currents</a>.</li>
+    <li>UK: <a href="https://easytide.admiralty.co.uk/">Admiralty EasyTide</a> (UK Hydrographic Office).</li>
+    <li>Australia: <a href="https://www.bom.gov.au/australia/tides/">Bureau of Meteorology tide predictions</a>.</li>
+  </ul>
+</section>
+
+<section class="card" id="official" aria-labelledby="official-h">
+  <h2 id="official-h">Official warnings</h2>
+  <p>These agencies issue the real forecasts and warnings. Golapada does not.</p>
+  <ul class="links" id="offLinks">
+    <li>India: <a href="https://incois.gov.in/site/services/hwa.jsp">INCOIS high wave and swell surge advisories</a> and the <a href="https://incois.gov.in/site/services/osf.jsp">INCOIS ocean state forecast</a> (waves, currents and water temperature for Indian coasts, ports and fish landing centres).</li>
+    <li>USA: <a href="https://www.weather.gov/marine/">National Weather Service marine forecasts</a>.</li>
+    <li>UK: <a href="https://www.metoffice.gov.uk/weather/specialist-forecasts/coast-and-sea">Met Office coast and sea forecasts</a>.</li>
+    <li>Australia: <a href="https://www.bom.gov.au/marine/">Bureau of Meteorology marine forecasts and warnings</a>.</li>
+  </ul>
+</section>
+
+<details class="card">
+  <summary style="cursor:pointer;font:700 20px var(--display);text-transform:uppercase">For experts: checks</summary>
+  <p class="sub" style="margin-top:8px">The first rows run on fixed inputs and need no network. The last rows check the live response, when there is one.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table"><table id="seachk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="rivers.html" style="--k:#5aa9ff"><b>Rivers and Floods</b><span>Is your river higher or lower than usual today? Live flow for the Ganga, Brahmaputra, Godavari and more, the next 30 days with honest forecast spread, and the monsoon&#x27;s shape. A global model, not an official warning.</span></a><a href="outdoors.html" style="--k:#7ee0a0"><b>Best Hour Outdoors</b><span>When are air, Sun and heat kindest today and tomorrow? Hourly scores for walking, running and children&#x27;s play, with AQI, UV, wet-bulb heat stress and a clear rest-in-the-shade signal.</span></a><a href="weather.html" style="--k:#5aa9ff"><b>Weather and Climate</b><span>Your city&#x27;s weather now with the live satellite picture, 48 hours and 16 days with where the models disagree, the last 30 days against normal, this date since 1940, warming stripes, records, monsoon rain, projections to 2050, and the space weather that reaches GPS.</span></a></div></section>
+<footer class="card">
+  <b>Sources and credits.</b> <a href="https://open-meteo.com/en/docs/marine-weather-api">Marine data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combining Météo-France MFWAM waves, SMOC currents and sea surface temperature (generated using E.U. Copernicus Marine Service Information), ECMWF WAM, NOAA NCEP GFS Wave and DWD wave forecasts. Sea-state names: <a href="https://www.ncei.noaa.gov/access/world-ocean-database/CODES/s_18_sea_state.html">NOAA NCEI, WMO code 3700</a>. Fishing ban: <a href="https://lakshadweep.gov.in/notice/department-of-fisheries-utla-the-president-of-india-is-pleased-to-impose-a-uniform-ban-on-fishing-vessels-in-the-indian-eez-beyond-territorial-waters-on-the-west-coast-including-lakshadweep-islands/">Lakshadweep administration</a>. Goa advisory: <a href="https://theprint.in/india/dont-venture-into-sea-during-monsoon-goas-lifesaving-agency-advises-citizens/2959126/">PTI via ThePrint</a>. Swimming bands and the "biggest likely" wave: Golapada's own rules of thumb. Full list with licence terms: <a href="https://github.com/jarvisss007/SPACE-PRODUCT/blob/main/data/SOURCES.md">data/SOURCES.md</a>.
+  <br><b>Kept on your phone only:</b> the coast point you picked and the last good sea forecast for up to five coast points (so the page works offline). The page reads your saved place from <a href="me.html">My Space</a>, if any, to pick the nearest coast, and never sends it. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>(()=>{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};
+const MARINE='https://marine-api.open-meteo.com/v1/marine';
+const round1=x=>Math.round(x*10)/10;
+async function getJSON(url,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+function ago(ms){const m=Math.round(ms/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const COMP=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'],comp=d=>d==null?'–':COMP[Math.round(((d%360)+360)%360/22.5)%16];
+
+// Coast points: fixed, a few km offshore so the wave model has open sea. Each was checked to return data.
+// [id, name, lat, lon, time zone, region, India west coast?]
+const COAST=[
+ ['mumbai','Mumbai (Marine Drive)',18.9,72.7,'Asia/Kolkata','India',1],
+ ['goa','Goa (Calangute)',15.5,73.7,'Asia/Kolkata','India',1],
+ ['kochi','Kochi',10.0,76.1,'Asia/Kolkata','India',1],
+ ['kanyakumari','Kanyakumari',8.0,77.5,'Asia/Kolkata','India',0],
+ ['chennai','Chennai (Marina)',13.1,80.4,'Asia/Kolkata','India',0],
+ ['puducherry','Puducherry',11.9,79.9,'Asia/Kolkata','India',0],
+ ['vizag','Visakhapatnam',17.7,83.4,'Asia/Kolkata','India',0],
+ ['puri','Puri',19.7,85.9,'Asia/Kolkata','India',0],
+ ['portblair','Andaman (Port Blair)',11.6,92.8,'Asia/Kolkata','India',0],
+ ['huntington','Huntington Beach (nearest to Riverside)',33.6,-118.1,'America/Los_Angeles','USA',0],
+ ['sandiego','San Diego',32.7,-117.3,'America/Los_Angeles','USA',0],
+ ['santamonica','Santa Monica',34.0,-118.6,'America/Los_Angeles','USA',0],
+ ['sf','San Francisco (Ocean Beach)',37.8,-122.6,'America/Los_Angeles','USA',0],
+ ['bondi','Sydney (Bondi)',-33.9,151.3,'Australia/Sydney','Australia',0],
+ ['brighton','Brighton (nearest to London)',50.8,-0.1,'Europe/London','UK',0]];
+
+// ---------- pure helpers (also used by the checks) ----------
+const M2FT=1/0.3048,c2f=c=>c*9/5+32,KMH2KN=1/1.852;
+const fmtH=m=>m==null||isNaN(m)?'–':`${(+m).toFixed(1)} m (${(m*M2FT).toFixed(m*M2FT>=10?0:1)} ft)`;
+const fmtT=s=>s==null||isNaN(s)?'–':`${(+s).toFixed(1)} s`;
+const fmtC=c=>c==null||isNaN(c)?'–':`${(+c).toFixed(1)} °C (${c2f(c).toFixed(1)} °F)`;
+const LEVEL=['Calm','Choppy','Rough','Dangerous for swimming'];
+function reading(hs,swellT){if(hs==null||isNaN(hs))return null;hs=Math.round(hs*10)/10;   // judged on the height as shown (0.1 m)
+  let l=hs<0.5?0:hs<1.0?1:hs<1.5?2:3;if(swellT!=null&&swellT>=12&&hs>=0.8&&l<3)l++;return l}
+const SEA=[[0,'calm (glassy)'],[0.1,'calm (rippled)'],[0.5,'smooth (wavelets)'],[1.25,'slight'],[2.5,'moderate'],[4,'rough'],[6,'very rough'],[9,'high'],[14,'very high'],[Infinity,'phenomenal']];
+const seaState=h=>{if(h==null)return '–';if(h<=0)return SEA[0][1];for(let i=1;i<SEA.length;i++)if(h<=SEA[i][0])return SEA[i][1];return 'phenomenal'};
+const maxRatio=n=>Math.sqrt(Math.log(n)/2);   // Rayleigh: expected biggest of n waves, as a multiple of significant height
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const nearestCoast=(lat,lon)=>{let b=null,bd=1e9;for(const c of COAST){const d=hav(lat,lon,c[2],c[3]);if(d<bd){bd=d;b=c}}return [b,bd]};
+const monsoonBan=(m,d)=>m===6||m===7;   // west coast ban 1 June–31 July (both inclusive)
+const HOURLY='wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,wind_wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction';
+const mainURL=c=>`${MARINE}?latitude=${round1(c[2])}&longitude=${round1(c[3])}&hourly=${HOURLY}&past_days=3&forecast_days=7&timezone=${encodeURIComponent(c[4])}`;
+const pastURL=(c,a,b)=>`${MARINE}?latitude=${round1(c[2])}&longitude=${round1(c[3])}&hourly=sea_surface_temperature&start_date=${a}&end_date=${b}&timezone=${encodeURIComponent(c[4])}`;
+const toMs=(s,off)=>Date.parse(s+'Z')-off*1000;
+const dayOf=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return {y,m,d,wd:WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()]}};
+const hm=s=>{const h=+s.slice(11,13);return `${(h%12)||12} ${h<12?'am':'pm'}`};
+const iso=ms=>new Date(ms).toISOString().slice(0,10);
+const mean=a=>{const x=a.filter(v=>v!=null&&!isNaN(v));return x.length?x.reduce((s,v)=>s+v,0)/x.length:null};
+
+// ---------- coast choice ----------
+$('coast').innerHTML=['India','USA','Australia','UK'].map(r=>`<optgroup label="${r}">`+COAST.map((c,i)=>c[5]===r?`<option value="${i}">${esc(c[1])}</option>`:'').join('')+'</optgroup>').join('');
+let C=COAST[0];
+{let saved=null;try{saved=localStorage.getItem('gp-sea-coast')}catch(e){}const p=getJ('golapada-place');
+ const si=COAST.findIndex(c=>c[0]===saved);
+ if(si>=0){C=COAST[si];$('pre').textContent=`Showing ${C[1]}, the coast point you picked last time.`}
+ else if(p&&isFinite(p.lat)&&isFinite(p.lon)){const [b,d]=nearestCoast(+p.lat,+p.lon);C=b;
+   $('pre').textContent=`Preselected ${b[1]}: the nearest coast point on this list to your saved place${p.n?' ('+p.n+')':''}, about ${Math.round(d/10)*10} km away as the crow flies. Worked out on your phone; your place is not sent.`}
+ else $('pre').textContent='Pick a coast point. Set your place in My Space and the page will start at the nearest one.'}
+$('coast').value=String(COAST.indexOf(C));
+$('coast').addEventListener('change',()=>{C=COAST[+$('coast').value];put('gp-sea-coast',C[0]);$('pre').textContent='';load()});
+
+// ---------- render ----------
+let LIVE=null;
+function idxNow(h,off){const now=Date.now();let k=0;for(let i=0;i<h.time.length;i++){if(toMs(h.time[i],off)<=now)k=i;else break}return k}
+function render(d,past,fetchedAt,cached){
+  const h=d.hourly,off=d.utc_offset_seconds,i=idxNow(h,off),n=h.time.length;
+  const hs=h.wave_height[i],sw=h.swell_wave_height[i],ww=h.wind_wave_height[i],swT=h.swell_wave_period[i];
+  const lvl=reading(hs,sw!=null&&sw>=0.3?swT:null),dt=dayOf(h.time[i]);
+  $('verdict').innerHTML=lvl==null?'No wave data for this hour':`<span class="tag l${lvl}">${LEVEL[lvl]}</span><span>${fmtH(hs)}</span>`;
+  const why=[];
+  if(lvl!=null){why.push(`Waves of ${fmtH(hs)} off ${esc(C[1])} at ${hm(h.time[i])} local: on the international scale that is a ${seaState(hs)} sea.`);
+    if(sw!=null&&sw>=0.3&&swT>=12&&hs>=0.8)why.push(`The reading is one step worse because of long swell (${fmtT(swT)} between crests).`);
+    if(C[6]&&dt.m>=6&&dt.m<=9)why.push('Monsoon months on the west coast: lifeguards advise staying out of the sea whatever the numbers say.')}
+  $('verdictWhy').textContent=why.join(' ');
+  const big=hs!=null?hs*maxRatio(1000):null;
+  const tile=(l,v,s='')=>`<div class="tile"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
+  $('nowTiles').innerHTML=tile('All waves',hs==null?'–':(+hs).toFixed(1)+' m',`${fmtH(hs).replace(/^.* \(/,'(')} · from the ${comp(h.wave_direction[i])} · ${fmtT(h.wave_period[i])} apart`)+
+    tile('Biggest likely',big==null?'–':big.toFixed(1)+' m','one wave in about 1,000 (2 to 3 hours)')+
+    tile('Swell',sw==null?'–':(+sw).toFixed(1)+' m',`from the ${comp(h.swell_wave_direction[i])} · ${fmtT(swT)} apart`)+
+    tile('Wind waves',ww==null?'–':(+ww).toFixed(1)+' m',`${fmtT(h.wind_wave_period[i])} apart`)+
+    tile('Sea surface',h.sea_surface_temperature[i]==null?'–':(+h.sea_surface_temperature[i]).toFixed(1)+' °C',h.sea_surface_temperature[i]==null?'':c2f(h.sea_surface_temperature[i]).toFixed(1)+' °F')+
+    tile('Current',h.ocean_current_velocity[i]==null?'–':(h.ocean_current_velocity[i]*KMH2KN).toFixed(1)+' kn',h.ocean_current_velocity[i]==null?'':`${(+h.ocean_current_velocity[i]).toFixed(1)} km/h, heading ${comp(h.ocean_current_direction[i])} (includes tide)`);
+  const fa=`fetched ${ago(Date.now()-fetchedAt)}${cached?' (saved copy)':''}`;
+  $('srcNow').innerHTML=`<b>Source:</b> Open-Meteo Marine API, best-match wave model, for the sea point ${(+d.latitude).toFixed(2)}°, ${(+d.longitude).toFixed(2)}° (model grid). Values for ${hm(h.time[i])} local, ${dt.d} ${MON[dt.m-1]}; ${fa}. Model values, not a buoy reading.`;
+  // mix text
+  if(sw!=null&&ww!=null){const swE=sw*sw*(swT||0),wwE=ww*ww*(h.wind_wave_period[i]||0);
+    $('mix').innerHTML=`<b>Off ${esc(C[1])} right now:</b> ${fmtH(sw)} of swell from the ${comp(h.swell_wave_direction[i])}, ${fmtT(swT)} between crests, and ${fmtH(ww)} of wind waves, ${fmtT(h.wind_wave_period[i])} apart. ${swE>=wwE?'Most of the wave energy here is swell from a distant storm.':'Most of the wave energy here comes from the local wind.'}`}
+  else $('mix').textContent='';
+  drawChart(h,i,off);
+  dayTable(h,i);
+  sstBlock(h,i,past,fetchedAt,cached);
+  $('srcWeek').innerHTML=`<b>Source:</b> Open-Meteo Marine API, hourly, past 3 days and next 7 (${n} hours); ${fa}. The further ahead, the less reliable: beyond 3 to 5 days, treat the numbers as a trend.`;
+  monsoonNow(dt.m);
+}
+function drawChart(h,iNow,off){
+  const box=$('chart'),w=Math.max(280,Math.min(1060,box.clientWidth||320)),H=230,pl=34,pr=8,pt=14,pb=30,n=h.time.length;
+  const vals=[].concat(h.wave_height,h.swell_wave_height,h.wind_wave_height).filter(v=>v!=null);
+  const hi=Math.max(2,Math.ceil((Math.max(...vals)+0.2)*2)/2);
+  const X=i=>pl+(w-pl-pr)*i/(n-1),Y=v=>pt+(H-pt-pb)*(hi-v)/hi;
+  const peak=h.wave_height.reduce((b,v,i)=>i>=iNow&&v!=null&&(b<0||v>h.wave_height[b])?i:b,-1);
+  const lbl=`Wave height at ${C[1]}: now ${fmtH(h.wave_height[iNow])}; highest in the forecast ${fmtH(peak<0?null:h.wave_height[peak])} on ${peak<0?'–':dayOf(h.time[peak]).wd+' '+dayOf(h.time[peak]).d+' '+MON[dayOf(h.time[peak]).m-1]}.`;
+  let s=`<svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" role="img" aria-label="${esc(lbl)}">`;
+  s+=`<rect x="${pl}" y="${pt}" width="${(X(iNow)-pl).toFixed(1)}" height="${H-pt-pb}" fill="#ffffff" fill-opacity=".04"/>`;
+  for(let v=0;v<=hi;v+=hi>4?1:0.5)s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#1f2a38"/><text x="${pl-4}" y="${(Y(v)+4).toFixed(1)}" font-size="11" text-anchor="end">${v} m</text>`;
+  for(const [v,col] of [[0.5,'#e8c46a'],[1,'#ffb347'],[1.5,'#ff6b5e']])s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-opacity=".6" stroke-dasharray="5 4"/>`;
+  h.time.forEach((t,i)=>{if(t.slice(11,13)==='00'){s+=`<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="#2a3646"/>`;if(i<n-12)s+=`<text x="${(X(i)+3).toFixed(1)}" y="${H-pb+14}" font-size="10.5">${dayOf(t).wd}</text><text x="${(X(i)+3).toFixed(1)}" y="${H-pb+26}" font-size="10">${dayOf(t).d}${(w-pl-pr)/(n/24)>=58?' '+MON[dayOf(t).m-1]:''}</text>`}});
+  const line=(arr,col,dash,wd)=>{let p='',seg=[];arr.forEach((v,i)=>{if(v==null){if(seg.length)p+=`<polyline points="${seg.join(' ')}" fill="none" stroke="${col}" stroke-width="${wd}"${dash?` stroke-dasharray="${dash}"`:''}/>`;seg=[]}else seg.push(`${X(i).toFixed(1)},${Y(v).toFixed(1)}`)});if(seg.length)p+=`<polyline points="${seg.join(' ')}" fill="none" stroke="${col}" stroke-width="${wd}"${dash?` stroke-dasharray="${dash}"`:''}/>`;return p};
+  s+=line(h.wind_wave_height,'#ff8a5c','2 3',1.8)+line(h.swell_wave_height,'#e8c46a','6 4',1.8)+line(h.wave_height,'#9ee7ff','',2.4);
+  s+=`<line x1="${X(iNow).toFixed(1)}" x2="${X(iNow).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="#e7edf3" stroke-width="1.5"/><text x="${(X(iNow)+4).toFixed(1)}" y="${pt+10}" font-size="11" style="fill:#e7edf3">now</text>`;
+  box.innerHTML=s+'</svg>';
+}
+function dayTable(h,iNow){
+  const by={};h.time.forEach((t,i)=>{if(i<iNow-(+h.time[iNow].slice(11,13)))return;const k=t.slice(0,10);(by[k]=by[k]||[]).push(i)});
+  let r='<thead><tr><th>Day</th><th class="num">Highest waves</th><th>Reading</th><th class="num">Swell period</th><th>From</th><th class="num">Sea temp</th></tr></thead><tbody>';
+  for(const k of Object.keys(by).slice(0,8)){const ix=by[k];let im=ix[0];for(const i of ix)if(h.wave_height[i]!=null&&(h.wave_height[im]==null||h.wave_height[i]>h.wave_height[im]))im=i;
+    const hs=h.wave_height[im],swT=h.swell_wave_height[im]!=null&&h.swell_wave_height[im]>=0.3?h.swell_wave_period[im]:null,l=reading(hs,swT),dd=dayOf(k);
+    const sst=mean(ix.map(i=>h.sea_surface_temperature[i]));
+    r+=`<tr><td style="white-space:nowrap">${dd.wd} ${dd.d} ${MON[dd.m-1]}</td><td class="num">${fmtH(hs)}</td><td>${l==null?'–':`<span class="tag l${l}">${LEVEL[l]}</span>`}</td><td class="num">${fmtT(Math.max(...ix.map(i=>h.swell_wave_period[i]??0))||null)}</td><td>${comp(h.wave_direction[im])}</td><td class="num">${sst==null?'–':sst.toFixed(1)+' °C'}</td></tr>`}
+  $('days').innerHTML=r+'</tbody>';
+}
+function sstBlock(h,iNow,past,fetchedAt,cached){
+  const now=h.sea_surface_temperature[iNow],wk=mean(h.sea_surface_temperature.slice(Math.max(0,iNow-72),iNow+73));
+  const tile=(l,v,s='')=>`<div class="tile"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
+  let t=tile('Now',now==null?'–':(+now).toFixed(1)+' °C',now==null?'':c2f(now).toFixed(1)+' °F')+tile('This week',wk==null?'–':wk.toFixed(1)+' °C','3 days either side of now');
+  let txt='';
+  if(past&&past.years&&past.years.length){const ys=past.years.filter(y=>y.v!=null);
+    if(ys.length){const av=mean(ys.map(y=>y.v)),lo=Math.min(...ys.map(y=>y.v)),hi=Math.max(...ys.map(y=>y.v));
+      t+=tile(`Same week ${ys[0].y}–${ys[ys.length-1].y}`,av.toFixed(1)+' °C',`range ${lo.toFixed(1)}–${hi.toFixed(1)} °C`);
+      if(wk!=null){const df=wk-av;txt=`This week the sea is ${Math.abs(df)<0.3?'about the same as':df>0?`${df.toFixed(1)} °C warmer than`:`${(-df).toFixed(1)} °C cooler than`} the average of the same week in ${ys.map(y=>y.y).join(', ')} (${ys.map(y=>y.v.toFixed(1)+' °C').join(', ')}).`+(wk>hi+0.3?' That is warmer than any of those years.':wk<lo-0.3?' That is cooler than any of those years.':'')}}}
+  else txt='The comparison with past years did not load.';
+  $('sstTiles').innerHTML=t;$('sstTxt').textContent=txt;
+  $('srcSst').innerHTML=`<b>Source:</b> Météo-France sea surface temperature analysis and forecast (Copernicus Marine Service) via the Open-Meteo Marine API, about 8 km grid; ${cached?'saved copy, ':''}fetched ${ago(Date.now()-fetchedAt)}. Comparison years from the same model.`;
+}
+function monsoonNow(m){
+  $('monsoonNow').innerHTML=C[6]?(m>=6&&m<=9?`<b>${esc(C[1])} is on the west coast and it is monsoon season now.</b> Expect rough seas and closed swim zones until about the end of September.`:`<b>${esc(C[1])} is on the west coast.</b> The monsoon months (June to September) bring rough seas, closed swim zones and the fishing ban below; it is not monsoon season now.`)
+    :'The southwest monsoon hits India\'s west coast hardest, from June to September. The point you picked is elsewhere, but the note below still applies if you travel there.';
+}
+
+// ---------- load ----------
+async function load(){
+  const c=C,url=mainURL(c);
+  $('privacy').innerHTML=`Privacy: only this coast point's fixed sea position, <b>${round1(c[2]).toFixed(1)}°, ${round1(c[3]).toFixed(1)}°</b>, goes to marine-api.open-meteo.com. Nothing about you is sent.`;
+  $('verdict').textContent='Loading…';$('offline').style.display='none';
+  const store=getJ('gp-sea-last')||{};
+  let d=null,past=null,at=Date.now();
+  try{d=await getJSON(url);if(!d||!d.hourly||!d.hourly.time)throw new Error('no hourly data')}catch(e){d=null}
+  if(d){ // the same week in each year since 2022, from the same sea-temperature model
+    const off=d.utc_offset_seconds,i=idxNow(d.hourly,off),day=Date.parse(d.hourly.time[i].slice(0,10)+'T00:00Z'),yNow=new Date(day).getUTCFullYear(),years=[];
+    for(let y=2022;y<yNow;y++){const base=new Date(day);base.setUTCFullYear(y);years.push([y,iso(base.getTime()-3*864e5),iso(base.getTime()+3*864e5)])}
+    const got=await Promise.all(years.map(([y,a,b])=>getJSON(pastURL(c,a,b)).then(r=>({y,v:mean(r.hourly.sea_surface_temperature)}),()=>({y,v:null}))));
+    past={years:got};
+    store[c[0]]={at,d,past};const ks=Object.keys(store).sort((a,b)=>store[b].at-store[a].at);ks.slice(5).forEach(k=>delete store[k]);put('gp-sea-last',store);
+    if(c!==C)return;LIVE={d,req:c};render(d,past,at,false);runChecks();return}
+  if(c!==C)return;
+  const sv=store[c[0]];
+  if(sv&&sv.d){$('offline').style.display='block';$('offline').textContent=`The sea forecast did not load just now. Showing a saved copy from ${new Date(sv.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} (${ago(Date.now()-sv.at)}).`;render(sv.d,sv.past,sv.at,true)}
+  else{$('offline').style.display='block';$('offline').textContent='The sea forecast from Open-Meteo did not load, and there is no saved copy for this coast point yet. Check your connection and pick the coast again.';$('verdict').textContent='Not loaded'}
+  runChecks();
+}
+
+// ---------- checks ----------
+function runChecks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${esc(g)}</td></tr>`);
+  c('Wave height formatting, 1.23 m','"1.2 m (4.0 ft)" (1 ft = 0.3048 m exactly, the international foot)',fmtH(1.23),fmtH(1.23)==='1.2 m (4.0 ft)');
+  c('Wave height formatting, 3.4 m (feet over 10 shown whole)','"3.4 m (11 ft)"',fmtH(3.4),fmtH(3.4)==='3.4 m (11 ft)');
+  c('Wave period formatting, 9.87 s and missing','"9.9 s", "–"',fmtT(9.87)+', '+fmtT(null),fmtT(9.87)==='9.9 s'&&fmtT(null)==='–');
+  c('Metres to feet, 1 m','3.2808 ft (definition)',(1*M2FT).toFixed(4)+' ft',(1*M2FT).toFixed(4)==='3.2808');
+  c('°C to °F at 0, 28 and 100 °C','32, 82.4, 212 °F (definition)',[0,28,100].map(x=>c2f(x).toFixed(1)).join(', '),c2f(0)===32&&Math.abs(c2f(28)-82.4)<1e-9&&c2f(100)===212);
+  c('Current speed, 1.852 km/h in knots','1.0 kn (1 knot = 1.852 km/h, definition)',(1.852*KMH2KN).toFixed(1)+' kn',(1.852*KMH2KN).toFixed(1)==='1.0');
+  const cases=[[0.3,8,0],[0.7,6,1],[1.2,7,2],[1.6,8,3],[0.9,14,2],[0.4,15,0],[1.3,13,3]],got=cases.map(([h,t])=>reading(h,t));
+  c('Swimming reading on fixed inputs: 0.3 m/8 s, 0.7/6, 1.2/7, 1.6/8, 0.9/14, 0.4/15, 1.3/13','Calm, Choppy, Rough, Dangerous, Rough, Calm, Dangerous (Golapada\'s rules, internal check)',got.map(l=>LEVEL[l].split(' ')[0]).join(', '),cases.every((k,i)=>got[i]===k[2]));
+  const ss=[[0.05,'calm (rippled)'],[0.3,'smooth (wavelets)'],[1.0,'slight'],[2.0,'moderate'],[3.0,'rough'],[5,'very rough'],[7,'high']];
+  c('Sea-state names for 0.05, 0.3, 1, 2, 3, 5, 7 m','calm rippled, smooth, slight, moderate, rough, very rough, high (NOAA NCEI, WMO code 3700, fetched)',ss.map(x=>seaState(x[0])).join(', '),ss.every(x=>seaState(x[0])===x[1]));
+  const rr=maxRatio(1000);c('Biggest likely wave in 1,000 waves','about 1.86 × significant height (Rayleigh distribution, internal check)',rr.toFixed(2)+' ×',Math.abs(rr-1.86)<0.01);
+  const [nr,dr]=nearestCoast(33.95,-117.40);c('Nearest coast point to Riverside (33.95, −117.40)','Huntington Beach, 60–90 km (internal check)',`${nr[1].split(' (')[0]}, ${Math.round(dr)} km`,nr[0]==='huntington'&&dr>60&&dr<90);
+  const [nl]=nearestCoast(51.51,-0.13),[nb]=nearestCoast(12.97,77.59);c('Nearest coast point to London and to Bengaluru','Brighton; Puducherry (internal check)',nl[0]+'; '+nb[0],nl[0]==='brighton'&&nb[0]==='puducherry');
+  let banDays=0;for(let t=Date.UTC(2026,0,1);t<Date.UTC(2027,0,1);t+=864e5){const x=new Date(t);if(monsoonBan(x.getUTCMonth()+1,x.getUTCDate()))banDays++}
+  c('West-coast fishing ban, 2026','1 June to 31 July, 61 days (Lakshadweep administration notice, fetched)',banDays+' days',banDays===61);
+  const u=new URL(mainURL(COAST[1])),keys=[...u.searchParams.keys()].sort().join(',');
+  c('What leaves the phone (Goa request)','host marine-api.open-meteo.com; only latitude, longitude (1 decimal), variables, days, time zone',`${u.host}; ${keys}; ${u.searchParams.get('latitude')}, ${u.searchParams.get('longitude')}`,u.host==='marine-api.open-meteo.com'&&keys==='forecast_days,hourly,latitude,longitude,past_days,timezone'&&/^-?\d+(\.\d)?$/.test(u.searchParams.get('latitude'))&&/^-?\d+(\.\d)?$/.test(u.searchParams.get('longitude')));
+  c('No tide variable requested','Open-Meteo docs: tides on an 8 km grid, "not suitable for coastal navigation" (fetched)',/sea_level/.test(HOURLY)?'sea level requested':'not requested',!/sea_level/.test(HOURLY));
+  c('Every coast point is sent at 0.1° or coarser','all 15 points (internal check)',COAST.filter(x=>round1(x[2])===x[2]&&round1(x[3])===x[3]).length+' of '+COAST.length,COAST.every(x=>round1(x[2])===x[2]&&round1(x[3])===x[3]));
+  if(LIVE){const d=LIVE.d,h=d.hourly,dk=hav(LIVE.req[2],LIVE.req[3],d.latitude,d.longitude),ok=['wave_height','swell_wave_height','wind_wave_height','sea_surface_temperature'].every(k=>h[k]&&h[k].length===h.time.length);
+    c('Live: model sea point is close to the coast point asked for','within 20 km',dk.toFixed(1)+' km',dk<20);
+    c('Live: hourly series complete','10 days of hours, all series the same length',h.time.length+' hours',ok&&h.time.length>=216)}
+  $('seachk').querySelector('tbody').innerHTML=rows.join('')}
+runChecks();
+load();
+})();</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=sea.html&amp;title=Mistake%20on%20sea.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

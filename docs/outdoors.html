@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/outdoors.html">
+<meta name="description" content="When are air, Sun and heat kindest today and tomorrow? Hourly scores for walking, running and children&#x27;s play, with AQI, UV, wet-bulb heat stress and a clear rest-in-the-shade signal.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="Best Hour Outdoors · Golapada">
+<meta property="og:description" content="When are air, Sun and heat kindest today and tomorrow? Hourly scores for walking, running and children&#x27;s play, with AQI, UV, wet-bulb heat stress and a clear rest-in-the-shade signal.">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/outdoors.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Best Hour Outdoors", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/outdoors.html", "description": "When are air, Sun and heat kindest today and tomorrow? Hourly scores for walking, running and children's play, with AQI, UV, wet-bulb heat stress and a clear rest-in-the-shade signal.", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Best Hour Outdoors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the best hour today and tomorrow for a walk, a run, or children playing outside, from the hourly forecast of
+   air quality, UV and heat. A heat-stress signal (wet-bulb and heat index), an hourly strip, then the rules. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--sun:#ffd27a;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:19px;margin:14px 0 6px;text-transform:uppercase;color:#d5dde6}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);flex:1 1 160px;min-width:0}
+select,input,.btn{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
+.btn{font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;width:auto;flex:0 0 auto}.btn:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.banner{display:none;border:1px solid var(--warn);background:#2a1d08;color:#ffd9a0;border-radius:6px;padding:10px 12px;font-size:14px;margin-top:10px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+.act{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
+.act h3{margin:0 0 6px}
+.win{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.win small{display:block;font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.win b{display:block;font:700 24px/1.15 var(--display);color:var(--ink)}
+.win span{display:block;font-size:13px;color:#b8c3cf}.win span.pill{display:inline-block;font:600 13px/1.6 var(--body);color:#04060b}
+.pill{display:inline-block;font:600 12px/1.6 var(--body);padding:0 7px;border-radius:10px;margin-left:6px;vertical-align:2px;color:#04060b}
+.heat{border-radius:6px;padding:12px 14px;margin-top:10px;border:1px solid var(--line);background:#0e141d}
+.heat b.big{display:block;font:700 clamp(22px,3.6vw,30px)/1.15 var(--display)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin-top:8px}.kv span{color:var(--dim)}
+svg{display:block;width:100%;height:auto}#strip text{font-family:var(--display);font-weight:600}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+#hourTbl td,#hourTbl th{white-space:nowrap;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--met)}
+ul.links{margin:6px 0 0;padding-left:20px;color:#c3ccd6}ul.links li{margin:3px 0}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html" aria-current="page">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html" aria-current="page">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Air, Sun and heat · Outdoors</div>
+  <h1>Best hour outdoors</h1>
+  <p>When is the air cleanest, the Sun gentlest and the heat kindest, today and tomorrow? This page scores every hour from 5 am to 10 pm for a walk, a run, and children playing outside, and tells you why.</p>
+</header>
+
+<section class="card" aria-labelledby="place-h">
+  <h2 id="place-h">Your place</h2>
+  <div class="pick">
+    <label class="f">City<select id="city"></select></label>
+    <button class="btn" id="gps" type="button">Use my location</button>
+  </div>
+  <p class="sub" id="privacy" style="margin-top:8px"></p>
+  <div class="banner" id="offline" role="status"></div>
+</section>
+
+<section class="card" aria-labelledby="best-h">
+  <h2 id="best-h">The best hours</h2>
+  <div class="heat" id="heatNow" role="status" aria-live="polite">Loading the forecast…</div>
+  <div class="acts" id="acts"></div>
+  <p class="sub" id="srcLine" style="margin-top:10px"></p>
+</section>
+
+<section class="card" aria-labelledby="strip-h">
+  <h2 id="strip-h">Hour by hour</h2>
+  <div class="pick">
+    <label class="f">Activity<select id="act"><option value="0">Walking</option><option value="1">Running</option><option value="2">Children playing</option></select></label>
+    <label class="f">Day<select id="day"><option value="0">Today</option><option value="1">Tomorrow</option></select></label>
+  </div>
+  <svg id="strip" viewBox="0 0 320 240" role="img" aria-label="Hourly score chart, loading" style="margin-top:10px"></svg>
+  <p class="sub">Bars: the score out of 100 (taller is better; the gold box is the best two hours). Under them: <b>Air</b> on the US AQI scale in the EPA colours, <b>UV</b> index, <b>Feels</b> like (°C) and <b>Wet-bulb</b> temperature (°C). Faded bars are hours already gone.</p>
+  <details style="margin-top:8px"><summary>Every hour as a table</summary>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Hourly scores and conditions" style="margin-top:8px"><table id="hourTbl"><thead><tr><th>Hour</th><th>Walk</th><th>Run</th><th>Kids</th><th>Air (AQI)</th><th>UV</th><th>Feels like</th><th>Wet-bulb</th><th>Heat</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</section>
+
+<section class="card" aria-labelledby="heat-h">
+  <h2 id="heat-h">Heat stress: when to rest in the shade</h2>
+  <p>Your body cools itself by sweating. Sweat only cools you if it can evaporate, and in humid air it cannot. Two numbers capture this:</p>
+  <p><b>Wet-bulb temperature</b> is how cool a wet cloth gets when air blows over it. It is always at or below the air temperature, and it climbs towards the air temperature as the air gets more humid. Above about 30 °C wet-bulb, even young, fit people resting in the shade slowly overheat. We work it out with Stull's 2011 formula from the air temperature and humidity: accurate to between −1 °C and +0.65 °C (mean error under 0.3 °C) for humidity 5–99% and air −20 °C to 50 °C, but not when it is both very dry and cold.</p>
+  <p><b>Heat index</b> (the US National Weather Service's "feels like" for heat) combines temperature and humidity for a person walking in the shade. We use the NWS regression of Rothfusz (1990), good to ±1.3 °F (±0.7 °C), above 27 °C (80 °F). We leave out the NWS's small corrections for very dry and very humid air.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Heat signal thresholds"><table>
+    <thead><tr><th>Signal</th><th>Heat index (NWS category)</th><th>or wet-bulb (Golapada rule of thumb)</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Caution</td><td>27–32 °C (80–90 °F) Caution</td><td>–</td><td>Drink water; tiredness comes sooner.</td></tr>
+      <tr><td>Avoid hard work</td><td>32–39 °C (90–103 °F) Extreme caution</td><td>28 °C or more</td><td>Walk, don't run. Short play with breaks.</td></tr>
+      <tr><td>Rest in the shade</td><td>39–52 °C (103–125 °F) Danger</td><td>30 °C or more</td><td>Stop exercise; shade, water, rest.</td></tr>
+      <tr><td>Stay cool indoors</td><td>52 °C (125 °F) or more Extreme danger</td><td>31 °C or more</td><td>Get to a cool room; check on others.</td></tr>
+    </tbody></table></div>
+  <p class="note">Where the wet-bulb numbers come from: in a 2022 Penn State study (Vecellio and colleagues) young, healthy adults doing very light activity could no longer hold their core temperature steady at a wet-bulb of about 30.5 °C in warm, humid air, and at only 25–28 °C in hot, dry air. Golapada's 28, 30 and 31 °C steps are our own rules of thumb built on that study; they are not an official standard. In hot, dry air the heat index steps usually trip first. Both numbers assume shade: in full sun it feels hotter still. Children, older people, pregnant women and anyone ill feel heat sooner.</p>
+</section>
+
+<section class="card" aria-labelledby="rules-h">
+  <h2 id="rules-h">How the score works</h2>
+  <p>Each hour starts at 100 and loses points. The categories are official (US EPA for air, WHO for UV, NWS for heat index); <b>the points are Golapada's own rules of thumb</b>, not medical advice.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Score penalties"><table>
+    <thead><tr><th>What</th><th>Category</th><th>Walk</th><th>Run</th><th>Kids</th></tr></thead>
+    <tbody id="ruleBody"></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Air: Golapada's hourly estimate on the US AQI scale, the higher of PM2.5 (EPA NowCast on the forecast's PM2.5, 2024 breakpoints) and ozone (an 8-hour average of the forecast). It is not an official AQI. India's own index (CPCB's National AQI) uses different breakpoints and usually gives a lower number for the same air. Children are an EPA "sensitive group" for both pollutants, which is why their air penalties start sooner. Rating: 80+ great, 60+ good, 40+ fair, 20+ poor, under 20 avoid.</p>
+</section>
+
+<section class="card" aria-labelledby="warn-h">
+  <h2 id="warn-h">Not an official warning</h2>
+  <p>This page is a forecast-based guide for planning, not a warning service. Always follow the official agency for your place:</p>
+  <ul class="links">
+    <li>India, heat: <a href="https://mausam.imd.gov.in/">IMD (India Meteorological Department)</a>, <a href="https://internal.imd.gov.in/pages/heatwave_mausam.php">IMD heatwave warnings</a>, <a href="https://ndma.gov.in/Natural-Hazards/Heat-Wave">NDMA heat wave advice</a></li>
+    <li>India, air: <a href="https://airquality.cpcb.gov.in/AQI_India/">CPCB National Air Quality Index</a>, <a href="https://safar.tropmet.res.in/">SAFAR (IITM Pune)</a></li>
+    <li>United States: <a href="https://www.airnow.gov/">AirNow</a> (air), <a href="https://www.weather.gov/safety/heat">NWS heat safety</a> and your local NWS office</li>
+    <li>Elsewhere: <a href="https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings">UK Met Office</a>, <a href="https://www.jma.go.jp/jma/indexe.html">Japan Meteorological Agency</a>, <a href="https://www.bom.gov.au/australia/warnings/">Australian Bureau of Meteorology</a></li>
+  </ul>
+</section>
+
+<details class="card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="outchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">All checks run on the phone with fixed inputs and need no network. Simplifications, and how good they are: the forecast is a model (Open-Meteo's best-match weather models; CAMS for air, about 11 km in Europe and 45 km elsewhere), so a busy road or a park near you can differ a lot; the PM2.5 NowCast is EPA's method but here it runs on forecast values, not monitor readings; ozone uses a plain 8-hour average instead of EPA's ozone NowCast; the 2024 EPA PM2.5 breakpoints are used throughout (the old ones put the Good/Moderate line at 12.0 µg/m³, not 9.0); ozone is converted at 25 °C and 1 atmosphere (1 ppm = 1,963 µg/m³).</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="weather.html" style="--k:#5aa9ff"><b>Weather and Climate</b><span>Your city&#x27;s weather now with the live satellite picture, 48 hours and 16 days with where the models disagree, the last 30 days against normal, this date since 1940, warming stripes, records, monsoon rain, projections to 2050, and the space weather that reaches GPS.</span></a><a href="fires.html" style="--k:#ff7a3c"><b>Fire and Smoke from Space</b><span>See the fire hot spots NASA&#x27;s VIIRS satellites found near you on their own photo of the newest pass and the day before, plus a three-day smoke, haze and dust outlook, and why a hot spot is not always a wildfire.</span></a><a href="sea.html" style="--k:#5fd0e8"><b>Coast and Sea</b><span>Waves off 15 beaches in India, California, Sydney and Brighton, now and for 7 days: swell and wind waves explained, sea temperature against recent years, a cautious swimming reading, and links to official warnings.</span></a></div></section>
+<footer class="card">
+  <b>Sources and credits.</b> <a href="https://open-meteo.com/">Weather and air-quality data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), from national weather-service models and the <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service</a> (CAMS) air-quality forecasts. AQI: US EPA, <a href="https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf">Technical Assistance Document for the Reporting of Daily Air Quality (EPA-403/B-26-003, May 2026)</a> and the <a href="https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf">2024 PM AQI fact sheet</a> (US government works). UV categories: WHO/WMO/UNEP/ICNIRP, <a href="https://www.icnirp.org/cms/upload/publications/ICNIRPWHOSolarUVI.pdf">Global Solar UV Index: A Practical Guide (2002)</a>, Table 4. Wet-bulb: R. Stull, "Wet-bulb temperature from relative humidity and air temperature", <a href="https://doi.org/10.1175/JAMC-D-11-0143.1">J. Appl. Meteor. Climatol. 50 (2011)</a>; accuracy as given in <a href="https://www.ncl.ucar.edu/Document/Functions/Contributed/wetbulb_stull.shtml">NCAR's NCL documentation</a>. Heat index: L. P. Rothfusz, <a href="https://www.weather.gov/media/ffc/ta_htindx.PDF">NWS Technical Attachment SR 90-23 (1990)</a>; categories from the <a href="https://www.weather.gov/ama/heatindex">NWS heat index page</a>. Wet-bulb limits: D. J. Vecellio et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8799385/">J. Appl. Physiol. 132 (2022)</a>.
+  <br><b>Kept on your phone only:</b> the last good forecast for your place (so the page works offline). The page reads the city saved in <a href="me.html">My Space</a>, if any, and never changes it. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>(()=>{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const OM='https://api.open-meteo.com/v1/forecast',AQ='https://air-quality-api.open-meteo.com/v1/air-quality',CACHE='gp-outdoors-last';
+const round1=x=>Math.round(x*10)/10;   // about 11 km: the only position that ever leaves the phone
+async function getJSON(url,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+function ago(ms){const m=Math.round(ms/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+const fx=(x,d=0)=>x==null||!isFinite(x)?'–':(+x).toFixed(d);
+const hm=h=>`${(h%12)||12} ${h<12?'am':'pm'}`;
+const CITY=[['Delhi',28.61,77.21,'Asia/Kolkata'],['Mumbai',19.08,72.88,'Asia/Kolkata'],['Bengaluru',12.97,77.59,'Asia/Kolkata'],['Chennai',13.08,80.27,'Asia/Kolkata'],['Kolkata',22.57,88.36,'Asia/Kolkata'],['Hyderabad',17.39,78.49,'Asia/Kolkata'],['Guwahati',26.14,91.74,'Asia/Kolkata'],['Thiruvananthapuram',8.52,76.94,'Asia/Kolkata'],
+  ['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['New York',40.71,-74.01,'America/New_York'],['London',51.51,-0.13,'Europe/London'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Sydney',-33.87,151.21,'Australia/Sydney']];
+
+// ---------- air: US EPA AQI (Equation 1, TAD 2026 Table 6; PM2.5 breakpoints revised in 2024) ----------
+const PM_BP=[[0.0,9.0,0,50],[9.1,35.4,51,100],[35.5,55.4,101,150],[55.5,125.4,151,200],[125.5,225.4,201,300],[225.5,325.4,301,500]];
+const O3_8H_BP=[[0.000,0.054,0,50],[0.055,0.070,51,100],[0.071,0.085,101,150],[0.086,0.105,151,200],[0.106,0.200,201,300]];
+function eq1(c,bp){for(const [lo,hi,il,ih] of bp)if(c<=hi)return Math.round((ih-il)/(hi-lo)*(Math.max(c,lo)-lo)+il);const [lo,hi,il,ih]=bp[bp.length-1];return Math.round((ih-il)/(hi-lo)*(c-lo)+il)}
+const pmAqi=c=>c==null||!isFinite(c)?null:eq1(Math.floor(Math.max(0,c)*10+1e-9)/10,PM_BP);
+const O3_PPM=48/24.45*1000;   // µg/m³ in 1 ppm of ozone at 25 °C and 1 atm (≈1963)
+const o3Aqi=ppm=>{if(ppm==null||!isFinite(ppm))return null;const c=Math.floor(Math.max(0,ppm)*1000+1e-9)/1000;return c>0.200?301:eq1(c,O3_8H_BP)};
+// EPA PM NowCast (TAD 2026): vals[0] is the current hour, vals[1] one hour ago … up to 12 hours
+function nowcast(vals){const v=vals.slice(0,12);if(v.slice(0,3).filter(x=>x!=null&&isFinite(x)).length<2)return null;
+  const ok=v.filter(x=>x!=null&&isFinite(x)),mx=Math.max(...ok),mn=Math.min(...ok);let w=mx>0?1-(mx-mn)/mx:1;if(w<0.5)w=0.5;
+  let s=0,d=0;v.forEach((x,i)=>{if(x!=null&&isFinite(x)){s+=x*w**i;d+=w**i}});return s/d}
+const AQ_CAT=['Good','Moderate','Unhealthy for sensitive groups','Unhealthy','Very unhealthy','Hazardous'];
+const AQ_RGB=['rgb(0,228,0)','rgb(255,255,0)','rgb(255,126,0)','rgb(255,0,0)','rgb(143,63,151)','rgb(126,0,35)'],AQ_TXT=['#04060b','#04060b','#04060b','#04060b','#fff','#fff'];
+const aqCat=a=>a<=50?0:a<=100?1:a<=150?2:a<=200?3:a<=300?4:5;
+// ---------- UV: WHO Global Solar UV Index guide (2002), Table 4 ----------
+const UV_CAT=['Low','Moderate','High','Very high','Extreme'],UV_COL=['#7fd17f','#f2e15c','#ffad5c','#ff7a6b','#c99bff'];
+const uvCat=u=>{const r=Math.round(Math.max(0,u||0));return r<=2?0:r<=5?1:r<=7?2:r<=10?3:4};
+// ---------- heat: Stull (2011) wet-bulb; NWS heat index (Rothfusz 1990) ----------
+function wetBulb(T,R){R=Math.min(99,Math.max(5,R));return T*Math.atan(0.151977*Math.sqrt(R+8.313659))+Math.atan(T+R)-Math.atan(R-1.676331)+0.00391838*R**1.5*Math.atan(0.023101*R)-4.686035}
+const rothfusz=(T,R)=>-42.379+2.04901523*T+10.14333127*R-0.22475541*T*R-6.83783e-3*T*T-5.481717e-2*R*R+1.22874e-3*T*T*R+8.5282e-4*T*R*R-1.99e-6*T*T*R*R;
+const heatIndexF=(tC,R)=>{const T=tC*9/5+32;if(T<80)return T;return Math.max(T,rothfusz(T,R))};
+const fToC=f=>(f-32)*5/9;
+const NWS_CAT=hi=>hi<80?'below Caution':hi<90?'Caution':hi<103?'Extreme caution':hi<125?'Danger':'Extreme danger';
+const HEAT=[['No heat stress','#5fd6a0'],['Caution: drink water','#e8c46a'],['Avoid hard work','#ffb347'],['Rest in the shade','#ff6b5e'],['Stay cool indoors','#ff8fd0']];
+function heatLvl(hiF,tw){let l=0;if(hiF>=80)l=1;if(hiF>=90||tw>=28)l=2;if(hiF>=103||tw>=30)l=3;if(hiF>=125||tw>=31)l=4;return l}
+// ---------- the score (Golapada's own rules of thumb) ----------
+const ACT=['Walking','Running','Children playing'];
+const PEN={air:[[0,5,25,55,80,100],[0,10,40,70,90,100],[0,10,40,70,90,100]],uv:[[0,5,15,30,45],[0,5,15,30,45],[0,10,25,40,55]],heat:[[0,5,25,60,100],[0,15,50,90,100],[0,10,40,80,100]],
+  cold:[[20,8],[10,0],[25,10]],dark:[10,15,30]};
+function score(h,a){const why=[];let p=0;
+  if(h.aqi!=null){const c=aqCat(h.aqi),x=PEN.air[a][c];p+=x;if(x)why.push(['air',x])}
+  const u=uvCat(h.uv),xu=PEN.uv[a][u];p+=xu;if(xu)why.push(['UV',xu]);
+  const l=heatLvl(h.hiF,h.tw),xh=PEN.heat[a][l];p+=xh;if(xh)why.push(['heat',xh]);
+  const xc=h.feels<0?PEN.cold[a][0]:h.feels<8?PEN.cold[a][1]:0;p+=xc;if(xc)why.push(['cold',xc]);
+  const xr=h.pp>=60?25:h.pp>=30?10:0;p+=xr;if(xr)why.push(['rain',xr]);
+  const xw=h.gust>=60?30:h.gust>=40?10:0;p+=xw;if(xw)why.push(['wind',xw]);
+  const xd=h.day?0:PEN.dark[a];p+=xd;if(xd)why.push(['dark',xd]);
+  let s=Math.max(0,100-p);if(l===4||(h.aqi!=null&&aqCat(h.aqi)===5))s=0;return {s,why:why.sort((x,y)=>y[1]-x[1])}}
+const rating=s=>s>=80?['Great','#5fd6a0']:s>=60?['Good','#9ee7ff']:s>=40?['Fair','#e8c46a']:s>=20?['Poor','#ffb347']:['Avoid','#ff6b5e'];
+// best two-hour window among hours (each {s}); returns index of first hour or -1
+function bestWin(hs){let b=-1,bv=-1;for(let i=0;i+1<hs.length;i++){if(hs[i+1].hr!==hs[i].hr+1)continue;const v=(hs[i].sc+hs[i+1].sc)/2;if(v>bv+1e-9){bv=v;b=i}}return b}
+
+// ---------- the place ----------
+$('city').innerHTML='<optgroup label="India">'+CITY.map((c,i)=>c[3]==='Asia/Kolkata'?`<option value="${i}">${c[0]}</option>`:'').join('')+'</optgroup><optgroup label="Elsewhere">'+CITY.map((c,i)=>c[3]!=='Asia/Kolkata'?`<option value="${i}">${c[0]}</option>`:'').join('')+'</optgroup><option value="here" hidden>My location (rounded)</option>';
+let P;{const p=getJ('golapada-place');const i=p?CITY.findIndex(c=>c[0]===p.n):-1;
+  if(i>=0)P={n:CITY[i][0],lat:CITY[i][1],lon:CITY[i][2]};
+  else if(p&&isFinite(p.lat)&&isFinite(p.lon)){P={n:p.n||'Your saved place',lat:+p.lat,lon:+p.lon,saved:true};const o=document.createElement('option');o.value='saved';o.textContent=(p.n?String(p.n):'Your saved place')+' (from My Space)';$('city').prepend(o)}
+  else P={n:CITY[0][0],lat:CITY[0][1],lon:CITY[0][2]};
+  $('city').value=P.saved?'saved':String(CITY.findIndex(c=>c[0]===P.n))}
+const savedP=P.saved?Object.assign({},P):null;
+$('city').addEventListener('change',()=>{const v=$('city').value;if(v==='here')return;P=v==='saved'?Object.assign({},savedP):{n:CITY[+v][0],lat:CITY[+v][1],lon:CITY[+v][2]};load()});
+$('gps').addEventListener('click',()=>{if(!navigator.geolocation){$('gps').textContent='Location not available';return}
+  $('gps').textContent='Finding you…';navigator.geolocation.getCurrentPosition(pos=>{
+    P={n:'My location',lat:round1(pos.coords.latitude),lon:round1(pos.coords.longitude),gps:true}; // rounded at once, and not saved
+    $('city').value='here';$('gps').textContent='Use my location';load()},
+   ()=>{$('gps').textContent='Location refused: pick a city'},{enableHighAccuracy:false,timeout:15000,maximumAge:6e5})});
+const key=()=>round1(P.lat)+','+round1(P.lon);
+
+// ---------- data → hours ----------
+let D=null,loadId=0;   // D = {k,t,wx,aq,cached}
+function build(wx,aq){const H=wx.hourly,off=wx.utc_offset_seconds||0,rows=[];
+  const aIdx={};if(aq&&aq.hourly)aq.hourly.time.forEach((t,i)=>aIdx[t]=i);
+  const A=aq&&aq.hourly;
+  for(let i=0;i<H.time.length;i++){const t=H.time[i],hr=+t.slice(11,13),T=H.temperature_2m[i],R=H.relative_humidity_2m[i];if(T==null||R==null)continue;
+    let pm=null,o3=null,aqi=null,main='';const j=aIdx[t];
+    if(A&&j!=null){const back=k=>j-k>=0?A.pm2_5[j-k]:null;pm=nowcast([...Array(12)].map((_,k)=>back(k)));
+      const o=[];for(let k=0;k<8;k++){const v=j-k>=0?A.ozone[j-k]:null;if(v!=null&&isFinite(v))o.push(v)}o3=o.length>=6?o.reduce((s,x)=>s+x,0)/o.length/O3_PPM:null;
+      const ap=pmAqi(pm),ao=o3Aqi(o3);if(ap!=null||ao!=null){aqi=Math.max(ap??-1,ao??-1);main=(ap??-1)>=(ao??-1)?'PM2.5':'ozone'}}
+    const tw=wetBulb(T,R),hiF=heatIndexF(T,R);
+    rows.push({t,date:t.slice(0,10),hr,temp:T,rh:R,feels:H.apparent_temperature[i],uv:H.uv_index[i]||0,pp:H.precipitation_probability[i]||0,gust:H.wind_gusts_10m[i]||0,wind:H.wind_speed_10m[i]||0,day:H.is_day[i]===1,
+      pm,o3,aqi,main,omAqi:A&&j!=null?A.us_aqi[j]:null,tw,hiF,heat:heatLvl(hiF,tw)})}
+  rows.forEach(r=>{r.sc3=[0,1,2].map(a=>score(r,a))});
+  const nowLocal=new Date(Date.now()+off*1000).toISOString().slice(0,13);
+  return {rows,nowT:nowLocal+':00',off}}
+
+async function load(){const id=++loadId,lat=round1(P.lat),lon=round1(P.lon),k=key();
+  $('privacy').textContent=`Privacy: only ${lat.toFixed(1)}°, ${lon.toFixed(1)}° (your ${P.gps?'location':'place'} rounded to about 10 km) is sent to Open-Meteo's weather and air-quality services. No name, no ID.`;
+  $('offline').style.display='none';$('heatNow').textContent='Loading the forecast…';
+  const q=`latitude=${lat}&longitude=${lon}&timezone=auto`;
+  const u1=`${OM}?${q}&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,uv_index,precipitation_probability,wind_speed_10m,wind_gusts_10m,is_day&forecast_days=2`;
+  const u2=`${AQ}?${q}&hourly=us_aqi,pm2_5,ozone&past_days=1&forecast_days=2`;
+  const [r1,r2]=await Promise.allSettled([getJSON(u1),getJSON(u2)]);if(id!==loadId)return;
+  const c=getJ(CACHE);
+  if(r1.status==='fulfilled'){let aq=r2.status==='fulfilled'?r2.value:null,aqAt=Date.now(),aqCached=false;
+    if(!aq&&c&&c.k===k&&c.aq){aq=c.aq;aqAt=c.aqAt||c.t;aqCached=true}
+    D={k,t:Date.now(),aqAt,wx:r1.value,aq,cached:false,aqCached,aqFail:r2.status!=='fulfilled'};
+    if(!aq){$('offline').style.display='block';$('offline').textContent='The air-quality forecast did not load, and none is saved for this place. The scores below leave the air out: check AirNow or CPCB before a run.'}
+    else if(aqCached){$('offline').style.display='block';$('offline').textContent=`The air-quality forecast did not load. Using the saved air forecast from ${ago(Date.now()-aqAt)}.`}
+    if(r2.status==='fulfilled')put(CACHE,{k,t:D.t,aqAt:D.t,wx:D.wx,aq:D.aq});else put(CACHE,{k,t:D.t,aqAt:c&&c.k===k?c.aqAt||c.t:null,wx:D.wx,aq:c&&c.k===k?c.aq:null})}
+  else if(c&&c.k===k&&c.wx){D={k,t:c.t,aqAt:c.aqAt||c.t,wx:c.wx,aq:c.aq,cached:true};$('offline').style.display='block';$('offline').textContent=`Offline, or the weather service did not answer. Showing the saved copy from ${ago(Date.now()-c.t)} (${new Date(c.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}).`}
+  else{D=null;$('heatNow').textContent='The weather service did not answer, and nothing is saved for this place yet. Check the connection and reload.';$('acts').innerHTML='';$('strip').innerHTML='';$('strip').setAttribute('aria-label','No forecast loaded');$('hourTbl').querySelector('tbody').innerHTML='';$('srcLine').textContent='';return}
+  render()}
+
+let B=null;
+function render(){if(!D)return;B=build(D.wx,D.aq);const days=[...new Set(B.rows.map(r=>r.date))],today=B.nowT.slice(0,10),di=days.indexOf(today);
+  if(di<0){$('heatNow').textContent='The forecast on this phone does not cover today. Reconnect and reload.';$('acts').innerHTML='';return}
+  B.days=[today,days[di+1]].filter(Boolean);
+  const nowR=B.rows.find(r=>r.t===B.nowT)||B.rows.find(r=>r.t>B.nowT);
+  // the heat signal now and the worst ahead today
+  const hv=B.rows.filter(r=>r.date===today&&r.t>=B.nowT),worst=hv.reduce((m,r)=>r.heat>m.heat?r:m,hv[0]||nowR);
+  if(nowR){const L=HEAT[nowR.heat];
+    $('heatNow').style.borderColor=L[1];
+    $('heatNow').innerHTML=`<small class="sub">Heat signal now (${hm(nowR.hr)})</small><b class="big" style="color:${L[1]}">${L[0]}</b>
+    <div class="kv"><span>Air</span><b>${nowR.aqi==null?'not loaded':`${AQ_CAT[aqCat(nowR.aqi)]}, ${nowR.aqi} on the US AQI scale (mostly ${nowR.main})`}</b>
+    <span>UV index</span><b>${fx(nowR.uv,1)}: ${UV_CAT[uvCat(nowR.uv)]}</b>
+    <span>Temperature</span><b>${fx(nowR.temp,0)} °C, feels like ${fx(nowR.feels,0)} °C, humidity ${fx(nowR.rh,0)}%</b>
+    <span>Wet-bulb</span><b>${fx(nowR.tw,1)} °C</b>
+    <span>Heat index</span><b>${nowR.hiF<80?'under 27 °C (no heat stress)':`${fx(fToC(nowR.hiF),0)} °C (${fx(nowR.hiF,0)} °F), NWS ${NWS_CAT(nowR.hiF)}`}</b></div>
+    ${worst&&worst.heat>nowR.heat?`<p class="sub" style="margin:8px 0 0">Later today: <b style="color:${HEAT[worst.heat][1]}">${HEAT[worst.heat][0]}</b> around ${hm(worst.hr)} (wet-bulb ${fx(worst.tw,1)} °C).</p>`:''}`}
+  // best windows per activity
+  $('acts').innerHTML=ACT.map((name,a)=>{const cell=(d,lab)=>{const hs=B.rows.filter(r=>r.date===d&&r.hr>=5&&r.hr<=21&&r.t>=B.nowT.slice(0,13)).map(r=>({hr:r.hr,sc:r.sc3[a].s,r}));
+      if(hs.length<2)return `<div class="win"><small>${lab}</small><span>Not enough hours left before 10 pm.</span></div>`;
+      const i=bestWin(hs);if(i<0)return `<div class="win"><small>${lab}</small><span>No two hours in a row left.</span></div>`;
+      const s=Math.round((hs[i].sc+hs[i+1].sc)/2),[rt,col]=rating(s),w=hs[i].sc<=hs[i+1].sc?hs[i].r:hs[i+1].r;
+      return `<div class="win"><small>${lab}</small><b>${hm(hs[i].hr)} – ${hm(hs[i].hr+2)}<span class="pill" style="background:${col}">${rt} ${s}</span></b><span>${why(w,a)}</span></div>`};
+    return `<div class="act"><h3>${name}</h3>${cell(B.days[0],'Today')}${B.days[1]?cell(B.days[1],'Tomorrow'):''}</div>`}).join('');
+  src();drawStrip();table()}
+function why(r,a){const parts=[];
+  parts.push(r.aqi==null?'air not loaded':`air ${AQ_CAT[aqCat(r.aqi)].toLowerCase()} (${r.aqi})`);
+  parts.push(`UV ${Math.round(r.uv)} ${UV_CAT[uvCat(r.uv)].toLowerCase()}`);
+  parts.push(`feels like ${fx(r.feels,0)} °C`);
+  parts.push(r.heat?HEAT[r.heat][0].toLowerCase():'no heat stress');
+  const sc=r.sc3[a];let s=parts.join(' · ')+'.';
+  if(sc.why.length){const m={air:'the air',UV:'the Sun',heat:'the heat',cold:'the cold',rain:'rain risk',wind:'wind gusts',dark:'darkness'};s+=` Held back by ${sc.why.slice(0,2).map(w=>m[w[0]]).join(' and ')}.`}
+  if(a===1&&r.heat>=2)s+=' Walk instead of running.';
+  if(a===2&&aqCat(r.aqi??0)>=2)s+=' Short, gentle play only.';
+  return s}
+function src(){$('srcLine').textContent=`Source: Open-Meteo forecast (fetched ${ago(Date.now()-D.t)}${D.cached?', saved copy':''}) and CAMS air-quality forecast via Open-Meteo (${D.aq?`fetched ${ago(Date.now()-(D.aqAt||D.t))}${D.aqCached||D.cached?', saved copy':''}`:'did not load: air is left out of the scores'}). Hours in local time at the forecast point.`}
+function drawStrip(){if(!B||!B.days)return;const a=+$('act').value,d=B.days[+$('day').value]||B.days[0],svg=$('strip');
+  const hs=B.rows.filter(r=>r.date===d&&r.hr>=5&&r.hr<=21);if(!hs.length){svg.innerHTML='';svg.setAttribute('aria-label','No hours to show');return}
+  const W=Math.max(300,Math.min(1060,svg.clientWidth||320)),L=52,cw=(W-L-4)/17,top=22,bh=92,y0=top+bh,H=258;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const x=hr=>L+(hr-5)*cw,fs=Math.min(13,Math.max(10,cw*0.62)),past=r=>r.t.slice(0,13)<B.nowT.slice(0,13);
+  const fut=hs.filter(r=>!past(r)).map(r=>({hr:r.hr,sc:r.sc3[a].s,r})),bi=bestWin(fut);let g='';
+  g+=`<text x="4" y="14" font-size="11" fill="#8a97a8">Score</text><line x1="${L}" y1="${y0}" x2="${W-4}" y2="${y0}" stroke="#3a4656"/>`;
+  for(const v of [50,100])g+=`<line x1="${L}" y1="${y0-bh*v/100}" x2="${W-4}" y2="${y0-bh*v/100}" stroke="#1f2a38" stroke-dasharray="3 3"/><text x="${L-4}" y="${y0-bh*v/100+4}" font-size="10" fill="#8a97a8" text-anchor="end">${v}</text>`;
+  if(bi>=0)g+=`<rect x="${x(fut[bi].hr)+0.5}" y="${top-14}" width="${cw*2-1}" height="${bh+14+4*24+28}" fill="none" stroke="#e8c46a" stroke-width="1.5" rx="3"/>`;
+  const rowsY=[['Air',y0+30],['UV',y0+54],['Feels',y0+78],['Wet-bulb',y0+102]];
+  rowsY.forEach(([n,y])=>g+=`<text x="4" y="${y+4}" font-size="11" fill="#c3ccd6">${n}</text>`);
+  hs.forEach(r=>{const s=r.sc3[a].s,[,col]=rating(s),X=x(r.hr),op=past(r)?' opacity="0.4"':'';g+=`<g>`;
+    g+=`<rect x="${X+1.5}" y="${y0-Math.max(1.5,bh*s/100)}" width="${cw-3}" height="${Math.max(1.5,bh*s/100)}" fill="${col}" rx="1.5"${op}/>`;
+    if(cw>=15)g+=`<text x="${X+cw/2}" y="${y0-Math.max(1.5,bh*s/100)-3}" font-size="${fs-1}" fill="#c3ccd6" text-anchor="middle">${s}</text>`;
+    if(r.hr%3===0||cw>=30)g+=`<text x="${X+cw/2}" y="${y0+13}" font-size="10" fill="#8a97a8" text-anchor="middle">${(r.hr%12)||12}${r.hr<12?'a':'p'}</text>`;
+    if(r.aqi!=null){const c=aqCat(r.aqi);g+=`<rect x="${X+1}" y="${rowsY[0][1]-9}" width="${cw-2}" height="18" fill="${AQ_RGB[c]}" rx="2"/><text x="${X+cw/2}" y="${rowsY[0][1]+4}" font-size="${fs}" fill="${AQ_TXT[c]}" text-anchor="middle">${r.aqi}</text>`}
+    else g+=`<text x="${X+cw/2}" y="${rowsY[0][1]+4}" font-size="${fs}" fill="#8a97a8" text-anchor="middle">–</text>`;
+    g+=`<text x="${X+cw/2}" y="${rowsY[1][1]+4}" font-size="${fs}" fill="${UV_COL[uvCat(r.uv)]}" text-anchor="middle">${Math.round(r.uv)}</text>`;
+    g+=`<text x="${X+cw/2}" y="${rowsY[2][1]+4}" font-size="${fs}" fill="#e7edf3" text-anchor="middle">${fx(r.feels,0)}</text>`;
+    g+=`<text x="${X+cw/2}" y="${rowsY[3][1]+4}" font-size="${fs}" fill="${HEAT[r.heat][1]}" text-anchor="middle">${fx(r.tw,0)}</text></g>`});
+  g+=`<text x="${L}" y="${H-6}" font-size="10" fill="#8a97a8">${hm(5)} to ${hm(21)}, ${+d.slice(8,10)} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7)-1]}</text>`;
+  svg.innerHTML=g;
+  const lo=hs.filter(r=>!past(r)).reduce((m,r)=>!m||r.sc3[a].s<m.sc3[a].s?r:m,null);
+  svg.setAttribute('aria-label',`${ACT[a]} score by hour, ${$('day').selectedOptions[0].textContent.toLowerCase()} (${d}), 5 am to 9 pm. `+(bi>=0?`Best two hours from ${hm(fut[bi].hr)}, average ${Math.round((fut[bi].sc+fut[bi+1].sc)/2)} out of 100. `:'No two hours left to compare. ')+(lo?`Lowest at ${hm(lo.hr)}: ${lo.sc3[a].s}.`:''))}
+function table(){if(!B||!B.days)return;const rows=B.rows.filter(r=>B.days.includes(r.date)&&r.hr>=5&&r.hr<=21&&r.t.slice(0,13)>=B.nowT.slice(0,13));
+  $('hourTbl').querySelector('tbody').innerHTML=rows.map(r=>`<tr><td>${r.date===B.days[0]?'Today':'Tmrw'} ${hm(r.hr)}</td>${r.sc3.map(s=>`<td>${s.s}</td>`).join('')}<td>${r.aqi==null?'–':`${r.aqi} ${AQ_CAT[aqCat(r.aqi)]}`}</td><td>${fx(r.uv,1)} ${UV_CAT[uvCat(r.uv)]}</td><td>${fx(r.feels,0)} °C</td><td>${fx(r.tw,1)} °C</td><td>${HEAT[r.heat][0]}</td></tr>`).join('')}
+$('act').addEventListener('change',drawStrip);$('day').addEventListener('change',drawStrip);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawStrip,250)});
+setInterval(()=>{if(D){const h=B&&B.nowT;const nb=build(D.wx,D.aq);if(h!==nb.nowT)render();else src()}},60000);
+
+// the rules table, written from the same numbers the score uses
+{const r=[];const row=(w,c,v)=>r.push(`<tr><td>${w}</td><td>${c}</td>${v.map(x=>`<td>−${x}</td>`).join('')}</tr>`);
+  AQ_CAT.forEach((c,i)=>{if(i)row('Air (US AQI, EPA)',c+(i===5?' (score set to 0)':''),PEN.air.map(p=>p[i]))});
+  UV_CAT.forEach((c,i)=>{if(i)row('UV (WHO)',`${c} (${['','3–5','6–7','8–10','11+'][i]})`,PEN.uv.map(p=>p[i]))});
+  HEAT.forEach((c,i)=>{if(i)row('Heat signal',c[0]+(i===4?' (score set to 0)':''),PEN.heat.map(p=>p[i]))});
+  row('Cold (feels like)','below 0 °C',PEN.cold.map(p=>p[0]));row('Cold (feels like)','0–8 °C',PEN.cold.map(p=>p[1]));
+  row('Rain chance','30–59%',[10,10,10]);row('Rain chance','60% or more',[25,25,25]);row('Wind gusts','40–59 km/h',[10,10,10]);row('Wind gusts','60 km/h or more',[30,30,30]);row('After dark','Sun down',PEN.dark);
+  $('ruleBody').innerHTML=r.join('')}
+
+// ---------- checks that need no network ----------
+(function(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  c('Position is rounded before it is sent','28.61, 77.21 → 28.6, 77.2; −33.87 → −33.9',`${round1(28.61)}, ${round1(77.21)}; ${round1(-33.87)}`,round1(28.61)===28.6&&round1(77.21)===77.2&&round1(-33.87)===-33.9);
+  const pmT=[[9.0,50],[9.1,51],[35.4,100],[35.5,101],[55.5,151],[125.4,200],[125.5,201],[225.5,301],[325.4,500]],pmG=pmT.map(([x])=>pmAqi(x));
+  c('PM2.5 breakpoints (2024 revision) to AQI','9.0→50, 9.1→51, 35.4→100, 35.5→101, 55.5→151, 125.4→200, 125.5→201, 225.5→301, 325.4→500 (EPA TAD 2026 Table 6; 2024 fact sheet)',pmG.join(', '),pmT.every(([,v],i)=>pmG[i]===v));
+  c('PM2.5 35.9 µg/m³','AQI 102 (EPA TAD worked example)',String(pmAqi(35.9)),pmAqi(35.9)===102);
+  c('PM2.5 12.0 µg/m³: the 2024 change','56, Moderate (Equation 1 by hand with 2024 breakpoints; it was 50, Good, before May 2024)',`${pmAqi(12.0)}, ${AQ_CAT[aqCat(pmAqi(12.0))]}`,pmAqi(12.0)===56);
+  c('8-hour ozone 0.07853 ppm','AQI 126 (EPA TAD worked example)',String(o3Aqi(0.07853333)),o3Aqi(0.07853333)===126);
+  c('Ozone µg/m³ per ppm at 25 °C, 1 atm','≈1963 (48 g/mol ÷ 24.45 L/mol; internal check)',O3_PPM.toFixed(0),Math.abs(O3_PPM-1963)<1);
+  const nc1=nowcast(Array(12).fill(20)),nc2=nowcast([40,...Array(11).fill(20)]);
+  c('PM NowCast: steady 20, and a jump to 40','20.0 and 30.0 (EPA TAD steps worked by hand: weight 1, then 0.5)',`${nc1.toFixed(1)} and ${nc2.toFixed(1)}`,Math.abs(nc1-20)<1e-9&&Math.abs(nc2-30)<0.01);
+  const uvT=[[0,0],[2,0],[3,1],[5,1],[6,2],[7,2],[8,3],[10,3],[11,4],[14,4]],uvG=uvT.map(([u])=>UV_CAT[uvCat(u)]);
+  c('UV index categories','Low 1–2, Moderate 3–5, High 6–7, Very high 8–10, Extreme 11+ (WHO 2002 guide, Table 4)',uvT.map(([u],i)=>`${u} ${uvG[i]}`).join(', '),uvT.every(([,k],i)=>uvCat(uvT[i][0])===k));
+  const tw=wetBulb(20,50);c('Stull wet-bulb, 20 °C and 50% humidity','13.7 °C (Stull 2011; NCL gives 13.69934)',tw.toFixed(5)+' °C',Math.abs(tw-13.69934)<0.0001);
+  const tw2=wetBulb(35,75);c('Stull wet-bulb, 35 °C and 75%: a dangerous hour','about 31 °C (above the 30.5 °C limit found by Vecellio 2022); internal',tw2.toFixed(1)+' °C, '+HEAT[heatLvl(heatIndexF(35,75),tw2)][0],tw2>30.5&&tw2<31.5&&heatLvl(heatIndexF(35,75),tw2)===4);
+  const h1=rothfusz(100,55),h2=rothfusz(100,15);c('NWS heat index, 100 °F at 55% and at 15%','124 °F and 96 °F (NWS heat index page examples; regression good to ±1.3 °F)',`${h1.toFixed(1)} °F and ${h2.toFixed(1)} °F`,Math.abs(h1-124)<=1.3&&Math.abs(h2-96)<=1.3);
+  c('NWS heat index categories','90 °F Extreme caution, 103 °F Danger, 125 °F Extreme danger (NWS)',`${NWS_CAT(90)}, ${NWS_CAT(103)}, ${NWS_CAT(125)}`,NWS_CAT(90)==='Extreme caution'&&NWS_CAT(103)==='Danger'&&NWS_CAT(125)==='Extreme danger'&&NWS_CAT(89.9)==='Caution');
+  const base={aqi:30,uv:2,feels:22,hiF:heatIndexF(22,50),tw:wetBulb(22,50),pp:0,gust:10,day:true};
+  const mild=[0,1,2].map(a=>score(base,a).s);c('Score: a mild, clean morning hour','100, 100, 100 (Golapada rule: nothing to subtract)',mild.join(', '),mild.every(s=>s===100));
+  const smog=Object.assign({},base,{aqi:220,uv:4,feels:18}),sm=[0,1,2].map(a=>score(smog,a).s);
+  c('Score: winter smog, AQI 220, UV 4','walk 100−80−5=15, run 100−90−5=5, kids 100−90−10=0 (Golapada rule)',sm.join(', '),sm[0]===15&&sm[1]===5&&sm[2]===0);
+  const hot=Object.assign({},base,{aqi:60,uv:9,feels:41,hiF:heatIndexF(36,45),tw:wetBulb(36,45)}),ht=[0,1,2].map(a=>score(hot,a).s),hl=heatLvl(hot.hiF,hot.tw);
+  c('Score: hot afternoon, 36 °C, 45%, UV 9, AQI 60','heat index ≈ 106 °F (NWS Danger) → Rest in the shade; walk 100−5−30−60=5, run 100−10−30−90=0, kids 100−10−40−80=0',`HI ${hot.hiF.toFixed(0)} °F, ${HEAT[hl][0]}; ${ht.join(', ')}`,hl===3&&ht[0]===5&&ht[1]===0&&ht[2]===0);
+  const ser=[60,70,90,85,40,95].map((s,i)=>({hr:6+i,sc:s}));c('Best two-hour window on a fixed series','starts at 8 am (90 + 85; internal)',hm(ser[bestWin(ser)].hr),bestWin(ser)===2);
+  $('outchk').querySelector('tbody').innerHTML=rows.join('')})();
+
+load();
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=outdoors.html&amp;title=Mistake%20on%20outdoors.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>
