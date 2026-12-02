@@ -1,0 +1,377 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Jupiter's Moons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Do what they did: Galileo's moons, Kepler's law, Rømer's light. Everything computed on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--mine:#74c7ff;
+  --io:#e8c46a;--eu:#9ee7ff;--ga:#5fd6a0;--ca:#ff9fc8;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:600;font-size:20px;margin:16px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=text],input[type=date],input[type=number],.btn{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px}
+select{flex:1 1 160px;min-width:0}input[type=text]{flex:1 1 180px;min-width:0}input[type=date]{flex:0 1 180px;min-width:0}input[type=number]{width:100%;min-width:0}
+.btn{font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.btn:hover{border-color:var(--gold)}.btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.lbl{font-size:13px;color:var(--dim);display:block;margin-bottom:2px}
+.field{display:flex;flex-direction:column;flex:1 1 120px;min-width:0}
+.chap{font-family:var(--display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--gold);margin-bottom:2px}
+.result{font-size:15.5px;color:var(--ink);min-height:1.5em}
+.big{font:700 26px/1.1 var(--display);color:var(--gold);letter-spacing:.02em}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}.kv span{color:var(--dim)}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--dim);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;vertical-align:middle;margin-right:5px;border-radius:50%}
+.strip{margin:6px 0 0}.night{border-bottom:1px solid var(--line);padding:4px 0 2px}.night .when{font-size:12.5px;color:var(--dim)}
+svg.view{display:block;width:100%;height:auto;background:#03060f;border-radius:4px}
+svg.chart{display:block;width:100%;height:auto;max-width:640px}
+svg text{font-family:var(--body)}
+.log{list-style:none;margin:8px 0 0;padding:0}.log li{border-bottom:1px solid var(--line);padding:6px 0;display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.log li div{min-width:0;overflow-wrap:anywhere}
+.log .btn{min-height:34px;padding:4px 9px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+details summary{cursor:pointer;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--met)}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+.sr{position:absolute;left:-9999px}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html" aria-current="page">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html" aria-current="page">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Do what they did</div>
+  <h1>Jupiter's moons: Galileo, Kepler, Rømer</h1>
+  <p>In January 1610 Galileo pointed a small telescope at Jupiter and saw three, then four, little "stars" that moved from night to night. They were moons going round Jupiter. Nine years later Kepler found the rule that ties a moon's distance to its time around. In 1676 Rømer noticed that the moons ran late when Earth was far from Jupiter, because light takes time to travel. Here you can do all three yourself, with tonight's real sky and ordinary binoculars.</p>
+</header>
+
+<section class="card" aria-labelledby="place-h">
+  <h2 id="place-h">Your place</h2>
+  <p class="sub" id="placeTxt"></p>
+  <div class="pick" id="cityBox" hidden>
+    <label for="city" class="sr">City</label>
+    <select id="city"></select>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="gal-h">
+  <div class="chap">Chapter 1 · January 1610</div>
+  <h2 id="gal-h">Galileo: four little stars</h2>
+  <p>Hold binoculars steady (rest them on a wall) and look at Jupiter, the brightest "star" in that part of the sky. Up to four tiny points sit in a line on either side of it. Look again tomorrow: they will have moved. Galileo wrote down what he saw each night as a row of dots. The strip below is the same picture, worked out for your nights.</p>
+  <div class="kv" id="upKv" style="margin-bottom:10px"></div>
+  <div class="pick">
+    <div class="field" style="flex:0 1 190px"><label for="d0" class="lbl">First night</label><input type="date" id="d0" min="1600-01-01" max="2100-12-31"></div>
+    <button class="btn" type="button" id="today">Tonight</button>
+    <button class="btn" type="button" id="gal">Galileo's nights</button>
+    <button class="btn" type="button" id="names" aria-pressed="false">Show which is which</button>
+  </div>
+  <p class="result" id="stripTxt" role="status" style="margin-top:8px"></p>
+  <div class="strip" id="strip"></div>
+  <div class="legend" id="legend"></div>
+  <div id="galBox" hidden>
+    <h3>What Galileo wrote, and what this page works out</h3>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Galileo's notes compared with this page"><table id="galTab"><thead><tr><th>Night (1610)</th><th>Galileo, Sidereus Nuncius</th><th>This page, 18:00 UT</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">The page counts two moons closer than one Jupiter radius as one dot (his telescope could not split them) and leaves out a moon hidden behind Jupiter. Far-out Callisto may have been outside his small field of view: on 8 January he recorded only the three to the west. On 10 January the page shows Europa and Ganymede about 1.2 radii (some 25 arcseconds) apart; he probably saw them as one dot.</p>
+  </div>
+  <p class="note">East is on the left and west on the right, as the sky looks to the eye and through binoculars when you face Jupiter from the northern half of the world. From the southern half, turn the strip upside down. Most telescopes flip the view. The moons are drawn at their real spacing; Jupiter's disc is drawn to scale too, so a moon in front of it or behind it is too close to see.</p>
+
+  <h3>Your logbook</h3>
+  <p class="sub">Write down what you saw, like Galileo did. It is kept on this phone only.</p>
+  <div class="pick">
+    <div class="field"><label for="lgDate" class="lbl">Night</label><input type="date" id="lgDate" min="1600-01-01" max="2100-12-31"></div>
+    <div class="field"><label for="lgE" class="lbl">Dots to the east (left)</label><select id="lgE"></select></div>
+    <div class="field"><label for="lgW" class="lbl">Dots to the west (right)</label><select id="lgW"></select></div>
+  </div>
+  <div class="pick" style="margin-top:8px"><label for="lgN" class="sr">Note</label><input type="text" id="lgN" maxlength="120" placeholder="Note (sky, binoculars, who was with you)"><button class="btn" type="button" id="lgSave">Save</button></div>
+  <p class="result" id="lgTxt" role="status"></p>
+  <ul class="log" id="log"></ul>
+</section>
+
+<section class="card" aria-labelledby="kep-h">
+  <div class="chap">Chapter 2 · 1619</div>
+  <h2 id="kep-h">Kepler: one rule for every moon</h2>
+  <p>Kepler found that for the planets, the time to go round, squared, grows in step with the distance, cubed. If Jupiter's moons follow the same rule, Jupiter rules them the way the Sun rules the planets. In his <i>Epitome</i> (1621) Kepler noted that they do, using periods timed by Simon Marius. Time them yourself: in the chart below each moon swings left and right across Jupiter. Count the days from one far-right swing to the next. That is its period. Its farthest swing is its distance.</p>
+  <svg class="chart" id="wig" viewBox="0 0 340 560" role="img" aria-label="Chart of the four moons swinging east and west of Jupiter over 36 days"></svg>
+  <div class="legend"><span><i style="background:var(--io)"></i>Io</span><span><i style="background:var(--eu)"></i>Europa</span><span><i style="background:var(--ga)"></i>Ganymede</span><span><i style="background:var(--ca)"></i>Callisto</span></div>
+  <h3>Your timings</h3>
+  <p class="sub">Type your own numbers, or fill them in. Distance is in Jupiter radii (Jupiter's half-width), as you read it off the chart.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Periods and distances you entered"><table><thead><tr><th>Moon</th><th>Period (days)</th><th>Distance (Jupiter radii)</th><th>P² ÷ a³</th></tr></thead><tbody id="kepRows"></tbody></table></div>
+  <div class="pick" style="margin-top:8px">
+    <button class="btn" type="button" id="kMeas">Measure from the chart for me</button>
+    <button class="btn" type="button" id="kNasa">Use NASA's values</button>
+  </div>
+  <svg class="chart" id="ll" viewBox="0 0 340 250" role="img" aria-label="Log-log chart of period against distance for the four moons" style="margin-top:10px"></svg>
+  <p class="result" id="kepTxt" role="status"></p>
+  <p class="note">The page's own timings are from Earth, so they are "synodic" periods: a little longer than the true (sidereal) ones, because Jupiter moves along its orbit meanwhile; for Callisto the difference is about 0.06 days. That shifts the mass by under one per cent.</p>
+</section>
+
+<section class="card" aria-labelledby="rom-h">
+  <div class="chap">Chapter 3 · 1676</div>
+  <h2 id="rom-h">Rømer: light is not instant</h2>
+  <p>Io goes round Jupiter every 1.77 days and slips into Jupiter's shadow each time: an eclipse you can time to the minute with a telescope. Ole Rømer, at the Paris Observatory, found that the eclipses ran early when Earth was near Jupiter and late when it was far. The light from Io simply has farther to come. Below is the real Earth–Jupiter distance over the coming months, and how late the eclipses run because of it.</p>
+  <svg class="chart" id="rc" viewBox="0 0 340 240" role="img" aria-label="Earth to Jupiter distance and light delay over the coming 400 days"></svg>
+  <div class="legend"><span><i style="background:var(--met)"></i>light delay, minutes later than at closest</span><span><i style="background:#3a4250"></i>Jupiter too near the Sun to watch</span></div>
+  <p class="result" id="romTxt"></p>
+  <h3>Find the speed of light</h3>
+  <p>Earth's orbit is about 300 million km across (2 astronomical units). If light needs <i>t</i> minutes more to cross it, its speed is 300 million km ÷ <i>t</i>. Rømer's own figure, as reported, was about 22 minutes; Christiaan Huygens turned it into a speed in his <i>Treatise on Light</i> (1690). Try it.</p>
+  <div class="pick">
+    <div class="field" style="flex:0 1 200px"><label for="tMin" class="lbl">Extra minutes across the orbit</label><input type="number" id="tMin" min="5" max="40" step="0.1" value="22"></div>
+    <button class="btn" type="button" id="tRom">Rømer: 22</button>
+    <button class="btn" type="button" id="tNow">Today: 16.6</button>
+  </div>
+  <p class="big" id="cOut" role="status" style="margin-top:10px"></p>
+  <p class="sub" id="cSub"></p>
+</section>
+
+<details class="card"><summary>For experts: Checks</summary>
+  <p class="sub" style="margin-top:8px">Moons: Meeus, <i>Astronomical Algorithms</i> (2nd ed., 1998), chapter 44, the low-accuracy method: mean motions with the largest perturbation in each orbit, light-time included, Jupiter's axis tilt towards Earth from the same chapter. X and Y are in Jupiter equatorial radii, X positive to the west. Measured against JPL Horizons below, it lands within about 0.1 radius (a few arcseconds) in 2026; over centuries the error grows slowly. Jupiter in the sky: JPL approximate orbital elements (Standish and Williams, Table 2a, valid 1800–2050), good to a fraction of a degree. "Up" means Jupiter at least 10° high while the Sun is more than 6° below the horizon.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="jupchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="eratosthenes.html" style="--k:#ffd27a"><b>Measure the Earth</b><span>Do what Eratosthenes did: your noon shadow today, your city&#x27;s Zero Shadow Days, and the size of the whole Earth from two shadows in two cities. Just a stick and a ruler.</span></a><a href="newton.html" style="--k:#74c7ff"><b>Newton&#x27;s Cannonball</b><span>Fire a cannonball from a mountain until it orbits, check Newton&#x27;s rule against the ISS and a geostationary satellite, prove the Moon is falling like an apple, and weigh the whole Earth with two numbers.</span></a><a href="tonight.html" style="--k:#9db8ff"><b>Tonight&#x27;s Sky</b><span>What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.</span></a></div></section>
+<footer class="card">
+  <b>Sources and credits.</b> Moon positions: Jean Meeus, <i>Astronomical Algorithms</i>, 2nd ed. (Willmann-Bell, 1998), ch. 44, coded afresh for Golapada. Jupiter's position: JPL approximate planetary orbital elements (E. M. Standish and J. G. Williams, Table 2a), as on the Tonight page. Checked against <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> (NASA/JPL-Caltech; values read 2 December 2026). Moon periods and distances, Jupiter's mass and radius: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html">NASA NSSDCA planetary fact sheets</a> (D. R. Williams). Galileo's nights: <i>Sidereus Nuncius</i> (1610), in E. S. Carlos's English translation (1880), public domain, read on <a href="https://en.wikisource.org/wiki/The_Sidereal_Messenger_of_Galileo_Galilei/The_Sidereal_Messenger">Wikisource</a>. Speed of light and the astronomical unit: the SI and IAU (2012) defined values. Expect moon positions good to a few arcseconds and Jupiter's place to a fraction of a degree: plenty for binoculars.
+  <br><b>Kept on your phone only:</b> your logbook. This page sends nothing anywhere and asks no server for anything; it reads the city saved in <a href="me.html">My Space</a> on this phone, if there is one. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const D=Math.PI/180,EPS=23.4393*D,sn=x=>Math.sin(x*D),cs=x=>Math.cos(x*D);
+const norm=a=>((a%360)+360)%360;
+const jdOf=ms=>ms/86400000+2440587.5;
+const AU=149597870.7,C=299792.458,RJ=71492,G=6.674e-11,DAY=86400000;
+const NAMES=['Io','Europa','Ganymede','Callisto'],COL=['#e8c46a','#9ee7ff','#5fd6a0','#ff9fc8'];
+// NASA NSSDCA Jovian satellite fact sheet: orbital period (days) and semi-major axis (km); Jupiter fact sheet: mass
+const NASA={P:[1.769138,3.551181,7.154553,16.689017],a:[421800,671100,1070400,1882700],M:1.89813e27};
+
+// ---- Jupiter's moons: Meeus, Astronomical Algorithms ch. 44, low-accuracy method ----
+function moons(jd){const d=jd-2451545,V=172.74+0.00111588*d,M=357.529+0.9856003*d,N=20.020+0.0830853*d+0.329*sn(V),J=66.115+0.9025179*d-0.329*sn(V),
+  A=1.915*sn(M)+0.020*sn(2*M),B=5.555*sn(N)+0.168*sn(2*N),K=J+A-B,R=1.00014-0.01671*cs(M)-0.00014*cs(2*M),r=5.20872-0.25208*cs(N)-0.00611*cs(2*N),
+  del=Math.sqrt(r*r+R*R-2*r*R*cs(K)),psi=Math.asin(R/del*sn(K))/D,t=d-del/173;
+  const u=[163.8069+203.4058646*t,358.4140+101.2916335*t,5.7176+50.2345180*t,224.8092+21.4879800*t].map(x=>x+psi-B);
+  const Gg=331.18+50.310482*t,H=87.45+21.569231*t;
+  const uu=[u[0]+0.473*sn(2*(u[0]-u[1])),u[1]+1.065*sn(2*(u[1]-u[2])),u[2]+0.165*sn(Gg),u[3]+0.843*sn(H)];
+  const rr=[5.9057-0.0244*cs(2*(u[0]-u[1])),9.3966-0.0882*cs(2*(u[1]-u[2])),14.9883-0.0216*cs(Gg),26.3627-0.1939*cs(H)];
+  const lam=34.35+0.083091*d+0.329*sn(V)+B,Ds=3.12*sn(lam+42.8),DE=Ds-2.22*sn(psi)*cs(lam+22)-1.30*(r-del)/del*sn(lam-100.5);
+  return {del,m:uu.map((x,i)=>({X:rr[i]*sn(x),Y:-rr[i]*cs(x)*sn(DE),front:cs(x)>0,r:rr[i]}))}}
+// what an eye at a small telescope or binoculars sees: hidden moons dropped, close pairs merged, counted east and west
+function seen(jd){const ms=moons(jd).m,vis=ms.filter(m=>!(Math.abs(m.X)<1&&!m.front)).map(m=>m.X).sort((a,b)=>a-b),grp=[];
+  for(const x of vis){if(grp.length&&Math.abs(x-grp[grp.length-1][grp[grp.length-1].length-1])<1)grp[grp.length-1].push(x);else grp.push([x])}
+  const c=grp.map(g=>g.reduce((a,b)=>a+b,0)/g.length).filter(x=>Math.abs(x)>=1);
+  return {e:c.filter(x=>x<0).length,w:c.filter(x=>x>0).length,hidden:ms.filter(m=>Math.abs(m.X)<1&&!m.front).length}}
+
+// ---- planets: JPL Table 2a (copied from the Tonight page) ----
+const EL={earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]]};
+function helio(name,jd){const [b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*D)+x[2]*Math.sin(x[3]*T*D);M=norm(M+180)-180;
+  const es=e/D;let E=M+es*Math.sin(M*D);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*D)))/(1-e*Math.cos(E*D));const w=wb-O,xp=a*(Math.cos(E*D)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*D),cw=Math.cos(w*D),sw=Math.sin(w*D),cO=Math.cos(O*D),sO=Math.sin(O*D),cI=Math.cos(I*D),sI=Math.sin(I*D);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
+const eclToEq=([x,y,z])=>[x,y*Math.cos(EPS)-z*Math.sin(EPS),y*Math.sin(EPS)+z*Math.cos(EPS)];
+const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+function jupGeo(jd){const p=helio('jupiter',jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],d=Math.hypot(...g),el=Math.acos(-(g[0]*e[0]+g[1]*e[1]+g[2]*e[2])/(d*Math.hypot(...e)))/D;
+  return {...radec(eclToEq(g)),d,el,mag:-9.4+5*Math.log10(Math.hypot(...p)*d)}}
+function sun(jd){const n=jd-2451545,L=(280.460+0.9856474*n)*D,g=(357.528+0.9856003*n)*D,lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*D;return {...radec([Math.cos(lam),Math.cos(EPS)*Math.sin(lam),Math.sin(EPS)*Math.sin(lam)]),lam}}
+function gmst(jd){return norm(280.46061837+360.98564736629*(jd-2451545))*D}
+function altaz(o,jd,lat,lon){const H=gmst(jd)+lon*D-o.ra,la=lat*D,sa=Math.sin(la)*Math.sin(o.dec)+Math.cos(la)*Math.cos(o.dec)*Math.cos(H),alt=Math.asin(sa);const az=Math.atan2(-Math.sin(H)*Math.cos(o.dec),Math.cos(la)*Math.sin(o.dec)-Math.sin(la)*Math.cos(o.dec)*Math.cos(H));return {alt:alt/D,az:norm(az/D)}}
+const dir=a=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(norm(a)/45)%8];
+
+// ---- place and local time ----
+const CITIES=[['Delhi',28.61,77.21,'Asia/Kolkata'],['Mumbai',19.08,72.88,'Asia/Kolkata'],['Bengaluru',12.97,77.59,'Asia/Kolkata'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Sydney',-33.87,151.21,'Australia/Sydney']];
+let PL=null;
+const saved=getJ('golapada-place');
+function okTz(tz){try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function partsIn(ms,tz){return new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).reduce((a,x)=>(a[x.type]=x.value,a),{})}
+const offMin=(ms,tz)=>{const p=partsIn(ms,tz);return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(ms/6e4)*6e4)/6e4};
+function localMs(y,m,d,h,tz){const g=Date.UTC(y,m-1,d,h);let t=g-offMin(g,tz)*6e4;return g-offMin(t,tz)*6e4}
+const ymd=(ms,tz)=>{const p=partsIn(ms,tz);return p.year+'-'+p.month+'-'+p.day};
+const fmtT=(ms,tz)=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms)).replace(/\s?([ap])\.?m\.?/i,' $1m');
+const fmtD=(ms,tz)=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short'}).format(new Date(ms));
+const fmtDY=(ms,tz)=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,day:'numeric',month:'short',year:'numeric'}).format(new Date(ms));
+function setPlace(){
+  if(saved&&typeof saved.lat==='number'&&typeof saved.lon==='number'){PL={n:String(saved.n||'your place'),lat:saved.lat,lon:saved.lon,tz:okTz(saved.tz)?saved.tz:'UTC'};
+    $('placeTxt').innerHTML=`Using ${esc(PL.n)}, the city saved in <a href="me.html">My Space</a> on this phone.`;return}
+  $('cityBox').hidden=false;$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+  $('placeTxt').innerHTML='Pick the nearest city (or save yours in <a href="me.html">My Space</a>). Nothing is stored or sent.';
+  const c=CITIES[+$('city').value||0];PL={n:c[0],lat:c[1],lon:c[2],tz:c[3]}}
+$('city').addEventListener('change',()=>{const c=CITIES[+$('city').value];PL={n:c[0],lat:c[1],lon:c[2],tz:c[3]};render()});
+
+// ---- when Jupiter is up on the night that starts on local date y-m-d ----
+function nightOf(y,m,d){const noon=localMs(y,m,d,12,PL.tz),end=noon+DAY,ok=jdOf(noon)>2378497&&jdOf(noon)<2469808;let win=[],cur=null,best=null;
+  if(ok)for(let t=noon;t<=end;t+=10*60000){const jd=jdOf(t),sa=altaz(sun(jd),jd,PL.lat,PL.lon).alt,h=altaz(jupGeo(jd),jd,PL.lat,PL.lon),up=sa<-6&&h.alt>10;
+    if(up){if(!cur)cur={a:t,b:t};cur.b=t;if(!best||h.alt>best.alt)best={t,alt:h.alt,az:h.az}}else if(cur){win.push(cur);cur=null}}
+  if(cur)win.push(cur);return {noon,ok,win,best,view:best?best.t:localMs(y,m,d,21,PL.tz)}}
+
+// ---- strip ----
+let names=false,galMode=false;
+const SC=160/28;
+function stripSvg(jd){const r=moons(jd),cx=170;let s=`<text x="4" y="13" font-size="10" fill="#8a97a8">E</text><text x="328" y="13" font-size="10" fill="#8a97a8">W</text><circle cx="${cx}" cy="17" r="${SC.toFixed(2)}" fill="#e9dcc0"/>`;const desc=[];
+  r.m.forEach((m,i)=>{const x=cx+m.X*SC,y=17-m.Y*SC,hid=Math.abs(m.X)<1&&!m.front,tr=Math.abs(m.X)<1&&m.front;
+    if(hid){desc.push(NAMES[i]+' hidden behind Jupiter');return}
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tr?1.4:2.2}" fill="${tr?'#3b3324':names?COL[i]:'#f4f6ff'}"/>`;
+    if(names&&!tr)s+=`<text x="${x.toFixed(1)}" y="${(y+(i%2?-5:13)).toFixed(1)}" font-size="9" text-anchor="middle" fill="${COL[i]}">${NAMES[i][0]}</text>`;
+    desc.push(`${NAMES[i]} ${Math.abs(m.X).toFixed(1)} radii ${m.X<0?'east':'west'}${tr?' (in front of Jupiter)':''}`)});
+  return `<svg class="view" viewBox="0 0 340 34" role="img" aria-label="${esc(desc.join('; '))}">${s}</svg>`}
+function renderStrip(){const out=[];let txt='';
+  if(galMode){for(let k=7;k<=15;k++){const t=Date.UTC(1610,0,k,18),jd=jdOf(t);out.push(`<div class="night"><div class="when">${k} January 1610, about the first hour of night in Padua (18:00 UT)</div>${stripSvg(jd)}</div>`)}
+    txt='Galileo\'s first nine nights, worked out backwards by the same method. Compare with his notes below.';}
+  else{const [y,m,d]=$('d0').value.split('-').map(Number);
+    for(let k=0;k<7;k++){const dd=new Date(Date.UTC(y,m-1,d+k)),n=nightOf(dd.getUTCFullYear(),dd.getUTCMonth()+1,dd.getUTCDate()),t=n.view;
+      const lab=n.best?`${fmtD(t,PL.tz)}, ${fmtT(t,PL.tz)} (Jupiter ${Math.round(n.best.alt)}° high in the ${dir(n.best.az)})`:`${fmtD(t,PL.tz)}, ${fmtT(t,PL.tz)} (${n.ok?'Jupiter not up in a dark sky':'rise and set times are worked out only for 1800–2050'})`;
+      out.push(`<div class="night"><div class="when">${lab}</div>${stripSvg(jdOf(t))}</div>`)}
+    txt=`Seven nights from ${PL.n}, each drawn at the time Jupiter stands highest in a dark sky.`}
+  $('strip').innerHTML=out.join('');$('stripTxt').textContent=txt;$('galBox').hidden=!galMode;
+  $('legend').innerHTML=names?NAMES.map((n,i)=>`<span><i style="background:${COL[i]}"></i>${n}</span>`).join(''):'<span>Press "Show which is which" to colour the moons. Galileo did not know which was which.</span>';
+  if(galMode)renderGal()}
+const GAL=[[7,'2 east, 1 west',2,1,0],[8,'3 west, none east',0,3,0],[10,'2 east; he guessed the third was hidden behind Jupiter',2,0,1],[13,'1 east, 3 west (first time four)',1,3,0]];
+function renderGal(){$('galTab').querySelector('tbody').innerHTML=GAL.map(([k,txt])=>{const s=seen(jdOf(Date.UTC(1610,0,k,18)));
+  return `<tr><td>${k} January</td><td>${txt}</td><td>${s.e} east, ${s.w} west${s.hidden?`, ${s.hidden} hidden behind Jupiter`:''}</td></tr>`}).join('')}
+
+function renderUp(){const now=Date.now(),[y,m,d]=ymd(now,PL.tz).split('-').map(Number),n=nightOf(y,m,d),g=jupGeo(jdOf(now));
+  let up;if(!n.win.length)up=g.el<20?`Not tonight: Jupiter is only ${Math.round(g.el)}° from the Sun, lost in its glare.`:'Not high enough in a dark sky tonight.';
+  else up=n.win.map(w=>`${fmtT(w.a,PL.tz)} to ${fmtT(w.b,PL.tz)}`).join(' and ')+`; highest at ${fmtT(n.best.t,PL.tz)}, ${Math.round(n.best.alt)}° up in the ${dir(n.best.az)}`;
+  $('upKv').innerHTML=`<span>Jupiter from ${esc(PL.n)} tonight</span><b>${up}</b><span>Brightness</span><b>magnitude ${g.mag.toFixed(1)}, brighter than any star</b><span>Distance now</span><b>${(g.d*AU/1e6).toFixed(0)} million km; its light left ${(g.d*AU/C/60).toFixed(0)} minutes ago</b>`}
+
+// ---- logbook (this phone only) ----
+const LK='gp-jup-log';
+$('lgE').innerHTML=$('lgW').innerHTML=[0,1,2,3,4].map(i=>`<option>${i}</option>`).join('');
+function renderLog(){const L=getJ(LK)||[];$('log').innerHTML=L.length?L.map((e,i)=>{const s=seen(jdOf(e.t));
+  return `<li><div><b>Night of ${esc(e.d?fmtDY(Date.UTC(+e.d.slice(0,4),+e.d.slice(5,7)-1,+e.d.slice(8,10),12),'UTC'):fmtDY(e.t,PL.tz))}</b>: you saw ${e.e} east, ${e.w} west. Page: ${s.e} east, ${s.w} west${s.e===e.e&&s.w===e.w?' (a match)':''}.${e.n?`<br><span class="sub">${esc(e.n)}</span>`:''}</div><button class="btn" type="button" data-x="${i}" aria-label="Delete the entry for ${esc(e.d||fmtDY(e.t,PL.tz))}">Delete</button></li>`}).join(''):'<li class="sub">No nights yet.</li>'}
+$('lgSave').addEventListener('click',()=>{const v=$('lgDate').value;if(!/^\d{4}-\d\d-\d\d$/.test(v)){$('lgTxt').textContent='Pick the night first.';return}
+  const [y,m,d]=v.split('-').map(Number),n=nightOf(y,m,d),L=getJ(LK)||[];L.push({d:v,t:n.view,e:+$('lgE').value,w:+$('lgW').value,n:$('lgN').value.trim().slice(0,120)});L.sort((a,b)=>a.t-b.t);
+  put(LK,L.slice(-200));$('lgN').value='';$('lgTxt').textContent='Saved on this phone.';renderLog()});
+$('log').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.x==null)return;const L=getJ(LK)||[];L.splice(+b.dataset.x,1);put(LK,L.length?L:null);renderLog()});
+
+// ---- Kepler ----
+let wigStart=0;
+function measure(t0){const P=[],A=[];for(let i=0;i<4;i++){const xs=[],st=0.01;let mx=[];let prev2=null,prev=null,mA=0;
+    for(let k=0;k<=6000;k++){const x=moons(jdOf(t0)+k*st).m[i].X;mA=Math.max(mA,Math.abs(x));if(prev2!=null&&prev>prev2&&prev>=x){const den=prev2-2*prev+x,off=den?0.5*(prev2-x)/den:0;mx.push((k-1+off)*st)}prev2=prev;prev=x}
+    P.push(mx.length>1?(mx[mx.length-1]-mx[0])/(mx.length-1):NaN);A.push(mA)}return {P,A}}
+function renderWig(){const days=36,t0=wigStart,H=560,top=16,py=(H-top-8)/days,cx=170,sx=160/28;let s='';
+  s+=`<rect x="${cx-sx}" y="${top}" width="${2*sx}" height="${days*py}" fill="#3b3324"/>`;
+  for(let k=0;k<=days;k+=2){const y=top+k*py;s+=`<line x1="20" x2="336" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1f2a38" stroke-width="${k%10?0.5:1}"/>`;if(k%4===0)s+=`<text x="0" y="${(y+3).toFixed(1)}" font-size="9" fill="#8a97a8">${k}</text>`}
+  s+=`<text x="22" y="11" font-size="10" fill="#8a97a8">← east</text><text x="292" y="11" font-size="10" fill="#8a97a8">west →</text><text x="${cx}" y="11" font-size="10" fill="#8a97a8" text-anchor="middle">Jupiter · days ↓</text>`;
+  const pts=[[],[],[],[]];for(let k=0;k<=days*12;k++){const ms=moons(jdOf(t0)+k/12).m;ms.forEach((m,i)=>pts[i].push(`${(cx+m.X*sx).toFixed(1)},${(top+k/12*py).toFixed(1)}`))}
+  pts.forEach((p,i)=>s+=`<polyline points="${p.join(' ')}" fill="none" stroke="${COL[i]}" stroke-width="1.4"/>`);
+  $('wig').innerHTML=s;$('wig').setAttribute('aria-label',`The four moons swinging east and west of Jupiter for 36 days from ${fmtDY(t0,PL?PL.tz:'UTC')}; time runs downwards`)}
+function kepRows(P,A){$('kepRows').innerHTML=NAMES.map((n,i)=>`<tr><td style="color:${COL[i]}">${n}</td><td><label class="sr" for="kp${i}">${n} period in days</label><input type="number" id="kp${i}" step="0.001" min="0.1" value="${P[i].toFixed(3)}"></td><td><label class="sr" for="ka${i}">${n} distance in Jupiter radii</label><input type="number" id="ka${i}" step="0.01" min="1" value="${A[i].toFixed(2)}"></td><td id="kr${i}"></td></tr>`).join('');
+  for(let i=0;i<4;i++){$('kp'+i).addEventListener('input',kepler);$('ka'+i).addEventListener('input',kepler)}kepler()}
+function fit(P,A){const xs=A.map(Math.log10),ys=P.map(Math.log10),mx=xs.reduce((a,b)=>a+b)/4,my=ys.reduce((a,b)=>a+b)/4;let sxy=0,sxx=0;for(let i=0;i<4;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2}const k=sxy/sxx;return {k,b:my-k*mx}}
+const massOf=(P,A)=>{const m=P.map((p,i)=>4*Math.PI**2*(A[i]*RJ*1e3)**3/(G*(p*86400)**2));return m.reduce((a,b)=>a+b)/m.length};
+function kepler(){const P=[],A=[];for(let i=0;i<4;i++){P.push(parseFloat($('kp'+i).value));A.push(parseFloat($('ka'+i).value))}
+  if(P.some(x=>!(x>0))||A.some(x=>!(x>0))){$('kepTxt').textContent='Fill in all four periods and distances.';$('ll').innerHTML='';return}
+  for(let i=0;i<4;i++)$('kr'+i).textContent=(P[i]**2/A[i]**3*1e3).toFixed(3)+' ×10⁻³';
+  const f=fit(P,A),M=massOf(P,A);
+  const X=v=>30+(Math.log10(v)-0.6)/(1.6-0.6)*300,Y=v=>220-(Math.log10(v)-0)/(1.4-0)*200;let s='';
+  for(const v of [5,10,20,30]){s+=`<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="20" y2="220" stroke="#1f2a38"/><text x="${X(v).toFixed(1)}" y="234" font-size="10" fill="#8a97a8" text-anchor="middle">${v}</text>`}
+  for(const v of [1,2,5,10,20]){s+=`<line x1="30" x2="330" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#1f2a38"/><text x="26" y="${(Y(v)+3).toFixed(1)}" font-size="10" fill="#8a97a8" text-anchor="end">${v}</text>`}
+  s+=`<text x="180" y="248" font-size="10" fill="#8a97a8" text-anchor="middle">distance (Jupiter radii)</text><text x="34" y="14" font-size="10" fill="#8a97a8">period (days)</text>`;
+  const a1=4,a2=40,p1=10**(f.b+f.k*Math.log10(a1)),p2=10**(f.b+f.k*Math.log10(a2));let dat=`<line x1="${X(a1)}" y1="${Y(p1).toFixed(1)}" x2="${X(a2)}" y2="${Y(p2).toFixed(1)}" stroke="#8a97a8" stroke-dasharray="4 3"/>`;
+  P.forEach((p,i)=>{dat+=`<circle cx="${X(A[i]).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="5" fill="${COL[i]}"/>`});
+  $('ll').innerHTML=`${s}<defs><clipPath id="llc"><rect x="30" y="20" width="300" height="200"/></clipPath></defs><g clip-path="url(#llc)">${dat}</g>`;
+  $('ll').setAttribute('aria-label',`Log-log chart: the four moons lie on a straight line of slope ${f.k.toFixed(3)}`);
+  $('kepTxt').innerHTML=`On a log–log chart the four moons fall on one straight line with slope <b>${f.k.toFixed(3)}</b>; Kepler's rule says 1.5 (period² ∝ distance³). From your numbers, Jupiter's mass comes out at <b>${(M/1e27).toFixed(3)} × 10²⁷ kg</b>, about ${Math.round(M/5.972e24)} Earths. NASA's value: 1.898 × 10²⁷ kg (${((M/NASA.M-1)*100).toFixed(1)}% off).`}
+$('kMeas').addEventListener('click',()=>{const m=measure(wigStart);kepRows(m.P,m.A)});
+$('kNasa').addEventListener('click',()=>kepRows(NASA.P,NASA.a.map(a=>a/RJ)));
+
+// ---- Rømer ----
+function renderRom(){const t0=Date.now(),N=400,dd=[];for(let k=0;k<=N;k+=2){const g=jupGeo(jdOf(t0+k*DAY));dd.push({k,d:g.d,el:g.el})}
+  const dmin=Math.min(...dd.map(x=>x.d)),dmax=Math.max(...dd.map(x=>x.d)),lt=d=>(d-dmin)*AU/C/60,ltmax=lt(dmax);
+  const X=k=>34+k/N*290,Y=m=>210-m/18*190;let s='';
+  for(const x of dd)if(x.el<15)s+=`<rect x="${X(x.k).toFixed(1)}" y="20" width="${(2/N*290+0.3).toFixed(2)}" height="190" fill="#3a4250"/>`;
+  for(let m=0;m<=18;m+=3)s+=`<line x1="34" x2="324" y1="${Y(m).toFixed(1)}" y2="${Y(m).toFixed(1)}" stroke="#1f2a38"/><text x="30" y="${(Y(m)+3).toFixed(1)}" font-size="10" fill="#8a97a8" text-anchor="end">${m}</text>`;
+  for(let k=0;k<=N;k+=100){s+=`<text x="${X(k).toFixed(1)}" y="224" font-size="10" fill="#8a97a8" text-anchor="middle">${new Intl.DateTimeFormat('en-GB',{month:'short',year:'2-digit',timeZone:'UTC'}).format(new Date(t0+k*DAY))}</text>`}
+  s+=`<polyline points="${dd.map(x=>`${X(x.k).toFixed(1)},${Y(lt(x.d)).toFixed(1)}`).join(' ')}" fill="none" stroke="#9ee7ff" stroke-width="2"/>`;
+  s+=`<text x="38" y="14" font-size="10" fill="#8a97a8">minutes late</text><text x="324" y="14" font-size="10" fill="#8a97a8" text-anchor="end">${dmin.toFixed(2)}–${dmax.toFixed(2)} AU</text><text x="${X(0)+3}" y="236" font-size="10" fill="#8a97a8">today</text>`;
+  $('rc').innerHTML=s;const now=dd[0];
+  $('rc').setAttribute('aria-label',`Over the next 400 days Earth–Jupiter distance runs from ${dmin.toFixed(2)} to ${dmax.toFixed(2)} AU, so Io's eclipses run up to ${ltmax.toFixed(1)} minutes late`);
+  $('romTxt').textContent=`Over the next 400 days Jupiter comes as close as ${(dmin*AU/1e6).toFixed(0)} million km and goes as far as ${(dmax*AU/1e6).toFixed(0)} million km. The extra ${((dmax-dmin)*AU/1e6).toFixed(0)} million km cost light ${ltmax.toFixed(1)} minutes, so Io's eclipses drift up to ${ltmax.toFixed(1)} minutes behind a steady clock. Today they run ${lt(now.d).toFixed(1)} minutes later than at the closest point. Near the grey bands Jupiter is lost in the Sun's glare, which is why Rømer could only time eclipses for part of each year.`;
+  return {dmin,dmax,ltmax}}
+function speed(){const t=parseFloat($('tMin').value);if(!(t>0)){$('cOut').textContent='Type a number of minutes.';$('cSub').textContent='';return}
+  const c=2*AU/(t*60);$('cOut').textContent=`${Math.round(c/1000).toLocaleString('en')} thousand km per second`;
+  $('cSub').textContent=`That is ${(c/C*100).toFixed(0)}% of today's exact value, 299,792 km/s. ${t>20?'Rømer\'s timings were rough and the size of Earth\'s orbit was poorly known then, yet it proved that light takes time.':''}`}
+$('tMin').addEventListener('input',speed);$('tRom').addEventListener('click',()=>{$('tMin').value='22';speed()});$('tNow').addEventListener('click',()=>{$('tMin').value=(2*AU/C/60).toFixed(1);speed()});
+
+// ---- wiring ----
+function todayStr(){return ymd(Date.now(),PL.tz)}
+function render(){renderUp();if(!galMode){const [y,m,d]=$('d0').value.split('-').map(Number);wigStart=localMs(y,m,d,21,PL.tz)}renderStrip();renderLog();renderWig()}
+$('d0').addEventListener('change',()=>{if(!/^\d{4}-\d\d-\d\d$/.test($('d0').value))return;galMode=false;$('gal').setAttribute('aria-pressed','false');render();const m=measure(wigStart);kepRows(m.P,m.A)});
+$('today').addEventListener('click',()=>{$('d0').value=todayStr();galMode=false;$('gal').setAttribute('aria-pressed','false');render()});
+$('gal').addEventListener('click',()=>{galMode=!galMode;$('gal').setAttribute('aria-pressed',String(galMode));renderStrip()});
+$('names').addEventListener('click',()=>{names=!names;$('names').setAttribute('aria-pressed',String(names));renderStrip()});
+
+setPlace();$('d0').value=$('lgDate').value=todayStr();render();
+{const m=measure(wigStart);kepRows(m.P,m.A)}
+const ROM=renderRom();speed();
+
+// ---------- checks that need no network (published values typed in below, with where they came from) ----------
+function checks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  // sidereal periods implied by Meeus's mean motions (synodic rate + Jupiter's own motion 0.0830853°/day)
+  const rate=[203.4058646,101.2916335,50.2345180,21.4879800],ps=rate.map(r=>360/(r+0.0830853));
+  NAMES.forEach((n,i)=>c(`${n}'s sidereal period (from the method's mean motion)`,`${NASA.P[i]} d (NASA NSSDCA fact sheet)`,ps[i].toFixed(4)+' d',Math.abs(ps[i]-NASA.P[i])<0.002));
+  // JPL Horizons, observer quantity 6 (apparent X east, Y north, arcsec; SatPANG) for 501–504 and Jupiter's ang. diameter and north-pole PA, 2026-Dec-15 00:00 UT, read 2 Dec 2026
+  const HZ=[[106.488,-43.829,112.367],[142.093,-55.818,111.441],[252.917,-104.924,112.522],[-461.720,188.046,292.177]],NPA=22.2278,RAD=40.85745/2;
+  const hx=HZ.map(([x,y,pa])=>-Math.hypot(x,y)/RAD*Math.sin((pa-NPA)*D)),mt=moons(jdOf(Date.UTC(2026,11,15))+69.2/86400).m,dx=mt.map((m,i)=>Math.abs(m.X-hx[i]));
+  c('Moon positions, 15 Dec 2026 0h UT (X, Jupiter radii, + = west)',`JPL Horizons: ${hx.map((x,i)=>NAMES[i][0]+' '+x.toFixed(2)).join(', ')}`,mt.map((m,i)=>NAMES[i][0]+' '+m.X.toFixed(2)).join(', ')+` (worst ${Math.max(...dx).toFixed(2)})`,Math.max(...dx)<0.2);
+  const g=jupGeo(jdOf(Date.UTC(2026,11,15))),ra=norm(g.ra/D),de=g.dec/D;
+  c('Jupiter in the sky, 15 Dec 2026 0h UT','JPL Horizons: RA 149.163°, Dec +13.443° (within 0.3°)',`RA ${ra.toFixed(3)}°, Dec +${de.toFixed(3)}°`,Math.abs(ra-149.16313)<0.3&&Math.abs(de-13.44334)<0.3);
+  c('Earth–Jupiter distance, same moment','JPL Horizons: 4.8252 AU',g.d.toFixed(4)+' AU',Math.abs(g.d-4.82520595624550)<0.01);
+  const g7=seen(jdOf(Date.UTC(1610,0,7,18))),g10=seen(jdOf(Date.UTC(1610,0,10,18))),g13=seen(jdOf(Date.UTC(1610,0,13,18)));
+  c('7 January 1610, first hour of night','Sidereus Nuncius: 2 east, 1 west',`${g7.e} east, ${g7.w} west`,g7.e===2&&g7.w===1);
+  c('10 January 1610','Sidereus Nuncius: one hidden behind Jupiter',`${g10.hidden} hidden`,g10.hidden===1);
+  c('13 January 1610','Sidereus Nuncius: 1 east, 3 west',`${g13.e} east, ${g13.w} west`,g13.e===1&&g13.w===3);
+  const A=NASA.a.map(a=>a/RJ),f=fit(NASA.P,A);c('Kepler slope, log P against log a (NASA values)','1.5 (third law)',f.k.toFixed(4),Math.abs(f.k-1.5)<0.01);
+  const M1=massOf(NASA.P,A);c('Jupiter\'s mass from the four moons (NASA values)','1.898 × 10²⁷ kg (NASA NSSDCA Jupiter fact sheet), within 1%',(M1/1e27).toFixed(4)+' × 10²⁷ kg',Math.abs(M1/NASA.M-1)<0.01);
+  const ms=measure(Date.UTC(2026,11,2)),M2=massOf(ms.P,ms.A);c('Jupiter\'s mass from this page\'s own chart timings','1.898 × 10²⁷ kg, within 3% (synodic periods, peak swings)',(M2/1e27).toFixed(3)+' × 10²⁷ kg',Math.abs(M2/NASA.M-1)<0.03);
+  const ltd=2*AU/C/60;c('Light time across Earth\'s orbit (2 AU ÷ c)','16.6 min (IAU 2012 AU, SI value of c)',ltd.toFixed(2)+' min',Math.abs(ltd-16.6)<0.05);
+  c('Light-time swing over the coming 400 days (page\'s distance curve)','close to 16.6 min, ±1 (Jupiter\'s own distance from the Sun also changes)',ROM.ltmax.toFixed(2)+' min',Math.abs(ROM.ltmax-16.6)<1);
+  const cc=2*AU/(ltd*60);c('Speed of light back from 16.6 min','299,792 km/s (SI)',Math.round(cc).toLocaleString('en')+' km/s',Math.abs(cc/C-1)<1e-9);
+  $('jupchk').querySelector('tbody').innerHTML=rows.join('')}
+checks();
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=jupiter-moons.html&amp;title=Mistake%20on%20jupiter-moons.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

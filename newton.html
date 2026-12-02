@@ -1,0 +1,302 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Newton's Cannonball</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: "Do what they did" — Newton's cannonball, then real spacecraft, then the falling Moon, then weighing the Earth.
+   Every number is worked out on this page from a few published constants. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--mine:#74c7ff;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px}
+.btn{font:600 14px var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.btn:hover{border-color:var(--gold)}.btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.btn.go{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.step{font:600 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--met);margin:0 0 2px}
+.result{font-size:15.5px;color:var(--ink);min-height:1.5em}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}.kv span{color:var(--dim)}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--dim);margin-top:8px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}#craft{min-width:620px}
+details summary{cursor:pointer;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--met)}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+.stage{position:relative;max-width:520px;margin:0 auto;width:100%}
+canvas#cv{display:block;width:100%;aspect-ratio:1/1;height:auto;background:radial-gradient(circle at 50% 50%,#0b1530,#03060f 75%);border-radius:8px}
+.slider{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px}
+.slider label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--dim)}.slider label output{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:32px;margin:0}
+.big{font:700 26px/1.1 var(--display);color:var(--gold)}
+.work{font-size:14px;background:#0e141d;border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
+.work b{color:var(--ink)}
+svg#moonfig{display:block;width:100%;max-width:420px;height:auto;margin:6px auto}
+svg text{font-family:var(--display);letter-spacing:.06em}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Do what they did · Newton</div>
+  <h1>Newton's cannonball and the falling Moon</h1>
+  <p>Isaac Newton asked a simple question: why does an apple fall, but the Moon does not? His answer was that the Moon <i>does</i> fall. Here you can fire his cannon, check the answer against real spacecraft, test it on the Moon the way he did, and then weigh the whole Earth with two numbers.</p>
+  <p class="sub">Simplified on purpose: no air, a perfectly round Earth, and Earth, Moon and cannonball treated as points of mass. The page says where that matters.</p>
+</header>
+
+<section class="card" aria-labelledby="c1-h">
+  <p class="step">Step 1 · 1687</p>
+  <h2 id="c1-h">Fire the cannon</h2>
+  <p>In <i>A Treatise of the System of the World</i> (written alongside the <i>Principia</i>; English edition 1728), Newton pictured a cannon on a very high mountain. Fire a ball sideways and it curves down to the ground. Fire it faster and it lands farther away. Fire it fast enough and the ground curves away beneath it as fast as it falls, so it never lands: it goes all the way round. That is an orbit.</p>
+  <div class="two">
+    <div>
+      <div class="stage"><canvas id="cv" width="360" height="360" role="img" aria-label="Earth with a mountain on top. No shot fired yet."></canvas></div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>this shot</span><span><i style="background:#5b6b80"></i>earlier shots</span><span><i style="background:#4a8fd0"></i>Earth (mountain drawn far taller than it is)</span></div>
+    </div>
+    <div>
+      <div class="slider">
+        <label for="spd"><span>Launch speed</span><output id="spdOut" for="spd">6.0 km/s</output></label>
+        <input type="range" id="spd" min="0" max="12" step="0.05" value="6">
+      </div>
+      <div class="pick" role="group" aria-label="Quick speeds">
+        <button class="btn" type="button" data-v="4">4</button>
+        <button class="btn" type="button" data-v="7">7</button>
+        <button class="btn" type="button" data-v="7.91">7.9</button>
+        <button class="btn" type="button" data-v="9.5">9.5</button>
+        <button class="btn" type="button" data-v="10.8">10.8</button>
+        <button class="btn" type="button" data-v="11.2">11.2</button>
+      </div>
+      <div class="pick" style="margin-top:10px">
+        <button class="btn go" type="button" id="fire">Fire</button>
+        <button class="btn" type="button" id="still" aria-pressed="false">Still picture</button>
+        <button class="btn" type="button" id="wipe">Clear old shots</button>
+      </div>
+      <p class="result" id="shot" role="status" style="margin-top:10px">Pick a speed and press Fire.</p>
+      <div class="kv" id="shotkv"></div>
+      <p class="note">Two speeds matter. About <b id="vc">7.9</b> km/s near the ground and the ball circles the Earth. About <b id="ve">11.2</b> km/s and it escapes, never to come back. In between, the path is an ellipse. Real rockets climb above the air first, because at these speeds the air would burn and stop the ball.</p>
+    </div>
+  </div>
+  <details style="margin-top:12px"><summary>How the cannonball is worked out</summary>
+    <p style="margin-top:8px">No path is drawn from a formula. When you press Fire, the page starts the ball on a mountain 10 km high (a little taller than Everest) and steps it forward in time using only Newton's law, pull = GM/r², aimed at Earth's centre. The stepping method is <b>velocity Verlet</b>, a standard method for orbits that keeps energy from drifting. Each time step is a small fraction of the time it would take to circle at that height (0.2% of r<sup>1.5</sup>/√GM, about 1.6 s near the ground). The ball stops when it hits the ground, finishes one lap, or leaves the picture. The animation then replays the computed path, sped up.</p>
+  </details>
+</section>
+
+<section class="card" aria-labelledby="c2-h">
+  <p class="step">Step 2 · today</p>
+  <h2 id="c2-h">Check it against real spacecraft</h2>
+  <p>Newton's idea gives two short rules for a circle around a body of mass M at distance r from its centre: speed <b>v = √(GM/r)</b> and time for one lap <b>T = 2πr / v</b>. Nothing else is needed: not the spacecraft's size, not its mass. Here is what the rules give, next to what the spacecraft really do.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Spacecraft orbits: worked out against published values"><table id="craft"><thead><tr><th>Object</th><th>Height</th><th>Speed (this page)</th><th>Lap time (this page)</th><th>Published</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:6px">Heights for Earth satellites are above the equator's radius, 6,378 km. The ISS slowly sinks and is boosted back, so its height wanders between about 400 and 420 km; 418 km is its average height in its orbital elements of 1 December 2026.</p>
+  <div class="slider" style="margin-top:12px">
+    <label for="alt"><span>Try any height above Earth</span><output id="altOut" for="alt">418 km</output></label>
+    <input type="range" id="alt" min="0" max="1000" step="1" value="123">
+  </div>
+  <p class="result" id="altRes" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="c3-h">
+  <p class="step">Step 3 · 1666 and 1687</p>
+  <h2 id="c3-h">The Moon test</h2>
+  <p>If the same pull that drops an apple also holds the Moon, it must get weaker with distance. Newton guessed it weakens with the square of the distance. The Moon is about 60 times farther from Earth's centre than we are, so the pull there should be 60 × 60 = <b>3,600 times weaker</b> than on the ground. Looking back near the end of his life, he wrote that the two "answer pretty nearly" (a draft preface for a new edition of the <i>Principia</i>, about 1714). Do the sum yourself:</p>
+  <div class="two">
+    <div>
+      <div class="work" id="mw"></div>
+      <p class="big" id="mbig"></p>
+      <p>The Moon is falling, just like an apple. But it is also moving sideways at about 1 km every second, so while it falls towards us the Earth's curve keeps falling away beneath it. <b>It keeps falling, and it keeps missing.</b></p>
+      <p class="note" id="mnote"></p>
+    </div>
+    <div>
+      <svg id="moonfig" viewBox="0 0 400 300" role="img" aria-label="The Moon's fall"></svg>
+      <p class="sub">Not to scale. Without Earth, the Moon would fly off along the straight dashed line. Gravity pulls it down from that line onto its curved path, by the amount shown.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="c4-h">
+  <p class="step">Step 4 · 1798</p>
+  <h2 id="c4-h">Weigh the Earth</h2>
+  <p>Newton could not say how heavy the Earth is, because he did not know the strength of gravity itself, the number G. In 1798 Henry Cavendish measured it in a shed, with lead balls on a twisting wire. Once you have G, Earth's mass falls out of the ground-level pull: <b>g = GM / R²</b>, so <b>M = g R² / G</b>.</p>
+  <div class="work" id="ew"></div>
+  <p class="big" id="ebig"></p>
+  <p class="sub">That is about 6 million million million million kilograms. Earth's average density follows too: mass ÷ volume.</p>
+</section>
+
+<details class="card"><summary>For experts: Checks</summary>
+  <p class="sub" style="margin-top:8px">Every number in the third column is computed when the page loads, from the constants named in the footer. A red row would mean the page's physics disagrees with the published value.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="newtonchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+</details>
+
+<footer class="card">
+  <b>Sources and credits.</b> The cannon on the mountain and the Moon test: Isaac Newton, <i>Philosophiæ Naturalis Principia Mathematica</i> (1687), Book III, Proposition IV, and <i>A Treatise of the System of the World</i> (English edition, London, 1728); both long in the public domain (<a href="https://en.wikipedia.org/wiki/Newton%27s_cannonball">background</a>). Earth's GM (3.986004418 × 10¹⁴ m³/s²), radius, the Moon's distance, sidereal month, mass and orbital speed, escape speed and Earth's mass: the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">NASA Earth</a> and <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">Moon</a> fact sheets (with IAU/IERS nominal values). G = 6.67430 × 10⁻¹¹ m³ kg⁻¹ s⁻²: <a href="https://physics.nist.gov/cgi-bin/cuu/Value?bg">CODATA 2018, via NIST</a>. Standard gravity g = 9.80665 m/s² (a defined value). ISS speed and lap: <a href="https://www.nasa.gov/international-space-station/">NASA ISS facts</a>, and the ISS orbital elements of 1 December 2026 (US Space Force data via <a href="https://celestrak.org/">CelesTrak</a>, as on the Tonight page). Chandrayaan-2 orbiter height: ISRO. Geostationary height and the sidereal day: standard values. The cannonball's path is worked out here, step by step.
+  <br><b>Kept on your phone only:</b> nothing. This page stores nothing and sends nothing anywhere. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>(()=>{
+const $=id=>document.getElementById(id);
+// ---------- constants (sources in the footer) ----------
+const GM=3.986004418e14;        // Earth, m^3/s^2 (IERS/IAU nominal, NASA fact sheet)
+const GMmoon=4.9028e12;         // Moon, m^3/s^2 (NASA Moon fact sheet)
+const G=6.67430e-11;            // CODATA 2018
+const g0=9.80665;               // standard gravity, m/s^2 (defined)
+const Req=6378137,Rm=6371000;   // equatorial and mean radius, m
+const Rmoon=1737400;            // Moon mean radius, m
+const Dmoon=384400e3;           // Moon mean distance, m
+const Tmoon=27.321661*86400;    // sidereal month, s
+const M_PUB=5.9722e24;          // Earth mass, NASA fact sheet
+const ISS_ALT=418e3;            // mean height from TLE of 2026-12-01 (mean motion 15.49669 rev/day)
+const ISS_T_TLE=1440/15.49669004; // minutes
+const GEO_ALT=35786e3,SIDDAY=86164.0905;
+const MTN=10000;                // the mountain: 10 km
+const PI2=2*Math.PI;
+const vCirc=(gm,r)=>Math.sqrt(gm/r),tCirc=(gm,r)=>PI2*Math.sqrt(r*r*r/gm);
+const fmt=(x,d=0)=>x.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dur=s=>{if(s<90)return `${Math.round(s)} s`;const m=Math.round(s/60);if(m<120)return `${m} min`;const h=s/3600;if(h<48){const H=Math.floor(h),M=Math.round((h-H)*60);return M===60?`${H+1} h`:`${H} h ${M} min`}return `${fmt(s/86400,1)} days`};
+const reduce=(()=>{try{return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}})();
+
+// ---------- the integrator: velocity Verlet under an inverse-square pull ----------
+function acc(x,y,gm){const r2=x*x+y*y,r=Math.sqrt(r2),k=-gm/(r2*r);return [k*x,k*y]}
+function energy(x,y,vx,vy,gm){return 0.5*(vx*vx+vy*vy)-gm/Math.hypot(x,y)}
+// one Verlet step of length dt
+function vstep(s,dt,gm){const [ax,ay]=s.a;const hx=s.vx+0.5*dt*ax,hy=s.vy+0.5*dt*ay;s.x+=dt*hx;s.y+=dt*hy;s.a=acc(s.x,s.y,gm);s.vx=hx+0.5*dt*s.a[0];s.vy=hy+0.5*dt*s.a[1];s.t+=dt}
+const KSTEP=0.002; // time step = 0.2% of r^1.5/sqrt(GM)
+// fire a ball horizontally from the mountain top at speed v (m/s); returns the computed path and what happened
+function shoot(v){const r0=Rm+MTN,s={x:0,y:r0,vx:v,vy:0,t:0};s.a=acc(s.x,s.y,GM);
+  const E=0.5*v*v-GM/r0,h=r0*v,pts=[[0,r0,0]];let ang=0,prev=0,out=null,maxR=r0;
+  const ESC=8*Rm,FAR=40*Rm;
+  for(let n=0;n<200000;n++){const r=Math.hypot(s.x,s.y),dt=KSTEP*Math.sqrt(r*r*r/GM);const ox=s.x,oy=s.y,ot=s.t;
+    vstep(s,dt,GM);const rn=Math.hypot(s.x,s.y);maxR=Math.max(maxR,rn);
+    const th=Math.atan2(s.x,s.y);let d=th-prev;if(d>Math.PI)d-=PI2;if(d<-Math.PI)d+=PI2;ang+=d;prev=th;
+    if(rn<=Rm){const f=(Math.hypot(ox,oy)-Rm)/(Math.hypot(ox,oy)-rn);const ix=ox+(s.x-ox)*f,iy=oy+(s.y-oy)*f,it=ot+(s.t-ot)*f;pts.push([ix,iy,it]);
+      out={kind:'fall',t:it,dist:Rm*Math.max(0,ang),v};break}
+    if(ang>=PI2){const over=(ang-PI2)/Math.max(d,1e-12),it=s.t-(s.t-ot)*over;pts.push([0,r0,it]);out={kind:'orbit',t:it,v,end:[s.x,s.y,s.vx,s.vy]};break}
+    pts.push([s.x,s.y,s.t]);
+    if(E>=0&&rn>ESC){out={kind:'escape',t:s.t,v};break}
+    if(E<0&&rn>FAR){out={kind:'far',t:s.t,v};break}}
+  if(!out)out={kind:'far',t:s.t,v};
+  const a=E<0?-GM/(2*E):Infinity,e=Math.sqrt(Math.max(0,1+2*E*h*h/(GM*GM)));
+  out.E0=E;out.a=a;out.e=e;out.apo=E<0?a*(1+e):Infinity;out.peri=E<0?a*(1-e):h*h/GM/(1+e);out.kep=E<0?tCirc(GM,a):Infinity;out.pts=pts;out.maxR=maxR;
+  out.Eend=energy(s.x,s.y,s.vx,s.vy,GM);return out}
+
+// ---------- step 1: the cannon ----------
+const cv=$('cv');let ctx=null;try{ctx=cv.getContext&&cv.getContext('2d')}catch(e){ctx=null}
+let shots=[],cur=null,view=1.6*Rm,play=0,raf=0,last=0,visible=true,still=reduce,laps=0;
+$('still').setAttribute('aria-pressed',String(still));
+function size(){const w=Math.round(cv.clientWidth||360),dpr=Math.min(2,window.devicePixelRatio||1);if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr)}}
+function viewFor(o){let m=o.kind==='orbit'?Math.max(o.apo,o.maxR):o.maxR;if(o.kind==='escape')m=8*Rm;return Math.min(40*Rm,Math.max(1.6*Rm,m*1.08))}
+function idxAt(p,t){let lo=0,hi=p.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(p[m][2]<=t)lo=m;else hi=m-1}return lo}
+function draw(){if(!ctx)return;const W=cv.width,c=W/2,k=(W/2)/view,X=x=>c+x*k,Y=y=>c-y*k;
+  ctx.clearRect(0,0,W,W);
+  ctx.fillStyle='#12324f';ctx.beginPath();ctx.arc(c,c,Rm*k,0,PI2);ctx.fill();ctx.strokeStyle='#4a8fd0';ctx.lineWidth=Math.max(1,W/360);ctx.stroke();
+  // the mountain, exaggerated so you can see it
+  const mh=Math.max(W*0.035,Rm*k*0.07),mw=mh*0.8,top=Y(Rm)-mh;ctx.fillStyle='#6d5b45';ctx.beginPath();ctx.moveTo(c-mw,Y(Rm)+2);ctx.lineTo(c,top);ctx.lineTo(c+mw,Y(Rm)+2);ctx.closePath();ctx.fill();
+  // physical start is 10 km up; draw paths from the drawn peak by blending the first few hundred km
+  const path=(p,n,col,wid)=>{if(n<1)return;ctx.strokeStyle=col;ctx.lineWidth=wid;ctx.beginPath();for(let i=0;i<=n&&i<p.length;i++){const [x,y]=p[i],r=Math.hypot(x,y),lift=Math.max(0,1-(r-Rm-MTN)/3e5)*Math.max(0,1-Math.abs(Math.atan2(x,y))/0.08),px=X(x),py=Y(y)-lift*(mh-MTN*k);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()};
+  for(const o of shots)if(o!==cur)path(o.pts,o.pts.length-1,'#5b6b80',Math.max(1,W/400));
+  if(cur){const tt=still?cur.t:play,i=idxAt(cur.pts,tt);path(cur.pts,i,'#e8c46a',Math.max(1.5,W/220));
+    const [x,y]=cur.pts[i],r=Math.hypot(x,y),lift=Math.max(0,1-(r-Rm-MTN)/3e5)*Math.max(0,1-Math.abs(Math.atan2(x,y))/0.08);
+    ctx.fillStyle='#ffb347';ctx.beginPath();ctx.arc(X(x),Y(y)-lift*(mh-MTN*k),Math.max(3,W/90),0,PI2);ctx.fill()}
+  ctx.fillStyle='#8a97a8';ctx.font=`${Math.round(W/30)}px sans-serif`;ctx.fillText(`Picture is ${fmt(2*view/1000)} km across`,W*0.03,W*0.06)}
+function describe(o){const kmv=(o.v/1000).toFixed(2);let txt,kv=[];
+  if(o.kind==='fall'){txt=o.v<1?`At ${kmv} km/s the ball drops almost straight down the mountain.`:`At ${kmv} km/s the ball falls back to the ground ${fmt(o.dist/1000)} km away, after ${dur(o.t)}. Faster, and it lands farther round the curve.`;
+    kv=[['Flight time',dur(o.t)],['Lands',`${fmt(o.dist/1000)} km away`],['Highest point','10 km (the mountain top)']]}
+  else if(o.kind==='orbit'){const circ=o.apo-o.peri<50e3;txt=`At ${kmv} km/s the ball never lands. It goes all the way round and is back at the mountain top after ${dur(o.t)}, falling the whole time while the ground curves away beneath it.${circ?' Its path is a circle.':' Its path is an ellipse: faster shots swing farther out.'}`;
+    kv=[['One lap',dur(o.t)],['Highest point',`${fmt((o.apo-Rm)/1000)} km up`],['Lowest point',`${fmt((Math.max(o.peri,Rm)-Rm)/1000)} km up`]]}
+  else if(o.kind==='far'){txt=`At ${kmv} km/s the ball climbs ${fmt((o.apo-Rm)/1000)} km, far beyond this picture, before Earth's pull turns it round. It would be back at the mountain after ${dur(o.kep)}.`;
+    kv=[['One lap (Kepler)',dur(o.kep)],['Highest point',`${fmt((o.apo-Rm)/1000)} km up`]]}
+  else{txt=`At ${kmv} km/s the ball escapes. Earth's pull slows it but can never bring it back.`;kv=[['Escape speed here',`${(Math.sqrt(2*GM/(Rm+MTN))/1000).toFixed(2)} km/s`],['Left the picture after',dur(o.t)]]}
+  return {txt,kv}}
+function show(o){const d=describe(o);$('shot').textContent=d.txt;$('shotkv').innerHTML=d.kv.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('');cv.setAttribute('aria-label',`Earth with Newton's mountain. ${d.txt}`)}
+function fire(){const v=+$('spd').value*1000;cur=shoot(v);shots.push(cur);if(shots.length>5)shots.shift();view=viewFor(cur);play=0;laps=0;size();show(cur);
+  if(still){stop();draw()}else start()}
+const rate=()=>cur?cur.t/Math.min(8,Math.max(2,cur.t/600)):1;
+function frame(ts){raf=0;if(!cur||still||!visible)return;const dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;play+=dt*rate();
+  if(play>=cur.t){if(cur.kind==='orbit'&&laps<2){laps++;play-=cur.t}else{play=cur.t;draw();return}}
+  draw();raf=requestAnimationFrame(frame)}
+function start(){last=0;if(!raf&&visible&&!still&&typeof requestAnimationFrame==='function')raf=requestAnimationFrame(frame);else draw()}
+function stop(){if(raf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(raf);raf=0}
+$('spd').addEventListener('input',()=>{$('spdOut').textContent=(+$('spd').value).toFixed(2).replace(/0$/,'')+' km/s'});
+$('fire').addEventListener('click',fire);
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{$('spd').value=b.dataset.v;$('spdOut').textContent=(+b.dataset.v).toFixed(2).replace(/0$/,'')+' km/s';fire()}));
+$('still').addEventListener('click',()=>{still=!still;$('still').setAttribute('aria-pressed',String(still));if(still){stop();draw()}else if(cur){play=0;laps=0;start()}});
+$('wipe').addEventListener('click',()=>{shots=cur?[cur]:[];draw()});
+try{document.addEventListener('visibilitychange',()=>{visible=!document.hidden;visible?start():stop()})}catch(e){}
+try{if(typeof IntersectionObserver==='function')new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v!==visible){visible=v;visible?start():stop()}}).observe(cv)}catch(e){}
+try{window.addEventListener('resize',()=>{size();draw()})}catch(e){}
+$('vc').textContent=(vCirc(GM,Rm)/1000).toFixed(1);$('ve').textContent=(Math.sqrt(2*GM/Rm)/1000).toFixed(1);
+
+// ---------- step 2: real spacecraft ----------
+const iss={r:Req+ISS_ALT},geo={r:Req+GEO_ALT},ch2={r:Rmoon+100e3},moon={r:Dmoon};
+for(const o of [iss,geo])o.v=vCirc(GM,o.r),o.T=tCirc(GM,o.r);
+ch2.v=vCirc(GMmoon,ch2.r);ch2.T=tCirc(GMmoon,ch2.r);
+moon.v=vCirc(GM+GMmoon,moon.r);moon.T=tCirc(GM+GMmoon,moon.r);moon.v1=vCirc(GM,moon.r);
+const sd=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.round(s%60);return `${h} h ${m} min ${x} s`};
+$('craft').querySelector('tbody').innerHTML=[
+  ['International Space Station','418 km',`${(iss.v/1000).toFixed(2)} km/s`,`${fmt(iss.T/60,1)} min`,`about 7.66 km/s; a lap every ${fmt(ISS_T_TLE,1)} min (NASA; orbital elements of 1 Dec 2026)`],
+  ['Geostationary satellite (e.g. India’s GSAT and NavIC GEO satellites)','35,786 km',`${(geo.v/1000).toFixed(2)} km/s`,sd(geo.T),'one turn of the Earth against the stars: 23 h 56 min 4 s, so it hangs over one spot'],
+  ['Chandrayaan-2 orbiter, around the Moon','100 km above the Moon',`${(ch2.v/1000).toFixed(2)} km/s`,`${fmt(ch2.T/60)} min`,'a 100 km circular polar orbit (ISRO); same rule, with the Moon’s GM'],
+  ['The Moon itself','384,400 km from Earth’s centre',`${(moon.v/1000).toFixed(3)} km/s`,`${fmt(moon.T/86400,2)} days`,'1.022 km/s; 27.32 days (NASA). Uses Earth’s and Moon’s mass together, as Newton noted']
+].map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row" style="color:var(--ink);font-weight:600">${c}</th>`).join('')}</tr>`).join('');
+const altKm=s=>{const h=160*Math.pow(400000/160,s/1000),p=Math.pow(10,Math.max(0,Math.floor(Math.log10(h))-2));return Math.round(h/p)*p};
+function altShow(){const s=+$('alt').value,h=altKm(s)*1000,r=Req+h,v=vCirc(GM,r),T=tCirc(GM,r);$('altOut').textContent=fmt(h/1000)+' km';
+  const like=h<300e3?'Lower than any lasting orbit: the thin upper air drags it down within days or weeks.':h<2000e3?'Low Earth orbit: the ISS, Hubble, most Earth-watching satellites.':h<30000e3?'Medium orbit: GPS (20,200 km) and Europe\u2019s Galileo navigation satellites live out here.':h<40000e3?'Near geostationary height (35,786 km), where a lap takes one day.':h<250000e3?'High orbit: a lap takes days.':'Out near the Moon (384,400 km from Earth\u2019s centre): a lap takes weeks.';
+  $('altRes').textContent=`At ${fmt(h/1000)} km up: speed ${(v/1000).toFixed(2)} km/s, one lap every ${dur(T)}. ${like}`}
+$('alt').addEventListener('input',altShow);altShow();
+
+// ---------- step 3: the Moon test ----------
+const aMoon=PI2*PI2*Dmoon/(Tmoon*Tmoon),ratio=Dmoon/Rm,g3600=g0/3600,fall1min=0.5*aMoon*60*60,apple1s=0.5*g0;
+$('mw').innerHTML=`Moon's distance <b>384,400 km</b> = <b>${ratio.toFixed(1)}</b> Earth radii (6,371 km)<br>Sidereal month <b>27.32 days</b> = ${fmt(Tmoon)} s<br>Pull it must feel to bend into that circle: a = 4π² r / T² = <b>${aMoon.toPrecision(4)} m/s²</b><br>Newton's prediction: g / 60² = 9.807 / 3,600 = <b>${g3600.toPrecision(4)} m/s²</b>`;
+$('mbig').textContent=`${aMoon.toPrecision(4)} vs ${g3600.toPrecision(4)} m/s²: ${Math.abs(aMoon/g3600-1)*100<1?'within 1%':'within '+Math.ceil(Math.abs(aMoon/g3600-1)*100)+'%'}`;
+$('mnote').textContent=`Another way to see it, which Newton used: in one minute the Moon falls ${fall1min.toFixed(1)} m below its straight-line path; an apple falls ${apple1s.toFixed(1)} m in its first second. Sixty times the distance, sixty times longer, the same drop. (Using the exact ${ratio.toFixed(2)} radii instead of 60 the match is ${(Math.abs(aMoon/(g0/ratio/ratio)-1)*100).toFixed(0)}% off, because Earth and Moon both swing round their shared centre and the Sun tugs too.)`;
+(function moonSvg(){const E=[60,265],R=220,a0=-1.2,a1=-0.6,P=a=>[E[0]+R*Math.cos(a),E[1]+R*Math.sin(a)];const [mx,my]=P(a0),[nx,ny]=P(a1);
+  const tx=-Math.sin(a0),ty=Math.cos(a0),L=R*(a1-a0)*1.05,sx=mx+tx*L,sy=my+ty*L;
+  let arc='';for(let a=-1.5;a<=-0.15;a+=0.02){const [x,y]=P(a);arc+=(arc?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  $('moonfig').innerHTML=`<circle cx="${E[0]}" cy="${E[1]}" r="34" fill="#12324f" stroke="#4a8fd0"/><text x="${E[0]-18}" y="${E[1]+5}" font-size="14" fill="#e7edf3">Earth</text>
+  <path d="${arc}" fill="none" stroke="#8a97a8" stroke-width="1.5"/>
+  <line x1="${mx}" y1="${my}" x2="${sx}" y2="${sy}" stroke="#e8c46a" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="${sx}" y1="${sy}" x2="${nx}" y2="${ny}" stroke="#ff6b5e" stroke-width="2.5"/>
+  <circle cx="${mx}" cy="${my}" r="9" fill="#cfd6df"/><circle cx="${nx}" cy="${ny}" r="9" fill="#cfd6df" opacity=".55"/>
+  <text x="${sx+8}" y="${(sy+ny)/2+12}" font-size="14" fill="#ff8a80">falls</text>
+  <text x="${mx-20}" y="${my-16}" font-size="14" fill="#e7edf3">Moon</text><text x="${sx-20}" y="${sy-26}" font-size="14" fill="#e8c46a">straight on</text><text x="${E[0]+40}" y="${E[1]-60}" font-size="13" fill="#8a97a8">its real path</text>`;
+  $('moonfig').setAttribute('aria-label',`Diagram: the Moon would go straight on, but falls ${fall1min.toFixed(1)} metres each minute towards Earth; its pull is ${aMoon.toFixed(5)} m/s², close to g/3600 = ${g3600.toFixed(5)} m/s².`)})();
+
+// ---------- step 4: weigh the Earth ----------
+const Mearth=g0*Rm*Rm/G,rho=Mearth/(4/3*Math.PI*Rm*Rm*Rm);
+$('ew').innerHTML=`g = <b>9.807 m/s²</b> (a falling apple)<br>R = <b>6,371 km</b> (Earth's average radius)<br>G = <b>6.6743 × 10⁻¹¹</b> m³ kg⁻¹ s⁻² (CODATA 2018)<br>M = g R² / G = <b>${(Mearth/1e24).toFixed(3)} × 10²⁴ kg</b>; average density ${fmt(rho)} kg/m³, five and a half times water`;
+$('ebig').textContent=`${(Mearth/1e24).toFixed(2)} × 10²⁴ kg vs the published 5.972 × 10²⁴ kg`;
+
+// ---------- checks that need no network ----------
+function checks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  c('Circular speed at the ground, √(GM/R)','about 7.9 km/s (Newton’s cannonball)',`${(vCirc(GM,Rm)/1000).toFixed(3)} km/s`,Math.abs(vCirc(GM,Rm)/7910-1)<0.005);
+  c('Orbital speed at the ISS height (418 km)','about 7.66 km/s (NASA)',`${(iss.v/1000).toFixed(3)} km/s`,Math.abs(iss.v/7660-1)<0.005);
+  c('ISS lap time','about 92.7–92.9 min (NASA; 1 Dec 2026 orbital elements: '+ISS_T_TLE.toFixed(2)+' min)',`${(iss.T/60).toFixed(2)} min`,Math.abs(iss.T/60/ISS_T_TLE-1)<0.005&&Math.abs(iss.T/60/92.7-1)<0.006);
+  c('Geostationary lap (35,786 km)','one sidereal day, 23 h 56 min 4 s (86,164 s)',`${sd(geo.T)} (${fmt(geo.T)} s)`,Math.abs(geo.T/SIDDAY-1)<0.001);
+  const vesc=Math.sqrt(2*GM/Rm);c('Escape speed at the ground, √(2GM/R)','11.19 km/s (NASA Earth fact sheet)',`${(vesc/1000).toFixed(3)} km/s`,Math.abs(vesc/11186-1)<0.002);
+  c('Moon’s pull from its orbit, 4π²r/T²','g/3600 = '+g3600.toPrecision(4)+' m/s² (Newton), within 3%',`${aMoon.toPrecision(4)} m/s² (${((aMoon/g3600-1)*100).toFixed(2)}%)`,Math.abs(aMoon/g3600-1)<0.03);
+  c('Moon’s speed, √(G(M+m)/r)','1.022 km/s (NASA Moon fact sheet), within 1%',`${(moon.v/1000).toFixed(4)} km/s`,Math.abs(moon.v/1022-1)<0.01);
+  c('Moon’s lap, from the same rule','27.32 days sidereal (NASA), within 1%',`${(moon.T/86400).toFixed(3)} days`,Math.abs(moon.T/Tmoon-1)<0.01);
+  c('Earth’s mass, g R²/G','5.972 × 10²⁴ kg (NASA), within 1%',`${(Mearth/1e24).toFixed(4)} × 10²⁴ kg`,Math.abs(Mearth/M_PUB-1)<0.01);
+  c('Earth’s mass, GM/G','5.972 × 10²⁴ kg, within 0.1%',`${(GM/G/1e24).toFixed(4)} × 10²⁴ kg`,Math.abs(GM/G/M_PUB-1)<0.001);
+  // integrator: a circle at the ISS height, fixed 1 s steps, for one full lap
+  const s={x:0,y:iss.r,vx:iss.v,vy:0,t:0};s.a=acc(s.x,s.y,GM);const E0=energy(s.x,s.y,s.vx,s.vy,GM),n=Math.round(iss.T);for(let i=0;i<n;i++)vstep(s,iss.T/n,GM);
+  const dE=Math.abs(energy(s.x,s.y,s.vx,s.vy,GM)/E0-1),back=Math.hypot(s.x,s.y-iss.r);
+  c('Verlet integrator keeps energy over one ISS lap (1 s steps)','change under 0.1%',`${(dE*100).toExponential(1)}%; ends ${fmt(back/1000,1)} km from start`,dE<0.001&&back<20e3);
+  // the cannon's own stepper on an ellipse
+  const o=shoot(9500),dE2=Math.abs(o.Eend/o.E0-1);
+  c('Cannon shot at 9.5 km/s (as animated): energy over one lap','change under 0.1%',`${(dE2*100).toExponential(1)}%`,o.kind==='orbit'&&dE2<0.001);
+  c('Same shot: lap time vs Kepler’s 2π√(a³/GM)',`${dur(o.kep)} (${fmt(o.kep)} s), within 0.5%`,`${fmt(o.t)} s`,Math.abs(o.t/o.kep-1)<0.005);
+  const f=shoot(7000),or=shoot(8000),es=shoot(11300);
+  c('Outcomes: 7 km/s falls, 8 km/s orbits, 11.3 km/s escapes','fall, orbit, escape',`${f.kind}, ${or.kind}, ${es.kind}`,f.kind==='fall'&&or.kind==='orbit'&&es.kind==='escape');
+  $('newtonchk').querySelector('tbody').innerHTML=rows.join('')}
+checks();
+// first shot, so the picture is never empty
+$('spd').value='7.91';$('spdOut').textContent='7.91 km/s';fire();
+})();
+</script>
