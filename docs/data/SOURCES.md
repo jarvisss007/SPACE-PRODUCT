@@ -44,6 +44,7 @@ Golapada today is free and non-commercial. Nothing here is legal advice; re-chec
 | Bodhaine et al. 1999; Kasten & Young 1989; Braun & Smirnov 1993; Raman & Krishnan 1928 (*Nature* 121, 501); NASA JPL (SuperCam, SHERLOC) | Sky colour physics and Raman history (sky-colour.html) | Facts and formulas cited | Footer | No change |
 | Breuval, Huang & Riess 2025 (CC BY 4.0); Hubble 1929 (*PNAS*); Freedman et al. 2001; Benedict et al. 2007; Planck 2018; Riess et al. 2022; GCVS | Cepheids, Hubble's table, H₀ (hubble.html) | Facts from journal tables; the Delta Cephei light curve is synthesised from published period and range | Footer | No change |
 | Vondrák, Capitaine & Wallace 2011/2012 via ERFA (BSD 3-Clause); Bṛhat Saṃhitā tr. N. C. Iyer 1884 (public domain, wisdomlib); Swiss Ephemeris docs (Lahiri definition) | Long-term precession, Varāhamihira quote, ayanāṃśa (precession.html) | BSD notice / public domain / facts | Footer | No change |
+| Wikipedia (Andromeda Galaxy, Pleiades, ISS, Mrigashira, Polaris, Big Dipper); American Astronomical Society eclipse eye safety; ISRO launch view gallery | Facts and safety advice on passport.html | Facts only; CC BY-SA text not copied; advice linked | Footer links | No change |
 
 ## What leaves the phone
 

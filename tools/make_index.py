@@ -10,6 +10,7 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().paren
 # file, title, one line, use cases, school topics, accent
 LABS = [
  ("tonight.html","Tonight's Sky","What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.","tonight","night",'#9db8ff'),
+ ("passport.html","Sky Passport","A stamp book for the real sky: thirty sights, from tonight's Moon to Jupiter's moons, a meteor, an eclipse or the Milky Way. Tap \"I saw it\" to ink a stamp. On your honour, kept only on your phone.","tonight learn","night",'#ffd27a'),
  ("stars.html","Connect the Stars","Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.","tonight learn","night",'#74c7ff'),
  ("earth-from-above.html","Earth from Above","Today's photographs of the whole sunlit Earth from NASA's camera 1.5 million km away. Spin the day and find India.","tonight explore","",'#6ec3ff'),
  ("space-weather.html","Space Weather Now","Live from NOAA and NASA: the Sun right now, solar flares, the solar wind and storm levels, plus a storm launcher that predicts when a solar cloud hits Earth.","tonight explore learn india","energy",'#ffb347'),
@@ -50,8 +51,8 @@ LABS = [
  ("born.html","Your Space Birthday","Type in a date of birth and get a whole life in space terms: distance travelled round the Sun, age on every planet, the Moon and birthday star, satellites and planets known then and now, every ISRO launch and space first since, that date in space history, and what numerology and astrology traditionally say.","explore india","",'#e8c46a'),
  ("facts.html","Space in Numbers","The facts, counted fresh every day: this year's rocket launches by country and rocket, every ISRO launch since 1979, the planets found around other stars, and this week's asteroid passes.","explore india","",'#74c7ff'),
  ("space-day.html","National Space Day Kit","A ready-to-run 90-minute event for 23 August: run sheet, full-screen show mode with labs and quiz rounds, team scores and printable certificates.","learn india","",'#ff9933'),
- ("schools.html","Golapada for Schools","For teachers: which lab fits which NCERT chapter, eight ready 40-minute lesson plans with answers, and an offline download.","learn","",'#5fd6a0'),
- ("worksheets.html","Worksheets","Printable worksheets for school physics topics, each question tied to a lab, with a teacher answer key.","learn","",'#a8e6a1'),
+ ("schools.html","Golapada for Schools","For teachers: which lab fits which NCERT chapter, ten ready 40-minute lesson plans with answers, and an offline download.","learn","",'#5fd6a0'),
+ ("worksheets.html","Worksheets","Printable worksheets for ten school topics, from gravity and light to stars, the calendar and our living planet, each question tied to a lab, with a teacher answer key.","learn","",'#a8e6a1'),
     ("kundli.html","Kundli Lab","A precise janma kundli in North and South Indian styles, checked against NASA: lagna, rashis, nakshatras, panchang, dashas and the real sky at birth, with honest border warnings and no predictions.","india ancient learn","night maths",'#ff9933'),
     ("know-yourself.html","Know Yourself","The Big Five personality questionnaire psychologists use: fifty public-domain statements, scored privately in your browser.","learn","",'#5fd6c4'),
     ("reading-test.html","The Reading Test","Take Forer's famous 1948 experiment yourself: a personal reading that feels uncannily right, and why it does.","learn","",'#b6a4ff'),
