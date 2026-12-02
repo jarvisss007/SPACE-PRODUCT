@@ -1,0 +1,29 @@
+# Data sources and their terms
+
+Every outside source Golapada's Weather and Climate page (weather.html) and My Space's weather line use: what it is used for, the terms as checked on 1–2 December 2026, the credit shown in the page footer, and what would change **if Golapada became commercial**.
+
+Golapada today is free and non-commercial. Nothing here is legal advice; re-check the terms before any change in how Golapada is run.
+
+| Source | Used for | Terms (as checked) | Credit shown | If Golapada became commercial |
+|---|---|---|---|---|
+| **Open-Meteo** forecast, air-quality, historical and climate APIs (open-meteo.com) | Now, Next, Before, the climate projections, My Space's weather line; the build script for the ERA5 climate packs | Free API is for **non-commercial use only**: 600 calls/min, 5,000/hour, 10,000/day, 300,000/month (open-meteo.com/en/terms, /en/pricing). Data under **CC BY 4.0**: credit, link to the licence, say if changed, and a link next to where the data is shown (open-meteo.com/en/licence). Long requests count as several calls (an 86-year ERA5 pull of 3 variables costs about 680). | "Weather data by Open-Meteo.com", with links to Open-Meteo and CC BY 4.0, in the footer of weather.html; "via Open-Meteo" in each block's source line and in My Space | **Needs a paid plan** (API Standard, Professional or Enterprise; prices are not published, ask Open-Meteo). The CC BY data licence itself allows commercial use with credit. |
+| ↳ ECMWF IFS, NOAA GFS, DWD ICON (forecast models, via Open-Meteo) | Forecast and the model spread | Passed on by Open-Meteo under its terms | Named in the page and in each source line | Covered by the Open-Meteo plan |
+| ↳ CAMS global (Copernicus Atmosphere Monitoring Service) | Air quality now | Copernicus licence (free, including commercial use, with credit), passed on by Open-Meteo | "CAMS … (Copernicus Atmosphere Monitoring Service)" in the footer | Covered by the Open-Meteo plan |
+| ↳ ERA5 reanalysis (Copernicus Climate Change Service) | Normals, past years, stripes, records, monsoon totals | Copernicus licence (free, including commercial use, with credit) | "ERA5 reanalysis (Copernicus Climate Change Service)" in the footer and the source lines | The stored packs (data/climate/) were fetched through Open-Meteo's free API, so rebuilding them for a commercial Golapada would need the paid plan. ERA5 can also be downloaded free from the Copernicus Climate Data Store. |
+| ↳ CMIP6 HighResMIP models (via Open-Meteo climate API) | Projection to 2050 | Passed on by Open-Meteo; the CMIP6 data are mostly CC BY 4.0 | "CMIP6 HighResMIP climate models" in the footer | Covered by the Open-Meteo plan |
+| **EUMETSAT** EUMETView WMS (view.eumetsat.int) | Meteosat infrared pictures for India, the Middle East, Europe and Africa (Meteosat IODC 45.5°E and 0°) | The WMS needs no key and declares no fees. **Licence: not confirmed from an official page.** eumetsat.int refused automated reads and its data-policy PDF could not be opened. Search excerpts of EUMETSAT's own terms say images may be used for personal and non-commercial use, and that near-real-time data are limited to research, education and personal use, credited "©EUMETSAT [year]". | "©EUMETSAT 2026" under the picture and in the footer | **Likely needs a EUMETSAT licence** for commercial use. **To do: confirm the current terms by hand at eumetsat.int before relying on them.** |
+| **NASA GIBS** (gibs.earthdata.nasa.gov) | GOES-East, GOES-West and Himawari infrared pictures; coastlines and borders over every picture | NASA promotes full and open sharing; the data are open (CC0 for NASA missions) and an acknowledgement is requested (nasa-gibs.github.io/gibs-api-docs). GOES imagery is NOAA's, Himawari JMA's, served by GIBS. | "courtesy of NASA's Global Imagery Browse Services (GIBS), part of NASA's ESDIS" in the footer; "NASA GIBS" under the picture | No change expected (open data); keep the acknowledgement. |
+| **NOAA SWPC** (services.swpc.noaa.gov) | Kp index and forecast, solar wind, flares, alerts | US government data, generally public domain. **Not confirmed on a current SWPC page:** the disclaimer page returns 404; an archived SWPC page says the data are public domain. | "NOAA Space Weather Prediction Center" in the footer and the source line | No change expected; keep the credit. |
+| **NOAA Aviation Weather Center** METAR API (aviationweather.gov) | Only the offline check `tools/check_weather.mjs` (station reports for tests/weather_check.md). Not used by the page; it blocks browser calls anyway. | 100 requests a minute, custom User-Agent recommended; US government data | Named in tests/weather_check.md | No change expected. |
+| **RainViewer** radar | **Not used.** | Since 1 Jan 2026 the free API is for "personal and educational use only", zoom 7 at most, one colour scheme, 100 requests/IP/min, past radar only (no nowcast, no satellite) (rainviewer.com/api.html). Radar coverage over India is thin. | — | Would need RainViewer's paid API. |
+| Golapada panchang engine (tools/panchang_core.js) | Sunrise and sunset | Golapada's own code (Meeus, *Astronomical Algorithms*) | "Golapada's own panchang engine (Meeus)" | — |
+
+## What leaves the phone
+
+Only the chosen city's position, rounded to 0.1° (about 10 km), goes to Open-Meteo; the satellite services receive a map box around that same rounded point. No name, birth details, device ID or exact GPS position is sent. NOAA SWPC requests carry no position at all.
+
+## If Golapada goes commercial: what must change
+
+1. **Open-Meteo**: buy an API plan, or move to another licensed source. This affects the forecast, air quality, projections, and any rebuild of the climate packs.
+2. **EUMETSAT pictures**: get a licence, or switch India to NASA GIBS Himawari (open data, but a steeper, more oblique view of India).
+3. Everything else (GIBS, NOAA, ERA5, CAMS, CMIP6) can stay, with the same credits.

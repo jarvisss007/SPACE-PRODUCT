@@ -17,6 +17,7 @@ OUT = HERE / "site"
 PAGES = [
     ("index.html", "Home", "VEHMzzQ5FUTWq6JxoK3tf3"),
     ("me.html", "My Space", None),
+    ("weather.html", "Weather", None),
     ("born.html", "Astrology", None),
     ("tonight.html", "Tonight", "3aUGRPdpk6vgQBkzKSAZWb"),
     ("earth-from-above.html", "Earth", "DgLUJmgCAWUQ5pQsEG9Afj"),
@@ -201,6 +202,7 @@ RELATED = {
     "starship-through-time.html": ["aryabhata-lab.html", "mars-campaign.html", "indian-astronomy.html"],
     "clues-in-old-books.html": ["indian-astronomy.html", "eclipse-lab.html", "comets.html"],
     "vedas.html": ["indian-astronomy.html", "kundli.html", "me.html"],
+    "weather.html": ["me.html", "space-weather.html", "earth-from-above.html"],
 }
 EXPLORE_CSS = ("<style>.gk{min-width:0;margin-top:8px}"
                ".gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}"
@@ -541,6 +543,12 @@ def build() -> None:
             _me = {"showers": tdata.get("showers") or [], "eclipses": tdata.get("eclipses") or []}
             src = (src.replace("/*golapada-me*/null", json.dumps(_me, ensure_ascii=False, separators=(",", ":")), 1)
                    .replace("/*golapada-moon*/", moon_js, 1).replace("/*golapada-planets*/", _pl, 1)
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
+        if fname == "weather.html":  # Weather and Climate: the same city list as My Space, and the panchang engine for sunrise
+            _m = (HERE / "me.html").read_text(encoding="utf-8")
+            _c0 = _m.index("CITY=[") + 5
+            _cities = json.loads(_m[_c0:_m.index("]];", _c0) + 2].replace(",IN]", ",'Asia/Kolkata']").replace("'", '"'))
+            src = (src.replace("/*golapada-cities*/null", json.dumps(_cities, ensure_ascii=False, separators=(",", ":")), 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
         if fname == "born.html":  # Your Space Birthday: history by date, plus the counts it compares a lifetime against
             _il = (HERE / "isro-launches.html").read_text(encoding="utf-8")

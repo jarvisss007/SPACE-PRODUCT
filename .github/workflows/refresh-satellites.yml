@@ -35,6 +35,8 @@ jobs:
         run: |
           pip install --quiet numpy pillow
           python tools/stitch_epic.py || echo "Globe not refreshed today; yesterday's stays up."
+      - name: Fill in missing climate history (ERA5, up to 6 cities a day within Open-Meteo's free limits)
+        run: python tools/build_climate.py --max 6 || echo "Climate packs not extended today."
       - name: Rebuild the website
         run: python build_site.py
       - name: Check the build before publishing (scripts parse, links resolve)
@@ -43,7 +45,7 @@ jobs:
         run: |
           git config user.name "golapada-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add *.html site docs
+          git add *.html site docs data/climate
           if git diff --cached --quiet; then
             echo "Nothing new today."
           else

@@ -53,7 +53,7 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
     </div>
   </header>
 
-  <section class="card" aria-labelledby="h-today"><h2 id="h-today">Today in <span id="cityName"></span></h2><p class="big" id="todayLine"></p><div class="tiles" id="today"></div><p class="note" id="srcToday" style="margin-top:10px"></p></section>
+  <section class="card" aria-labelledby="h-today"><h2 id="h-today">Today in <span id="cityName"></span></h2><p class="big" id="todayLine"></p><p id="wxLine" style="margin:0 0 10px;font-size:15px"></p><div class="tiles" id="today"></div><p class="note" id="srcToday" style="margin-top:10px"></p></section>
   <section class="card" aria-labelledby="h-tonight"><h2 id="h-tonight">Tonight's sky from <span class="cn"></span></h2><p class="big" id="tonightLine"></p><div class="tiles" id="tonight"></div>
     <p class="note" style="margin-top:10px">For star names, constellations and the space station's passes, open <a href="tonight.html">Tonight's Sky</a> and <a href="satellite-watch.html">Satellite Watch</a>.</p></section>
   <section class="card trad" aria-labelledby="h-trad"><h2 id="h-trad">Your day in the traditions</h2><p class="note">Panchang, Rahu kaal, dasha and numerology are traditions, not measurements, and are shown as they are traditionally worked out. Tests have found them no better than chance; see <a href="born.html">Your Space Birthday</a> for the details.</p><div class="tiles" id="trad"></div><p class="note" id="srcTrad" style="margin-top:10px"></p></section>
@@ -76,7 +76,7 @@ const D=Math.PI/180,EPS=23.4393*D,norm=a=>((a%360)+360)%360;
 /*golapada-planets*/
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IN='Asia/Kolkata',CITY=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Patna',25.59,85.14,IN],['Bhopal',23.26,77.41,IN],['Guwahati',26.14,91.74,IN],['Thiruvananthapuram',8.52,76.94,IN],['Hubballi',15.36,75.12,IN],['Mysuru',12.30,76.64,IN],['Chandigarh',30.73,76.78,IN],['Bhubaneswar',20.30,85.82,IN],['Srinagar',34.08,74.80,IN],['Sriharikota',13.72,80.23,IN],
-  ['New York',40.71,-74.01,'America/New_York'],['Chicago',41.88,-87.63,'America/Chicago'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Toronto',43.65,-79.38,'America/Toronto'],['London',51.51,-0.13,'Europe/London'],['Dubai',25.20,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Kathmandu',27.72,85.32,'Asia/Kathmandu'],['Dhaka',23.81,90.41,'Asia/Dhaka']];
+  ['New York',40.71,-74.01,'America/New_York'],['Chicago',41.88,-87.63,'America/Chicago'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['Toronto',43.65,-79.38,'America/Toronto'],['London',51.51,-0.13,'Europe/London'],['Dubai',25.20,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Kathmandu',27.72,85.32,'Asia/Kathmandu'],['Dhaka',23.81,90.41,'Asia/Dhaka']];
 const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},getS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],VARA=['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'];
 const tile=(k,v,l,c)=>`<div class="tile"${c?` style="--k:${c}"`:''}><span class="k">${k}</span><span class="v">${v}</span><span class="l">${l}</span></div>`;
@@ -100,6 +100,15 @@ $('forget').addEventListener('click',e=>{e.preventDefault();put('golapada-place'
 const riseSet=(alt,a,b,h0)=>{let r=null,s=null,p=alt(a);for(let t=a+6e5;t<=b;t+=6e5){const q=alt(t);if(r==null&&p<h0&&q>=h0)r=t-6e5+6e5*(h0-p)/(q-p);if(s==null&&p>=h0&&q<h0)s=t-6e5+6e5*(p-h0)/(p-q);p=q}return [r,s]};
 const moonRaDec=t=>{const m=moonApparent(GP.jdTT(t)),la=m.lon*D,be=(m.lat||0)*D,v=[Math.cos(be)*Math.cos(la),Math.cos(be)*Math.sin(la)*Math.cos(EPS)-Math.sin(be)*Math.sin(EPS),Math.cos(be)*Math.sin(la)*Math.sin(EPS)+Math.sin(be)*Math.cos(EPS)];return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2])}};
 
+// Today's weather: one small forecast request with the position rounded to 0.1° (about 10 km); nothing else is sent.
+function wxLine(lat,lon){const el=$('wxLine');if(!el)return;const la=Math.round(lat*10)/10,lo=Math.round(lon*10)/10,k=la+','+lo;
+  const WX={0:'clear',1:'mainly clear',2:'partly cloudy',3:'overcast',45:'fog',48:'freezing fog',51:'light drizzle',53:'drizzle',55:'heavy drizzle',56:'freezing drizzle',57:'freezing drizzle',61:'light rain',63:'rain',65:'heavy rain',66:'freezing rain',67:'freezing rain',71:'light snow',73:'snow',75:'heavy snow',77:'snow grains',80:'light showers',81:'showers',82:'violent showers',85:'snow showers',86:'snow showers',95:'thunderstorm',96:'thunderstorm with hail',99:'thunderstorm with hail'};
+  const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
+  const show=(c,tx,tn,pp,t)=>{el.innerHTML=`<b>Today's weather:</b> ${Math.round(c.temperature_2m)}° now, ${WX[c.weather_code]||''} · high ${Math.round(tx)}°, low ${Math.round(tn)}° · ${pp==null?'–':pp}% chance of rain. <a href="weather.html">Weather and Climate →</a><br><span style="font-size:12.5px;color:#8a97a8">Forecast models via Open-Meteo, ${ago(t)}. Only ${la}°, ${lo}° is sent.</span>`};
+  const fromCache=()=>{try{const c=JSON.parse(localStorage.getItem('gp-wx-last')||'null');if(!c||c.k!==k)return false;const d=c.f1.daily,i=d.time.indexOf(c.f1.current.time.slice(0,10));if(i<0)return false;show(c.f1.current,d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i],c.t);return true}catch(e){return false}};
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&timezone=auto&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1`)
+   .then(r=>{if(!r.ok)throw 0;return r.json()}).then(f=>show(f.current,f.daily.temperature_2m_max[0],f.daily.temperature_2m_min[0],f.daily.precipitation_probability_max[0],Date.now()))
+   .catch(()=>{if(!fromCache())el.innerHTML='<a href="weather.html">Weather and Climate →</a>'})}
 function draw(){
   const c=CITY[+$('city').value]||CITY[0],[cn,lat,lon,tz]=c,now=Date.now(),bIso=$('bd').value;
   const fT=t=>t==null?'–':new Date(t).toLocaleTimeString('en-IN',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true});
@@ -122,6 +131,7 @@ function draw(){
     tile('Daylight',dayLen?`${Math.floor(dayLen/60)} h ${Math.round(dayLen%60)} m`:'–',chg==null?'':(Math.abs(chg)<0.5?'About the same as yesterday':`${Math.abs(chg)<1?'Under a minute':Math.round(Math.abs(chg))+' min'} ${chg>0?'more':'less'} than yesterday`)+(chg<0?`: days get shorter until the ${shorter}.`:`: days get longer until the ${longer}.`),'#e8c46a')+
     tile('Moon',`${lit}%`,`${ph}, ${Math.round(el)}° from the Sun.`,'#c9c9cc')+
     (noonAlt!=null?tile('Sun at noon',`${Math.round(noonAlt)}°`,`highest at ${fT(noonT)}. ${noonAlt>66?'Very strong sun: shade and water at midday.':noonAlt>45?'Strong midday sun.':'A low sun: long shadows all day.'} Your shadow is ${(1/Math.tan(noonAlt*D)).toFixed(1)} times your height.`,'#74c7ff'):'');
+  wxLine(lat,lon);
   $('srcToday').textContent=`Worked out on this phone for ${cn} (${lat.toFixed(2)}°, ${lon.toFixed(2)}°), ${tz.replace('_',' ')} time, at ${fT(now)}.`;
   /* ---- tonight: planets and the Moon, with rise and set times ---- */
   const NM={mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn'},dirs=['north','north-east','east','south-east','south','south-west','west','north-west'],dir=a=>dirs[Math.round(norm(a)/45)%8];
