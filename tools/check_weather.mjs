@@ -57,9 +57,10 @@ const bad = rows.filter((r) => !r.ok);
 md += bad.length ? `**${bad.length} row(s) outside tolerance.** See the notes below.\n\n` : `**All ${rows.length} rows within tolerance.** Largest temperature difference ${Math.max(...rows.map((r) => Math.abs(r.d.t))).toFixed(1)} °C.\n\n`;
 if (monsoon) {
   const got = monsoon.filter((m) => m.diff != null), mae = got.reduce((a, m) => a + Math.abs(m.diff), 0) / got.length, within = got.filter((m) => Math.abs(m.diff) <= 7).length;
-  md += `## Monsoon start rule against IMD's Kerala onset\n\nThe page's "wet-season start" rule (from 10 May, the first day opening five days with at least 25 mm and three wet days of ≥ 2.5 mm), run on the ERA5 rain for Thiruvananthapuram's grid cell, against the onset date IMD declared over Kerala. IMD uses many stations, wind and cloud as well as rain, so the rule is shown on the page as Golapada's own rule, never as IMD's onset.\n\n| Year | IMD Kerala onset | Our rule | Difference (days) |\n|---|---|---|---|\n`;
+  md += `## Monsoon start rule against IMD's Kerala onset\n\nA simple "wet-season start" rule considered for the page (from 10 May, the first day opening five days with at least 25 mm and three wet days of ≥ 2.5 mm), run on the ERA5 rain for Thiruvananthapuram's grid cell, against the onset date IMD declared over Kerala. IMD uses many stations, wind and outgoing radiation as well as rain.\n\n| Year | IMD Kerala onset | Our rule | Difference (days) |\n|---|---|---|---|\n`;
   for (const m of monsoon) md += `| ${m.y} | ${m.imd} | ${m.ours} | ${m.diff == null ? "—" : (m.diff > 0 ? "+" : "") + m.diff} |\n`;
-  md += `\nMean absolute difference ${mae.toFixed(1)} days; ${within} of ${got.length} years within a week.\n\n`;
+  md += `\nMean absolute difference ${mae.toFixed(1)} days; ${within} of ${got.length} years within a week.\n\n` + (within / got.length >= 0.7 ? "**Rule accepted.**\n\n" :
+    "**Rule rejected: weather.html does not show onset dates.** Pre-monsoon showers in May set the rule off weeks before IMD declares onset. One ERA5 grid cell's rain is not enough to date the monsoon; IMD also uses wind, outgoing radiation and many stations. The page keeps June–September rain by year, which the data does support, and points to IMD for onset dates.\n\n");
 }
 writeFileSync(ROOT + "tests/weather_check.md", md + (process.env.WX_NOTES || ""));
 console.log(`weather_check: ${rows.filter((r) => r.ok).length}/${rows.length} NOW rows within tolerance${monsoon ? "; monsoon rule written" : "; no Thiruvananthapuram pack yet"}`);
