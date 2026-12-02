@@ -200,7 +200,7 @@ function checks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${
   const sco=SKY.c.find(x=>x.id==='Sco');c('Scorpius is an evening sight in','July',bestMonth(sco.p[0]),bestMonth(sco.p[0])==='July');
   const save={cur,lines,reveal};cur=ori;lines=[...figEdges(ori)].map(k=>k.split('-').map(Number));const real=figEdges(ori),got=lines.filter(([a,b])=>real.has(edgeKey(a,b))).length;cur=save.cur;lines=save.lines;
   c('Drawing the whole usual Orion scores','100%',Math.round(got/real.size*100)+'%',got===real.size);
-  const pa=altOf(37.955,89.264,Date.UTC(2026,11,3,5,0),33.95,-117.4);c('Polaris from Riverside stands at about your latitude','33.2–34.8° (latitude 33.95° ± 0.74°, how far Polaris sits from the pole from the pole)',pa.toFixed(1)+'°',pa>33.1&&pa<34.8);
+  const pa=altOf(37.955,89.264,Date.UTC(2026,11,3,5,0),33.95,-117.4);c('Polaris from Riverside stands at about your latitude','33.2–34.8° (latitude 33.95° ± 0.74°, how far Polaris sits from the pole)',pa.toFixed(1)+'°',pa>33.1&&pa<34.8);
   let vm=-90;for(let t=Date.UTC(2026,6,15);t<Date.UTC(2026,6,16);t+=6e4)vm=Math.max(vm,altOf(279.235,38.784,t,33.95,-117.4));c('Vega at its highest from Riverside (90° − |33.95° − 38.78°|)','85.2°',vm.toFixed(1)+'°',Math.abs(vm-85.17)<0.1);
   $('starchk').querySelector('tbody').innerHTML=rows.join('')}
 

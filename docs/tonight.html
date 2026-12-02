@@ -486,8 +486,10 @@ function gazeRender(){const {f,hrs,at,cached,la,lo}=GZ,T=f.hourly.time,rows=[];
   $('gazeBar').innerHTML=rows.map(r=>`<div class="${r.s>=7?'g3':r.s>=4?'g2':'g1'}"><b>${r.s}</b>${tf.format(r.t).replace(/:00| local/g,'')}</div>`).join('');
   const dk=rows.filter(r=>r.sa<-12),use=dk.length?dk:rows,avg=k=>use.reduce((s,r)=>s+r[k],0)/use.length,why=[];
   const ac=avg('cloud');why.push(ac<20?'Mostly clear skies through the dark hours.':avg('hi')>40&&avg('lowmid')<25?`Mostly thin high cloud (about ${Math.round(ac)}%): bright stars and planets show through, faint stars and the Milky Way don't.`:`Cloud cover about ${Math.round(ac)}% on average through the dark hours.`);
-  const mu=rows.filter(r=>r.mAlt>0&&r.mk>0.3);if(mu.length)why.push(`The Moon, ${Math.round(mu[0].mk*100)}% lit, is up from ${tf.format(mu[0].t)} to ${tf.format(mu[mu.length-1].t)} and washes out faint stars${mu.length<rows.length?'; the sky is darker without it':''}.`);
-  else if(rows.some(r=>r.mk>0.3))why.push('The Moon is below the horizon through the dark hours: good for faint stars.');
+  const mup=rows.filter(r=>r.mAlt>0),k0=Math.round((mup[0]||rows[0]).mk*100);
+  if(!mup.length)why.push(rows[0].mk>0.05?`The Moon (${k0}% lit) stays below the horizon through the dark hours: good for faint stars.`:'No Moon in the sky tonight: the darkest kind of night.');
+  else{const all=mup.length===rows.length,from=tf.format(mup[0].t),to=tf.format(mup[mup.length-1].t+36e5);
+    why.push(mup[0].mk>0.3?`The Moon, ${k0}% lit, is up ${all?'all night':`from about ${from} to ${to}`} and washes out faint stars${all?'':'; the sky is darker without it'}.`:`A thin Moon (${k0}% lit) is up ${all?'all night':`from about ${from}`}: it barely brightens the sky.`)}
   const vmin=Math.min(...rows.map(r=>r.vis??99999));if(vmin<10000)why.push(`Hazy or misty air at times (visibility down to about ${(vmin/1000).toFixed(1)} km).`);
   if(Math.max(...rows.map(r=>r.rh))>=90)why.push('Damp air: dew will form on binoculars and telescopes, so keep them covered until you use them.');
   if(SKYD&&best>0){const t=rows[bi].t,jd=jdOf(t),up=SKYD.c.filter(c=>c.r===1).map(c=>({c,a:altaz({ra:c.p[0]*D,dec:c.p[1]*D},jd,N.lat,N.lon).alt})).filter(x=>x.a>40).sort((x,y)=>y.a-x.a).slice(0,5);
