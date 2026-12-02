@@ -234,6 +234,10 @@ $('forget').addEventListener('click',e=>{e.preventDefault();put('golapada-place'
 const riseSet=(alt,a,b,h0)=>{let r=null,s=null,p=alt(a);for(let t=a+6e5;t<=b;t+=6e5){const q=alt(t);if(r==null&&p<h0&&q>=h0)r=t-6e5+6e5*(h0-p)/(q-p);if(s==null&&p>=h0&&q<h0)s=t-6e5+6e5*(p-h0)/(p-q);p=q}return [r,s]};
 const moonRaDec=t=>{const m=moonApparent(GP.jdTT(t)),la=m.lon*D,be=(m.lat||0)*D,v=[Math.cos(be)*Math.cos(la),Math.cos(be)*Math.sin(la)*Math.cos(EPS)-Math.sin(be)*Math.sin(EPS),Math.cos(be)*Math.sin(la)*Math.sin(EPS)+Math.sin(be)*Math.cos(EPS)];return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2])}};
 
+// The launch list other pages save under 'gp-ll-upcoming': {t, d:[{name, net (ms), site, …}]}, as written by
+// launch-watch.html and the home page. An older copy may hold Launch Library's raw reply ({results:[…]}), so read both.
+const llList=c=>{const d=c&&c.d,a=Array.isArray(d)?d:d&&Array.isArray(d.results)?d.results:[];
+  return a.map(r=>r&&({name:r.name,net:typeof r.net==='number'?r.net:Date.parse(r.net),site:r.site!=null?r.site:r.pad&&r.pad.location?r.pad.location.name:''})).filter(r=>r&&r.name&&isFinite(r.net))};
 // Golapada road-weather rules of thumb, shared by weather.html and me.html (injected by build_site.py).
 const WETC=new Set([51,53,55,61,63,65,80,81,82]),STORM=new Set([95,96,99]),FRZ=new Set([48,56,57,66,67]),SNOW=new Set([71,73,75,77,85,86]);
 function hourRisk(x){const r=[],a=(l,k,v)=>r.push({l,k,v});
@@ -274,8 +278,9 @@ function wxLine(lat,lon){const el=$('wxLine');if(!el)return;const la=Math.round(
     const hours=H.time.slice(0,12).map((t,j)=>({t,temp:H.temperature_2m[j],dew:H.dew_point_2m[j],pr:H.precipitation[j],code:H.weather_code[j],gust:H.wind_gusts_10m[j],vis:H.visibility[j]}));
     const d=f.daily;let dry=0;for(let j=d.time.length-2;j>=0;j--){const p=d.precipitation_sum[j];if(p==null||p>=1)break;dry++}
     const R=roadRisk(hours,dry),us=/^America\//.test(f.timezone||'');
-    rl.innerHTML=R.lvl?`<b style="color:${R.lvl>1?'#ff6b5e':'#ffb347'}">${R.lvl>1?'Hazardous road weather':'Roads: take care'}:</b> ${roadBrief(R,us)}. <a href="weather.html#road">Is it safe to drive? →</a>`
-      :`<b>Roads:</b> no weather worries in the next 12 hours. <a href="weather.html#road">Is it safe to drive? →</a>`;rl.hidden=false};
+    const off=' <span style="font-size:12.5px;color:#8a97a8">Not an official warning: a model forecast and Golapada’s rules of thumb. Official warnings come first; details on <a href="weather.html#road">Weather and Climate</a>.</span>';
+    rl.innerHTML=(R.lvl?`<b style="color:${R.lvl>1?'#ff6b5e':'#ffb347'}">${R.lvl>1?'Hazardous road weather':'Roads: take care'}:</b> ${roadBrief(R,us)}. <a href="weather.html#road">Is it safe to drive? →</a>`
+      :`<b>Roads:</b> no weather worries in the next 12 hours. <a href="weather.html#road">Is it safe to drive? →</a>`)+off;rl.hidden=false};
   fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&timezone=auto&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&forecast_days=1&past_days=10&hourly=temperature_2m,dew_point_2m,precipitation,weather_code,wind_gusts_10m,visibility&forecast_hours=12`)
    .then(r=>{if(!r.ok)throw 0;return r.json()}).then(f=>{const d=f.daily,i=d.time.length-1;show(f.current,d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i],Date.now());road(f)})
    .catch(()=>{if(!fromCache())el.innerHTML='<a href="weather.html">Weather and Climate →</a>'})}
@@ -344,8 +349,8 @@ function draw(){
   if(fm)add(fm,`<b>Full Moon (Purnima)</b> · ${fT(fm)}`);if(nm)add(nm,`<b>New Moon (Amavasya)</b> · darkest nights for stars`);
   if(ME&&ME.showers){ME.showers.forEach(s=>{let t=GP.fromLocal(tz,Y,s[1],s[2]);if(t<now-864e5)t=GP.fromLocal(tz,Y+1,s[1],s[2]);if(t-now<120*864e5){const e2=GP.elong(t+20*36e5),l2=Math.round((1-Math.cos(e2*D))/2*100);add(t,`<b>${esc(s[0])} meteor shower</b> peaks${s[3]?` (up to ${s[3]} an hour in a dark sky)`:''} · Moon ${l2}% lit${l2>60?', so fewer will show':l2<30?', a good year to watch':''}`)}})}
   if(ME&&ME.eclipses){const e=ME.eclipses.find(x=>Date.parse(x[0])>now);if(e)add(Date.parse(e[0]),`<b>Next total solar eclipse</b> · ${esc(e[1].split('·').slice(2).join('·').trim()||e[1])}`)}
-  const ll=getJ('gp-ll-upcoming'),llOk=!!(ll&&ll.d&&ll.d.results);
-  if(llOk)ll.d.results.filter(r=>Date.parse(r.net)>now).slice(0,3).forEach(r=>add(Date.parse(r.net),`<b>Launch:</b> ${esc(r.name)}${r.pad&&r.pad.location?' · '+esc(r.pad.location.name):''}`));
+  const ll=getJ('gp-ll-upcoming'),llUp=llList(ll).filter(r=>r.net>now),llOk=llUp.length>0;
+  llUp.slice(0,3).forEach(r=>add(r.net,`<b>Launch:</b> ${esc(r.name)}${r.site?' · '+esc(r.site):''}`));
   const N=window.__next;if(N){let b=GP.fromLocal(tz,Y,N.bm,N.bd);if(b<GP.fromLocal(tz,Y,M,Dd))b=GP.fromLocal(tz,Y+1,N.bm,N.bd);add(b,`<b>Your birthday</b> · ${P(b).y-N.by} trips round the Sun`);
     const bu=Date.UTC(N.by,N.bm-1,N.bd),days=(now-bu)/864e5,mb=bu+Math.ceil(days/686.98)*686.98*864e5;if(mb-now<400*864e5)add(mb,`<b>Your Mars birthday</b> · you turn ${Math.ceil(days/686.98)} in Mars years`);
     if(N.nxt&&N.nxt[1]-now<5*365*864e5)add(N.nxt[1],`<b>Your next dasha</b> · ${N.nxt[0]} period begins (tradition)`);
@@ -368,6 +373,8 @@ function draw(){
   const eF=GP.elong(Date.UTC(2023,7,31,1,36));c('Full Moon of 31 August 2023, 01:36 UTC','180° from the Sun (NASA)',eF.toFixed(1)+'°',Math.abs(eF-180)<1.5);
   const hm=h=>`${Math.floor(h)}:${String(Math.round((h%1)*60)).padStart(2,'0')}`,rk=GP.RAHU.map(p=>hm(6+(p-1)*1.5)).join(', ');
   c('Rahu kaal start, Sunday to Saturday, with 6 am–6 pm daylight','16:30, 7:30, 15:00, 12:00, 13:30, 10:30, 9:00 (traditional tables)',rk,rk==='16:30, 7:30, 15:00, 12:00, 13:30, 10:30, 9:00');
+  const t0=Date.UTC(2026,11,5,12),lN=llList({t:1,d:[{name:'PSLV | Test',net:t0,site:'Satish Dhawan Space Centre, India'}]}),lO=llList({t:1,d:{results:[{name:'PSLV | Test',net:'2026-12-05T12:00:00Z',pad:{location:{name:'Satish Dhawan Space Centre, India'}}}]}});
+  c('Saved launch list read in both layouts','the same launch, 5 Dec 2026 12:00 UTC, Satish Dhawan (internal: launch-watch.html’s saved layout and the older raw one)',lN.length&&lO.length?`${new Date(lN[0].net).toISOString().slice(0,16)} / ${new Date(lO[0].net).toISOString().slice(0,16)}, ${lN[0].site.split(',')[0]}`:'not read',lN.length===1&&lO.length===1&&lN[0].net===t0&&lO[0].net===t0&&lN[0].site===lO[0].site&&llList(null).length===0);
   $('check').innerHTML='<tr><th>Check</th><th>Published</th><th>This page</th></tr>'+ck.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[3]}">${r[2]}</td></tr>`).join('')})();
 load();draw();setInterval(draw,5*60e3);
 })();

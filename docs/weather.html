@@ -74,8 +74,6 @@ td.ok{color:var(--ok)}td.bad{color:var(--bad)}td.warn{color:var(--warn)}
 .tablewrap{overflow-x:auto}
 .stripes{display:flex;height:90px;border-radius:4px;overflow:hidden}.stripes i{flex:1 1 0}
 .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:4px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.kp{display:flex;gap:3px;align-items:flex-end;height:70px}.kp i{flex:1 1 0;border-radius:2px 2px 0 0;min-height:2px}
 footer{font-size:12.5px;color:var(--dim);line-height:1.6}
 </style>
 
@@ -125,6 +123,7 @@ addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
   </div>
   <p class="note" id="privacy">Privacy: only your city's map position, rounded to about 10 km, is sent to the weather services. No name, no birth details, no ID.</p>
   <p class="note" style="border-color:var(--met)">Golapada does not run its own weather model. Forecasts come from public global models, fetched through Open-Meteo: ECMWF IFS (Europe), NOAA GFS (USA) and DWD ICON (Germany). IMD's own models are not offered by Open-Meteo, so they are not shown. Satellite pictures come from EUMETSAT and NASA GIBS. Each block below names its source and says how old its data is.</p>
+  <p class="note" id="official" style="border-color:var(--warn)"><b>Not an official warning.</b> This page shows model forecasts for learning and planning; it does not issue warnings. For warnings, follow the official agency for your place: in India <a href="https://mausam.imd.gov.in/">IMD (India Meteorological Department)</a> and <a href="https://ndma.gov.in/">NDMA</a>; in the United States the <a href="https://www.weather.gov/">National Weather Service</a>.</p>
 </header>
 
 <nav class="jump" aria-label="Sections"><a href="#now">Now</a><a href="#road">Road</a><a href="#next">Next</a><a href="#before">Before</a><a href="#climate">Climate</a><a href="#space">Space weather</a><a href="#score">Scorecard</a></nav>
@@ -202,15 +201,8 @@ addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
 
 <section class="card" id="space" aria-labelledby="space-h">
   <h2 id="space-h">Space weather</h2>
-  <p class="sub">Storms from the Sun shake Earth's magnetic field. They can make GPS and NavIC less accurate and light up auroras. Measured live by NOAA's satellites and ground magnetometers.</p>
-  <div class="tiles" id="swTiles"></div>
-  <h3>Kp index, last 3 days and next 3</h3>
-  <div class="kp" id="kpBars" role="img" aria-label="Kp index bars"></div><div class="axis"><span>3 days ago</span><span>now</span><span>+3 days</span></div>
-  <div class="two" style="margin-top:12px"><div><h3>For GPS and NavIC</h3><p id="gnss"></p></div><div><h3>Aurora from here</h3><p id="aurora"></p></div></div>
-  <h3>Alerts in the last 24 hours</h3>
-  <ul id="alerts" class="sub" style="padding-left:18px;margin:0"></ul>
-  <p style="margin-top:10px"><a href="navic-lab.html">NavIC Lab: how India's own satnav works →</a><br><a href="aditya-l1.html">Aditya-L1: India's observatory watching these storms leave the Sun →</a><br><a href="space-weather.html">Space Weather: the full live dashboard →</a></p>
-  <div class="src" id="srcSpace"></div>
+  <p id="swLine" role="status" style="margin-bottom:6px">Loading the geomagnetic storm level…</p>
+  <p style="margin:0"><a href="space-weather.html">Space Weather Now: the full live dashboard, the forecast, and auroras from your place →</a></p>
 </section>
 
 <section class="card" id="score" aria-labelledby="score-h">
@@ -227,7 +219,7 @@ addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
 
 <style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="me.html" style="--k:#74c7ff"><b>My Space</b><span>Your own daily space page: sunrise and sunset for your city, the Moon, tonight&#x27;s planets, today&#x27;s panchang and Rahu kaal, your numerology day and dasha, and what&#x27;s coming up for you.</span></a><a href="space-weather.html" style="--k:#ffb347"><b>Space Weather Now</b><span>Live from NOAA and NASA: the Sun right now, solar flares, the solar wind and storm levels, plus a storm launcher that predicts when a solar cloud hits Earth.</span></a><a href="earth-from-above.html" style="--k:#6ec3ff"><b>Earth from Above</b><span>Today&#x27;s photographs of the whole sunlit Earth from NASA&#x27;s camera 1.5 million km away. Spin the day and find India.</span></a></div></section>
 <footer class="card">
-  <b>Sources and credits.</b> <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), from ECMWF IFS, NOAA GFS and DWD ICON forecasts, CAMS air-quality forecasts (Copernicus Atmosphere Monitoring Service), ERA5 reanalysis (Copernicus Climate Change Service, 1940 onwards) and CMIP6 HighResMIP climate models. Golapada computes normals, stripes, records, monsoon totals and the scorecard from that data. Satellite pictures: Meteosat imagery ©EUMETSAT 2026, for non-commercial use; GOES and Himawari imagery and map outlines courtesy of NASA's Global Imagery Browse Services (GIBS), part of NASA's ESDIS. Space weather: NOAA Space Weather Prediction Center. Sunrise and sunset: Golapada's own panchang engine (Meeus). Full list with licence terms: <a href="https://github.com/jarvisss007/SPACE-PRODUCT/blob/main/data/SOURCES.md">data/SOURCES.md</a>.
+  <b>Sources and credits.</b> <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), from ECMWF IFS, NOAA GFS and DWD ICON forecasts, CAMS air-quality forecasts (Copernicus Atmosphere Monitoring Service), ERA5 reanalysis (Copernicus Climate Change Service, 1940 onwards) and CMIP6 HighResMIP climate models. Golapada computes normals, stripes, records, monsoon totals and the scorecard from that data. Satellite pictures: Meteosat imagery ©EUMETSAT 2026, for non-commercial use; GOES and Himawari imagery and map outlines courtesy of NASA's Global Imagery Browse Services (GIBS), part of NASA's ESDIS. Air quality scales: the number is the US AQI (EPA) as Open-Meteo computes it; India AQI (CPCB) bands for PM2.5 from <a href="https://ies.gov.in/arthapedia/concept/national-air-quality-index">Arthapedia (Indian Economic Service)</a>, after CPCB 2014. Space weather: NOAA Space Weather Prediction Center, planetary Kp.Sunrise and sunset: Golapada's own panchang engine (Meeus). Full list with licence terms: <a href="https://github.com/jarvisss007/SPACE-PRODUCT/blob/main/data/SOURCES.md">data/SOURCES.md</a>.
   <br><b>Kept on your phone only:</b> your chosen city, the last good forecast (so the app works offline), the scorecard, and the projection summary. See <a href="about.html">About</a>.
 </footer>
 </div>
@@ -312,7 +304,10 @@ const WMO={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog
 const wtxt=c=>WMO[c]||'—';
 const COMP=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'],comp=d=>d==null?'':COMP[Math.round(d/22.5)%16];
 const uvCat=u=>u<3?'low':u<6?'moderate':u<8?'high':u<11?'very high':'extreme';
-const aqCat=a=>a<=50?'good':a<=100?'moderate':a<=150?'unhealthy for sensitive groups':a<=200?'unhealthy':a<=300?'very unhealthy':'hazardous';
+const aqCat=a=>a<=50?'good':a<=100?'moderate':a<=150?'unhealthy for sensitive groups':a<=200?'unhealthy':a<=300?'very unhealthy':'hazardous';   // US AQI (EPA) categories
+// India's CPCB AQI bands for 24-hour PM2.5 (µg/m³): the same numbers as fires.html
+const CPCB=[[30,'Good','#5fd6a0'],[60,'Satisfactory','#a8dc6a'],[90,'Moderately polluted','#e8d35a'],[120,'Poor','#ffb347'],[250,'Very poor','#ff6b5e'],[Infinity,'Severe','#ff8fd0']];
+const cpcbCat=pm=>{const v=Math.round(pm);for(let i=0;i<CPCB.length;i++)if(v<=CPCB[i][0])return {i,name:CPCB[i][1],col:CPCB[i][2]}};
 const tile=(l,v,s='')=>`<div class="tile"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -351,15 +346,15 @@ function renderNow(f1,f3,fetchedAt,cached){
   const tz=P.tz||f1.timezone,o=GP.parts(tz,Date.now()),sd=sunDay(P.lat,P.lon,tz,o.y,o.m,o.d);
   const fT=x=>x?new Date(x).toLocaleTimeString('en-IN',{timeZone:tz,hour:'numeric',minute:'2-digit'}):'—';
   const dl=sd.rise&&sd.set?(sd.set-sd.rise)/36e5:null;
-  let aq='–',aqs='not available here';
-  if(f3&&f3.current&&f3.current.us_aqi!=null){aq=fx(f3.current.us_aqi);aqs=`${aqCat(f3.current.us_aqi)} (US scale) · PM2.5 ${fx(f3.current.pm2_5)} µg/m³`}
+  let aq='–',aqs='not available here';const inIndia=(P.tz||f1.timezone)==='Asia/Kolkata',pmNow=f3&&f3.current?f3.current.pm2_5:null;
+  if(f3&&f3.current&&f3.current.us_aqi!=null){aq=fx(f3.current.us_aqi);aqs=`${aqCat(f3.current.us_aqi)} on the US AQI (EPA) · PM2.5 ${fx(pmNow)} µg/m³`+(inIndia&&pmNow!=null?` · India AQI (CPCB) band: ${cpcbCat(pmNow).name.toLowerCase()}`:'')}
   $('nowTiles').innerHTML=tile('Humidity',fx(c.relative_humidity_2m)+'%','relative humidity')+
     tile('Wind',fx(c.wind_speed_10m)+' km/h',`from the ${comp(c.wind_direction_10m)}${c.wind_gusts_10m!=null?`, gusts ${fx(c.wind_gusts_10m)} km/h`:''}`)+
     tile('Rain now',fx(c.precipitation,1)+' mm','in the last 15 minutes')+tile('Cloud',fx(c.cloud_cover)+'%','of the sky covered')+
-    tile('UV index',fx(c.uv_index,1),c.is_day?uvCat(c.uv_index||0):'night')+tile('Air quality',aq,aqs)+
+    tile('UV index',fx(c.uv_index,1),c.is_day?uvCat(c.uv_index||0):'night')+tile('US AQI (EPA)',aq,aqs)+
     tile('Sunrise',fT(sd.rise),'Golapada panchang engine')+tile('Sunset',fT(sd.set),dl?`${Math.floor(dl)} h ${Math.round(dl%1*60)} min of daylight`:'');
   $('srcNow').innerHTML=`<b>Source:</b> Open-Meteo forecast API, its best-match blend of global and regional models, for the grid point at ${fx(f1.latitude,2)}°, ${fx(f1.longitude,2)}° (${fx(f1.elevation)} m). These are model values for that point, not a weather-station reading. Valid ${hm(c.time)} local, ${ago(Date.now()-t)}${cached?' (saved copy)':''}. `+
-    (f3&&f3.current?`<b>Air quality:</b> CAMS global model (about 45 km grid) via Open-Meteo, ${hm(f3.current.time)} local. `:'')+`<b>Sunrise and sunset:</b> worked out on your phone, for the Sun's centre 0.833° below a flat horizon.`;
+    (f3&&f3.current?`<b>Air quality:</b> CAMS global model (about 45 km grid) via Open-Meteo, ${hm(f3.current.time)} local; the number is on the US AQI (EPA) scale, as Open-Meteo gives it. `+(inIndia?`The India AQI (CPCB) band puts this hour's PM2.5 on CPCB's 24-hour PM2.5 bands, so it is a rough guide; CPCB's official AQI also uses other pollutants and measured 24-hour averages. `:''):'')+`<b>Sunrise and sunset:</b> worked out on your phone, for the Sun's centre 0.833° below a flat horizon.`;
 }
 
 // ---------- satellite picture ----------
@@ -571,33 +566,18 @@ function drawProj(pj){
   $('projTxt').innerHTML=`Change in yearly average temperature against 1991–2020, each model against its own 1991–2020 (5-year smoothing). Band: the lowest to highest of ${pj.n} models; line: the middle model; white dots: what ERA5 recorded. Around 2045 the models give <b>${sgn(pj.lo[i45])} to ${sgn(pj.hi[i45])} °C</b>. <b>Projection</b>: CMIP6 HighResMIP models run on a path Open-Meteo describes as "as close to RCP8.5 as possible" (high emissions), bias-corrected by Open-Meteo to ERA5-Land. Lower-emission futures would warm less. The band shows how models differ, not every uncertainty. Loaded ${ago(Date.now()-pj.t)}; kept on your phone.`}
 $('projBtn').addEventListener('click',loadProj);
 
-// ---------- SPACE WEATHER ----------
-function magLat(lat,lon){const pl=80.8*Math.PI/180,pL=-72.7*Math.PI/180,a=lat*Math.PI/180,b=lon*Math.PI/180;return Math.asin(Math.sin(a)*Math.sin(pl)+Math.cos(a)*Math.cos(pl)*Math.cos(b-pL))*180/Math.PI}
-async function loadSpace(){
-  const g=p=>getJSON(SW+p).catch(()=>null);
-  const [kp,kf,ws,mf,fl,al]=await Promise.all([g('products/noaa-planetary-k-index.json'),g('products/noaa-planetary-k-index-forecast.json'),g('products/summary/solar-wind-speed.json'),g('products/summary/solar-wind-mag-field.json'),g('json/goes/primary/xray-flares-7-day.json'),g('products/alerts.json')]);
-  const utc=s=>Date.parse(s.replace(' ','T')+(/Z$/.test(s)?'':'Z'));
-  let kNow=null,kT=null;if(kp&&kp.length){const l=kp.at(-1);kNow=+l.Kp;kT=utc(l.time_tag)+3*36e5}
-  let fMax=null;if(kf){const pred=kf.filter(x=>x.observed==='predicted'&&utc(x.time_tag)>Date.now());if(pred.length)fMax=Math.max(...pred.map(x=>+x.kp))}
-  const lvl=k=>k==null?'':k<4?'quiet':k<5?'unsettled':k<6?'minor storm (G1)':k<7?'moderate storm (G2)':k<8?'strong storm (G3)':k<9?'severe storm (G4)':'extreme storm (G5)';
-  const day=fl?fl.filter(f=>f.max_class&&Date.now()-utc(f.max_time)<864e5):[];const order=c=>'ABCMX'.indexOf(c[0])*10+parseFloat(c.slice(1));
-  const big=day.length?day.reduce((b,f)=>order(f.max_class)>order(b.max_class)?f:b).max_class:null;
-  const v=ws&&ws[0],m=mf&&mf[0];
-  $('swTiles').innerHTML=tile('Kp index now',kNow==null?'–':fx(kNow,1),kNow==null?'not available':lvl(kNow))+tile('Next 3 days, highest',fMax==null?'–':fx(fMax,1),fMax==null?'':lvl(fMax)+' (forecast)')+
-    tile('Solar wind',v?fx(v.proton_speed)+' km/s':'–',v?(v.proton_speed>600?'fast':v.proton_speed>450?'brisk':'calm'):'')+tile('Magnetic field Bz',m?fx(m.bz_gsm)+' nT':'–',m?(m.bz_gsm<=-10?'strongly south: storms likely':m.bz_gsm<0?'south: lets energy in':'north: shields Earth'):'')+
-    tile('Biggest flare, 24 h',big||'none',big?(big[0]==='X'?'major':big[0]==='M'?'moderate: short radio fade-outs on the day side':'small'):'no flares above A class');
-  if(kf){const rows=kf.filter(x=>Math.abs(utc(x.time_tag)-Date.now())<3.1*864e5);$('kpBars').innerHTML=rows.map(x=>{const k=+x.kp,c=k>=5?'#ff6b5e':k>=4?'#ffb347':'#5fd6a0';return `<i style="height:${Math.max(3,k/9*100)}%;background:${c};opacity:${x.observed==='predicted'?.45:1}" title="${x.time_tag} UTC: Kp ${k}${x.observed==='predicted'?' (forecast)':''}"></i>`}).join('')}
-  const ml=magLat(P.lat,P.lon),need=Math.ceil(Math.max(0,(66-Math.abs(ml))/2)),kx=Math.max(kNow||0,fMax||0);
-  $('gnss').innerHTML=(kx>=7?'<b>Storm conditions are expected.</b> ':kx>=5?'<b>A minor-to-moderate storm is possible.</b> ':'<b>Calm enough: no effect you would notice.</b> ')+
-    `During strong storms (Kp 7 and above) single-frequency receivers, like many older phones, can be off by several metres and lose lock for moments. Dual-frequency receivers, including NavIC's L5 and S bands and most new phones, correct much of it. `+
-    (Math.abs(ml)<30?`${esc(P.n)} is near the magnetic equator, where the everyday effect is "scintillation" (signals twinkling for an hour or two after sunset, most around the equinoxes), even on calm days.`:'');
-  $('aurora').innerHTML=`${esc(P.n)} sits at about ${fx(Math.abs(ml))}° magnetic latitude. `+(need<=9?`A rough guide: aurora may show low on the ${ml>0?'northern':'southern'} horizon when Kp reaches about <b>${Math.max(need,1)}</b>, on a dark, clear night.${kx>=need?' <b>That level is now forecast.</b>':''}`:
-    (Math.abs(ml)<30?`Too close to the magnetic equator for auroras in normal storms. Only the most extreme storms reach this far: in May 2024 (Kp 9) the Indian Astronomical Observatory at Hanle, Ladakh, photographed a red aurora.`
-      :`Auroras reach this far only in the most extreme storms (Kp 9), as in May 2024, when they were seen and photographed far further from the poles than usual. Even then they are faint and low on the ${ml>0?'northern':'southern'} horizon; a phone camera often shows more than the eye.`))+` The aurora guide uses a tilted-dipole magnetic latitude and is approximate.`;
-  const recent=al?al.filter(a=>Date.now()-utc(a.issue_datetime)<864e5):[];
-  $('alerts').innerHTML=recent.length?recent.slice(0,6).map(a=>{const line=(a.message.split(/\r?\n/).find(l=>/^(ALERT|WARNING|WATCH|SUMMARY|EXTENDED WARNING|CANCEL)/.test(l))||a.product_id).trim();return `<li>${esc(line)} <span style="color:#8a97a8">(${new Date(utc(a.issue_datetime)).toISOString().slice(5,16).replace('T',' ')} UTC)</span></li>`}).join(''):'<li>None in the last 24 hours.</li>';
-  $('srcSpace').innerHTML=`<b>Source:</b> NOAA Space Weather Prediction Center: planetary Kp${kT?` (latest 3-hour value ends ${ago(Date.now()-kT)})`:''} and its 3-day forecast, real-time solar wind${v?` (${ago(Date.now()-utc(v.time_tag))})`:''}, GOES X-ray flares and alerts. Fetched just now.`;
-}
+// ---------- SPACE WEATHER: one line; the full desk (forecast, aurora from your place) is space-weather.html ----------
+// NOAA G scale from Kp, which comes in thirds: 4.67 ("5−") already counts as G1, as on space-weather.html
+const kpG=k=>k>=8.67?5:k>=7.67?4:k>=6.67?3:k>=5.67?2:k>=4.67?1:0;
+const kpWord=k=>{const g=kpG(k);return g?['','minor storm (G1)','moderate storm (G2)','strong storm (G3)','severe storm (G4)','extreme storm (G5)'][g]:k>=3.67?'unsettled':'quiet'};
+const kpGps=k=>{const g=kpG(k);return g>=3?'For GPS and NavIC: a strong storm, so fixes can be off by several metres and drop out for moments, most of all on older single-frequency receivers.':g>=1?'For GPS and NavIC: most phones will not notice, but single-frequency receivers can wander by a few metres.':'For GPS and NavIC: calm, no effect you would notice.'};
+// the latest 3-hour Kp from NOAA's planetary K-index product (objects now; the older array-of-rows layout is also read)
+function kpLatest(j){if(!Array.isArray(j)||!j.length)return null;const rows=Array.isArray(j[0])?j.slice(1).map(r=>({time_tag:r[0],Kp:r[1]})):j,l=rows.at(-1);
+  const k=+(l.Kp!=null?l.Kp:l.kp),s=String(l.time_tag||''),t0=Date.parse(s.replace(' ','T')+(/Z$/.test(s)?'':'Z'));return isFinite(k)&&isFinite(t0)?{k,end:t0+3*36e5}:null}
+function swLine(j,fetchedAt){const L=kpLatest(j);if(!L)return null;
+  return `<b>Kp ${fx(L.k,1)}: ${kpWord(L.k)}.</b> ${kpGps(L.k)} <span class="sub">Source: NOAA Space Weather Prediction Center, planetary Kp for the 3 hours ending ${ago(fetchedAt-L.end)}; fetched ${ago(Date.now()-fetchedAt)}.</span>`}
+async function loadSpace(){const j=await getJSON(SW+'products/noaa-planetary-k-index.json'),h=swLine(j,Date.now());
+  if(!h)throw new Error('no Kp');$('swLine').innerHTML=h}
 
 // ---------- SCORECARD ----------
 function scorecard(f1){
@@ -680,7 +660,7 @@ let F1at=0,loadId=0;
 async function loadAll(){
   const id=++loadId,lat=round1(P.lat),lon=round1(P.lon),k=key();
   $('privacy').textContent=`Privacy: only ${lat.toFixed(1)}°, ${lon.toFixed(1)}° (your ${P.gps?'location':'city'} rounded to about 10 km) is sent to the weather services. No name, no birth details, no ID.`;
-  $('offline').style.display='none';loadSat();loadSpace().catch(()=>{$('srcSpace').textContent='Space weather could not be loaded just now.'});
+  $('offline').style.display='none';loadSat();loadSpace().catch(()=>{$('swLine').textContent='The storm level from NOAA could not be loaded just now. Space Weather Now (link below) tries again every five minutes.'});
   const q=`latitude=${lat}&longitude=${lon}&timezone=auto`;
   const u1=`${OM}?${q}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,weather_code,is_day,uv_index,cloud_cover&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_gusts_10m,visibility,dew_point_2m&forecast_hours=48&past_hours=0&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&forecast_days=16&past_days=31`;
   const u2=`${OM}?${q}&models=${MODELS.map(m=>m[0]).join(',')}&hourly=temperature_2m&forecast_hours=48&past_hours=0&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=16`;
@@ -705,7 +685,11 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(F1)
   const IN='Asia/Kolkata',d=sunDay(28.61,77.21,IN,2026,6,21),m0=GP.fromLocal(IN,2026,6,21);
   c('Delhi sunrise, 21 June 2026 (shared with My Space)','5:24 am (timeanddate.com)',new Date(d.rise).toLocaleTimeString('en-IN',{timeZone:IN,hour:'numeric',minute:'2-digit'}),Math.abs((d.rise-m0)/6e4-324)<=2);
   c('Every weather code has words','28 WMO codes',Object.keys(WMO).length+' codes',Object.keys(WMO).length===28);
-  const ml=magLat(51.51,-0.13);c('London magnetic latitude (tilted dipole)','about 53–54°',fx(ml,1)+'°',ml>52.5&&ml<55);
+  const kw=[3.33,4.33,4.67,7].map(kpWord).join(', '),kl=kpLatest([{time_tag:'2026-12-02T12:00:00',Kp:4.67}]),ko=kpLatest([['time_tag','Kp'],['2026-12-02 12:00:00.000','2.33']]);
+  c('Space weather line: Kp words and parsing','quiet, unsettled, minor storm (G1), strong storm (G3) (NOAA G scale: G1 from Kp 5−, G3 from 7−); both NOAA layouts read, period ends 15:00 UTC',`${kw}; ${kl?kl.k:'–'} and ${ko?ko.k:'–'}, ends ${kl?new Date(kl.end).toISOString().slice(11,16):'–'}`,kw==='quiet, unsettled, minor storm (G1), strong storm (G3)'&&kl&&kl.k===4.67&&ko&&ko.k===2.33&&kl.end===Date.parse('2026-12-02T15:00:00Z'));
+  const cp=[30,31,60,61,90,91,120,121,250,251].map(v=>cpcbCat(v).name.split(' ')[0]).join(', ');
+  c('India AQI (CPCB) band for PM2.5 at the band edges','Good 0–30, Satisfactory 31–60, Moderately polluted 61–90, Poor 91–120, Very poor 121–250, Severe 250+ (CPCB 2014, via Arthapedia; the same numbers as Fires and Smoke)',cp,cp==='Good, Satisfactory, Satisfactory, Moderately, Moderately, Poor, Poor, Very, Very, Severe');
+  c('Same air, both scales: PM2.5 45 µg/m³','US AQI (EPA) 124 (Equation 1 with the 2024 breakpoints, worked by hand), "unhealthy for sensitive groups"; India AQI (CPCB) Satisfactory (31–60)',`US: ${aqCat(124)}; India: ${cpcbCat(45).name}`,aqCat(124)==='unhealthy for sensitive groups'&&cpcbCat(45).name==='Satisfactory');
   const sf=satFor(28.6,77.2),sn=satFor(40.7,-74),ss=satFor(-33.9,151.2);c('Right satellite for each region','Delhi Meteosat IODC, New York GOES-East, Sydney Himawari',`${sf.layer.split(':')[0]}, ${sn.layer.split('_')[0]}, ${ss.layer.split('_')[0]}`,sf.layer==='msg_iodc:ir108'&&/GOES-East/.test(sn.layer)&&/Himawari/.test(ss.layer));
   const rk=(o,dry=0)=>roadRisk([Object.assign({t:'2026-12-02T06:00',temp:15,dew:5,pr:0,code:0,gust:10,vis:20000},o)],dry).lvl;
   c('Road weather: clear, light wind','Good',LVL[rk({})][2],rk({})===0);

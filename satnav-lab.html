@@ -136,7 +136,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
     <p>About 60 to 1,000 km up, the <b>ionosphere</b> is a layer of charged gas that slows radio signals, more on some days than others. It slows lower frequencies more: the delay goes as one over the frequency squared. NavIC sends the same timing on two very different frequencies, L5 and S. By comparing when the two arrive, a receiver can measure the delay and remove it. Phones that can use NavIC listen on L5 only, not S band. L5 is the same frequency as GPS L5, so one radio can hear both systems.</p>
     <div class="stats" id="istats"></div>
     <h3 style="margin-top:14px">Why India built its own</h3>
-    <p>In 1999, during the Kargil conflict, the United States turned down India's request for GPS data for the Kargil region. A country that depends on someone else's navigation can be switched off, or given a less accurate service, at the worst moment. India approved its own system in May 2006 and launched the first satellite, IRNSS-1A, on 1 July 2013. Today NavIC serves ships, fishing boats, trucks, disaster warnings and phones with NavIC-capable chips.</p>
+    <p>In 1999, during the Kargil conflict, it was widely reported that the United States turned down India's request for GPS data for the region (the full story is hard to check). A country that depends on someone else's navigation can be switched off, or given a less accurate service, at the worst moment. India approved its own system in May 2006 and launched the first satellite, IRNSS-1A, on 1 July 2013. Today NavIC serves ships, fishing boats, trucks, disaster warnings and phones with NavIC-capable chips.</p>
   </section>
 
   <details class="card gx"><summary>For experts: How far to trust it</summary>
@@ -150,36 +150,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   </details>
 
   <section class="card"><h2>Then and now</h2>
-<style>
-.tn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}
-.tn{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line)}
-.tn li{position:relative;margin:0 0 4px}
-.tn li::before{content:"";position:absolute;left:-24px;top:11px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--gold)}
-.tn li.in::before{border-color:var(--ok);background:var(--ok)}
-.tn summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:4px;min-width:0;min-height:32px}
-.tn summary::-webkit-details-marker{display:none}
-.tn summary:hover,.tn details[open]>summary{background:var(--panel2)}
-.tn summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.tn .y{flex:none;width:4.6em;font-family:var(--display);font-weight:700;font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}
-.tn summary b{flex:1;min-width:0;font-weight:600;color:var(--ink)}
-.tn summary::after{content:"+";flex:none;color:var(--dim);font-family:var(--display);font-size:18px;line-height:1}
-.tn details[open]>summary::after{content:"\2212"}
-.tn details p{margin:6px 0 10px;padding:0 8px;font-size:14.5px}
-.tn .tag{display:inline-block;margin-left:6px;font:600 10.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#04160d;background:var(--ok);border-radius:3px;padding:3px 5px;vertical-align:2px}
-</style>
-    <p class="tn-sub">From timing radio pulses on ships to a phone that finds itself. Tap a year to open it; green dots mark India's part.</p>
-    <ol class="tn">
-      <li><details><summary><span class="y">1942</span><b>LORAN: finding your way by radio timing</b></summary><p>During the Second World War, American engineers built LORAN. Ships timed radio pulses from pairs of coastal stations and worked out their position from the difference. The first chain went live in June 1942. Satellite navigation uses the same idea: timing signals.</p></details></li>
-      <li><details><summary><span class="y">1960</span><b>Transit, the first navigation satellites</b></summary><p>The US Navy launched Transit 1B on 13 April 1960. Ships measured how the satellite's radio tone shifted as it passed overhead. Transit was in service from 1964 until 1996.</p></details></li>
-      <li><details><summary><span class="y">1978</span><b>The first GPS satellite</b></summary><p>Navstar 1, the first GPS satellite, was launched on 22 February 1978. GPS reached full operation in April 1995.</p></details></li>
-      <li class="in"><details><summary><span class="y">1999</span><b>Kargil: GPS data refused</b><span class="tag">India</span></summary><p>During the Kargil conflict the United States turned down India's request for GPS data for the region. It showed India why it needed a system of its own.</p></details></li>
-      <li class="in"><details><summary><span class="y">2006</span><b>India approves its own system</b><span class="tag">India</span></summary><p>The Indian government approved the Indian Regional Navigation Satellite System (IRNSS) in May 2006.</p></details></li>
-      <li class="in"><details><summary><span class="y">2013</span><b>IRNSS-1A, the first satellite</b><span class="tag">India</span></summary><p>A PSLV launched IRNSS-1A on 1 July 2013. Its atomic clocks later failed, the first sign of a clock problem that would trouble the system for years.</p></details></li>
-      <li class="in"><details><summary><span class="y">2016</span><b>Seven satellites up</b><span class="tag">India</span></summary><p>IRNSS-1G, the seventh of the first set, was launched on 28 April 2016, completing the designed constellation. The system is known as NavIC.</p></details></li>
-      <li class="in"><details><summary><span class="y">2020</span><b>NavIC in phone chips</b><span class="tag">India</span></summary><p>In 2020 Qualcomm launched Snapdragon chipsets for phones that can receive NavIC, bringing it to ordinary handsets.</p></details></li>
-      <li class="in"><details><summary><span class="y">2023</span><b>NVS-01 and an Indian atomic clock</b><span class="tag">India</span></summary><p>On 29 May 2023 a GSLV launched NVS-01, the first second-generation NavIC satellite, carrying a rubidium atomic clock made in India.</p></details></li>
-      <li class="in"><details><summary><span class="y">2026</span><b>NVS-03: back to four</b><span class="tag">India</span></summary><p>After clock failures, by March 2026 only three NavIC satellites could still give positions: one too few. On 30 October 2026 GSLV-F18 launched NVS-03, which reached its orbit in early November, bringing NavIC back to the minimum of four used on this page. NVS-04 and NVS-05 are planned to follow; they have not launched yet.</p></details></li>
-    </ol>
+    <p>The story of satellite navigation, from LORAN and Transit to GPS, the Kargil episode, IRNSS-1A in 2013 and NVS-03 in 2026, is told on one timeline in the <a href="navic-lab.html">NavIC Lab</a>, next to the live map of where NavIC works best today.</p>
   </section>
 
   <!-- golapada-quiz:start -->

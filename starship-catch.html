@@ -115,6 +115,15 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-sp
 .legend{display:flex;gap:16px;font-size:12px;color:var(--dim);margin-top:6px;flex-wrap:wrap}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 footer{color:var(--dim);font-size:12.5px;max-width:86ch}
+footer a{color:var(--lox)}
+.xchk summary{cursor:pointer;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--lox)}
+.xchk summary:focus-visible{outline:2px solid var(--flame);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin-top:10px}
+.xchk table{width:100%;min-width:600px;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.xchk td,.xchk th{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.xchk th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.xchk td.ok:last-child{color:var(--ok)}.xchk td.bad{color:var(--bad)}
+.xchk p{color:var(--dim);font-size:13px;margin:10px 0 0;max-width:80ch}
 </style>
 
 <div class="wrap">
@@ -257,7 +266,14 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
 (()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'Hide all answers':'Show all answers'})})();
 </script></section>
 <!-- golapada-quiz:end -->
-  <footer>The ascent is integrated from thrust, mass flow, drag and gravity with simplified guidance; the booster return, re-entry and scripted catches follow fixed paths shaped on published Starship flight profiles. Scene time is compressed and the clock runs faster during quiet stretches. An independent model, not affiliated with SpaceX. Vehicle figures: SpaceX Starship page (spacex.com/vehicles/starship). Add a 'For experts: How far to trust it' table comparing this page's Max-Q time, staging time, staging speed and height, and booster catch time with a real flight's webcast telemetry, naming the flight. Next step after the catch: <a href="https://claude.ai/artifact/T7vLYNDGc7GY4DEWtM2hwF" style="color:var(--lox)">refill a ship in orbit and fly it to Mars</a>.</footer>
+  <details class="card xchk"><summary>For experts: How far to trust it</summary>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table (scrolls sideways)"><table id="sccchk" aria-label="This page's default flight against Starship Flight 5"></table></div>
+    <p>This page's numbers come from its own simulation with the starting settings, run once when the page loads. Flight 5 times are on SpaceX's clock, where liftoff came at T+00:02; this page counts from liftoff, so 2 seconds are taken off them. The ascent uses a simple pitch program and one fixed drag area, so it reaches Max-Q late and stages a little lower and faster than the real flight. The booster's return uses a simple guidance law, so the catch comes about a minute later than on Flight 5. The tolerances say how close this simplified model can honestly be expected to get.</p>
+  </details>
+  <footer>The ascent is integrated from thrust, mass flow, drag and gravity with simplified guidance; the booster return, re-entry and scripted catches follow fixed paths shaped on published Starship flight profiles. Scene time is compressed and the clock runs faster during quiet stretches. An independent model, not affiliated with SpaceX.
+    <br><b>Sources and credits.</b> Vehicle masses, thrust and Isp are Golapada's round numbers, checked only loosely against <a href="https://en.wikipedia.org/wiki/SpaceX_Starship">Wikipedia, SpaceX Starship</a> (33 Raptor engines on the booster; about 73.5 MN of booster thrust for the first version, where this page uses 67 MN). Flight 5 event times: SpaceX's mission timeline as reproduced in <a href="https://en.wikipedia.org/wiki/Starship_flight_test_5">Wikipedia, Starship flight test 5</a>, which also gives the 69 km height at separation. Staging speed: one observer's reading of the webcast, <a href="https://exrocketman.blogspot.com/2024/10/starshipsuperheavy-flight-test-5-13.html">Gary Johnson, "An Ex Rocket Man's Take On It"</a>; SpaceX did not publish a figure that we could find.
+    Next step after the catch: <a href="mars-campaign.html">refill a ship in orbit and fly it to Mars</a>.
+    <br><b>Kept on your phone only:</b> nothing. This page stores nothing and sends nothing anywhere.</footer>
 </div>
 
 <script>
@@ -872,6 +888,20 @@ function frame(ms){const now=ms/1000,dt=Math.min(.05,now-last||0);last=now;
   }
   render(now);requestAnimationFrame(frame)}
 build();buildList();buildPaths();previewCfg();
+
+/* ---------- For experts: How far to trust it. Default flight against Starship Flight 5 (13 Oct 2024, first booster catch). ---------- */
+(function checksTable(){
+  const r=simulate({thr:1,load:1,payload:50,out:0,res:320,rec:'catch',fly:false}),s=samp(r.A,r.tSep/SDT),ev=r.R&&r.R.ev;
+  const L=2,sec=(m,s2)=>m*60+s2-L,land=ev?ev.land:NaN,hS=(s.y-20)/1000;
+  const rows=[
+    ['Max-Q','T+01:02 on SpaceX\'s clock, so 60 s after liftoff (Flight 5; SpaceX timeline via Wikipedia); within 15 s',fmt(r.tQ)+` (${Math.round(r.tQ-sec(1,2))} s)`,Math.abs(r.tQ-sec(1,2))<=15],
+    ['Hot staging (ship ignition and separation)','T+02:40, so 158 s after liftoff (Flight 5; SpaceX timeline via Wikipedia); within 15 s',fmt(r.tSep)+` (${Math.round(r.tSep-sec(2,40))} s)`,Math.abs(r.tSep-sec(2,40))<=15],
+    ['Height at staging','69 km (Flight 5; Wikipedia, Starship flight test 5); within 10 km',hS.toFixed(0)+' km',Math.abs(hS-69)<=10],
+    ['Speed at staging','About 5,200 km/h, one observer\'s reading of the Flight 5 webcast (G. Johnson); within 20%',nf.format(Math.round(s.v))+` km/h (${s.v>=5200?'+':''}${((s.v/5200-1)*100).toFixed(0)}%)`,Math.abs(s.v/5200-1)<=0.20],
+    ['Booster caught by the tower','T+06:54, so 412 s after liftoff (Flight 5; SpaceX timeline via Wikipedia); within 15% of the time from liftoff',(ev&&ev.result==='caught'?'caught ':'not caught ')+fmt(land)+` (${land>=sec(6,54)?'+':''}${((land/sec(6,54)-1)*100).toFixed(0)}%)`,!!ev&&ev.result==='caught'&&Math.abs(land/sec(6,54)-1)<=0.15]];
+  $('sccchk').innerHTML='<thead><tr><th>Check</th><th>Expected (named source)</th><th>This page</th></tr></thead><tbody>'
+    +rows.map(([c,e,v,ok])=>{const k=ok?'ok':'bad';return `<tr><td class="${k}">${c}</td><td class="${k}">${e}</td><td class="${k}">${v}</td></tr>`}).join('')+'</tbody>';
+})();
 new ResizeObserver(resize).observe(cv);resize();syncBtn();
 window.__dbg={simulate,K,get t(){return t},seek,get manual(){return manual},held};
 requestAnimationFrame(frame);

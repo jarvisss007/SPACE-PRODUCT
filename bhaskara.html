@@ -47,7 +47,7 @@ footer{font-size:12.5px;color:var(--dim);line-height:1.6}
 <header>
   <div class="eyebrow">Golapada · Do what they did</div>
   <h1>Bhāskarāchārya: speed at an instant</h1>
-  <p>About 1150 CE, at the age of 36, Bhāskara II (born 1114) finished the <i>Siddhānta Śiromaṇi</i>, whose first part is the arithmetic book <i>Līlāvatī</i>. He asked a sharp question: how fast is a planet moving <b>right now</b>, not on average? He called the answer <i>tātkālika gati</i>, "motion at that moment". Here you measure it yourself on Mars, which turns round and walks backwards across Leo this winter, and then solve six of his puzzles.</p>
+  <p>About 1150 CE, at the age of 36, Bhāskara II (born 1114) finished the <i>Siddhānta Śiromaṇi</i>, whose first part is the arithmetic book <i>Līlāvatī</i>. He asked a sharp question: how fast is a planet moving <b>right now</b>, not on average? He called the answer <i>tātkālika gati</i>, "motion at that moment". Here you measure it yourself on Mars, which turns round and walks backwards across Leo in its 2026–27 loop, and then solve six of his puzzles.</p>
   <p class="sub">Part of the "Do what they did" series. See also <a href="aryabhata-lab.html">Āryabhaṭa's lab</a>, <a href="indian-astronomy.html">Indian astronomy</a>, <a href="clues-in-old-books.html">Clues in old books</a> and, to find Mars tonight, <a href="tonight.html">Tonight</a>.</p>
 </header>
 
@@ -108,7 +108,7 @@ footer{font-size:12.5px;color:var(--dim);line-height:1.6}
 </section>
 
 <details class="card"><summary>For experts: Checks</summary>
-  <p class="sub" style="margin-top:8px">The orbits are JPL's simple Keplerian elements (Standish, valid 1800–2050): good to a few arcminutes for Mars, so a stop, where Mars barely moves, can shift by up to about a day. Longitudes are on the fixed J2000 ecliptic; times are UT.</p>
+  <p class="sub" style="margin-top:8px">The orbits are JPL's simple Keplerian elements (Standish, Table 2a, valid 3000 BC to AD 3000): good to a few arcminutes for Mars, so a stop, where Mars barely moves, can shift by up to about a day. Longitudes are on the fixed J2000 ecliptic; times are UT.</p>
   <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="bhaskchk"><thead><tr><th>Check</th><th>Expected (published source)</th><th>This page</th></tr></thead><tbody></tbody></table></div>
 </details>
 
@@ -123,7 +123,7 @@ const $=id=>document.getElementById(id);
 const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const D=Math.PI/180,norm=a=>((a%360)+360)%360,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const jdOf=ms=>ms/864e5+2440587.5,msOf=jd=>(jd-2440587.5)*864e5;
-// ---- JPL Keplerian elements, Table 1 (1800-2050), as on the Tonight page ----
+// ---- JPL Keplerian elements, Table 2a (3000 BC to AD 3000), as on the Tonight page ----
 const EL={earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
  mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]]};
 function helio(name,jd){const [b,r]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=norm(L-wb+180)-180;

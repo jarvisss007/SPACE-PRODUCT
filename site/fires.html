@@ -118,11 +118,11 @@ addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
 <section class="card" aria-labelledby="smoke-h">
   <h2 id="smoke-h">Smoke, haze and dust: the next 3 days</h2>
   <p class="big" id="smokeTxt" role="status">Loading the air forecast…</p>
-  <div class="tablewrap" tabindex="0" role="region" aria-label="Smoke outlook by day"><table id="smokeTbl"><thead><tr><th>Day</th><th>Fine particles (PM2.5, day average)</th><th>Haze (aerosol optical depth, highest)</th><th>Dust (highest)</th></tr></thead><tbody></tbody></table></div>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Smoke outlook by day"><table id="smokeTbl"><thead><tr><th>Day</th><th>Fine particles (PM2.5, day average) · India AQI (CPCB) band</th><th>Haze (aerosol optical depth, highest)</th><th>Dust (highest)</th></tr></thead><tbody></tbody></table></div>
   <h3>Hour by hour: fine particles (PM2.5)</h3>
   <svg id="pmSvg" viewBox="0 0 600 220" role="img" aria-label="Hourly PM2.5 forecast chart"></svg>
   <p class="sub" id="srcAQ" style="margin-top:8px"></p>
-  <p class="note">The forecast model (CAMS) cannot tell smoke from fires apart from car, factory or cooking pollution in these numbers: PM2.5 counts all tiny particles. Haze uses aerosol optical depth: how much the particles in the whole column of air dim the sunlight. The words for haze (below 0.3 light, 0.3 to 0.6 some, 0.6 to 1.0 thick, above 1.0 very thick) are Golapada's own rough guide, not an official scale. Health categories for PM2.5 follow India's CPCB National Air Quality Index bands, applied to the model's day average.</p>
+  <p class="note">The forecast model (CAMS) cannot tell smoke from fires apart from car, factory or cooking pollution in these numbers: PM2.5 counts all tiny particles. Haze uses aerosol optical depth: how much the particles in the whole column of air dim the sunlight. The words for haze (below 0.3 light, 0.3 to 0.6 some, 0.6 to 1.0 thick, above 1.0 very thick) are Golapada's own rough guide, not an official scale. Health words for PM2.5 are the <b>India AQI (CPCB)</b> bands of the National Air Quality Index, applied to the model's day average, for every place on this page. They are not the US AQI (EPA) used on <a href="outdoors.html">Outdoors</a> and <a href="weather.html">Weather and Climate</a>, which usually gives a higher number for the same air.</p>
 </section>
 
 <section class="card warnbox" aria-labelledby="warn-h">
@@ -185,7 +185,7 @@ function dayOutlook(pm,aod,dust){const v=a=>a.filter(x=>x!=null&&!isNaN(x));cons
   return {mean,amax,umax,cat,haze:hazeWord(amax),dust:dustWord(umax),cause}}
 function sentence(o){if(!o.cat)return 'No forecast numbers for this day.';
   const c=o.cause==='dust'?'Dust is the main worry.':o.cause==='none'?'Mostly clear air expected.':o.cause==='haze'?'Hazy skies, but fine particles near the ground stay moderate.':'Expect smoky, hazy air: fine particles are high (the model cannot say how much is fire smoke).';
-  return `${o.cat.name} (PM2.5 about ${Math.round(o.mean)} µg/m³), ${o.haze}, ${o.dust}. ${c}`}
+  return `India AQI (CPCB): ${o.cat.name} (PM2.5 about ${Math.round(o.mean)} µg/m³), ${o.haze}, ${o.dust}. ${c}`}
 // Punjab's stubble-burning season (Sep 15 to Nov 30; Oct 15 to Nov 15 the busiest window)
 const md=(m,d)=>m*100+d,punjabSeason=(m,d)=>{const x=md(m,d);return x>=md(10,15)&&x<=md(11,15)?'peak':x>=md(9,15)&&x<=md(11,30)?'season':'off'};
 // count separate hot-spot clusters in an RGBA overlay (alpha > 64); touching dots merge into one
@@ -253,13 +253,13 @@ function renderSmoke(f,t,cached){const h=f.hourly,days={};
   const pm=h.pm2_5,n=pm.length,W=600,H=220,pl=40,pr=10,pt=10,pb=30,vals=pm.filter(x=>x!=null),top=Math.max(130,...vals)*1.1;
   const X=i=>pl+(W-pl-pr)*i/Math.max(1,n-1),Y=v=>pt+(H-pt-pb)*(1-v/top);
   let s=`<rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="#0e141d"/>`;
-  for(const [v,lab] of [[60,'60: Satisfactory ends'],[120,'120: Poor ends']])if(v<top)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#4a5868" stroke-dasharray="4 3"/><text x="${pl+4}" y="${Y(v)-3}" font-size="11">${lab}</text>`;
+  for(const [v,lab] of [[60,'60: India AQI (CPCB) Satisfactory ends'],[120,'120: India AQI (CPCB) Poor ends']])if(v<top)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#4a5868" stroke-dasharray="4 3"/><text x="${pl+4}" y="${Y(v)-3}" font-size="11">${lab}</text>`;
   h.time.forEach((s0,i)=>{if(s0.slice(11,13)==='00'){s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${H-pb}" stroke="#1f2a38"/><text x="${X(i)+3}" y="${H-pb+16}" font-size="11">${+s0.slice(8,10)} ${MON[+s0.slice(5,7)-1]}</text>`}});
   s+=`<text x="4" y="${pt+10}" font-size="11">µg/m³</text><text x="4" y="${H-pb}" font-size="11">0</text><text x="4" y="${Y(Math.round(top*0.9/10)*10)+4}" font-size="11">${Math.round(top*0.9/10)*10}</text>`;
   let dpath='',pen=false;pm.forEach((v,i)=>{if(v==null){pen=false;return}dpath+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
   s+=`<path d="${dpath}" fill="none" stroke="#ff7a45" stroke-width="2"/>`;
   $('pmSvg').innerHTML=s;
-  $('pmSvg').setAttribute('aria-label',`Hourly PM2.5 forecast for ${pos()}: ${rows.map(r=>r.o.cat?`${r.lab} averages ${Math.round(r.o.mean)} micrograms per cubic metre (${r.o.cat.name})`:'').filter(Boolean).join('; ')}`);
+  $('pmSvg').setAttribute('aria-label',`Hourly PM2.5 forecast for ${pos()}: ${rows.map(r=>r.o.cat?`${r.lab} averages ${Math.round(r.o.mean)} micrograms per cubic metre (India AQI, CPCB: ${r.o.cat.name})`:'').filter(Boolean).join('; ')}`);
   $('srcAQ').innerHTML=`<b>Source:</b> CAMS global atmospheric composition forecast (about 45 km grid) via the Open-Meteo air-quality API, for the grid point at ${fx(f.latitude,2)}°, ${fx(f.longitude,2)}°. Times are local (${esc(f.timezone||'')}); day 1 starts at midnight, so it includes hours already past. Fetched ${ago(Date.now()-t)}${cached?' (saved copy)':''}. These are model values, not a measurement.`}
 
 function loadAll(){$('privacy').textContent=`Privacy: only the rounded position ${pos()} (or a box around it) is sent, to NASA GIBS and Open-Meteo. No name, no ID.`;loadFires();loadSmoke()}

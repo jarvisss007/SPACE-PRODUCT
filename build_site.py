@@ -225,7 +225,7 @@ RELATED = {
     "chandrasekhar.html": ["saha.html", "black-hole-lab.html", "hubble.html"],
     "sky-colour.html": ["saha.html", "eratosthenes.html", "weather.html"],
     "hubble.html": ["chandrasekhar.html", "milky-way-atlas.html", "telescope-lab.html"],
-    "precession.html": ["stars.html", "kundli.html", "indian-astronomy.html"],
+    "precession.html": ["stars.html", "kundli.html", "clues-in-old-books.html"],
     "quakes.html": ["rivers.html", "weather.html", "earth-from-above.html"],
     "outdoors.html": ["weather.html", "fires.html", "sea.html"],
     "fires.html": ["outdoors.html", "earth-from-above.html", "weather.html"],
@@ -234,7 +234,7 @@ RELATED = {
     "indian-astronomy.html": ["aryabhata-lab.html", "clues-in-old-books.html", "eclipse-lab.html"],
     "nalanda.html": ["aryabhata-lab.html", "indian-astronomy.html", "clues-in-old-books.html"],
     "starship-through-time.html": ["aryabhata-lab.html", "mars-campaign.html", "indian-astronomy.html"],
-    "clues-in-old-books.html": ["indian-astronomy.html", "eclipse-lab.html", "comets.html"],
+    "clues-in-old-books.html": ["indian-astronomy.html", "precession.html", "eclipse-lab.html"],
     "vedas.html": ["indian-astronomy.html", "kundli.html", "me.html"],
     "weather.html": ["me.html", "space-weather.html", "earth-from-above.html"],
 }

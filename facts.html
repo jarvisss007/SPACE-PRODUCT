@@ -4,7 +4,7 @@
 <title>Space in Numbers</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: a fact sheet, not a lesson. Live counters first, then this year's launches, India's rockets since 1979, planets around other stars and this week's asteroids. Every block names its source and how old its data is. Single dark look. */
+/* Layout: a one-screen digest, not a lesson. Live counters first, then launch headline numbers that link to the pages owning the charts (Launch Watch, ISRO Launches), then this page's own blocks: satellites in orbit, planets around other stars and this week's asteroids. Every number names its source and how old its data is. Single dark look. */
 :root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--acc:#e8c46a;--blue:#74c7ff;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--saff:#ff9933;
   --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55;margin:0}*{box-sizing:border-box}
@@ -36,7 +36,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 10px 
 th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
 td.n{text-align:right;font-variant-numeric:tabular-nums}
 td.ok{color:var(--ok)}td.mid{color:var(--warn)}td.bad{color:var(--bad)}
-.st-Success{color:var(--ok)}.st-Failure{color:var(--bad)}.st-Partial{color:var(--warn)}
 .copy{background:transparent;border:1px solid var(--line);color:#aeb9c6;border-radius:6px;font:500 12.5px var(--body);padding:6px 10px;min-height:32px;cursor:pointer;margin-top:8px}
 .copy:hover,.copy:focus-visible{border-color:var(--blue);color:var(--ink);outline:none}
 details.gx summary{cursor:pointer;font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);min-height:32px}
@@ -48,7 +47,7 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
   <header>
     <div class="eyebrow">Facts · counted fresh every day</div>
     <h1>Space in Numbers</h1>
-    <p>The numbers behind space right now, from the same data the Golapada labs keep up to date: every rocket launched this year, every ISRO launch since 1979, every planet found around another star, and the asteroids passing Earth this week, and every satellite going round Earth. Each block says where its numbers come from and how old they are.</p>
+    <p>The numbers behind space right now, from the same data the Golapada labs keep up to date: rocket launches, satellites going round Earth, planets found around other stars and the asteroids passing Earth this week. Each number says where it comes from and how old it is, and links to the page with the full charts.</p>
   </header>
 
   <section class="card" aria-labelledby="h-now">
@@ -57,28 +56,18 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
     <div class="tiles" id="now"></div>
   </section>
 
-  <section class="card" aria-labelledby="h-year">
-    <h2 id="h-year">Rocket launches in <span id="yr"></span></h2>
-    <p class="src" id="yrSrc"></p>
-    <div class="tiles" id="yrTiles"></div>
-    <div class="two">
-      <div><h3>Where they launched from</h3><div class="bars" id="yrCountry"></div></div>
-      <div><h3>Who launched them</h3><div class="bars" id="yrProv"></div></div>
-      <div><h3>The busiest rockets</h3><div class="bars" id="yrRocket"></div></div>
-      <div><h3>Where they were going</h3><div class="bars" id="yrOrbit"></div></div>
-    </div>
-    <h3>Launches each month</h3>
-    <div class="months" id="yrMonths" role="img"></div>
-    <div class="mlab" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
-    <h3>India's launches this year</h3>
-    <div class="scroll"><table id="yrIndia"></table></div>
-    <button type="button" class="copy" data-copy="year">Copy these facts</button>
+  <section class="card" aria-labelledby="h-launch">
+    <h2 id="h-launch">Rocket launches</h2>
+    <p class="src">Headline numbers only. The charts live on the pages that own them: <a href="launch-watch.html">Launch Watch</a> (this year by country, rocket and month, India this year, and live countdowns) and <a href="isro-launches.html">ISRO Launches</a> (every Indian flight since 1979 and what flies next).</p>
+    <div class="tiles" id="lTiles"></div>
+    <button type="button" class="copy" data-copy="launch">Copy these facts</button>
   </section>
 
   <section class="card" aria-labelledby="h-sat">
     <h2 id="h-sat">Satellites in orbit</h2>
     <p class="src" id="satSrc"></p>
     <div class="tiles" id="satTiles"></div>
+    <p class="src" style="margin-top:8px">Other counts use other lists. ESA’s <a href="https://sdup.esoc.esa.int/discosweb/statistics/">Space Environment Statistics</a> (last update 17 November 2026) give about 15,800 satellites still functioning and about 47,470 objects regularly tracked by space surveillance networks. Different catalogues and different meanings of “working”, so the numbers do not match; each is right for its own list.</p>
     <div class="two">
       <div><h3>Working satellites, by owner</h3><div class="bars" id="satOwner"></div></div>
       <div><h3>Everything up there, by kind</h3><div class="bars" id="satType"></div><h3>Working satellites, by orbit</h3><div class="bars" id="satBand"></div></div>
@@ -88,16 +77,6 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
     <div class="mlab" id="satYlab" aria-hidden="true" style="grid-template-columns:repeat(16,1fr)"></div>
     <p class="src" style="margin-top:8px">See them move in <a href="satellite-watch.html">Satellite Watch</a>, and why the crowding matters in <a href="space-debris-lab.html">Space Debris</a>.</p>
     <button type="button" class="copy" data-copy="sat">Copy these facts</button>
-  </section>
-
-  <section class="card" aria-labelledby="h-isro">
-    <h2 id="h-isro">India's rockets since 1979</h2>
-    <p class="src">Counted from every flight in the <a href="isro-launches.html">ISRO Launches</a> table (Wikipedia's launch lists for each rocket, checked against ISRO). Partial failure means the rocket reached space but left its satellite in the wrong orbit.</p>
-    <div class="tiles" id="isroTiles"></div>
-    <div class="scroll"><table id="isroTable"></table></div>
-    <h3>Next on ISRO's list</h3>
-    <div class="scroll"><table id="isroNext"></table></div>
-    <button type="button" class="copy" data-copy="isro">Copy these facts</button>
   </section>
 
   <section class="card" aria-labelledby="h-exo">
@@ -127,7 +106,7 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
     </details>
   </section>
 
-  <footer>Sources: The Space Devs Launch Library 2 (every orbital launch attempt this year, refreshed daily); Wikipedia “List of PSLV launches”, “List of GSLV launches”, “List of LVM3 launches”, “List of SSLV launches”, “Satellite Launch Vehicle” and “Augmented Satellite Launch Vehicle”; NASA Exoplanet Archive, Planetary Systems Composite table (confirmed planets); NASA/JPL Center for Near-Earth Object Studies close-approach data; CelesTrak SATCAT (public satellite catalogue from US Space Force tracking; working means listed as operational, partly operational, backup, spare or on an extended mission); NASA/JPL Voyager mission status and Wikipedia “Voyager 1” and “Voyager 2” (heliopause crossings 25 August 2012 at 121 AU and 5 November 2018 at 119.7 AU; speeds 17.043 and 15.341 km/s); ISRO for the Chandrayaan-3 landing (23 August 2023), Aditya-L1's arrival at L1 (6 January 2024) and the Mars Orbiter Mission's arrival at Mars (24 September 2014). Earth-sized here means 0.8 to 1.25 times Earth's width. Last reviewed November 2026.</footer>
+  <footer>Sources: The Space Devs Launch Library 2 (every orbital launch attempt this year, refreshed daily, via Launch Watch); the ISRO Launches table, from Wikipedia “List of PSLV launches”, “List of GSLV launches”, “List of LVM3 launches”, “List of SSLV launches”, “Satellite Launch Vehicle” and “Augmented Satellite Launch Vehicle”; ESA Space Environment Statistics (sdup.esoc.esa.int, last update 17 November 2026); NASA Exoplanet Archive, Planetary Systems Composite table (confirmed planets); NASA/JPL Center for Near-Earth Object Studies close-approach data; CelesTrak SATCAT (public satellite catalogue from US Space Force tracking; working means listed as operational, partly operational, backup, spare or on an extended mission); NASA/JPL Voyager mission status and Wikipedia “Voyager 1” and “Voyager 2” (heliopause crossings 25 August 2012 at 121 AU and 5 November 2018 at 119.7 AU; speeds 17.043 and 15.341 km/s); ISRO for the Chandrayaan-3 landing (23 August 2023), Aditya-L1's arrival at L1 (6 January 2024) and the Mars Orbiter Mission's arrival at Mars (24 September 2014). Earth-sized here means 0.8 to 1.25 times Earth's width. Last reviewed 2 December 2026.</footer>
 </div>
 
 <script>
@@ -155,35 +134,24 @@ drawNow();setInterval(drawNow,1000);
 
 if(!F){document.querySelectorAll('section.card').forEach((s,i)=>{if(i)s.hidden=true});const p=document.createElement('p');p.textContent='The counts are filled in when the website is built. Open this page on the Golapada website to see them.';$('now').after(p);return}
 
-/* ---- this year's launches ---- */
-const Y=F.year,CN={USA:'USA',CHN:'China',NZL:'New Zealand',RUS:'Russia',KAZ:'Kazakhstan (Baikonur)',GUF:'French Guiana',IND:'India',JPN:'Japan',IRN:'Iran',PRK:'North Korea',KOR:'South Korea',ISR:'Israel',AUS:'Australia',FRA:'France',GBR:'UK',ESP:'Spain',SWE:'Sweden',NOR:'Norway',BRA:'Brazil',MHL:'Marshall Islands'};
-const ORB={LEO:'Low Earth orbit',SSO:'Sun-synchronous',PO:'Polar',GTO:'Geostationary transfer',GEO:'Geostationary',MEO:'Medium Earth orbit',Sub:'Suborbital',HEO:'Highly elliptical',TLI:'To the Moon','?':'Not stated'};
-const st=Object.fromEntries(Y.status),ok=st.Success||0,fail=(st.Failure||0),part=(st['Partial Failure']||0);
-$('yr').textContent=Y.year;
-$('yrSrc').innerHTML=`Every orbital launch attempt from 1 January to ${esc(day(Y.at))}, from The Space Devs Launch Library 2. Data fetched ${esc(ago(Y.at))}. Live countdowns are in <a href="launch-watch.html">Launch Watch</a>.`;
-const top=Y.country[0],perWeek=Y.n/((Date.parse(Y.at)-Date.UTC(Y.year,0,1))/(7*864e5));
-$('yrTiles').innerHTML=tile(nf.format(Y.n),'','launches so far this year','#74c7ff')+
-  tile((100*ok/Y.n).toFixed(1),'%',`reached orbit: ${nf.format(ok)} successes, ${nf.format(fail)} failures${part?`, ${part} partial`:''}`,'#5fd6a0')+
-  tile(perWeek.toFixed(1),'a week',`on average, about one every ${(168/perWeek).toFixed(0)} hours`,'#e8c46a')+
-  tile(nf.format(Y.rocket[0][1]),'',`flights of ${esc(Y.rocket[0][0])}, ${Math.round(100*Y.rocket[0][1]/Y.n)}% of every launch on Earth`,'#9db8ff');
-$('yrCountry').innerHTML=bars(Y.country.map(r=>[CN[r[0]]||r[0],r[1]]),'#74c7ff');
-$('yrProv').innerHTML=bars(Y.provider,'#e8c46a');
-$('yrRocket').innerHTML=bars(Y.rocket,'#9db8ff');
-$('yrOrbit').innerHTML=bars(Y.orbit.map(r=>[ORB[r[0]]||r[0],r[1]]),'#5fd6c4');
-const mNow=new Date(Y.at).getUTCMonth(),mx=Math.max(...Y.month);
-$('yrMonths').innerHTML=Y.month.map((c,i)=>`<div class="${i===mNow?'now':''}" style="height:${(100*c/mx).toFixed(1)}%" title="${MON[i]}: ${c}"></div>`).join('');
-$('yrMonths').setAttribute('aria-label','Launches each month: '+Y.month.map((c,i)=>MON[i]+' '+c).join(', ')+(mNow<11?'. The striped month is still going.':''));
-$('yrIndia').innerHTML='<tr><th>Date</th><th>Rocket</th><th>Carrying</th><th>Outcome</th></tr>'+(Y.india.length?Y.india.map(r=>`<tr><td>${esc(day(r[0]))}</td><td>${esc(r[2])}<br><span class="src">${esc(r[1])}</span></td><td>${esc(r[3])}</td><td class="st-${esc(String(r[4]).split(' ')[0])}">${esc(r[4])}</td></tr>`).join(''):'<tr><td colspan="4">No launches from India yet this year.</td></tr>');
+/* ---- launches: headline numbers; the charts are on Launch Watch and ISRO Launches ---- */
+const Y=F.year,I=F.isro,st=Object.fromEntries(Y.status),ok=st.Success||0,fail=(st.Failure||0),part=(st['Partial Failure']||0);
+const lv=I.veh.LVM3||{n:0,ok:0},iLast=Object.values(I.veh).reduce((a,v)=>v.last>a?v.last:a,'');
+$('lTiles').innerHTML=tile(nf.format(Y.n),'',`orbital launch attempts worldwide in ${Y.year}, 1 January to ${esc(day(Y.at))}. Launch Library 2, fetched ${esc(ago(Y.at))}. <a href="launch-watch.html">Charts in Launch Watch</a>`,'#74c7ff')+
+  tile((100*ok/Y.n).toFixed(1),'%',`of them reached orbit: ${nf.format(ok)} successes, ${nf.format(fail)} failures${part?`, ${part} partial`:''}. Same list and date.`,'#5fd6a0')+
+  tile(nf.format(Y.india.length),'',`launches from India in ${Y.year}, same list and date. <a href="launch-watch.html">India this year in Launch Watch</a>`,'#ff9933')+
+  tile(nf.format(I.n),'',`ISRO rocket flights since 10 August 1979, counting LVM3’s 2014 suborbital test. ISRO Launches table, latest flight listed ${esc(day(iLast))}. <a href="isro-launches.html">Every flight in ISRO Launches</a>`,'#e8c46a')+
+  tile(lv.ok+' of '+lv.n,'',`LVM3 flights that succeeded: ${lv.n-1} orbital launches plus the 2014 suborbital CARE test. It has never failed. Same table.`,'#b6a4ff');
 
 /* ---- satellites in orbit (CelesTrak catalogue) ---- */
 const S=F.sat,OWN={US:'USA',PRC:'China',UK:'UK',CIS:'Russia (and former USSR)',JPN:'Japan',TBD:'Owner not yet listed',IT:'Italy',GER:'Germany',IND:'India',FR:'France',SKOR:'South Korea',ESA:'European Space Agency',CA:'Canada',ISS:'Space station partners',SES:'SES (Luxembourg)',TWN:'Taiwan',ISRA:'Israel',AUS:'Australia',SPN:'Spain',ARGN:'Argentina',UAE:'UAE',BRAZ:'Brazil',FIN:'Finland',NETH:'Netherlands',SWTZ:'Switzerland'};
 const KIND={PAY:'Satellites and probes',DEB:'Debris (broken pieces)','R/B':'Spent rocket stages',UNK:'Unknown'};
 const cap=s=>s?s.charAt(0)+s.slice(1).toLowerCase():'';
 if(S){
-  $('satSrc').innerHTML=`Counted from CelesTrak's public satellite catalogue (the US Space Force's list of every object tracked since Sputnik), fetched ${esc(ago(S.at))}. Only objects big enough to track are listed, roughly 10 cm and up in low orbit.`;
-  $('satTiles').innerHTML=tile(nf.format(S.active),'','working satellites going round Earth right now','#74c7ff')+
+  $('satSrc').innerHTML=`Counted from CelesTrak's public satellite catalogue (SATCAT, the US Space Force's list of every object tracked since Sputnik), copy of ${esc(day(S.at))}, fetched ${esc(ago(S.at))}. Only objects big enough to track are listed, roughly 10 cm and up in low orbit.`;
+  $('satTiles').innerHTML=tile(nf.format(S.active),'',`working satellites: payloads CelesTrak lists as operational, partly operational, backup, spare or on an extended mission. CelesTrak SATCAT, ${esc(day(S.at))}`,'#74c7ff')+
    tile(nf.format(S.starlink),'',`of them are SpaceX Starlink internet satellites: ${Math.round(100*S.starlink/S.active)}% of all working satellites`,'#9db8ff')+
-   tile(nf.format(S.up),'','tracked objects in Earth orbit, counting dead satellites, old rocket stages and debris','#ff6b5e')+
+   tile(nf.format(S.up),'',`objects in Earth orbit in CelesTrak’s public catalogue (not yet fallen back), counting dead satellites, old rocket stages and debris. CelesTrak SATCAT, ${esc(day(S.at))}`,'#ff6b5e')+
    tile(nf.format(S.india.active),'',`working Indian satellites, of ${S.india.ever} India has launched since ${esc(cap(S.india.first.OBJECT_NAME)||'Aryabhata')} in 1975`,'#ff9933')+
    tile(nf.format(S.downThisYear),'',`objects fell back and burned up this year, ${nf.format(S.downPayThisYear)} of them satellites`,'#e8c46a')+
    tile(nf.format(S.catalogued),'','objects catalogued since Sputnik 1 in October 1957','#b6a4ff');
@@ -195,16 +163,6 @@ if(S){
   $('satYears').setAttribute('aria-label','Satellites launched each year: '+S.perYear.map(r=>r[0]+' '+r[1]).join(', ')+'. The striped year is still going.');
   $('satYlab').innerHTML=S.perYear.map(r=>`<span>${String(r[0]).slice(2)}</span>`).join('');
 }else $('h-sat').closest('section').hidden=true;
-
-/* ---- ISRO since 1979 ---- */
-const I=F.isro,VE=Object.entries(I.veh),okAll=VE.reduce((a,[,v])=>a+v.ok,0),failAll=VE.reduce((a,[,v])=>a+v.fail,0);
-$('isroTiles').innerHTML=tile(nf.format(I.n),'','ISRO rocket launches since the first, on 10 August 1979','#ff9933')+
-  tile((100*okAll/I.n).toFixed(0),'%',`complete successes: ${okAll} of ${I.n}. ${failAll} failed outright`,'#5fd6a0')+
-  tile(nf.format(I.veh.LVM3.n),'for '+I.veh.LVM3.n,'LVM3, India’s heaviest rocket, has never failed','#e8c46a')+
-  tile('104','satellites','carried by one rocket, PSLV-C37, on 15 February 2017','#9db8ff');
-$('isroTable').innerHTML='<tr><th>Rocket</th><th class="n">Flights</th><th class="n">Success</th><th class="n">Partial</th><th class="n">Failed</th><th>First flight</th><th>Latest</th></tr>'+
-  VE.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td class="n">${v.n}</td><td class="n">${v.ok} <span class="src">(${Math.round(100*v.ok/v.n)}%)</span></td><td class="n">${v.part}</td><td class="n">${v.fail}</td><td>${esc(day(v.first))}</td><td>${esc(day(v.last))}</td></tr>`).join('');
-$('isroNext').innerHTML='<tr><th>When (planned)</th><th>Rocket</th><th>Carrying</th></tr>'+I.next.map(r=>[r,r[2].length===4?r[2]+'-12-31':r[2].length===7?r[2]+'-31':r[2]]).filter(x=>x[1]>=new Date().toISOString().slice(0,7)).sort((a,b)=>a[1]<b[1]?-1:1).slice(0,4).map(x=>x[0]).map(r=>`<tr><td>${esc(day(r[2]))}</td><td>${esc(r[0])} ${esc(r[1])}</td><td>${esc(r[3])}</td></tr>`).join('')+'<tr><td colspan="3" class="src">Plans, not promises: dates move. ISRO announces each launch a few weeks ahead.</td></tr>';
 
 /* ---- exoplanets ---- */
 const E=F.exo;
@@ -229,7 +187,7 @@ if(N.length){const c=N[0],big=N.filter(r=>r[3]).sort((a,b)=>b[3]-a[3])[0];
 
 /* ---- checks ---- */
 const PUB={PSLV:[64,59,4,1],GSLV:[20,14,4,2],LVM3:[9,9,0,0],SSLV:[3,2,1,0]};
-const rows=Object.entries(PUB).map(([k,p])=>{const v=I.veh[k]||{n:0,ok:0,fail:0,part:0},m=[v.n,v.ok,v.fail,v.part];return [`${k}: flights / successes / failures / partial`,p.join(' / ')+' (Wikipedia launch list)',m.join(' / '),m.join()===p.join()?'ok':'mid']});
+const rows=Object.entries(PUB).map(([k,p])=>{const v=I.veh[k]||{n:0,ok:0,fail:0,part:0},m=[v.n,v.ok,v.fail,v.part];return [`${k}: flights / successes / failures / partial${k==='LVM3'?' (8 orbital + the 2014 suborbital CARE test)':''}`,p.join(' / ')+' (Wikipedia launch list; same numbers as ISRO Launches)',m.join(' / '),m.join()===p.join()?'ok':'mid']});
 const nov=rSun(V1,Date.UTC(2026,10,15));
 rows.push(['Voyager 1 from Earth, mid-November 2026','173.02 AU (NASA/JPL)',nov.toFixed(2)+' AU from the Sun; Earth adds up to ±1 AU',Math.abs(nov-173.02)<=1.05?'ok':'mid']);
 rows.push(['This year’s launches add up','every launch is a success or a failure',`${ok} + ${fail}${part?' + '+part:''} = ${ok+fail+part} of ${Y.n}`,ok+fail+part===Y.n?'ok':'mid']);
@@ -244,9 +202,8 @@ $('check').innerHTML='<tr><th>Check</th><th>Published</th><th>This page</th></tr
 
 /* ---- copy a block of facts as plain text (for a class board or a message) ---- */
 const TXT={
- year:()=>`Rocket launches in ${Y.year} (to ${day(Y.at)}): ${Y.n}, of which ${ok} reached orbit (${(100*ok/Y.n).toFixed(1)}%). Busiest rocket: ${Y.rocket[0][0]} with ${Y.rocket[0][1]}. Most launches from: ${Y.country.slice(0,3).map(r=>(CN[r[0]]||r[0])+' '+r[1]).join(', ')}. India: ${Y.india.length}. Source: Launch Library 2, via Golapada.`,
- sat:()=>S?`Working satellites in orbit: ${nf.format(S.active)}, of which Starlink ${nf.format(S.starlink)}. Tracked objects in Earth orbit, including debris: ${nf.format(S.up)}. Working Indian satellites: ${S.india.active}. Source: CelesTrak satellite catalogue (${day(S.at)}), via Golapada.`:'',
- isro:()=>`ISRO rocket launches since 1979: ${I.n}, ${okAll} complete successes. `+VE.map(([k,v])=>`${k} ${v.ok}/${v.n}`).join(', ')+`. LVM3 has never failed. Source: Golapada, from Wikipedia's ISRO launch lists.`,
+ launch:()=>`Orbital launch attempts in ${Y.year} (to ${day(Y.at)}): ${Y.n}, of which ${ok} reached orbit (${(100*ok/Y.n).toFixed(1)}%). From India: ${Y.india.length}. Source: Launch Library 2, via Golapada. ISRO rocket flights since 1979: ${I.n} (counting LVM3's 2014 suborbital test); LVM3 ${lv.ok} of ${lv.n}, never failed. Source: Golapada ISRO Launches, from Wikipedia's ISRO launch lists.`,
+ sat:()=>S?`Working satellites in orbit (payloads CelesTrak lists as operational, backup, spare or extended mission): ${nf.format(S.active)}, of which Starlink ${nf.format(S.starlink)}. Objects in Earth orbit in CelesTrak's public catalogue, including debris: ${nf.format(S.up)}. Working Indian satellites: ${S.india.active}. Source: CelesTrak satellite catalogue (${day(S.at)}), via Golapada. ESA's own count (17 Nov 2026): about 15,800 functioning satellites, about 47,470 objects tracked.`:'',
  exo:()=>`Confirmed planets around other stars: ${nf.format(E.n)}, around ${nf.format(E.stars)} stars. About Earth-sized: ${E.earthsize}. Nearest: ${E.nearest[0]}, ${(E.nearest[1]*3.2616).toFixed(2)} light-years. Source: NASA Exoplanet Archive (${day(E.at||'')}), via Golapada.`};
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=TXT[b.dataset.copy]();const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy these facts',1800)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>prompt('Copy this:',t));else prompt('Copy this:',t)}));

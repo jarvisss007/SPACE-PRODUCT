@@ -96,7 +96,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   <section class="card two">
     <div>
       <div class="row"><button type="button" data-ax="si" aria-pressed="true">Size vs starlight</button><button type="button" data-ax="mp" aria-pressed="false">Mass vs orbit</button><button type="button" id="ssBtn" aria-pressed="true">Our planets</button></div>
-      <canvas id="plot" aria-label="Scatter plot of exoplanets"></canvas>
+      <canvas role="img" id="plot" aria-label="Scatter plot of exoplanets"></canvas>
       <div class="legend" id="legend"></div>
       <div class="row" style="margin-top:10px"><input type="search" id="q" placeholder="Find a planet or star, e.g. TRAPPIST-1" aria-label="Search planets"></div>
       <div id="results"></div>
@@ -110,7 +110,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
 
   <section class="card">
     <h2 id="tH">Watch it transit</h2>
-    <canvas id="transit" aria-label="Planet crossing its star with the light curve below"></canvas>
+    <canvas role="img" id="transit" aria-label="Planet crossing its star with the light curve below"></canvas>
     <p class="note" id="tNote" style="margin-top:6px"></p>
   </section>
 
@@ -121,8 +121,8 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   </section>
 
   <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-    <section class="card"><h2>Discoveries by year</h2><canvas id="years" aria-label="Planets discovered each year by method"></canvas></section>
-    <section class="card"><h2>Where they are in the sky</h2><canvas id="sky" aria-label="Sky positions of all exoplanets"></canvas><p class="note">The dense patch is the Kepler field in Cygnus and Lyra, the one region Kepler stared at for four years.</p></section>
+    <section class="card"><h2>Discoveries by year</h2><canvas role="img" id="years" aria-label="Planets discovered each year by method"></canvas></section>
+    <section class="card"><h2>Where they are in the sky</h2><canvas role="img" id="sky" aria-label="Sky positions of all exoplanets"></canvas><p class="note">The dense patch is the Kepler field in Cygnus and Lyra, the one region Kepler stared at for four years.</p></section>
   </div>
 
   <style>.trust td.ok{color:#5fd6a0;font-weight:600}.trust td.mid{color:#e8c46a;font-weight:600}.trust td.bad{color:#ff6b8a;font-weight:600}.trust tbody tr{cursor:auto}.trust tbody tr:hover td{background:none}.trust table{min-width:560px}</style>
@@ -131,7 +131,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
     <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table>
       <thead><tr><th>What</th><th>This page</th><th>Published</th><th>Source</th><th>Agrees?</th></tr></thead>
       <tbody>
-        <tr><td>Confirmed planets in the catalogue</td><td>6,470</td><td>6,473 (24 Nov 2026)</td><td>NASA Exoplanet Archive, pscomppars table</td><td class="ok">Yes (catalogue is 5 days old)</td></tr>
+        <tr><td>Confirmed planets in the catalogue</td><td>6,470</td><td>6,473 (24 Nov 2026)</td><td>NASA Exoplanet Archive, pscomppars table</td><td class="ok">Yes (our copy, from 19 Nov 2026, is 5 days older than that count)</td></tr>
         <tr><td>Proxima Cen b: distance</td><td>1.301 pc (4.2 light-years)</td><td>4.2 light-years</td><td>NASA; Anglada-Escudé et al. 2016, Nature</td><td class="ok">Yes</td></tr>
         <tr><td>Proxima Cen b: year, how found</td><td>11.18 days, radial velocity, 2016</td><td>11.2 days, radial velocity, 2016</td><td>Anglada-Escudé et al. 2016, Nature (ESO HARPS + UVES)</td><td class="ok">Yes</td></tr>
         <tr><td>TRAPPIST-1 e: radius</td><td>0.92 × Earth</td><td>0.920 (+0.013 / &minus;0.012) × Earth</td><td>Agol et al. 2021, Planetary Science Journal</td><td class="ok">Yes</td></tr>

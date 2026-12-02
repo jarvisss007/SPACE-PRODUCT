@@ -92,7 +92,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
 
 
   <section class="card hero">
-    <div><canvas class="view" id="bh" aria-label="Ray-traced image of a black hole with an accretion disk and background stars"></canvas>
+    <div><canvas role="img" class="view" id="bh" aria-label="Ray-traced image of a black hole with an accretion disk and background stars"></canvas>
       <p class="note" style="margin-top:8px">Rendering: light paths from the Schwarzschild orbit equation d²u/dφ² + u = (3/2)·r<sub>s</sub>·u², integrated per impact parameter; a thin disk from the innermost stable orbit (3 r<sub>s</sub>) to 15 r<sub>s</sub>; brightness from the disk’s temperature profile, Doppler beaming and gravitational redshift.</p></div>
     <div>
       <label>Viewing angle from the disk’s axis <output id="oInc"></output><input id="iInc" type="range" min="5" max="89" value="80"></label>
@@ -111,8 +111,8 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   <section class="card">
     <h2 id="fallH">A Starship falls in</h2>
     <div class="two">
-      <div><canvas class="chart" id="cTime" aria-label="Clock rate against distance"></canvas><p class="note">How fast a hovering ship’s clock runs compared with a far-away clock: √(1 − r<sub>s</sub>/r).</p></div>
-      <div><canvas class="chart" id="cTide" aria-label="Tidal stretch against distance"></canvas><p class="note">Stretch from head to foot for a 1.8 m person and end to end for the 50 m Starship: 2GML/r³, in g.</p></div>
+      <div><canvas role="img" class="chart" id="cTime" aria-label="Clock rate against distance"></canvas><p class="note">How fast a hovering ship’s clock runs compared with a far-away clock: √(1 − r<sub>s</sub>/r).</p></div>
+      <div><canvas role="img" class="chart" id="cTide" aria-label="Tidal stretch against distance"></canvas><p class="note">Stretch from head to foot for a 1.8 m person and end to end for the 50 m Starship: 2GML/r³, in g.</p></div>
     </div>
     <div class="kv" id="fallKv" style="margin-top:10px"></div>
     <div class="verdict" id="fallV"></div>
@@ -121,8 +121,8 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   <section class="card">
     <h2>Wormholes: allowed on paper, never seen</h2>
     <div class="hero" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
-      <div><canvas class="view" id="wh" aria-label="View into a wormhole throat showing another sky"></canvas>
-        <canvas class="view" id="emb" style="margin-top:10px;aspect-ratio:16/8" aria-label="Embedding diagram of a wormhole: two funnels joined at a throat"></canvas></div>
+      <div><canvas role="img" class="view" id="wh" aria-label="View into a wormhole throat showing another sky"></canvas>
+        <canvas role="img" class="view" id="emb" style="margin-top:10px;aspect-ratio:16/8" aria-label="Embedding diagram of a wormhole: two funnels joined at a throat"></canvas></div>
       <div>
         <p>In 1935 Einstein and Rosen found that the black-hole solution links two sheets of space by a bridge. It pinches shut faster than light can cross it. In 1988 Michael Morris and Kip Thorne asked what a wormhole you could actually travel through would need. The answer: the throat must be held open by matter with <b>negative energy density</b>, which violates the energy conditions every ordinary material obeys.</p>
         <p>The view above is a wormhole of the simplest traversable kind (the Ellis–Morris–Thorne throat). Inside the ring you see the sky of the other end; outside it, our sky is lensed around the throat.</p>

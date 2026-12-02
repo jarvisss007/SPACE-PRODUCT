@@ -76,9 +76,9 @@ footer{font-size:12.5px;color:var(--dim);line-height:1.6}
     <label class="f">Day<select id="day"><option value="0">Today</option><option value="1">Tomorrow</option></select></label>
   </div>
   <svg id="strip" viewBox="0 0 320 240" role="img" aria-label="Hourly score chart, loading" style="margin-top:10px"></svg>
-  <p class="sub">Bars: the score out of 100 (taller is better; the gold box is the best two hours). Under them: <b>Air</b> on the US AQI scale in the EPA colours, <b>UV</b> index, <b>Feels</b> like (°C) and <b>Wet-bulb</b> temperature (°C). Faded bars are hours already gone.</p>
+  <p class="sub">Bars: the score out of 100 (taller is better; the gold box is the best two hours). Under them: <b>Air</b> on the US AQI (EPA) scale in the EPA colours, <b>UV</b> index, <b>Feels</b> like (°C) and <b>Wet-bulb</b> temperature (°C). Faded bars are hours already gone.</p>
   <details style="margin-top:8px"><summary>Every hour as a table</summary>
-    <div class="tablewrap" tabindex="0" role="region" aria-label="Hourly scores and conditions" style="margin-top:8px"><table id="hourTbl"><thead><tr><th>Hour</th><th>Walk</th><th>Run</th><th>Kids</th><th>Air (AQI)</th><th>UV</th><th>Feels like</th><th>Wet-bulb</th><th>Heat</th></tr></thead><tbody></tbody></table></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Hourly scores and conditions" style="margin-top:8px"><table id="hourTbl"><thead><tr><th>Hour</th><th>Walk</th><th>Run</th><th>Kids</th><th>Air (US AQI, EPA)</th><th>UV</th><th>Feels like</th><th>Wet-bulb</th><th>Heat</th></tr></thead><tbody></tbody></table></div>
   </details>
 </section>
 
@@ -104,7 +104,7 @@ footer{font-size:12.5px;color:var(--dim);line-height:1.6}
   <div class="tablewrap" tabindex="0" role="region" aria-label="Score penalties"><table>
     <thead><tr><th>What</th><th>Category</th><th>Walk</th><th>Run</th><th>Kids</th></tr></thead>
     <tbody id="ruleBody"></tbody></table></div>
-  <p class="sub" style="margin-top:8px">Air: Golapada's hourly estimate on the US AQI scale, the higher of PM2.5 (EPA NowCast on the forecast's PM2.5, 2024 breakpoints) and ozone (an 8-hour average of the forecast). It is not an official AQI. India's own index (CPCB's National AQI) uses different breakpoints and usually gives a lower number for the same air. Children are an EPA "sensitive group" for both pollutants, which is why their air penalties start sooner. Rating: 80+ great, 60+ good, 40+ fair, 20+ poor, under 20 avoid.</p>
+  <p class="sub" style="margin-top:8px">Air: Golapada's hourly estimate on the US AQI scale, the higher of PM2.5 (EPA NowCast on the forecast's PM2.5, 2024 breakpoints) and ozone (an 8-hour average of the forecast). It is not an official AQI. India's own index, the India AQI (CPCB National AQI), uses different breakpoints and usually gives a lower number for the same air. For places in India the page also shows the India AQI (CPCB) band, from the forecast's 24-hour average PM2.5 on CPCB's PM2.5 bands (the same numbers as <a href="fires.html">Fires and Smoke</a>); the scores always use the US AQI (EPA). Children are an EPA "sensitive group" for both pollutants, which is why their air penalties start sooner. Rating: 80+ great, 60+ good, 40+ fair, 20+ poor, under 20 avoid.</p>
 </section>
 
 <section class="card" aria-labelledby="warn-h">
@@ -124,7 +124,7 @@ footer{font-size:12.5px;color:var(--dim);line-height:1.6}
 </details>
 
 <footer class="card">
-  <b>Sources and credits.</b> <a href="https://open-meteo.com/">Weather and air-quality data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), from national weather-service models and the <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service</a> (CAMS) air-quality forecasts. AQI: US EPA, <a href="https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf">Technical Assistance Document for the Reporting of Daily Air Quality (EPA-403/B-26-003, May 2026)</a> and the <a href="https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf">2024 PM AQI fact sheet</a> (US government works). UV categories: WHO/WMO/UNEP/ICNIRP, <a href="https://www.icnirp.org/cms/upload/publications/ICNIRPWHOSolarUVI.pdf">Global Solar UV Index: A Practical Guide (2002)</a>, Table 4. Wet-bulb: R. Stull, "Wet-bulb temperature from relative humidity and air temperature", <a href="https://doi.org/10.1175/JAMC-D-11-0143.1">J. Appl. Meteor. Climatol. 50 (2011)</a>; accuracy as given in <a href="https://www.ncl.ucar.edu/Document/Functions/Contributed/wetbulb_stull.shtml">NCAR's NCL documentation</a>. Heat index: L. P. Rothfusz, <a href="https://www.weather.gov/media/ffc/ta_htindx.PDF">NWS Technical Attachment SR 90-23 (1990)</a>; categories from the <a href="https://www.weather.gov/ama/heatindex">NWS heat index page</a>. Wet-bulb limits: D. J. Vecellio et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8799385/">J. Appl. Physiol. 132 (2022)</a>.
+  <b>Sources and credits.</b> <a href="https://open-meteo.com/">Weather and air-quality data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), from national weather-service models and the <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service</a> (CAMS) air-quality forecasts. India AQI (CPCB) PM2.5 bands: <a href="https://ies.gov.in/arthapedia/concept/national-air-quality-index">Arthapedia (Indian Economic Service)</a>, after CPCB 2014. US AQI: US EPA, <a href="https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf">Technical Assistance Document for the Reporting of Daily Air Quality (EPA-403/B-26-003, May 2026)</a> and the <a href="https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf">2024 PM AQI fact sheet</a> (US government works). UV categories: WHO/WMO/UNEP/ICNIRP, <a href="https://www.icnirp.org/cms/upload/publications/ICNIRPWHOSolarUVI.pdf">Global Solar UV Index: A Practical Guide (2002)</a>, Table 4. Wet-bulb: R. Stull, "Wet-bulb temperature from relative humidity and air temperature", <a href="https://doi.org/10.1175/JAMC-D-11-0143.1">J. Appl. Meteor. Climatol. 50 (2011)</a>; accuracy as given in <a href="https://www.ncl.ucar.edu/Document/Functions/Contributed/wetbulb_stull.shtml">NCAR's NCL documentation</a>. Heat index: L. P. Rothfusz, <a href="https://www.weather.gov/media/ffc/ta_htindx.PDF">NWS Technical Attachment SR 90-23 (1990)</a>; categories from the <a href="https://www.weather.gov/ama/heatindex">NWS heat index page</a>. Wet-bulb limits: D. J. Vecellio et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8799385/">J. Appl. Physiol. 132 (2022)</a>.
   <br><b>Kept on your phone only:</b> the last good forecast for your place (so the page works offline). The page reads the city saved in <a href="me.html">My Space</a>, if any, and never changes it. See <a href="about.html">About</a>.
 </footer>
 </div>
@@ -155,6 +155,11 @@ function nowcast(vals){const v=vals.slice(0,12);if(v.slice(0,3).filter(x=>x!=nul
 const AQ_CAT=['Good','Moderate','Unhealthy for sensitive groups','Unhealthy','Very unhealthy','Hazardous'];
 const AQ_RGB=['rgb(0,228,0)','rgb(255,255,0)','rgb(255,126,0)','rgb(255,0,0)','rgb(143,63,151)','rgb(126,0,35)'],AQ_TXT=['#04060b','#04060b','#04060b','#04060b','#fff','#fff'];
 const aqCat=a=>a<=50?0:a<=100?1:a<=150?2:a<=200?3:a<=300?4:5;
+// ---------- air: India AQI (CPCB) bands for 24-hour PM2.5 (µg/m³): the same numbers as fires.html ----------
+const CPCB=[[30,'Good','#5fd6a0'],[60,'Satisfactory','#a8dc6a'],[90,'Moderately polluted','#e8d35a'],[120,'Poor','#ffb347'],[250,'Very poor','#ff6b5e'],[Infinity,'Severe','#ff8fd0']];
+const cpcbCat=pm=>{const v=Math.round(pm);for(let i=0;i<CPCB.length;i++)if(v<=CPCB[i][0])return {i,name:CPCB[i][1],col:CPCB[i][2]}};
+// mean of the last 24 hourly values ending at index j (needs at least 18 of them)
+const mean24=(a,j)=>{const v=[];for(let k=0;k<24;k++){const x=j-k>=0?a[j-k]:null;if(x!=null&&isFinite(x))v.push(x)}return v.length>=18?v.reduce((s,x)=>s+x,0)/v.length:null};
 // ---------- UV: WHO Global Solar UV Index guide (2002), Table 4 ----------
 const UV_CAT=['Low','Moderate','High','Very high','Extreme'],UV_COL=['#7fd17f','#f2e15c','#ffad5c','#ff7a6b','#c99bff'];
 const uvCat=u=>{const r=Math.round(Math.max(0,u||0));return r<=2?0:r<=5?1:r<=7?2:r<=10?3:4};
@@ -205,13 +210,13 @@ function build(wx,aq){const H=wx.hourly,off=wx.utc_offset_seconds||0,rows=[];
   const aIdx={};if(aq&&aq.hourly)aq.hourly.time.forEach((t,i)=>aIdx[t]=i);
   const A=aq&&aq.hourly;
   for(let i=0;i<H.time.length;i++){const t=H.time[i],hr=+t.slice(11,13),T=H.temperature_2m[i],R=H.relative_humidity_2m[i];if(T==null||R==null)continue;
-    let pm=null,o3=null,aqi=null,main='';const j=aIdx[t];
-    if(A&&j!=null){const back=k=>j-k>=0?A.pm2_5[j-k]:null;pm=nowcast([...Array(12)].map((_,k)=>back(k)));
+    let pm=null,o3=null,aqi=null,main='',pm24=null;const j=aIdx[t];
+    if(A&&j!=null){pm24=mean24(A.pm2_5,j);const back=k=>j-k>=0?A.pm2_5[j-k]:null;pm=nowcast([...Array(12)].map((_,k)=>back(k)));
       const o=[];for(let k=0;k<8;k++){const v=j-k>=0?A.ozone[j-k]:null;if(v!=null&&isFinite(v))o.push(v)}o3=o.length>=6?o.reduce((s,x)=>s+x,0)/o.length/O3_PPM:null;
       const ap=pmAqi(pm),ao=o3Aqi(o3);if(ap!=null||ao!=null){aqi=Math.max(ap??-1,ao??-1);main=(ap??-1)>=(ao??-1)?'PM2.5':'ozone'}}
     const tw=wetBulb(T,R),hiF=heatIndexF(T,R);
     rows.push({t,date:t.slice(0,10),hr,temp:T,rh:R,feels:H.apparent_temperature[i],uv:H.uv_index[i]||0,pp:H.precipitation_probability[i]||0,gust:H.wind_gusts_10m[i]||0,wind:H.wind_speed_10m[i]||0,day:H.is_day[i]===1,
-      pm,o3,aqi,main,omAqi:A&&j!=null?A.us_aqi[j]:null,tw,hiF,heat:heatLvl(hiF,tw)})}
+      pm,o3,aqi,main,pm24,omAqi:A&&j!=null?A.us_aqi[j]:null,tw,hiF,heat:heatLvl(hiF,tw)})}
   rows.forEach(r=>{r.sc3=[0,1,2].map(a=>score(r,a))});
   const nowLocal=new Date(Date.now()+off*1000).toISOString().slice(0,13);
   return {rows,nowT:nowLocal+':00',off}}
@@ -244,7 +249,7 @@ function render(){if(!D)return;B=build(D.wx,D.aq);const days=[...new Set(B.rows.
   if(nowR){const L=HEAT[nowR.heat];
     $('heatNow').style.borderColor=L[1];
     $('heatNow').innerHTML=`<small class="sub">Heat signal now (${hm(nowR.hr)})</small><b class="big" style="color:${L[1]}">${L[0]}</b>
-    <div class="kv"><span>Air</span><b>${nowR.aqi==null?'not loaded':`${AQ_CAT[aqCat(nowR.aqi)]}, ${nowR.aqi} on the US AQI scale (mostly ${nowR.main})`}</b>
+    <div class="kv"><span>Air</span><b>${nowR.aqi==null?'not loaded':`${AQ_CAT[aqCat(nowR.aqi)]}, ${nowR.aqi} on the US AQI (EPA) (mostly ${nowR.main})`}${D.wx.timezone==='Asia/Kolkata'&&nowR.pm24!=null?`; India AQI (CPCB) band: ${cpcbCat(nowR.pm24).name} (24-hour PM2.5 ${fx(nowR.pm24,0)} µg/m³)`:''}</b>
     <span>UV index</span><b>${fx(nowR.uv,1)}: ${UV_CAT[uvCat(nowR.uv)]}</b>
     <span>Temperature</span><b>${fx(nowR.temp,0)} °C, feels like ${fx(nowR.feels,0)} °C, humidity ${fx(nowR.rh,0)}%</b>
     <span>Wet-bulb</span><b>${fx(nowR.tw,1)} °C</b>
@@ -259,7 +264,7 @@ function render(){if(!D)return;B=build(D.wx,D.aq);const days=[...new Set(B.rows.
     return `<div class="act"><h3>${name}</h3>${cell(B.days[0],'Today')}${B.days[1]?cell(B.days[1],'Tomorrow'):''}</div>`}).join('');
   src();drawStrip();table()}
 function why(r,a){const parts=[];
-  parts.push(r.aqi==null?'air not loaded':`air ${AQ_CAT[aqCat(r.aqi)].toLowerCase()} (${r.aqi})`);
+  parts.push(r.aqi==null?'air not loaded':`air ${AQ_CAT[aqCat(r.aqi)].toLowerCase()} (US AQI ${r.aqi})`);
   parts.push(`UV ${Math.round(r.uv)} ${UV_CAT[uvCat(r.uv)].toLowerCase()}`);
   parts.push(`feels like ${fx(r.feels,0)} °C`);
   parts.push(r.heat?HEAT[r.heat][0].toLowerCase():'no heat stress');
@@ -331,6 +336,10 @@ setInterval(()=>{if(D){const h=B&&B.nowT;const nb=build(D.wx,D.aq);if(h!==nb.now
   const hot=Object.assign({},base,{aqi:60,uv:9,feels:41,hiF:heatIndexF(36,45),tw:wetBulb(36,45)}),ht=[0,1,2].map(a=>score(hot,a).s),hl=heatLvl(hot.hiF,hot.tw);
   c('Score: hot afternoon, 36 °C, 45%, UV 9, AQI 60','heat index ≈ 106 °F (NWS Danger) → Rest in the shade; walk 100−5−30−60=5, run 100−10−30−90=0, kids 100−10−40−80=0',`HI ${hot.hiF.toFixed(0)} °F, ${HEAT[hl][0]}; ${ht.join(', ')}`,hl===3&&ht[0]===5&&ht[1]===0&&ht[2]===0);
   const ser=[60,70,90,85,40,95].map((s,i)=>({hr:6+i,sc:s}));c('Best two-hour window on a fixed series','starts at 8 am (90 + 85; internal)',hm(ser[bestWin(ser)].hr),bestWin(ser)===2);
+  const cp=[30,31,60,61,90,91,120,121,250,251].map(v=>cpcbCat(v).name.split(' ')[0]).join(', ');
+  c('India AQI (CPCB) band for PM2.5 at the band edges','Good 0–30, Satisfactory 31–60, Moderately polluted 61–90, Poor 91–120, Very poor 121–250, Severe 250+ (CPCB 2014, via Arthapedia; the same numbers as Fires and Smoke)',cp,cp==='Good, Satisfactory, Satisfactory, Moderately, Moderately, Poor, Poor, Very, Very, Severe');
+  const s24=[...Array(12).fill(40),...Array(12).fill(50)],m24=mean24(s24,23),aBoth=pmAqi(45);
+  c('Same air, both scales: 24-hour PM2.5 averaging 45 µg/m³','US AQI (EPA) 124, Unhealthy for sensitive groups; India AQI (CPCB) Satisfactory (31–60) (EPA Equation 1 worked by hand; internal mean)',`mean ${fx(m24,1)}; US ${aBoth}, ${AQ_CAT[aqCat(aBoth)]}; India ${cpcbCat(m24).name}`,m24===45&&aBoth===124&&cpcbCat(m24).name==='Satisfactory'&&mean24(s24.slice(0,10),9)===null);
   $('outchk').querySelector('tbody').innerHTML=rows.join('')})();
 
 load();

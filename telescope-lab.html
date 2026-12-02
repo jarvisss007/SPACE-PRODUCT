@@ -59,7 +59,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <div class="seg" id="scopes"></div>
       <label class="f">Colour of light observed <output id="oL"></output><input type="range" id="iL" min="-0.8" max="1.45" step="0.01" value="-0.3"></label>
       <label class="f">Separation between the two stars <output id="oS"></output><input type="range" id="iS" min="-2.3" max="0" step="0.01" value="-1.2"></label>
-      <canvas id="psf" aria-label="Two stars as seen through the telescope, with their Airy patterns"></canvas>
+      <canvas role="img" id="psf" aria-label="Two stars as seen through the telescope, with their Airy patterns"></canvas>
       <div class="verdict" id="sv"></div>
     </section>
     <section class="card">
@@ -73,7 +73,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   <section class="card">
     <h2>Why Webb has to be so cold</h2>
     <p>Everything warm glows. A telescope at room temperature glows most strongly at about 10 µm, right in the middle of the infrared that Webb was built to see, so a warm Webb would be dazzled by itself. Its sunshield keeps the mirror below 50 K, which moves its own glow far out of the way. Drag to see where an object’s glow peaks.</p>
-    <canvas id="glow" aria-label="Thermal glow spectra at different temperatures, with Webb's wavelength range shaded"></canvas>
+    <canvas role="img" id="glow" aria-label="Thermal glow spectra at different temperatures, with Webb's wavelength range shaded"></canvas>
     <label class="f">Temperature of the glowing object <output id="oT"></output><input type="range" id="iT" min="20" max="400" step="1" value="300"></label>
   </section>
 
@@ -109,7 +109,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <li class="in"><details><summary><span class="y">2016–22</span><b>Devasthal: a 3.6 m mirror and a liquid one</b><span class="tag">India</span></summary><p>The 3.6 m Devasthal Optical Telescope near Nainital, built with Belgium, was switched on on 30 March 2016, India’s biggest steerable telescope. Next to it, the 4 m International Liquid Mirror Telescope, a spinning pool of mercury that stares straight up, saw first light in about April 2022.</p></details></li>
       <li><details><summary><span class="y">2021</span><b>Webb launches</b></summary><p>The James Webb Space Telescope left Earth on 25 December 2021. Its 6.5 m gold mirror unfolded in space and is kept colder than 50 K so it can see faint infrared light from the first galaxies.</p></details></li>
       <li><details><summary><span class="y">2025</span><b>Rubin’s first look</b></summary><p>On 23 June 2025 the Vera C. Rubin Observatory in Chile showed its first images, taken with the largest digital camera ever built (3.2 gigapixels). It will photograph the whole southern sky every few nights for ten years.</p></details></li>
-      <li><details><summary><span class="y">Now</span><b>The next giants</b></summary><p>Europe’s Extremely Large Telescope in Chile, with a 39 m mirror made of 798 pieces, is being built and plans first light in 2029. The Thirty Meter Telescope, an India partner project whose mirror pieces are partly made in India, is still stuck: building in Hawaii has stalled for years, and in 2025 the US science agency NSF left it out of its budget plans.</p></details></li>
+      <li><details><summary><span class="y">Now</span><b>The next giants</b></summary><p>Europe’s Extremely Large Telescope in Chile, with a 39 m mirror made of 798 pieces, is being built: ESO plans first light in March 2029 and science from December 2030 (its March 2025 schedule). The Thirty Meter Telescope, an India partner project whose mirror pieces are partly made in India, is still stuck: building in Hawaii has stalled for years, in 2025 the US science agency NSF chose to back the Giant Magellan Telescope instead, and in September 2026 its partners turned down Spain’s offer to build it on La Palma.</p></details></li>
     </ol>
   </section>
 
@@ -143,7 +143,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
 (()=>{const s=document.currentScript.closest('.gq');const b=s.querySelector('.gq-all');b.addEventListener('click',()=>{const d=[...s.querySelectorAll('details')],open=!d.every(x=>x.open);d.forEach(x=>x.open=open);b.textContent=open?'Hide all answers':'Show all answers'})})();
 </script></section>
 <!-- golapada-quiz:end -->
-  <footer>Sources: Wikipedia articles “Hubble Space Telescope” (2.4 m mirror, 4.0 m² collecting area, ultraviolet to near-infrared, theoretical resolution of about 0.05 arcsec for a 2.5 m optical telescope, ground-based seeing of 0.5–1.0 arcsec), “James Webb Space Telescope” (6.5 m, 25.4 m², 0.6–28.5 µm, about six times Hubble’s collecting area, comparable resolution because it works in the infrared, kept below 50 K) and “AstroSat” (Ultraviolet Imaging Telescope). Diffraction limit 1.22 λ/D; Wien’s displacement constant 2,898 µm·K. An independent model, not affiliated with NASA, ESA or ISRO. Then and now: Wikipedia articles “History of the telescope”, “Hooker Telescope”, “Hale Telescope”, “W. M. Keck Observatory”, “Vainu Bappu Observatory” and “AstroSat”; Indian Institute of Astrophysics archives (Vainu Bappu Telescope unveiled 6 January 1986); ARIES and the Royal Observatory of Belgium (Devasthal 3.6 m activated 30 March 2016; ILMT first light reported as 29 April 2022, with some sources saying May 2022); NASA (Hubble, 1990 and the 1993 servicing mission; Webb, 25 December 2021); Rubin Observatory “First Look” (23 June 2025); ESO’s ELT timeline (telescope first light planned for 2029); NSF and press reports on the Thirty Meter Telescope (2025).</footer>
+  <footer>Sources: Wikipedia articles “Hubble Space Telescope” (2.4 m mirror, 4.0 m² collecting area, ultraviolet to near-infrared, theoretical resolution of about 0.05 arcsec for a 2.5 m optical telescope, ground-based seeing of 0.5–1.0 arcsec), “James Webb Space Telescope” (6.5 m, 25.4 m², 0.6–28.5 µm, about six times Hubble’s collecting area, comparable resolution because it works in the infrared, kept below 50 K) and “AstroSat” (Ultraviolet Imaging Telescope). Diffraction limit 1.22 λ/D; Wien’s displacement constant 2,898 µm·K. An independent model, not affiliated with NASA, ESA or ISRO. Then and now: Wikipedia articles “History of the telescope”, “Hooker Telescope”, “Hale Telescope”, “W. M. Keck Observatory”, “Vainu Bappu Observatory” and “AstroSat”; Indian Institute of Astrophysics archives (Vainu Bappu Telescope unveiled 6 January 1986); ARIES and the Royal Observatory of Belgium (Devasthal 3.6 m activated 30 March 2016; ILMT first light reported as 29 April 2022, with some sources saying May 2022); NASA (Hubble, 1990 and the 1993 servicing mission; Webb, 25 December 2021); Rubin Observatory “First Look” (23 June 2025); ESO’s ELT timeline and announcement ann25001 (telescope first light planned for March 2029, science from December 2030); NSF and press reports on the Thirty Meter Telescope (2025), and Physics World, 23 September 2026 (La Palma offer turned down).</footer>
 </div>
 
 <script>

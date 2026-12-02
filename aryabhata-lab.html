@@ -72,7 +72,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
 <section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Aryabhata was an Indian astronomer who wrote his famous book in the year 499. This page takes four of his ideas and tests each one on a real space-travel problem, to see where he still holds up.</p><p class="gs-try"><b>Try this first:</b> In the first section, “The Earth turns, the stars stand still”, press <b>View from the boat</b> to see his idea as he described it. Then click a launch site such as <b>Sriharikota</b> or <b>Kourou</b> to see how much free speed the spinning Earth gives a rocket heading east.</p><ul><li>Aryabhata said the Earth spins while the stars stay still. His time for one spin is only about a hundredth of a second away from today’s atomic clocks.</li><li>His four-step recipe for pi (the number you get when you divide the distance around a circle by the distance across it) gives 3.1416, and he honestly called it close, not exact.</li><li>He said the Moon shines with sunlight and that eclipses are shadows, not a demon swallowing the Sun or Moon. He was right.</li></ul></section>
 <!-- golapada-simple:end -->
   <section class="hero">
-    <div><canvas id="portrait" aria-label="Imagined illustration of Aryabhata with a palm-leaf manuscript and a gnomon"></canvas>
+    <div><canvas role="img" id="portrait" aria-label="Imagined illustration of Aryabhata with a palm-leaf manuscript and a gnomon"></canvas>
       <div class="cap">Imagined. No portrait from his lifetime survives.</div></div>
     <div>
       <div class="eyebrow">Kusumapura, 499 CE · tested on spaceflight</div>
@@ -102,7 +102,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <table id="dayTable"></table>
       <div class="verdict" id="v1"></div>
     </div>
-    <div><canvas id="earth" style="aspect-ratio:1" aria-label="Earth seen from above the North Pole turning eastward under fixed stars"></canvas>
+    <div><canvas role="img" id="earth" style="aspect-ratio:1" aria-label="Earth seen from above the North Pole turning eastward under fixed stars"></canvas>
       <div class="seg" id="views"><button type="button" data-v="space" aria-pressed="true">View from space</button><button type="button" data-v="boat" aria-pressed="false">View from the boat</button></div>
       <p class="cap" style="text-align:left" id="earthCap"></p></div>
   </section>
@@ -117,7 +117,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <table id="piTable"></table>
       <div class="verdict" id="v2"></div>
     </div>
-    <div><canvas id="piCanvas" style="aspect-ratio:4/3" aria-label="Circle of diameter 20,000 with the circumference 62,832 unrolled"></canvas></div>
+    <div><canvas role="img" id="piCanvas" style="aspect-ratio:4/3" aria-label="Circle of diameter 20,000 with the circumference 62,832 unrolled"></canvas></div>
   </section>
 
   <section class="exp" aria-labelledby="h3x">
@@ -129,7 +129,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <table id="sinTable"></table>
       <div class="verdict" id="v3"></div>
     </div>
-    <div><canvas id="sinCanvas" style="aspect-ratio:4/3" aria-label="Error of Aryabhata's sine table across 0 to 90 degrees"></canvas>
+    <div><canvas role="img" id="sinCanvas" style="aspect-ratio:4/3" aria-label="Error of Aryabhata's sine table across 0 to 90 degrees"></canvas>
       <p class="cap" style="text-align:left">Gold: his sines minus true sines, magnified 1,000 times. Dots: the 24 table entries themselves.</p></div>
   </section>
 
@@ -142,7 +142,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <div class="scroll"><table id="moonTable"></table></div>
       <div class="verdict" id="v4"></div>
     </div>
-    <div><canvas id="shadow" style="aspect-ratio:4/3" aria-label="Sun, Earth and the Earth's shadow cone reaching past the Moon"></canvas>
+    <div><canvas role="img" id="shadow" style="aspect-ratio:4/3" aria-label="Sun, Earth and the Earth's shadow cone reaching past the Moon"></canvas>
       <p class="cap" style="text-align:left" id="shadowCap"></p></div>
   </section>
 
