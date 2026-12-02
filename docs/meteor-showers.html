@@ -185,6 +185,7 @@ draw();
         <label class="f">City<select id="city"></select></label>
         <label class="f">Your sky<select id="sky"><option value="6.5">Dark village, far from lights</option><option value="5.5" selected>Small town</option><option value="4.5">Big city</option></select></label>
       </div>
+      <p class="note" id="placeTxt" role="status" aria-live="polite" style="margin:6px 0 0" hidden></p>
       <div class="verdict" id="nightV"></div>
       <div class="stats" id="nightS"></div>
     </section>
@@ -315,15 +316,46 @@ const SH=[
  ['LEO','Leonids',11,17,10+17/60,21.6,70.5,15,'Comet 55P/Tempel–Tuttle',[0.975,0.90587,162.48,235.41,172.45],'The fastest meteors. Every 33 years or so it can storm: thousands an hour in 1966.'],
  ['GEM','Geminids',12,14,7+28/60,32,35,120,'asteroid 3200 Phaethon',[0.13998,0.8899,22.26,265.22,322.19],'The year’s richest shower, and it starts before midnight.'],
  ['URS','Ursids',12,22,14+36/60,75.3,33,10,'Comet 8P/Tuttle',[1.026,0.82023,54.911,270.20,207.49],'Around the solstice, best from the far north.']];
-const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Jaipur',26.91,75.79,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
-$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Jaipur',26.91,75.79,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+// start on the place saved in My Space (read only), else a city in the phone's time zone, else Delhi
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+const CITY0=CITIES.slice(),ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
 // next peak date (UTC midday on the published day) on or after today
 function nextPeak(s,now=Date.now()){let y=new Date(now).getUTCFullYear();let t=Date.UTC(y,s[2]-1,s[3],12);if(t<now-864e5)t=Date.UTC(y+1,s[2]-1,s[3],12);return t}
 let sel=SH.slice().sort((a,b)=>nextPeak(a)-nextPeak(b))[0][0];
 function list(){const order=SH.slice().sort((a,b)=>nextPeak(a)-nextPeak(b));
   $('list').innerHTML=order.map(s=>{const t=nextPeak(s),days=Math.round((t-Date.now())/864e5),k=lit(JD(t));return `<button type="button" class="sh${days<=30?' soon':''}" data-k="${s[0]}" aria-pressed="${s[0]===sel}"><b>${s[1]}</b><span>${new Date(t).toLocaleDateString(undefined,{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})} · ${days<=0?'tonight':days===1?'tomorrow':'in '+days+' days'}</span><span>Up to ${s[7]?s[7]+' an hour':'a variable number'} · ${s[6]} km/s</span><em>Moon ${Math.round(k*100)}% lit · from ${s[8]}</em></button>`}).join('');
   document.querySelectorAll('.sh').forEach(b=>b.onclick=()=>{sel=b.dataset.k;list();all()})}
-['city','sky'].forEach(id=>$(id).addEventListener('change',night));
+['city','sky'].forEach(id=>$(id).addEventListener('change',night));$('city').addEventListener('change',()=>{$('placeTxt').hidden=true});
 // ---- peak night ----
 function size(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=Math.round(w*r);c.height=Math.round(h*r);const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);return g}
 function night(){const s=SH.find(x=>x[0]===sel),c=CITIES[+$('city').value],lm0=+$('sky').value,R=2,peak=nextPeak(s);
@@ -371,7 +403,9 @@ function nrg(){const cv=$('nrg'),g=size(cv),w=cv.clientWidth,h=cv.clientHeight,r
   $('nrgT').textContent=`A 1 g ${s[1].replace(/s$/,'')} grain at ${s[6]} km/s carries ${(E/1e6).toFixed(2)} MJ, as much as ${(E/4.184e3).toFixed(0)} g of TNT. The dashed line is 1 g of TNT (4.2 kJ). Real shower grains are mostly far lighter than a gram. A rock about 18 m across, travelling at 19 km/s, became the Chelyabinsk fireball of 2013. Its shock wave broke windows and 1,491 people were hurt.`}
 // ---- checks ----
 function checks(){$('check').innerHTML='<tr><th>Shower</th><th>Parent</th><th class="n">Closest approach</th><th class="n">Predicted</th><th class="n">Observed peak</th><th class="n">Off by</th></tr>'+SH.map(s=>{const P=predict(s);return `<tr><td>${s[1]}</td><td>${s[8]}</td><td class="n">${P.d.toFixed(3)} AU</td><td class="n">${new Date(P.t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'})}</td><td class="n">${new Date(Date.UTC(2026,s[2]-1,s[3],12)).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'})}</td><td class="n ${Math.abs(P.dd)<=4?'ok':'mid'}">${Math.abs(P.dd)<0.5?'0':(P.dd>0?'+':'−')+Math.abs(P.dd).toFixed(0)} d</td></tr>`}).join('')+
-  (()=>{const enc=SH.find(s=>s[0]==='STA'),o=closest(enc[9]).filter(m=>m.d<0.25).map(m=>sunLonDate(norm(m.L+180),2026)).find(t=>new Date(t).getUTCMonth()===5);return o?`<tr><td colspan="6" class="note">Comet Encke’s orbit also comes close on ${new Date(o).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long'})}. That is the Beta Taurids, a daytime shower in late June listed in the “Meteor shower” article. The model found a real shower nobody fed in.</td></tr>`:''})()}
+  (()=>{const enc=SH.find(s=>s[0]==='STA'),o=closest(enc[9]).filter(m=>m.d<0.25).map(m=>sunLonDate(norm(m.L+180),2026)).find(t=>new Date(t).getUTCMonth()===5);return o?`<tr><td colspan="6" class="note">Comet Encke’s orbit also comes close on ${new Date(o).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long'})}. That is the Beta Taurids, a daytime shower in late June listed in the “Meteor shower” article. The model found a real shower nobody fed in.</td></tr>`:''})();
+  const rv=CITY0.findIndex(x=>x[0]==='Riverside'),pN=gpPickIndex(CITY0,{n:'Riverside',lat:0,lon:0}),pC=gpPickIndex(CITY0,{n:'Home',lat:33.95,lon:-117.40}),pX=gpPickIndex(CITY0,{n:'Nowhere',lat:-80,lon:10}),zL=gpGuessByZone(CITY0,'America/Los_Angeles'),zM=gpGuessByZone(CITY0,'Mars/Base'),okP=rv>=0&&pN===rv&&pC===rv&&pX===-1&&gpPickIndex(CITY0,null)===-1,okZ=zL===rv&&zM===-1,nm=i=>CITY0[i]?CITY0[i][0]:'none';
+  $('check').insertAdjacentHTML('beforeend',`<tr><td>Your place</td><td>Saved place matched to the city list</td><td colspan="3">Riverside found by name and by 33.95, −117.40; a made-up place not found</td><td class="n ${okP?'ok':'bad'}">${nm(pN)}, ${nm(pC)}, ${pX<0?'not found':nm(pX)}</td></tr><tr><td>Your place</td><td>City guessed from the phone’s time zone</td><td colspan="3">America/Los_Angeles gives Riverside; Mars/Base gives no city</td><td class="n ${okZ?'ok':'bad'}">${nm(zL)}; ${zM<0?'no city':nm(zM)}</td></tr>`)}
 function all(){night();orb();nrg()}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(all,150)});
 list();all();checks();

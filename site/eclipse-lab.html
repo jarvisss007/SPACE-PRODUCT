@@ -164,6 +164,7 @@ draw();
       <h2>Your eclipse</h2>
       <label class="f">Eclipse<select id="ecl"></select></label>
       <label class="f">Where you watch<select id="city"></select></label>
+      <p class="note" id="placeTxt" role="status" aria-live="polite" style="margin:6px 0 0" hidden></p>
       <div class="verdict" id="youV"></div>
       <div class="stats" id="youS"></div>
     </section>
@@ -278,7 +279,7 @@ const INFO={'1919May29T':'29 May 1919 · total · Brazil and Africa (Eddington)'
 const KEYS=Object.keys(EL).sort();
 const dateOf=k=>{const y=+k.slice(0,4),mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(k.slice(4,7))/3,d=+k.slice(7,9);return Date.UTC(y,mo,d)};
 const IN='Asia/Kolkata';
-const CITIES=[['Delhi',28.614,77.209,IN],['Mumbai',19.076,72.878,IN],['Bengaluru',12.972,77.594,IN],['Chennai',13.083,80.270,IN],['Kolkata',22.573,88.364,IN],['Hyderabad',17.385,78.487,IN],['Kochi',9.931,76.267,IN],['Thiruvananthapuram',8.524,76.936,IN],['Madurai',9.925,78.120,IN],['Coimbatore',11.017,76.956,IN],['Varanasi',25.318,82.987,IN],['Patna',25.594,85.137,IN],['Guwahati',26.144,91.736,IN],['Srinagar',34.084,74.797,IN],['Leh',34.153,77.577,IN],['Kathmandu',27.717,85.324,'Asia/Kathmandu'],['Dhaka',23.810,90.413,'Asia/Dhaka'],['Colombo',6.927,79.861,'Asia/Colombo'],['Karachi',24.861,67.010,'Asia/Karachi'],['Dubai',25.205,55.271,'Asia/Dubai'],['Jeddah',21.543,39.173,'Asia/Riyadh'],['Luxor',25.687,32.639,'Africa/Cairo'],['Cairo',30.044,31.236,'Africa/Cairo'],['Benghazi',32.117,20.067,'Africa/Tripoli'],['Tunis',36.806,10.181,'Africa/Tunis'],['Tangier',35.759,-5.834,'Africa/Casablanca'],['Cádiz',36.527,-6.288,'Europe/Madrid'],['Madrid',40.417,-3.704,'Europe/Madrid'],['London',51.507,-0.128,'Europe/London'],['Reykjavík',64.147,-21.943,'Atlantic/Reykjavik'],['Nairobi',-1.292,36.822,'Africa/Nairobi'],['Singapore',1.352,103.820,'Asia/Singapore'],['Shanghai',31.230,121.474,'Asia/Shanghai'],['Tokyo',35.676,139.650,'Asia/Tokyo'],['Sydney',-33.869,151.209,'Australia/Sydney'],['Mazatlán',23.249,-106.411,'America/Mazatlan'],['Dallas',32.777,-96.797,'America/Chicago'],['New York',40.713,-74.006,'America/New_York'],['Sobral, Brazil',-3.689,-40.349,'America/Fortaleza'],['Honolulu',21.307,-157.858,'Pacific/Honolulu']];
+const CITIES=[['Delhi',28.614,77.209,IN],['Mumbai',19.076,72.878,IN],['Bengaluru',12.972,77.594,IN],['Chennai',13.083,80.270,IN],['Kolkata',22.573,88.364,IN],['Hyderabad',17.385,78.487,IN],['Kochi',9.931,76.267,IN],['Thiruvananthapuram',8.524,76.936,IN],['Madurai',9.925,78.120,IN],['Coimbatore',11.017,76.956,IN],['Varanasi',25.318,82.987,IN],['Patna',25.594,85.137,IN],['Guwahati',26.144,91.736,IN],['Srinagar',34.084,74.797,IN],['Leh',34.153,77.577,IN],['Kathmandu',27.717,85.324,'Asia/Kathmandu'],['Dhaka',23.810,90.413,'Asia/Dhaka'],['Colombo',6.927,79.861,'Asia/Colombo'],['Karachi',24.861,67.010,'Asia/Karachi'],['Dubai',25.205,55.271,'Asia/Dubai'],['Jeddah',21.543,39.173,'Asia/Riyadh'],['Luxor',25.687,32.639,'Africa/Cairo'],['Cairo',30.044,31.236,'Africa/Cairo'],['Benghazi',32.117,20.067,'Africa/Tripoli'],['Tunis',36.806,10.181,'Africa/Tunis'],['Tangier',35.759,-5.834,'Africa/Casablanca'],['Cádiz',36.527,-6.288,'Europe/Madrid'],['Madrid',40.417,-3.704,'Europe/Madrid'],['London',51.507,-0.128,'Europe/London'],['Reykjavík',64.147,-21.943,'Atlantic/Reykjavik'],['Nairobi',-1.292,36.822,'Africa/Nairobi'],['Singapore',1.352,103.820,'Asia/Singapore'],['Shanghai',31.230,121.474,'Asia/Shanghai'],['Tokyo',35.676,139.650,'Asia/Tokyo'],['Sydney',-33.869,151.209,'Australia/Sydney'],['Mazatlán',23.249,-106.411,'America/Mazatlan'],['Riverside',33.953,-117.396,'America/Los_Angeles'],['Los Angeles',34.052,-118.244,'America/Los_Angeles'],['Dallas',32.777,-96.797,'America/Chicago'],['New York',40.713,-74.006,'America/New_York'],['Sobral, Brazil',-3.689,-40.349,'America/Fortaleza'],['Honolulu',21.307,-157.858,'Pacific/Honolulu']];
 // ---------- Besselian engine ----------
 const P=(c,t)=>c[0]+t*(c[1]+t*(c[2]+t*(c[3]||0)));
 function state(e,rs,rc,lon,t){const x=P(e.x,t),y=P(e.y,t),d=P(e.d,t)*D,l1=P(e.l1,t),l2=P(e.l2,t),H=(P(e.mu,t)+lon-0.00417807*e.dT)*D;
@@ -300,7 +301,38 @@ function centralAt(e,t){const x=P(e.x,t),y=P(e.y,t),d=P(e.d,t)*D,e2=0.00669438,r
 for(const k of KEYS)EL[k].k=k;
 // ---------- UI ----------
 $('ecl').innerHTML=KEYS.map(k=>`<option value="${k}">${INFO[k]||k}</option>`).join('');$('ecl').value='2027Aug02T';
-$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')+'<option value="custom">The spot I tapped on the map</option>';$('city').value='0';
+// start on the place saved in My Space (read only), else a city in the phone's time zone, else Delhi
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+const CITY0=CITIES.slice(),ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('')+'<option value="custom">The spot I tapped on the map</option>';$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
 let custom=null,R=null,E=null,C=null;
 const fmtT=(ms,tz)=>ms==null?'—':new Date(ms).toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const fmtD=s=>Math.floor(s/60)+' min '+String(Math.round(s%60)).padStart(2,'0')+' s';
@@ -325,7 +357,7 @@ function disc(){const cv=$('disc'),g=size(cv),w=cv.clientWidth,h=cv.clientHeight
   const sg=g.createRadialGradient(cx,cy,0,cx,cy,Rs*sc);sg.addColorStop(0,'#fffbe8');sg.addColorStop(1,'#ffcf5c');g.fillStyle=sg;g.beginPath();g.arc(cx,cy,Rs*sc,0,7);g.fill();
   g.fillStyle='#0a0d14';g.beginPath();g.arc(cx-s.u*sc,cy+s.v*sc,Rm*sc,0,7);g.fill();
   g.fillStyle='#e7edf3';g.font='12px "IBM Plex Sans",sans-serif';g.textAlign='left';g.fillText(tot?'TOTALITY: corona visible':(ob*100).toFixed(1)+'% covered',10,h-10);g.textAlign='right';g.fillText('north up (roughly)',w-10,18)}
-$('iT').addEventListener('input',disc);['ecl','city'].forEach(id=>$(id).addEventListener('change',()=>{you();if(id==='ecl')mapDraw(true)}));
+$('iT').addEventListener('input',disc);['ecl','city'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='city')$('placeTxt').hidden=true;you();if(id==='ecl')mapDraw(true)}));
 function size(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=Math.round(w*r);c.height=Math.round(h*r);const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);return g}
 // ---------- map ----------
 let GRID=null,GK=null,LAND=null;
@@ -369,7 +401,9 @@ function checks(){const toS=s=>{const p=s.split(':').map(Number);return p.length
     const dd=du.includes('%')?Math.abs(parseFloat(du)-r.obs*100):Math.abs(toS(du)-r.dur);return `<tr><td>${INFO[k].split(' · ')[0]}</td><td>${n}</td><td class="n">${mx}</td><td class="n">${mine}</td><td class="n ${Math.abs(dt)<=20?'ok':'mid'}">${dt>=0?'+':''}${dt} s</td><td class="n">${pubDur}</td><td class="n ${dd<=12?'ok':'mid'}">${myDur}</td></tr>`});
   const sar=k=>{const e=EL[k];let b=0;for(let t=-2.5;t<=2.5;t+=0.02){const p=centralAt(e,t);if(!p)continue;const r=local(e,p[0],p[1]);if(r.dur>b)b=r.dur}return b},ms=d=>Math.floor(d/60)+':'+(d%60).toFixed(1).padStart(4,'0');const g9=EL['2009Jul22T'].ge,g7=EL['2027Aug02T'].ge;const d9=local(EL['2009Jul22T'],g9[1],g9[2]).dur,d7=local(EL['2027Aug02T'],g7[1],g7[2]).dur;
   $('check').innerHTML='<tr><th>Eclipse</th><th>Place</th><th class="n">Published greatest</th><th class="n">This page</th><th class="n">Off by</th><th class="n">Published length or cover</th><th class="n">This page</th></tr>'+rows.join('')+
-   `<tr><td>2009</td><td>NASA’s point of greatest eclipse</td><td class="n" colspan="3"></td><td class="n">6:38.9</td><td class="n ok">${Math.floor(d9/60)}:${(d9%60).toFixed(1).padStart(4,'0')}</td></tr><tr><td>2027</td><td>NASA’s point of greatest eclipse</td><td class="n" colspan="3"></td><td class="n">6:22.6</td><td class="n ok">${Math.floor(d7/60)}:${(d7%60).toFixed(1).padStart(4,'0')}</td></tr>`+[['1919May29T','6:50.8'],['1955Jun20T','7:07.7'],['1991Jul11T','6:53.1']].map(([k,p])=>`<tr><td>${INFO[k].split(' · ')[0]}</td><td>Longest totality anywhere (searched along the centre line)</td><td class="n" colspan="3"></td><td class="n">${p}</td><td class="n ok">${ms(sar(k))}</td></tr>`).join('')}
+   `<tr><td>2009</td><td>NASA’s point of greatest eclipse</td><td class="n" colspan="3"></td><td class="n">6:38.9</td><td class="n ok">${Math.floor(d9/60)}:${(d9%60).toFixed(1).padStart(4,'0')}</td></tr><tr><td>2027</td><td>NASA’s point of greatest eclipse</td><td class="n" colspan="3"></td><td class="n">6:22.6</td><td class="n ok">${Math.floor(d7/60)}:${(d7%60).toFixed(1).padStart(4,'0')}</td></tr>`+[['1919May29T','6:50.8'],['1955Jun20T','7:07.7'],['1991Jul11T','6:53.1']].map(([k,p])=>`<tr><td>${INFO[k].split(' · ')[0]}</td><td>Longest totality anywhere (searched along the centre line)</td><td class="n" colspan="3"></td><td class="n">${p}</td><td class="n ok">${ms(sar(k))}</td></tr>`).join('');
+  const rv=CITY0.findIndex(x=>x[0]==='Riverside'),pN=gpPickIndex(CITY0,{n:'Riverside',lat:0,lon:0}),pC=gpPickIndex(CITY0,{n:'Home',lat:33.95,lon:-117.40}),pX=gpPickIndex(CITY0,{n:'Nowhere',lat:-80,lon:10}),zL=gpGuessByZone(CITY0,'America/Los_Angeles'),zM=gpGuessByZone(CITY0,'Mars/Base'),okP=rv>=0&&pN===rv&&pC===rv&&pX===-1&&gpPickIndex(CITY0,null)===-1,okZ=zL===rv&&zM===-1,nm=i=>CITY0[i]?CITY0[i][0]:'none';
+  $('check').insertAdjacentHTML('beforeend',`<tr><td>Your place</td><td>Saved place matched to the city list</td><td colspan="4">Riverside found by name and by 33.95, −117.40; a made-up place not found</td><td class="n ${okP?'ok':'bad'}">${nm(pN)}, ${nm(pC)}, ${pX<0?'not found':nm(pX)}</td></tr><tr><td>Your place</td><td>City guessed from the phone’s time zone</td><td colspan="4">America/Los_Angeles gives Riverside; Mars/Base gives no city</td><td class="n ${okZ?'ok':'bad'}">${nm(zL)}; ${zM<0?'no city':nm(zM)}</td></tr>`)}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{disc();mapDraw();saros()},150)});
 count();you();mapDraw(true);saros();checks();
 window.__ecl={EL,local,centralAt,maxMag};
