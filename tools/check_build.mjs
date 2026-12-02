@@ -14,6 +14,8 @@ const pages = fs.readdirSync(WEB).filter(f => f.endsWith('.html'));
 let scripts = 0, links = 0;
 for (const f of pages) {
   const html = fs.readFileSync(path.join(WEB, f), 'utf8');
+  const left = html.match(/\/\*golapada-(lib|road|panchang|moon|planets)[:*][^/]*\//);
+  if (left) bad.push(`${f}: build marker left unfilled: ${left[0]}`);
   // 1. inline scripts (not JSON-LD or other data blocks)
   for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
     const attrs = m[1] || '', code = m[2];

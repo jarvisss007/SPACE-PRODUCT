@@ -193,19 +193,36 @@ return {D,norm,dT,jdUT,jdTT,ayan,sunLon,sunAlt,cross,parts,offsetMin,fromLocal,e
 })();
 
 const D=Math.PI/180,EPS=23.4393*D,norm=a=>((a%360)+360)%360;
+/* ---- tools/lib/planets.js: where the planets are (one shared copy) ----
+   Source: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets":
+   Keplerian elements and rates of Table 2a (valid 3000 BC to AD 3000), plus the extra mean-anomaly
+   terms b, c, s, f of Table 2b for Jupiter to Neptune. https://ssd.jpl.nasa.gov/planets/approx_pos.html
+   EL[name] = [[a AU, e, I°, L°, long. perihelion°, node°], [the same per Julian century], (b, c, s, f)].
+   Accuracy: JPL's own error table for this span is on that page (worst for the outer planets); for the
+   bright planets the error is far below a degree, and each page's checks table compares results with
+   published positions. Kepler's equation is solved with 20 Newton steps.
+   Gives: EL · helio(name,jd) heliocentric ecliptic x,y,z (AU, J2000 ecliptic) · eclToEq(v) ecliptic to
+   equatorial (mean obliquity 23.4393°) · radec(v) {ra, dec (radians), r} · MAGF[name](r,d,phase°)
+   apparent magnitude (Mercury to Saturn) · planet(name,jd) geocentric {ra, dec, r, mag}.
+   jd = Julian Date (TT; UT is close enough here). Self-contained: needs nothing from the page.
+   Used by: tonight.html, tonight.hi.html, kundli.html, kundli.hi.html, jupiter-moons.html, bhaskara.html,
+   clues-in-old-books.html, solar-system-lab.html, solar-system-lab.hi.html; build_site.py and
+   tools/make_index.py also paste it into me.html, aaj.html and the home page's Today strip. */
 const EL={mercury:[[0.38709843,0.20563661,7.00559432,252.25166724,77.45771895,48.33961819],[0,0.00002123,-0.00590158,149472.67486623,0.15940013,-0.12214182]],
  venus:[[0.72332102,0.00676399,3.39777545,181.97970850,131.76755713,76.67261496],[-0.00000026,-0.00005107,0.00043494,58517.81560260,0.05679648,-0.27274174]],
  earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
  mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
  jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
- saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]]};
-function helio(name,jd){const [b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*D)+x[2]*Math.sin(x[3]*T*D);M=norm(M+180)-180;
-  const es=e/D;let E=M+es*Math.sin(M*D);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*D)))/(1-e*Math.cos(E*D));const w=wb-O,xp=a*(Math.cos(E*D)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*D),cw=Math.cos(w*D),sw=Math.sin(w*D),cO=Math.cos(O*D),sO=Math.sin(O*D),cI=Math.cos(I*D),sI=Math.sin(I*D);
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]],
+ uranus:[[19.18797948,0.04685740,0.77298127,314.20276625,172.43404441,73.96250215],[-0.00020455,-0.00001550,-0.00180155,428.49512595,0.09266985,0.05739699],[0.00058331,-0.97731848,0.17689245,7.67025000]],
+ neptune:[[30.06952752,0.00895439,1.77005520,304.22289287,46.68158724,131.78635853],[0.00006447,0.00000818,0.00022400,218.46515314,0.01009938,-0.00606302],[-0.00041348,0.68346318,-0.10162547,7.67025000]]};
+function helio(name,jd){const R=Math.PI/180,[b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*R)+x[2]*Math.sin(x[3]*T*R);M=(((M+180)%360)+360)%360-180;
+  const es=e/R;let E=M+es*Math.sin(M*R);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*R)))/(1-e*Math.cos(E*R));const w=wb-O,xp=a*(Math.cos(E*R)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*R),cw=Math.cos(w*R),sw=Math.sin(w*R),cO=Math.cos(O*R),sO=Math.sin(O*R),cI=Math.cos(I*R),sI=Math.sin(I*R);
   return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
-const eclToEq=([x,y,z])=>[x,y*Math.cos(EPS)-z*Math.sin(EPS),y*Math.sin(EPS)+z*Math.cos(EPS)];
+const eclToEq=([x,y,z])=>{const ob=23.4393*(Math.PI/180);return [x,y*Math.cos(ob)-z*Math.sin(ob),y*Math.sin(ob)+z*Math.cos(ob)]};
 const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
 const MAGF={mercury:(r,d,a)=>-0.6+5*Math.log10(r*d)+0.0498*a-0.000488*a*a+0.000003*a*a*a,venus:(r,d,a)=>-4.47+5*Math.log10(r*d)+0.0103*a+0.000057*a*a,mars:(r,d,a)=>-1.6+5*Math.log10(r*d)+0.016*a,jupiter:(r,d,a)=>-9.4+5*Math.log10(r*d)+0.005*a,saturn:(r,d,a)=>-8.9+5*Math.log10(r*d)};
-function planet(name,jd){const p=helio(name,jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],r=Math.hypot(...p),d=Math.hypot(...g),re=Math.hypot(...e),pa=Math.acos(Math.max(-1,Math.min(1,(r*r+d*d-re*re)/(2*r*d))))/D;return {...radec(eclToEq(g)),mag:MAGF[name](r,d,pa)}}
+function planet(name,jd){const p=helio(name,jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],r=Math.hypot(...p),d=Math.hypot(...g),re=Math.hypot(...e),pa=Math.acos(Math.max(-1,Math.min(1,(r*r+d*d-re*re)/(2*r*d))))/(Math.PI/180);return {...radec(eclToEq(g)),mag:MAGF[name](r,d,pa)}}
 function gmst(jd){return norm(280.46061837+360.98564736629*(jd-2451545))*D}
 function altaz(o,jd,lat,lon){const H=gmst(jd)+lon*D-o.ra,la=lat*D,sa=Math.sin(la)*Math.sin(o.dec)+Math.cos(la)*Math.cos(o.dec)*Math.cos(H),alt=Math.asin(sa);const az=Math.atan2(-Math.sin(H)*Math.cos(o.dec),Math.cos(la)*Math.sin(o.dec)-Math.sin(la)*Math.cos(o.dec)*Math.cos(H));return {alt:alt/D,az:norm(az/D)}}
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -234,10 +251,33 @@ $('forget').addEventListener('click',e=>{e.preventDefault();put('golapada-place'
 const riseSet=(alt,a,b,h0)=>{let r=null,s=null,p=alt(a);for(let t=a+6e5;t<=b;t+=6e5){const q=alt(t);if(r==null&&p<h0&&q>=h0)r=t-6e5+6e5*(h0-p)/(q-p);if(s==null&&p>=h0&&q<h0)s=t-6e5+6e5*(p-h0)/(p-q);p=q}return [r,s]};
 const moonRaDec=t=>{const m=moonApparent(GP.jdTT(t)),la=m.lon*D,be=(m.lat||0)*D,v=[Math.cos(be)*Math.cos(la),Math.cos(be)*Math.sin(la)*Math.cos(EPS)-Math.sin(be)*Math.sin(EPS),Math.cos(be)*Math.sin(la)*Math.sin(EPS)+Math.sin(be)*Math.cos(EPS)];return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2])}};
 
-// The launch list other pages save under 'gp-ll-upcoming': {t, d:[{name, net (ms), site, …}]}, as written by
-// launch-watch.html and the home page. An older copy may hold Launch Library's raw reply ({results:[…]}), so read both.
-const llList=c=>{const d=c&&c.d,a=Array.isArray(d)?d:d&&Array.isArray(d.results)?d.results:[];
-  return a.map(r=>r&&({name:r.name,net:typeof r.net==='number'?r.net:Date.parse(r.net),site:r.site!=null?r.site:r.pad&&r.pad.location?r.pad.location.name:''})).filter(r=>r&&r.name&&isFinite(r.net))};
+// The launch list other pages save under 'gp-ll-upcoming' (launch-watch.html, the home page, …): read through
+// llList, which also reads the older raw layout ({results:[…]}).
+// Rocket launches, live: one shared copy of the Launch Library 2 code (The Space Devs, free public API,
+// https://thespacedevs.com/llapi, https://ll.thespacedevs.com/docs/). The free tier allows only a few
+// requests an hour per visitor, so every page shares one browser cache: localStorage 'gp-ll-<kind>'
+// holding {t: ms when fetched, d: [launch rows]}, reused for 30 minutes. Launch Watch also keeps 'gp-ll-previous'.
+// A row is {name, net (ms UTC), prec, status, rocket, prov, pad, site, lat, lon, cc (ISO alpha-3), orbit, desc}.
+// Accuracy: times are Launch Library's NET ("no earlier than"); prec says how exact it is (SEC/MIN exact, HR/DAY/MON rough).
+// Requests: exactly one GET per call to llFetch, to ll.thespacedevs.com/2.3.0/launches/<kind>/?<q>, with a timeout.
+// Used by: launch-watch.html, isro-launches.html, isro-launches.hi.html, weekly.html, aaj.html, index.html (tools/today.js),
+// and me.html (reads the cache only, through llList).
+const LL_API='https://ll.thespacedevs.com/2.3.0/launches/',LL_UPCOMING='limit=25&mode=normal&hide_recent_previous=true',LL_MAX_AGE=30*60e3;
+// one API result -> one cached row
+function llMap(L){return {name:L.name,net:Date.parse(L.net),prec:(L.net_precision||{}).abbrev||'',status:(L.status||{}).abbrev||'',rocket:((L.rocket||{}).configuration||{}).full_name||'',prov:(L.launch_service_provider||{}).name||'',pad:(L.pad||{}).name||'',site:((L.pad||{}).location||{}).name||'',lat:+(L.pad||{}).latitude,lon:+(L.pad||{}).longitude,cc:(((L.pad||{}).country)||{}).alpha_3_code||'',orbit:(((L.mission||{}).orbit)||{}).name||'',desc:((L.mission||{}).description||'').slice(0,240)}}
+// the saved cache {t,d} (or null); never throws
+function llCacheRead(kind='upcoming'){try{return JSON.parse(localStorage.getItem('gp-ll-'+kind)||'null')}catch(e){return null}}
+function llCacheWrite(kind,d){try{localStorage.setItem('gp-ll-'+kind,JSON.stringify({t:Date.now(),d}))}catch(e){}}
+// tolerant reader: the rows in a saved cache, whether saved as rows or (an older layout) as Launch Library's raw reply {results:[…]}
+function llRows(c){const d=c&&c.d;return Array.isArray(d)?d:d&&Array.isArray(d.results)?d.results.map(L=>L&&llMap(L)):null}
+// the saved rows if under 30 minutes old, else null
+function llFresh(kind='upcoming'){const c=llCacheRead(kind);return c&&Date.now()-c.t<LL_MAX_AGE?llRows(c):null}
+// one request to Launch Library 2, rows mapped; gives up after ms (default 20 s)
+async function llFetch(kind,q,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(LL_API+kind+'/?'+q,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return (await r.json()).results.map(llMap)}finally{clearTimeout(t)}}
+// the rows: from the shared cache if fresh, else fetched and saved; throws if they cannot be fetched
+async function llLive(kind='upcoming',q=LL_UPCOMING,ms){const d=llFresh(kind);if(d)return d;const n=await llFetch(kind,q,ms);llCacheWrite(kind,n);return n}
+// for pages that only read the cache: [{name, net (ms), site}] with unusable rows dropped
+function llList(c){return (llRows(c)||[]).map(r=>r&&({name:r.name,net:typeof r.net==='number'?r.net:Date.parse(r.net),site:r.site!=null?r.site:r.pad&&r.pad.location?r.pad.location.name:''})).filter(r=>r&&r.name&&isFinite(r.net))}
 // Golapada road-weather rules of thumb, shared by weather.html and me.html (injected by build_site.py).
 const WETC=new Set([51,53,55,61,63,65,80,81,82]),STORM=new Set([95,96,99]),FRZ=new Set([48,56,57,66,67]),SNOW=new Set([71,73,75,77,85,86]);
 function hourRisk(x){const r=[],a=(l,k,v)=>r.push({l,k,v});

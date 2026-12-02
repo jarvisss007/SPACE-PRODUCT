@@ -9,8 +9,8 @@ const a = k.indexOf('const D2R=Math.PI/180,nrm='), endMark = 'return {lon:nrm(Lp
 const moonJs = k.slice(a, k.indexOf(endMark, a) + endMark.length);
 const core = fs.readFileSync(ROOT + 'tools/panchang_core.js', 'utf8');
 const tn = fs.readFileSync(ROOT + 'tonight.html', 'utf8');
-const p0 = tn.indexOf('const EL={mercury:'), g0 = tn.indexOf('function gmst(jd)');
-const planetJs = tn.slice(p0, tn.indexOf('// ---- Sun and Moon ----', p0)) + tn.slice(g0, tn.indexOf('\n', tn.indexOf('function altaz(', g0)));
+const g0 = tn.indexOf('function gmst(jd)');
+const planetJs = fs.readFileSync(ROOT + 'tools/lib/planets.js', 'utf8').trim() + '\n' + tn.slice(g0, tn.indexOf('\n', tn.indexOf('function altaz(', g0)));
 const ctx = vm.createContext({ Intl, Date, Math });
 vm.runInContext([moonJs, core, 'const D=Math.PI/180,EPS=23.4393*D,norm=a=>((a%360)+360)%360;', planetJs,
   'this.GP=GP;this.planet=planet;this.altaz=altaz;this.moonApparent=moonApparent;this.EPS=EPS;'].join('\n'), ctx);

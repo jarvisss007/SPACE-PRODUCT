@@ -221,7 +221,9 @@ window.__isro={L,flown,planned};
 </script>
 <script>
 // live countdown to every upcoming Indian launch (shares Launch Watch's 30-minute cache), with calendar reminders
-(()=>{const box=document.getElementById('live');if(!box)return;const pad=n=>String(n).padStart(2,'0');
+(()=>{
+/*golapada-lib:launches*/
+const box=document.getElementById('live');if(!box)return;const pad=n=>String(n).padStart(2,'0');
   const show=d=>{const L=d.filter(x=>x.cc==='IND'&&x.net>Date.now()-36e5);if(!L.length){box.innerHTML='<p class="note">No Indian launch has a date in the live list right now.</p>';return}
     const nm=x=>x.name.split(' | ')[1]||x.name,fix=x=>x.prec==='SEC'||x.prec==='MIN'||x.prec==='HR';
     const tick=()=>{box.innerHTML=L.slice(0,6).map((x,i)=>{const s=Math.max(0,(x.net-Date.now())/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
@@ -233,10 +235,7 @@ window.__isro={L,flown,planned};
     const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Golapada//ISRO launches//EN','BEGIN:VEVENT','UID:'+z(x.net)+'-'+nm.replace(/\W+/g,'')+'@golapada','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(x.net),'DTEND:'+z(x.net+30*60e3),
       'SUMMARY:'+esc('Launch: '+nm+' ('+x.rocket+')'),'DESCRIPTION:'+esc('From '+x.site+'. Launch dates often move; check Golapada ISRO Launches for the latest.'),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+esc('Launch in 30 minutes: '+nm),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=nm.replace(/[^\w-]+/g,'-').toLowerCase()+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-  (async()=>{let d=null;try{const c=JSON.parse(localStorage.getItem('gp-ll-upcoming')||'null');if(c&&Date.now()-c.t<30*60e3)d=c.d}catch(e){}
-    if(!d){try{const r=await fetch('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=25&mode=normal&hide_recent_previous=true');if(!r.ok)throw 0;const j=await r.json();
-      d=j.results.map(L=>({name:L.name,net:Date.parse(L.net),prec:(L.net_precision||{}).abbrev||'',status:(L.status||{}).abbrev||'',rocket:((L.rocket||{}).configuration||{}).full_name||'',prov:(L.launch_service_provider||{}).name||'',pad:(L.pad||{}).name||'',site:((L.pad||{}).location||{}).name||'',lat:+(L.pad||{}).latitude,lon:+(L.pad||{}).longitude,cc:(((L.pad||{}).country)||{}).alpha_3_code||'',orbit:(((L.mission||{}).orbit)||{}).name||'',desc:((L.mission||{}).description||'').slice(0,240)}));
-      try{localStorage.setItem('gp-ll-upcoming',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){box.innerHTML='<p class="note">Could not reach the live launch list just now (it allows only a few requests an hour). ISRO’s published plan is below.</p>';return}}
+  (async()=>{let d;try{d=await llLive()}catch(e){box.innerHTML='<p class="note">Could not reach the live launch list just now (it allows only a few requests an hour). ISRO’s published plan is below.</p>';return}
     show(d)})();
 })();
 </script>

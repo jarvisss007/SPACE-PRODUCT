@@ -164,6 +164,12 @@ const RIV=[['Ganga at Patna',25.62,85.15,'Patna',25.59,85.14,1],['Yamuna at Delh
   ['Mahanadi at Cuttack',20.48,85.88,'Cuttack',20.46,85.88,1],['Santa Ana River near Riverside',33.97,-117.50,'Riverside',33.95,-117.40,0],['Mississippi at St. Louis',38.63,-90.23,'St. Louis',38.63,-90.20,0],['Thames at London',51.48,-0.18,'London',51.51,-0.13,0]];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 function ago(ms){const m=Math.round(ms/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+// getJSON: fetch a URL and parse its JSON reply, giving up after `ms` milliseconds (default 20 s) so a
+// stalled feed shows the page's own "could not load" message instead of hanging for ever.
+// Source: the Fetch API with an AbortController (https://developer.mozilla.org/docs/Web/API/AbortController).
+// Throws on a network error, a timeout (AbortError) or a non-2xx reply ('HTTP <status>'); sends exactly the
+// request it is given (no extra headers or options), one request per call.
+// Used by: weather.html, outdoors.html, fires.html, rivers.html, sea.html, quakes.html.
 async function getJSON(url,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 const km=(a,b,c,d)=>{const R=6371,D=Math.PI/180,x=Math.sin((c-a)*D/2)**2+Math.cos(a*D)*Math.cos(c*D)*Math.sin((d-b)*D/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 

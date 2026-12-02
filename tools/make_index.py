@@ -170,19 +170,19 @@ PATHS = [
 ]
 
 # "Today in space": a strip that changes every day, from data the site already has.
-# The next launch is read live (sharing Launch Watch's 30-minute cache); the Moon and tonight's
+# The next launch is read live (sharing Launch Watch's 30-minute cache; the code is tools/lib/launches.js, which
+# build_site.py writes in at today.js's golapada-lib marker); the Moon and tonight's
 # nakshatra are worked out in the browser (Moon code shared with the Kundli Lab); "on this day" and
 # this week's asteroids are written in daily by build_site.py at the golapada-today marker.
 _k = (Path(__file__).resolve().parent.parent / "kundli.html").read_text(encoding="utf-8")
 _a = _k.index("const D2R=Math.PI/180,nrm=")
 _e = "return {lon:nrm(Lp+sl/1e6+dpsi),lat,meanNode,trueNode,dpsi}}"
 _b = _k.index(_e, _a) + len(_e)
-_t = (Path(__file__).resolve().parent.parent / "tonight.html").read_text(encoding="utf-8")  # planet maths shared with Tonight's Sky
-_p0 = _t.index("const EL={mercury:")
-_p1 = _t.index("// ---- Sun and Moon ----", _p0)
+_t = (Path(__file__).resolve().parent.parent / "tonight.html").read_text(encoding="utf-8")  # gmst/altaz shared with Tonight's Sky
 _g0 = _t.index("function gmst(jd)")
 _g1 = _t.index("\n", _t.index("function altaz(", _g0))
-PLANETS_JS = _t[_p0:_p1] + _t[_g0:_g1]
+# planet maths: the one shared copy in tools/lib/planets.js
+PLANETS_JS = (Path(__file__).resolve().parent / "lib" / "planets.js").read_text(encoding="utf-8").strip() + "\n" + _t[_g0:_g1]
 TODAY_JS = (Path(__file__).resolve().parent / "today.js").read_text(encoding="utf-8").replace("@@MOON@@", _k[_a:_b]).replace("@@PLANETS@@", PLANETS_JS)
 e = html.escape
 cards = "\n".join(

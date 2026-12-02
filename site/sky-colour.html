@@ -147,20 +147,31 @@ const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){r
 const PLACES=[['Delhi',28.61,77.21,'Asia/Kolkata'],['Mumbai',19.08,72.88,'Asia/Kolkata'],['Bengaluru',12.97,77.59,'Asia/Kolkata'],['Chennai',13.08,80.27,'Asia/Kolkata'],['Kolkata',22.57,88.36,'Asia/Kolkata'],['Hyderabad',17.39,78.49,'Asia/Kolkata'],['Guwahati',26.14,91.74,'Asia/Kolkata'],['Thiruvananthapuram',8.52,76.94,'Asia/Kolkata'],
   ['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['New York',40.71,-74.01,'America/New_York'],['London',51.51,-0.13,'Europe/London'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Sydney',-33.87,151.21,'Australia/Sydney']];
 
-// ---- the Sun (NOAA solar calculator equations, after Meeus; as in eratosthenes.html) ----
-const jdOf=ms=>ms/864e5+2440587.5;
-function sunAt(ms){const T=(jdOf(ms)-2451545)/36525,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T),e=0.016708634-T*(0.000042037+0.0000001267*T);
-  const C=Math.sin(M*D)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*D)*(0.019993-0.000101*T)+Math.sin(3*M*D)*0.000289,om=125.04-1934.136*T,lam=L0+C-0.00569-0.00478*Math.sin(om*D);
-  const eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60,eps=eps0+0.00256*Math.cos(om*D),dec=Math.asin(Math.sin(eps*D)*Math.sin(lam*D))/D,y=Math.tan(eps*D/2)**2;
-  const eot=4*(y*Math.sin(2*L0*D)-2*e*Math.sin(M*D)+4*e*y*Math.sin(M*D)*Math.cos(2*L0*D)-0.5*y*y*Math.sin(4*L0*D)-1.25*e*e*Math.sin(2*M*D))/D;return {dec,eot}}
+// ---- the Sun (NOAA solar calculator equations, after Meeus): sunAt, noonOf, sunAltAt, sunRiseSet from tools/lib/sun.js ----
+/* ---- tools/lib/sun.js: where the Sun is (one shared copy) ----
+   The NOAA Solar Calculator equations (NOAA Global Monitoring Laboratory, after Jean Meeus,
+   "Astronomical Algorithms", 2nd ed. 1998): https://gml.noaa.gov/grad/solcalc/calcdetails.html
+   Accuracy: about 0.01° in the Sun's position and a few seconds in the equation of time between
+   1800 and 2100; sunrise/sunset to about a minute (NOAA: between latitudes ±72°). Time is UT (ΔT ignored).
+   sunAltAt is geometric (no refraction); sunRiseSet uses NOAA's 90.833° zenith (refraction + the Sun's radius).
+   Used by: eratosthenes.html, sky-colour.html, precession.html.
+   Gives: sunLam(jd) apparent ecliptic longitude (°) · sunAt(ms) {dec (°), eot (minutes)} ·
+   noonOf(y,m,d,lon) local solar noon (ms, UTC) · sunAltAt(ms,lat,lon) geometric altitude (°) ·
+   sunRiseSet(y,m,d,lat,lon,sgn) sunrise (sgn=+1) or sunset (-1) in ms, null if none.
+   Longitudes east positive. Self-contained: needs nothing from the page. */
+function sunNoaa(T){const R=Math.PI/180,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T);
+  const C=Math.sin(M*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*R)*(0.019993-0.000101*T)+Math.sin(3*M*R)*0.000289,om=125.04-1934.136*T;
+  return {L0,M,om,lam:L0+C-0.00569-0.00478*Math.sin(om*R)}}
+function sunLam(jd){return sunNoaa((jd-2451545)/36525).lam}
+function sunAt(ms){const R=Math.PI/180,T=(ms/864e5+2440587.5-2451545)/36525,{L0,M,om,lam}=sunNoaa(T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60,eps=eps0+0.00256*Math.cos(om*R),dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,y=Math.tan(eps*R/2)**2;
+  const eot=4*(y*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*y*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R))/R;return {dec,eot}}
 function noonOf(y,m,d,lon){let t=Date.UTC(y,m-1,d,12)-lon/15*36e5;for(let i=0;i<3;i++){const s=sunAt(t);t=Date.UTC(y,m-1,d)+(720-4*lon-s.eot)*6e4}return t}
-// geometric altitude of the Sun (degrees) at a moment
-function altAt(ms,lat,lon){const s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,ha=(utcMin+s.eot+4*lon)/4-180;
-  return Math.asin(Math.sin(lat*D)*Math.sin(s.dec*D)+Math.cos(lat*D)*Math.cos(s.dec*D)*Math.cos(ha*D))/D}
-// sunrise (sgn=+1) or sunset (sgn=-1) on a calendar day; null if the Sun does not rise/set
-function riseSet(y,m,d,lat,lon,sgn){let t=noonOf(y,m,d,lon);
-  for(let i=0;i<4;i++){const s=sunAt(t),c=(Math.cos(90.833*D)-Math.sin(lat*D)*Math.sin(s.dec*D))/(Math.cos(lat*D)*Math.cos(s.dec*D));if(Math.abs(c)>1)return null;
-    const H=Math.acos(c)/D;t=Date.UTC(y,m-1,d)+(720-4*(lon+sgn*H)-s.eot)*6e4}return t}
+function sunAltAt(ms,lat,lon){const R=Math.PI/180,s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,ha=(utcMin+s.eot+4*lon)/4-180;
+  return Math.asin(Math.sin(lat*R)*Math.sin(s.dec*R)+Math.cos(lat*R)*Math.cos(s.dec*R)*Math.cos(ha*R))/R}
+function sunRiseSet(y,m,d,lat,lon,sgn){const R=Math.PI/180;let t=noonOf(y,m,d,lon);
+  for(let i=0;i<4;i++){const s=sunAt(t),c=(Math.cos(90.833*R)-Math.sin(lat*R)*Math.sin(s.dec*R))/(Math.cos(lat*R)*Math.cos(s.dec*R));if(Math.abs(c)>1)return null;
+    const H=Math.acos(c)/R;t=Date.UTC(y,m-1,d)+(720-4*(lon+sgn*H)-s.eot)*6e4}return t}
 
 // ---- air, light and colour ----
 const airMass=alt=>{const z=90-alt;return 1/(Math.cos(z*D)+0.50572*Math.pow(96.07995-z,-1.6364))}; // Kasten & Young 1989
@@ -221,15 +232,15 @@ const tfmt=(ms,tz)=>{try{return new Date(ms).toLocaleTimeString('en-IN',{timeZon
 let P=PLACES[+$('place').value],RS=null;
 $('day').value=ymdIn(Date.now(),P[3]);
 function setDay(){P=PLACES[+$('place').value];const [y,m,d]=$('day').value.split('-').map(Number);if(!y){RS=null;return}
-  const r=riseSet(y,m,d,P[1],P[2],1),s=riseSet(y,m,d,P[1],P[2],-1),n=noonOf(y,m,d,P[2]);RS={r,s,n};
+  const r=sunRiseSet(y,m,d,P[1],P[2],1),s=sunRiseSet(y,m,d,P[1],P[2],-1),n=noonOf(y,m,d,P[2]);RS={r,s,n};
   if(r&&s){const span=Math.round((s-r)/6e4);$('tm').max=span;$('tm').disabled=false}else{$('tm').max=0;$('tm').disabled=true}}
 function setTime(ms){if(!RS||!RS.r)return;$('tm').value=Math.max(0,Math.min(+$('tm').max,Math.round((ms-RS.r)/6e4)));ch2()}
 const SKY_E=[0,1,2,3,5,7,10,14,20,28,38,50,65,80,90];
 const yOf=e=>176-e/90*164;
 function ch2(){if(!RS){return}
   const b=+$('haze').value;
-  if(!RS.r||!RS.s){const up=altAt(RS.n,P[1],P[2])>-0.833;$('setTxt').innerHTML=up?`The Sun does not set in ${esc(P[0])} on this day.`:`The Sun does not rise in ${esc(P[0])} on this day.`;$('skySvg').innerHTML='';$('daySvg').innerHTML='';$('skyKv').innerHTML='';$('tOut').textContent='';$('skySvg').setAttribute('aria-label','No sunrise or sunset on this day');$('daySvg').setAttribute('aria-label','No sunrise or sunset on this day');return}
-  const t=RS.r+(+$('tm').value)*6e4,alt=Math.max(0,altAt(t,P[1],P[2])),S=sunLight(alt,b);
+  if(!RS.r||!RS.s){const up=sunAltAt(RS.n,P[1],P[2])>-0.833;$('setTxt').innerHTML=up?`The Sun does not set in ${esc(P[0])} on this day.`:`The Sun does not rise in ${esc(P[0])} on this day.`;$('skySvg').innerHTML='';$('daySvg').innerHTML='';$('skyKv').innerHTML='';$('tOut').textContent='';$('skySvg').setAttribute('aria-label','No sunrise or sunset on this day');$('daySvg').setAttribute('aria-label','No sunrise or sunset on this day');return}
+  const t=RS.r+(+$('tm').value)*6e4,alt=Math.max(0,sunAltAt(t,P[1],P[2])),S=sunLight(alt,b);
   $('tOut').textContent=tfmt(t,P[3]);
   $('setTxt').innerHTML=`Sunset in ${esc(P[0])}: <b>${tfmt(RS.s,P[3])}</b> <span class="sub">(sunrise ${tfmt(RS.r,P[3])}, noon ${tfmt(RS.n,P[3])})</span>`;
   const K=kFor(alt,b),stops=away=>SKY_E.map(e=>`<stop offset="${(1-e/90).toFixed(3)}" stop-color="${hex(expo(skyLin(e,alt,b,away),K))}"/>`).reverse().join('');
@@ -243,7 +254,7 @@ function ch2(){if(!RS){return}
   $('skySvg').setAttribute('aria-label',`Sky away from and towards the Sun at ${tfmt(t,P[3])} in ${P[0]}: Sun ${alt.toFixed(1)} degrees up, colour ${sc}; ${Math.round(T(450)*100)} percent of blue and ${Math.round(T(700)*100)} percent of red light gets through.`);
   $('skyKv').innerHTML=`<span>Sun's height</span><b>${alt.toFixed(1)}° above the horizon</b><span>Air crossed</span><b>${S.m.toFixed(2)} × the air straight overhead</b><span>Blue (450 nm) getting through</span><b>${(T(450)*100).toFixed(T(450)<0.01?2:0)}%</b><span>Red (700 nm) getting through</span><b>${(T(700)*100).toFixed(0)}%</b><span>Sun's colour</span><b><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${sc};vertical-align:-2px;margin-right:6px"></span>${sc}</b>`;
   // the Sun's colour through the day
-  const N=7,pts=[];for(let k=0;k<N;k++){const tk=RS.r+(RS.s-RS.r)*k/(N-1),ak=Math.max(0,altAt(tk,P[1],P[2]));pts.push([tk,hex(sunLight(ak,b).rgb)])}
+  const N=7,pts=[];for(let k=0;k<N;k++){const tk=RS.r+(RS.s-RS.r)*k/(N-1),ak=Math.max(0,sunAltAt(tk,P[1],P[2]));pts.push([tk,hex(sunLight(ak,b).rgb)])}
   $('daySvg').innerHTML=pts.map(([tk,c],k)=>{const x=24+k*52;return `<circle cx="${x}" cy="24" r="16" fill="${c}"/><text x="${x}" y="62" font-size="11" fill="#c3ccd6" text-anchor="middle">${esc(tfmt(tk,P[3]))}</text>`}).join('');
   $('daySvg').setAttribute('aria-label',`Sun colour from sunrise to sunset: ${pts.map(([tk,c])=>tfmt(tk,P[3])+' '+c).join(', ')}`)}
 const now=()=>{if(!RS||!RS.r){ch2();return}const t=Date.now();setTime(t<RS.r||t>RS.s?RS.s-3600e3:t)};
@@ -284,7 +295,7 @@ $('laser').addEventListener('change',ch3);$('sh').addEventListener('input',ch3);
   const sol=sunAt(Date.UTC(2026,5,21,8,24)).dec;c('Sun over the Tropic of Cancer, June solstice 2026','+23.44°',sol.toFixed(3)+'°',Math.abs(sol-23.436)<0.01);
   const hm=(ms,tz)=>{const s=new Date(ms).toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}),[h,m]=s.split(':').map(Number);return {s,v:h*60+m}};
   for(const [n,lat,lon,tz,y,m,d,sg,pub,pm] of [['Delhi sunset, 2 Dec 2026',28.61,77.21,'Asia/Kolkata',2026,12,2,-1,'17:23 IST (timeanddate.com)',17*60+23],['Delhi sunrise, 2 Dec 2026',28.61,77.21,'Asia/Kolkata',2026,12,2,1,'06:56 IST (timeanddate.com)',6*60+56],['London sunset, 21 Jun 2026',51.51,-0.13,'Europe/London',2026,6,21,-1,'21:21 BST (timeanddate.com)',21*60+21]]){
-    const t=hm(riseSet(y,m,d,lat,lon,sg),tz);c(n,pub+'; ±2 min (different coordinates and rounding)',t.s,Math.abs(t.v-pm)<=2)}
+    const t=hm(sunRiseSet(y,m,d,lat,lon,sg),tz);c(n,pub+'; ±2 min (different coordinates and rounding)',t.s,Math.abs(t.v-pm)<=2)}
   const ro=ramanOut(532,1332);c('Raman shift arithmetic: 532 nm laser, 1332 cm⁻¹ shift','572.6 nm (internal check: 1/λ′ = 1/λ − shift)',ro.toFixed(1)+' nm',Math.abs(ro-572.6)<0.1);
   const facts=[['Raman’s Nobel Prize in Physics','1930, sole laureate (nobelprize.org)','1930'],['Raman born / died','7 Nov 1888, Tiruchirappalli / 21 Nov 1970, Bangalore (nobelprize.org)','7 Nov 1888 / 21 Nov 1970'],['First sight of the new lines','28 Feb 1928 (Raman’s own account; Wikipedia, C. V. Raman); nobelprize.org gives only “1928”','28 Feb 1928'],['Voyage on the S.S. Narkunda','September 1921; “The colour of the sea”, Nature, November 1921 (Wikipedia, C. V. Raman)','Sep 1921 / Nov 1921']];
   const txt=document.querySelector('#c-h').parentNode.textContent;

@@ -118,7 +118,7 @@ const GIBS='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi',AQ='https
 const round1=x=>Math.round(x*10)/10;   // about 11 km: the only position that ever leaves the phone
 const fx=(x,d=0)=>x==null||isNaN(x)?'–':(+x).toFixed(d);
 function ago(ms){const m=Math.round(ms/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
-async function getJSON(url,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+/*golapada-lib:getjson*/
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const CITY=[['Delhi',28.61,77.21,'Asia/Kolkata'],['Mumbai',19.08,72.88,'Asia/Kolkata'],['Bengaluru',12.97,77.59,'Asia/Kolkata'],['Chennai',13.08,80.27,'Asia/Kolkata'],['Kolkata',22.57,88.36,'Asia/Kolkata'],['Hyderabad',17.39,78.49,'Asia/Kolkata'],['Guwahati',26.14,91.74,'Asia/Kolkata'],['Thiruvananthapuram',8.52,76.94,'Asia/Kolkata'],
   ['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['New York',40.71,-74.01,'America/New_York'],['London',51.51,-0.13,'Europe/London'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Sydney',-33.87,151.21,'Australia/Sydney']];

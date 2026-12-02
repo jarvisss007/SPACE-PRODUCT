@@ -201,6 +201,12 @@ function parseFeed(j){if(!j||!Array.isArray(j.features))throw new Error('not a U
     const [lon,lat,dep]=g.coordinates;if(typeof lat!=='number'||typeof lon!=='number')continue;
     ev.push({id:String(f.id||p.code||''),m:p.mag,mt:p.magType||'',lat,lon,d:typeof dep==='number'?dep:0,t:p.time,p:String(p.place||p.title||''),u:/^https:\/\/earthquake\.usgs\.gov\//.test(p.url||'')?p.url:'',f:p.felt||0,c:typeof p.cdi==='number'?p.cdi:null,ts:p.tsunami?1:0})}
   return {gen:(j.metadata&&j.metadata.generated)||null,ev}}
+// getJSON: fetch a URL and parse its JSON reply, giving up after `ms` milliseconds (default 20 s) so a
+// stalled feed shows the page's own "could not load" message instead of hanging for ever.
+// Source: the Fetch API with an AbortController (https://developer.mozilla.org/docs/Web/API/AbortController).
+// Throws on a network error, a timeout (AbortError) or a non-2xx reply ('HTTP <status>'); sends exactly the
+// request it is given (no extra headers or options), one request per call.
+// Used by: weather.html, outdoors.html, fires.html, rivers.html, sea.html, quakes.html.
 async function getJSON(url,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 const CACHE='gp-quakes-last';
 const mem={};

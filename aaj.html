@@ -54,6 +54,7 @@ footer{color:var(--dim);font-size:13px;max-width:100ch}
 
 <script>
 (()=>{'use strict';
+/*golapada-lib:launches*/
 const TODAY=/*golapada-today*/null,QHI=/*golapada-quizhi*/null;
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 /*golapada-moon*/
@@ -109,12 +110,9 @@ let place=null;try{place=JSON.parse(localStorage.getItem('golapada-place')||'nul
       :`<b>अगले 3 दिन नहीं दिखेगा</b><span>${pl.n} से स्टेशन तभी दिखता है जब उस पर धूप हो और आपका आकाश अँधेरा हो। कुछ दिन बाद फिर देखें।</span>`)+'<button type="button" class="btn x" id="chg">शहर बदलें</button>';$('chg').onclick=pick}
   place&&CITY.some(c=>c[0]===place.n)?go(place):pick()})();
 // next launch
-(async()=>{let d=null;try{const c=JSON.parse(localStorage.getItem('gp-ll-upcoming')||'null');if(c&&Date.now()-c.t<30*60e3)d=c.d}catch(e){}
-  if(!d){try{const r=await fetch('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=25&mode=normal&hide_recent_previous=true');if(!r.ok)throw 0;const j=await r.json();
-    d=j.results.map(L=>({name:L.name,net:Date.parse(L.net),prec:(L.net_precision||{}).abbrev||'',status:(L.status||{}).abbrev||'',rocket:((L.rocket||{}).configuration||{}).full_name||'',prov:(L.launch_service_provider||{}).name||'',pad:(L.pad||{}).name||'',site:((L.pad||{}).location||{}).name||'',lat:+(L.pad||{}).latitude,lon:+(L.pad||{}).longitude,cc:(((L.pad||{}).country)||{}).alpha_3_code||'',orbit:(((L.mission||{}).orbit)||{}).name||'',desc:((L.mission||{}).description||'').slice(0,240)}));
-    try{localStorage.setItem('gp-ll-upcoming',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){$('launch').innerHTML='<span>अभी प्रक्षेपणों की सूची नहीं मिल पाई।</span>';return}}
+(async()=>{let d;try{d=await llLive()}catch(e){$('launch').innerHTML='<span>अभी प्रक्षेपणों की सूची नहीं मिल पाई।</span>';return}
   const L=d.find(x=>x.net>Date.now()-36e5),I=d.find(x=>x.cc==='IND'&&x.net>Date.now()),nm=x=>x.name.split(' | ')[1]||x.name;if(!L)return;
-  try{const c=JSON.parse(localStorage.getItem('gp-ll-upcoming')||'null');if(c&&c.t){const m=Math.round((Date.now()-c.t)/60000);$('llAgeHi').textContent='सूची '+(m<1?'अभी':m+' मिनट पहले')+' ली गई (The Space Devs)।'}}catch(e){}
+  try{const c=llCacheRead();if(c&&c.t){const m=Math.round((Date.now()-c.t)/60000);$('llAgeHi').textContent='सूची '+(m<1?'अभी':m+' मिनट पहले')+' ली गई (The Space Devs)।'}}catch(e){}
   const tick=()=>{const s=Math.max(0,(L.net-Date.now())/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60);
     $('launch').innerHTML=`<b>${nm(L)}</b><span>${L.rocket}, ${L.site.split(',')[0]} से। ${s>0?`<strong>${dd?dd+' दिन ':''}${h} घंटे ${mi} मिनट</strong> में`:'अभी'}।</span>${I&&I!==L?`<span style="color:var(--saffron)">भारत से अगला: ${nm(I)}, ${hi(new Date(I.net),{day:'numeric',month:'short'})}</span>`:''}`};tick();setInterval(tick,30000)})();
 // share picture in Hindi

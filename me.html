@@ -100,10 +100,9 @@ $('forget').addEventListener('click',e=>{e.preventDefault();put('golapada-place'
 const riseSet=(alt,a,b,h0)=>{let r=null,s=null,p=alt(a);for(let t=a+6e5;t<=b;t+=6e5){const q=alt(t);if(r==null&&p<h0&&q>=h0)r=t-6e5+6e5*(h0-p)/(q-p);if(s==null&&p>=h0&&q<h0)s=t-6e5+6e5*(p-h0)/(p-q);p=q}return [r,s]};
 const moonRaDec=t=>{const m=moonApparent(GP.jdTT(t)),la=m.lon*D,be=(m.lat||0)*D,v=[Math.cos(be)*Math.cos(la),Math.cos(be)*Math.sin(la)*Math.cos(EPS)-Math.sin(be)*Math.sin(EPS),Math.cos(be)*Math.sin(la)*Math.sin(EPS)+Math.sin(be)*Math.cos(EPS)];return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2])}};
 
-// The launch list other pages save under 'gp-ll-upcoming': {t, d:[{name, net (ms), site, …}]}, as written by
-// launch-watch.html and the home page. An older copy may hold Launch Library's raw reply ({results:[…]}), so read both.
-const llList=c=>{const d=c&&c.d,a=Array.isArray(d)?d:d&&Array.isArray(d.results)?d.results:[];
-  return a.map(r=>r&&({name:r.name,net:typeof r.net==='number'?r.net:Date.parse(r.net),site:r.site!=null?r.site:r.pad&&r.pad.location?r.pad.location.name:''})).filter(r=>r&&r.name&&isFinite(r.net))};
+// The launch list other pages save under 'gp-ll-upcoming' (launch-watch.html, the home page, …): read through
+// llList, which also reads the older raw layout ({results:[…]}).
+/*golapada-lib:launches*/
 /*golapada-road*/
 // Today's weather: one small forecast request with the position rounded to 0.1° (about 10 km); nothing else is sent.
 function wxLine(lat,lon){const el=$('wxLine');if(!el)return;const la=Math.round(lat*10)/10,lo=Math.round(lon*10)/10,k=la+','+lo;

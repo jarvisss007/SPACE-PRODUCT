@@ -1,5 +1,6 @@
 <script>
 (()=>{'use strict';
+/*golapada-lib:launches*/
 const TODAY=/*golapada-today*/null;
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 @@MOON@@
@@ -24,10 +25,7 @@ const TI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Sap
   const size=r[3]?(r[3]<1?'about '+Math.round(r[3]*1000)+' m':'about '+r[3].toFixed(1)+' km'):'';
   box.innerHTML=`<b>${r[0]}</b><span>Passes Earth on ${when} at ${ld<1?'<strong>closer than the Moon</strong> ('+ld.toFixed(2)+' Moon distances)':ld.toFixed(1)+' times the Moon’s distance'}${size?', '+size+' across':''}. It will miss.</span>`})();
 // the next rocket launch, sharing Launch Watch's 30-minute cache (the free service allows few requests an hour)
-(async()=>{const box=$('tdLaunch');let d=null;try{const c=JSON.parse(localStorage.getItem('gp-ll-upcoming')||'null');if(c&&Date.now()-c.t<30*60e3)d=c.d}catch(e){}
-  if(!d){try{const r=await fetch('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=25&mode=normal&hide_recent_previous=true');if(!r.ok)throw 0;const j=await r.json();
-    d=j.results.map(L=>({name:L.name,net:Date.parse(L.net),prec:(L.net_precision||{}).abbrev||'',status:(L.status||{}).abbrev||'',rocket:((L.rocket||{}).configuration||{}).full_name||'',prov:(L.launch_service_provider||{}).name||'',pad:(L.pad||{}).name||'',site:((L.pad||{}).location||{}).name||'',lat:+(L.pad||{}).latitude,lon:+(L.pad||{}).longitude,cc:(((L.pad||{}).country)||{}).alpha_3_code||'',orbit:(((L.mission||{}).orbit)||{}).name||'',desc:((L.mission||{}).description||'').slice(0,240)}));
-    try{localStorage.setItem('gp-ll-upcoming',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){box.innerHTML='<b>Rocket launches</b><span>Could not reach the launch list just now; Launch Watch has the full list.</span>';return}}
+(async()=>{const box=$('tdLaunch');let d;try{d=await llLive()}catch(e){box.innerHTML='<b>Rocket launches</b><span>Could not reach the launch list just now; Launch Watch has the full list.</span>';return}
   const L=d.find(x=>x.net>Date.now()-36e5)||d[0];if(!L){box.closest('.td').hidden=true;return}
   const india=d.find(x=>x.cc==='IND'&&x.net>Date.now());const nm=x=>x.name.split(' | ')[1]||x.name;
   const tick=()=>{const s=Math.max(0,(L.net-Date.now())/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60);

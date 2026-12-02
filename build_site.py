@@ -559,6 +559,7 @@ def build() -> None:
             # and every Hindi page offers its English original in the same place
             src = src.replace('<div class="wrap">', LANG_SWITCH.format(href=fname.replace(".hi.html", ".html"))
                               .replace(' lang="hi"', ' lang="en"').replace("हिन्दी में पढ़ें", "Read in English") + '<div class="wrap">', 1)
+        src = inline_libs(src, fname)
         # links between apps become relative, so the site works as one unit
         src = re.sub(r"https://claude\.ai/artifact/([A-Za-z0-9]+)",
                      lambda m: id_to_file.get(m.group(1), m.group(0)), src)
@@ -570,8 +571,7 @@ def build() -> None:
             src = src.replace(marker, CLASS_CSS + '<div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div>' + CLASS_JS + marker, 1)
         if fname == "me.html":  # My Space: the Moon and planet maths, plus meteor peaks and eclipses
             _t = (HERE / "tonight.html").read_text(encoding="utf-8")
-            _p0 = _t.index("const EL={mercury:")
-            _pl = _t[_p0:_t.index("// ---- Sun and Moon ----", _p0)]
+            _pl = (HERE / "tools" / "lib" / "planets.js").read_text(encoding="utf-8").strip() + "\n"  # the shared planet maths
             _g0 = _t.index("function gmst(jd)")
             _pl += _t[_g0:_t.index("\n", _t.index("function altaz(", _g0))]
             _me = {"showers": tdata.get("showers") or [], "eclipses": tdata.get("eclipses") or []}
@@ -631,8 +631,7 @@ def build() -> None:
             _d0 = int(_time.time() // 86400)
             qhi_days = {str(d): quiz_hi[(d * 7919) % len(quiz_hi)] for d in range(_d0 - 2, _d0 + 9)} if quiz_hi else {}
             _t = (HERE / "tonight.html").read_text(encoding="utf-8")
-            _p0 = _t.index("const EL={mercury:")
-            planets_js = _t[_p0:_t.index("// ---- Sun and Moon ----", _p0)]
+            planets_js = (HERE / "tools" / "lib" / "planets.js").read_text(encoding="utf-8").strip() + "\n"  # the shared planet maths
             _g0 = _t.index("function gmst(jd)")
             planets_js += _t[_g0:_t.index("\n", _t.index("function altaz(", _g0))]
             _aj = json.dumps({k: v for k, v in tdata.items() if k not in ("quiz", "onthis")}, ensure_ascii=False, separators=(",", ":"))
@@ -674,6 +673,22 @@ def build() -> None:
     write_offline_zip()
     write_app()
     write_seo()
+
+
+# ---- shared code: one copy in tools/lib/, written into every page that asks for it ----
+# A page marks the spot with /*golapada-lib:NAME*/ (NAME = tools/lib/NAME.js). The same maths then
+# runs identically on every page, and a fix in tools/lib/ reaches them all at the next build.
+LIB = HERE / "tools" / "lib"
+LIB_MARK = re.compile(r"/\*golapada-lib:([a-z0-9-]+)\*/")
+
+
+def inline_libs(src: str, fname: str = "") -> str:
+    def fill(m):
+        f = LIB / f"{m.group(1)}.js"
+        if not f.exists():
+            raise SystemExit(f"{fname}: asks for tools/lib/{m.group(1)}.js, which does not exist")
+        return f.read_text(encoding="utf-8").strip()
+    return LIB_MARK.sub(fill, src)
 
 
 # ---- big catalogues live in data/ and load after the page appears ----

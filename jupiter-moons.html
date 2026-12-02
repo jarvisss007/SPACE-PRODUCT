@@ -168,14 +168,8 @@ function seen(jd){const ms=moons(jd).m,vis=ms.filter(m=>!(Math.abs(m.X)<1&&!m.fr
   const c=grp.map(g=>g.reduce((a,b)=>a+b,0)/g.length).filter(x=>Math.abs(x)>=1);
   return {e:c.filter(x=>x<0).length,w:c.filter(x=>x>0).length,hidden:ms.filter(m=>Math.abs(m.X)<1&&!m.front).length}}
 
-// ---- planets: JPL Table 2a (copied from the Tonight page) ----
-const EL={earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
- jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]]};
-function helio(name,jd){const [b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*D)+x[2]*Math.sin(x[3]*T*D);M=norm(M+180)-180;
-  const es=e/D;let E=M+es*Math.sin(M*D);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*D)))/(1-e*Math.cos(E*D));const w=wb-O,xp=a*(Math.cos(E*D)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*D),cw=Math.cos(w*D),sw=Math.sin(w*D),cO=Math.cos(O*D),sO=Math.sin(O*D),cI=Math.cos(I*D),sI=Math.sin(I*D);
-  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
-const eclToEq=([x,y,z])=>[x,y*Math.cos(EPS)-z*Math.sin(EPS),y*Math.sin(EPS)+z*Math.cos(EPS)];
-const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+// ---- planets: JPL Table 2a (EL, helio, eclToEq, radec from tools/lib/planets.js) ----
+/*golapada-lib:planets*/
 function jupGeo(jd){const p=helio('jupiter',jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],d=Math.hypot(...g),el=Math.acos(-(g[0]*e[0]+g[1]*e[1]+g[2]*e[2])/(d*Math.hypot(...e)))/D;
   return {...radec(eclToEq(g)),d,el,mag:-9.4+5*Math.log10(Math.hypot(...p)*d)}}
 function sun(jd){const n=jd-2451545,L=(280.460+0.9856474*n)*D,g=(357.528+0.9856003*n)*D,lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*D;return {...radec([Math.cos(lam),Math.cos(EPS)*Math.sin(lam),Math.sin(EPS)*Math.sin(lam)]),lam}}

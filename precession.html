@@ -247,9 +247,8 @@ const ORIGIN=(()=>{const f=eclFrame(EP56);return [0,1,2].map(i=>Math.cos(A56*D)*
 const ayan=ep=>wrap180(lonOf(ORIGIN,ep)); // mean ayanāṃśa, degrees
 function zeroYear(){let a=0,b=1000;for(let i=0;i<50;i++){const m=(a+b)/2;ayan(m)>0?b=m:a=m}return a}
 function yearForAyan(A){let a=-4000,b=0;for(let i=0;i<50;i++){const m=(a+b)/2;ayan(m)>A?b=m:a=m}return a}
-// the Sun (NOAA / Meeus) and Makar Sankranti
-function sunLam(jd){const T=(jd-2451545)/36525,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T);
-  const C=Math.sin(M*D)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*D)*(0.019993-0.000101*T)+Math.sin(3*M*D)*0.000289,om=125.04-1934.136*T;return L0+C-0.00569-0.00478*Math.sin(om*D)}
+// the Sun (NOAA / Meeus; sunLam from tools/lib/sun.js) and Makar Sankranti
+/*golapada-lib:sun*/
 const sunSid=jd=>norm(sunLam(jd)-ayan(2000+(jd-2451545)/365.25)-dpsi(jd));
 function sankranti(y){let a=Date.UTC(y,0,4)/864e5+2440587.5,b=a+20;for(let i=0;i<50;i++){const m=(a+b)/2;wrap180(sunSid(m)-270)<0?a=m:b=m}return (a-2440587.5)*864e5}
 const istDate=ms=>new Date(ms).toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric'}),istTime=ms=>new Date(ms).toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
