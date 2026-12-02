@@ -499,25 +499,7 @@ function scorecard(f1){
    <p class="sub" style="margin-top:6px">Scored against Open-Meteo's record of the same models' first hours, not a station, so this shows how much the forecast changed as the day came closer, a fair test of its skill but not of its bias.</p>`}
 
 // ---------- road weather: Golapada's rules of thumb applied to the model's hourly values ----------
-const WETC=new Set([51,53,55,61,63,65,80,81,82]),STORM=new Set([95,96,99]),FRZ=new Set([48,56,57,66,67]),SNOW=new Set([71,73,75,77,85,86]);
-function hourRisk(x){const r=[],a=(l,k,v)=>r.push({l,k,v});
-  if(STORM.has(x.code))a(2,'storm');
-  if(FRZ.has(x.code))a(2,'freeze');
-  if(SNOW.has(x.code))a(2,'snow');
-  if(x.temp!=null&&x.temp<=1&&(x.pr>0||WETC.has(x.code)))a(2,'ice',x.temp);
-  if(x.vis!=null){if(x.vis<1000)a(2,'vis',x.vis);else if(x.vis<5000)a(1,'vis',x.vis)}
-  if(x.gust!=null){if(x.gust>=75)a(2,'gust',x.gust);else if(x.gust>=50)a(1,'gust',x.gust)}
-  if(x.pr!=null){if(x.pr>=4)a(2,'rain',x.pr);else if(x.pr>=0.5)a(1,'rain',x.pr)}
-  if(x.code===45||(x.temp!=null&&x.dew!=null&&x.temp-x.dew<=1&&x.gust!=null&&x.gust<15&&!(x.pr>0)))a(1,'fog');
-  return r}
-// hours: [{t,temp,dew,pr,code,gust,vis}], dry: days in a row before today with under 1 mm of rain
-function roadRisk(hours,dry){const by={};let lvl=0;const per=hours.map(x=>{const r=hourRisk(x);let m=0;
-    r.forEach(e=>{m=Math.max(m,e.l);const b=by[e.k];if(!b)by[e.k]={l:e.l,t:x.t,v:e.v,worstT:x.t};else{b.l=Math.max(b.l,e.l);
-      const worse=e.k==='vis'||e.k==='ice'?e.v<b.v:e.v>b.v;if(e.v!=null&&worse){b.v=e.v;b.worstT=x.t}}});lvl=Math.max(lvl,m);return m});
-  const wi=hours.findIndex(x=>x.pr>=0.2);
-  if(wi>=0&&dry>=7){by.slick={l:1,t:hours[wi].t,v:dry};lvl=Math.max(lvl,1);per[wi]=Math.max(per[wi],1)}
-  return {lvl,by,per}}
-const LVL=[['Good driving weather','ok','Good'],['Take care','','Care'],['Hazardous weather','bad','Hazard']];
+/*golapada-road*/
 function renderRoad(f1,fetchedAt){
   const H=f1.hourly,us=/^America\//.test(P.tz||f1.timezone);
   if(!H||!H.visibility){$('roadV').textContent='Reload to see road weather.';$('roadWhy').innerHTML='';$('roadTbl').innerHTML='';$('srcRoad').textContent='';$('roadNote').textContent='';return}

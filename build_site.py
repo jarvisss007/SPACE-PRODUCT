@@ -543,13 +543,15 @@ def build() -> None:
             _me = {"showers": tdata.get("showers") or [], "eclipses": tdata.get("eclipses") or []}
             src = (src.replace("/*golapada-me*/null", json.dumps(_me, ensure_ascii=False, separators=(",", ":")), 1)
                    .replace("/*golapada-moon*/", moon_js, 1).replace("/*golapada-planets*/", _pl, 1)
-                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1)
+                   .replace("/*golapada-road*/", (HERE / "tools" / "road_rules.js").read_text(encoding="utf-8"), 1))
         if fname == "weather.html":  # Weather and Climate: the same city list as My Space, and the panchang engine for sunrise
             _m = (HERE / "me.html").read_text(encoding="utf-8")
             _c0 = _m.index("CITY=[") + 5
             _cities = json.loads(_m[_c0:_m.index("]];", _c0) + 2].replace(",IN]", ",'Asia/Kolkata']").replace("'", '"'))
             src = (src.replace("/*golapada-cities*/null", json.dumps(_cities, ensure_ascii=False, separators=(",", ":")), 1)
-                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1)
+                   .replace("/*golapada-road*/", (HERE / "tools" / "road_rules.js").read_text(encoding="utf-8"), 1))
         if fname == "born.html":  # Your Space Birthday: history by date, plus the counts it compares a lifetime against
             _il = (HERE / "isro-launches.html").read_text(encoding="utf-8")
             _rows = json.loads(re.search(r"^const L=(\[.*?\])\.map", _il, re.M).group(1))

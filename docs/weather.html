@@ -616,6 +616,7 @@ function scorecard(f1){
    <p class="sub" style="margin-top:6px">Scored against Open-Meteo's record of the same models' first hours, not a station, so this shows how much the forecast changed as the day came closer, a fair test of its skill but not of its bias.</p>`}
 
 // ---------- road weather: Golapada's rules of thumb applied to the model's hourly values ----------
+// Golapada road-weather rules of thumb, shared by weather.html and me.html (injected by build_site.py).
 const WETC=new Set([51,53,55,61,63,65,80,81,82]),STORM=new Set([95,96,99]),FRZ=new Set([48,56,57,66,67]),SNOW=new Set([71,73,75,77,85,86]);
 function hourRisk(x){const r=[],a=(l,k,v)=>r.push({l,k,v});
   if(STORM.has(x.code))a(2,'storm');
@@ -635,6 +636,15 @@ function roadRisk(hours,dry){const by={};let lvl=0;const per=hours.map(x=>{const
   if(wi>=0&&dry>=7){by.slick={l:1,t:hours[wi].t,v:dry};lvl=Math.max(lvl,1);per[wi]=Math.max(per[wi],1)}
   return {lvl,by,per}}
 const LVL=[['Good driving weather','ok','Good'],['Take care','','Care'],['Hazardous weather','bad','Hazard']];
+// one short phrase for the main reason, for one-line alerts (My Space)
+function roadBrief(R,us){const B=R.by,h=s=>{const x=+s.slice(11,13);return `${(x%12)||12} ${x<12?'am':'pm'}`},
+    kmh=x=>`${Math.round(x)} km/h`+(us?` (${Math.round(x*0.621371)} mph)`:''),km=m=>`${(m/1000).toFixed(1)} km`+(us?` (${(m/1609.34).toFixed(1)} mi)`:'');
+  const P={storm:b=>`thunderstorm from ${h(b.t)}`,freeze:b=>`freezing rain or fog from ${h(b.t)}`,snow:b=>`snow from ${h(b.t)}`,ice:b=>`black ice possible around ${h(b.worstT)}`,
+    vis:b=>`visibility down to ${km(b.v)} around ${h(b.worstT)}`,gust:b=>`gusts up to ${kmh(b.v)} around ${h(b.worstT)}`,rain:b=>`rain up to ${b.v.toFixed(1)} mm an hour around ${h(b.worstT)}`,
+    slick:b=>`first rain in ${b.v} days from ${h(b.t)}, slippery roads`,fog:b=>`fog may form from ${h(b.t)}`};
+  const ks=['storm','freeze','snow','ice','vis','gust','rain','slick','fog'].filter(k=>B[k]).sort((x,y)=>B[y].l-B[x].l);
+  return ks.slice(0,2).map(k=>P[k](B[k])).join('; ')}
+
 function renderRoad(f1,fetchedAt){
   const H=f1.hourly,us=/^America\//.test(P.tz||f1.timezone);
   if(!H||!H.visibility){$('roadV').textContent='Reload to see road weather.';$('roadWhy').innerHTML='';$('roadTbl').innerHTML='';$('srcRoad').textContent='';$('roadNote').textContent='';return}

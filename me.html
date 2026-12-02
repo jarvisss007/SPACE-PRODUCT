@@ -53,7 +53,7 @@ footer{color:var(--dim);font-size:12.5px;max-width:110ch}
     </div>
   </header>
 
-  <section class="card" aria-labelledby="h-today"><h2 id="h-today">Today in <span id="cityName"></span></h2><p class="big" id="todayLine"></p><p id="wxLine" style="margin:0 0 10px;font-size:15px"></p><div class="tiles" id="today"></div><p class="note" id="srcToday" style="margin-top:10px"></p></section>
+  <section class="card" aria-labelledby="h-today"><h2 id="h-today">Today in <span id="cityName"></span></h2><p class="big" id="todayLine"></p><p id="wxLine" style="margin:0 0 10px;font-size:15px"></p><p id="roadLine" style="margin:0 0 10px;font-size:15px" hidden></p><div class="tiles" id="today"></div><p class="note" id="srcToday" style="margin-top:10px"></p></section>
   <section class="card" aria-labelledby="h-tonight"><h2 id="h-tonight">Tonight's sky from <span class="cn"></span></h2><p class="big" id="tonightLine"></p><div class="tiles" id="tonight"></div>
     <p class="note" style="margin-top:10px">For star names, constellations and the space station's passes, open <a href="tonight.html">Tonight's Sky</a> and <a href="satellite-watch.html">Satellite Watch</a>.</p></section>
   <section class="card trad" aria-labelledby="h-trad"><h2 id="h-trad">Your day in the traditions</h2><p class="note">Panchang, Rahu kaal, dasha and numerology are traditions, not measurements, and are shown as they are traditionally worked out. Tests have found them no better than chance; see <a href="born.html">Your Space Birthday</a> for the details.</p><div class="tiles" id="trad"></div><p class="note" id="srcTrad" style="margin-top:10px"></p></section>
@@ -100,14 +100,22 @@ $('forget').addEventListener('click',e=>{e.preventDefault();put('golapada-place'
 const riseSet=(alt,a,b,h0)=>{let r=null,s=null,p=alt(a);for(let t=a+6e5;t<=b;t+=6e5){const q=alt(t);if(r==null&&p<h0&&q>=h0)r=t-6e5+6e5*(h0-p)/(q-p);if(s==null&&p>=h0&&q<h0)s=t-6e5+6e5*(p-h0)/(p-q);p=q}return [r,s]};
 const moonRaDec=t=>{const m=moonApparent(GP.jdTT(t)),la=m.lon*D,be=(m.lat||0)*D,v=[Math.cos(be)*Math.cos(la),Math.cos(be)*Math.sin(la)*Math.cos(EPS)-Math.sin(be)*Math.sin(EPS),Math.cos(be)*Math.sin(la)*Math.sin(EPS)+Math.sin(be)*Math.cos(EPS)];return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2])}};
 
+/*golapada-road*/
 // Today's weather: one small forecast request with the position rounded to 0.1° (about 10 km); nothing else is sent.
 function wxLine(lat,lon){const el=$('wxLine');if(!el)return;const la=Math.round(lat*10)/10,lo=Math.round(lon*10)/10,k=la+','+lo;
   const WX={0:'clear',1:'mainly clear',2:'partly cloudy',3:'overcast',45:'fog',48:'freezing fog',51:'light drizzle',53:'drizzle',55:'heavy drizzle',56:'freezing drizzle',57:'freezing drizzle',61:'light rain',63:'rain',65:'heavy rain',66:'freezing rain',67:'freezing rain',71:'light snow',73:'snow',75:'heavy snow',77:'snow grains',80:'light showers',81:'showers',82:'violent showers',85:'snow showers',86:'snow showers',95:'thunderstorm',96:'thunderstorm with hail',99:'thunderstorm with hail'};
   const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
   const show=(c,tx,tn,pp,t)=>{el.innerHTML=`<b>Today's weather:</b> ${Math.round(c.temperature_2m)}° now, ${WX[c.weather_code]||''} · high ${Math.round(tx)}°, low ${Math.round(tn)}° · ${pp==null?'–':pp}% chance of rain. <a href="weather.html">Weather and Climate →</a><br><span style="font-size:12.5px;color:#8a97a8">Forecast models via Open-Meteo, ${ago(t)}. Only ${la}°, ${lo}° is sent.</span>`};
   const fromCache=()=>{try{const c=JSON.parse(localStorage.getItem('gp-wx-last')||'null');if(!c||c.k!==k)return false;const d=c.f1.daily,i=d.time.indexOf(c.f1.current.time.slice(0,10));if(i<0)return false;show(c.f1.current,d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i],c.t);return true}catch(e){return false}};
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&timezone=auto&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1`)
-   .then(r=>{if(!r.ok)throw 0;return r.json()}).then(f=>show(f.current,f.daily.temperature_2m_max[0],f.daily.temperature_2m_min[0],f.daily.precipitation_probability_max[0],Date.now()))
+  // Road weather for the next 12 hours, from the same request: shown only when it is fresh, never from the offline copy.
+  const road=f=>{const rl=$('roadLine');if(!rl)return;rl.hidden=true;const H=f.hourly;if(!H||!H.visibility)return;
+    const hours=H.time.slice(0,12).map((t,j)=>({t,temp:H.temperature_2m[j],dew:H.dew_point_2m[j],pr:H.precipitation[j],code:H.weather_code[j],gust:H.wind_gusts_10m[j],vis:H.visibility[j]}));
+    const d=f.daily;let dry=0;for(let j=d.time.length-2;j>=0;j--){const p=d.precipitation_sum[j];if(p==null||p>=1)break;dry++}
+    const R=roadRisk(hours,dry),us=/^America\//.test(f.timezone||'');
+    rl.innerHTML=R.lvl?`<b style="color:${R.lvl>1?'#ff6b5e':'#ffb347'}">${R.lvl>1?'Hazardous road weather':'Roads: take care'}:</b> ${roadBrief(R,us)}. <a href="weather.html#road">Is it safe to drive? →</a>`
+      :`<b>Roads:</b> no weather worries in the next 12 hours. <a href="weather.html#road">Is it safe to drive? →</a>`;rl.hidden=false};
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&timezone=auto&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&forecast_days=1&past_days=10&hourly=temperature_2m,dew_point_2m,precipitation,weather_code,wind_gusts_10m,visibility&forecast_hours=12`)
+   .then(r=>{if(!r.ok)throw 0;return r.json()}).then(f=>{const d=f.daily,i=d.time.length-1;show(f.current,d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i],Date.now());road(f)})
    .catch(()=>{if(!fromCache())el.innerHTML='<a href="weather.html">Weather and Climate →</a>'})}
 function draw(){
   const c=CITY[+$('city').value]||CITY[0],[cn,lat,lon,tz]=c,now=Date.now(),bIso=$('bd').value;
