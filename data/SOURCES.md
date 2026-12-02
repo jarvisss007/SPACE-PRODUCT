@@ -1,6 +1,6 @@
 # Data sources and their terms
 
-Every outside source Golapada's Weather and Climate page (weather.html) and My Space's weather line use: what it is used for, the terms as checked on 1–2 December 2026, the credit shown in the page footer, and what would change **if Golapada became commercial**.
+Every outside source Golapada's Weather and Climate page (weather.html), My Space's weather line, Tonight's stargazing score and the star maps (tonight.html, stars.html) use: what it is used for, the terms as checked on 1–2 December 2026, the credit shown in the page footer, and what would change **if Golapada became commercial**.
 
 Golapada today is free and non-commercial. Nothing here is legal advice; re-check the terms before any change in how Golapada is run.
 
@@ -16,6 +16,8 @@ Golapada today is free and non-commercial. Nothing here is legal advice; re-chec
 | **NOAA SWPC** (services.swpc.noaa.gov) | Kp index and forecast, solar wind, flares, alerts | US government data, generally public domain. **Not confirmed on a current SWPC page:** the disclaimer page returns 404; an archived SWPC page says the data are public domain. | "NOAA Space Weather Prediction Center" in the footer and the source line | No change expected; keep the credit. |
 | **NOAA Aviation Weather Center** METAR API (aviationweather.gov) | Only the offline check `tools/check_weather.mjs` (station reports for tests/weather_check.md). Not used by the page; it blocks browser calls anyway. | 100 requests a minute, custom User-Agent recommended; US government data | Named in tests/weather_check.md | No change expected. |
 | **RainViewer** radar | **Not used.** | Since 1 Jan 2026 the free API is for "personal and educational use only", zoom 7 at most, one colour scheme, 100 requests/IP/min, past radar only (no nowcast, no satellite) (rainviewer.com/api.html). Radar coverage over India is thin. | — | Would need RainViewer's paid API. |
+| **Yale Bright Star Catalogue**, 5th revised edition (Hoffleit and Warren 1991), via the Harvard-Smithsonian mirror tdc-www.harvard.edu/catalogs/bsc5.html | Star positions, brightness and colour in data/sky.json (built offline by tools/build_sky.py; the pages fetch nothing from it) | NASA/ADC and Yale catalogue, distributed freely for decades and generally treated as public domain; no licence terms are attached on the mirror | "Yale Bright Star Catalogue, 5th revised edition" in the stars.html footer | Same: no change needed, but **confirm by hand** that no mirror adds terms |
+| **d3-celestial** by Olaf Frohn (github.com/ofrohn/d3-celestial) | Constellation stick figures and names in English and Hindi (data/sky.json) | BSD 3-Clause (checked 2 Dec 2026): free use, including commercial, if the copyright notice and licence text travel with redistributed copies | "d3-celestial by Olaf Frohn (BSD 3-Clause)" in the stars.html footer and in data/sky.json | Covered; keep the notice. Ship the licence text in the repo if the data is redistributed outside the site |
 | Golapada panchang engine (tools/panchang_core.js) | Sunrise and sunset | Golapada's own code (Meeus, *Astronomical Algorithms*) | "Golapada's own panchang engine (Meeus)" | — |
 
 ## What leaves the phone
@@ -24,6 +26,6 @@ Only the chosen city's position, rounded to 0.1° (about 10 km), goes to Open-Me
 
 ## If Golapada goes commercial: what must change
 
-1. **Open-Meteo**: buy an API plan, or move to another licensed source. This affects the forecast, air quality, projections, and any rebuild of the climate packs.
+1. **Open-Meteo**: buy an API plan, or move to another licensed source. This affects the forecast, air quality, projections, the stargazing cloud forecast, and any rebuild of the climate packs.
 2. **EUMETSAT pictures**: get a licence, or switch India to NASA GIBS Himawari (open data, but a steeper, more oblique view of India).
 3. Everything else (GIBS, NOAA, ERA5, CAMS, CMIP6) can stay, with the same credits.

@@ -32,6 +32,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:
 .big{font-family:var(--display);font-size:clamp(22px,3.4vw,30px);line-height:1.15;color:var(--ink);max-width:60ch}
 input[type=range]{accent-color:var(--night);padding:0}
 footer{color:var(--dim);font-size:12.5px;max-width:100ch}
+.gbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px;margin:8px 0 4px}.gbar div{background:var(--panel2);border-radius:6px;padding:5px 2px 4px;text-align:center;font-size:11.5px;color:var(--dim);border-bottom:4px solid #3a4656}.gbar b{display:block;font:700 20px/1.1 var(--display);color:var(--ink)}
+.gbar .g3{border-bottom-color:var(--ok)}.gbar .g2{border-bottom-color:var(--gold)}
+.why{margin:8px 0;padding-left:20px;font-size:14px;color:#c3ccd6}.why li{margin:3px 0}
 </style>
 
 <div class="wrap">
@@ -64,12 +67,20 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <label class="f">Longitude<input type="number" id="lon" step="0.01"></label>
       <label class="f">Night of<input type="date" id="day"></label>
     </div>
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="geo">Use my location</button><span class="note" id="geoTxt">Your location stays on this page.</span></div>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="geo">Use my location</button><span class="note" id="geoTxt">Only your position rounded to about 10 km is sent, to Open-Meteo, for the cloud forecast.</span></div>
   </section>
 
   <section class="card">
     <p class="big" id="headline"></p>
     <div class="see" id="see"></div>
+  </section>
+
+  <section class="card" id="gaze" aria-labelledby="gaze-h">
+    <h2 id="gaze-h">Stargazing tonight</h2>
+    <p class="big" id="gazeV" role="status">Checking the cloud forecast…</p>
+    <div class="gbar" id="gazeBar"></div>
+    <ul class="why" id="gazeWhy"></ul>
+    <p class="note" id="gazeSrc"></p>
   </section>
 
   <div class="two">
@@ -78,6 +89,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <canvas id="sky" aria-label="All-sky map: the centre is straight overhead, the edge is the horizon, north at the top"></canvas>
       <label class="f" style="margin-top:10px">Time <b id="oT" style="color:var(--ink);font-family:var(--display);font-size:17px"></b><input type="range" id="iT" min="0" max="1000" value="120"></label>
       <p class="note">Centre is straight overhead, the edge is the horizon. North is at the top and east is on the left, as it looks when you lie on your back with your head to the north.</p>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13.5px;color:#c3ccd6"><input type="checkbox" id="conOn" checked style="width:auto"> Show constellation lines and names (<a href="stars.html">draw them yourself</a>)</label>
     </section>
     <section class="card">
       <h2>The night</h2>
@@ -169,12 +181,12 @@ const height=h=>h<10?'just above the horizon':h<25?'low in the sky':h<55?'halfwa
 // ---- stars (J2000, Hipparcos) ----
 const STARS=[['Sirius',101.287,-16.716,-1.46],['Canopus',95.988,-52.696,-0.74],['Arcturus',213.915,19.182,-0.05],['Vega',279.235,38.784,0.03],['Capella',79.172,45.998,0.08],['Rigel',78.634,-8.202,0.13],['Procyon',114.825,5.225,0.34],['Betelgeuse',88.793,7.407,0.5],['Achernar',24.429,-57.237,0.46],['Altair',297.696,8.868,0.76],['Aldebaran',68.980,16.509,0.86],['Antares',247.352,-26.432,1.06],['Spica',201.298,-11.161,0.97],['Pollux',116.329,28.026,1.14],['Fomalhaut',344.413,-29.622,1.16],['Deneb',310.358,45.280,1.25],['Regulus',152.093,11.967,1.35],['Polaris',37.955,89.264,1.98]].map(([n,ra,de,m])=>({n,ra:ra*D,dec:de*D,m}));
 // ---- place ----
-const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
 $('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')+'<option value="x">Typed position</option>';
 const setCity=i=>{$('lat').value=CITIES[i][1];$('lon').value=CITIES[i][2]};setCity(0);
 const today=new Date();$('day').value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
 $('city').onchange=()=>{if($('city').value!=='x')setCity(+$('city').value);run()};['lat','lon'].forEach(id=>$(id).addEventListener('change',()=>{$('city').value='x';run()}));$('day').addEventListener('change',run);
-$('geo').onclick=()=>{if(!navigator.geolocation){$('geoTxt').textContent='Location is not available here.';return}navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude.toFixed(2);$('lon').value=p.coords.longitude.toFixed(2);$('city').value='x';$('geoTxt').textContent='Using your location; it stays on this page.';run()},()=>{$('geoTxt').textContent='Location not shared; pick a city instead.'},{timeout:8000})};
+$('geo').onclick=()=>{if(!navigator.geolocation){$('geoTxt').textContent='Location is not available here.';return}navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude.toFixed(2);$('lon').value=p.coords.longitude.toFixed(2);$('city').value='x';$('geoTxt').textContent='Using your location. Only a position rounded to about 10 km leaves this page, for the cloud forecast.';run()},()=>{$('geoTxt').textContent='Location not shared; pick a city instead.'},{timeout:8000})};
 // ---- the night ----
 let N=null,tf,df;
 // times are shown in the chosen place's own time zone; a typed position gets local solar time
@@ -202,7 +214,7 @@ function run(){zone();const lat=+$('lat').value||0,lon=+$('lon').value||0,[y,mo,
   cards+=vis.filter(v=>!v.best).map(v=>`<div class="obj dim"><b>${v.name}</b><span>Not well placed tonight: ${v.ev.alt>0?'too close to the Sun’s glare':'below the horizon during darkness'}.</span></div>`).join('');
   $('see').innerHTML=cards;
   $('night').innerHTML=`<span>Sunset</span><b>${set?df.format(set):'no sunset'}</b><span>Dark enough for stars</span><b>${dusk?df.format(dusk):'—'}</b><span>Fully dark</span><b>${dark?df.format(dark):'never fully dark'}</b><span>Dawn begins</span><b>${dawn?df.format(dawn):'—'}</b><span>Sunrise</span><b>${rise?df.format(rise):'no sunrise'}</b><span>Moon</span><b>${phaseName}, ${Math.round(ph.k*100)}% lit</b>`;
-  passes();drawSky()}
+  passes();drawSky();gazeSoon()}
 // ---- satellites ----
 const SAT=(typeof TLE!=='undefined'&&window.satellite)?TLE.filter(t=>t[3]==='station'||t[3]==='science').map(t=>({name:t[0]==='ISS (ZARYA)'?'Space station (ISS)':t[0]==='CSS (TIANHE)'?'China’s Tiangong':t[0]==='HST'?'Hubble':t[0],rec:satellite.twoline2satrec(t[1],t[2])})):[];
 function sunVec(date){const s=sun(jdOf(date.getTime()));return [Math.cos(s.dec)*Math.cos(s.ra),Math.cos(s.dec)*Math.sin(s.ra),Math.sin(s.dec)]}
@@ -218,6 +230,7 @@ function drawSky(){if(!N)return;const c=$('sky'),g=c.getContext('2d'),w=c.client
   const sa=altaz(sun(jd),jd,N.lat,N.lon).alt,bg=g.createRadialGradient(cx,cy,0,cx,cy,R);const k=Math.max(0,Math.min(1,(sa+18)/18));bg.addColorStop(0,`rgb(${8+k*30},${12+k*40},${30+k*70})`);bg.addColorStop(1,`rgb(${14+k*50},${20+k*60},${44+k*90})`);
   g.clearRect(0,0,w,w);g.fillStyle=bg;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.strokeStyle='rgba(231,237,243,.12)';for(const a of [30,60]){g.beginPath();g.arc(cx,cy,(90-a)/90*R,0,7);g.stroke()}
   g.font='600 12px "Saira Condensed",sans-serif';g.fillStyle='#8a97a8';for(const [a,l] of [[0,'N'],[90,'E'],[180,'S'],[270,'W']]){const [x,y]=P(-4,a);g.fillText(l,x-4,y+4)}
+  skyLayer(g,P,jd,sa);
   for(const s of STARS){const h=altaz(s,jd,N.lat,N.lon);if(h.alt<0)continue;const [x,y]=P(h.alt,h.az),r=Math.max(1,2.6-s.m*0.7);g.fillStyle=`rgba(230,236,255,${Math.max(.35,1-(1-k)*0)*(sa>-6?0.35:1)})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(s.m<0.6){g.fillStyle='rgba(157,184,255,.7)';g.fillText(s.n,x+4,y-3)}}
   const COL={mercury:'#c9c0b5',venus:'#fff3c4',mars:'#ff8a5c',jupiter:'#f0d7a8',saturn:'#e8cf8a'};
   for(const v of N.vis){const o=planet(v.p,jd),h=altaz(o,jd,N.lat,N.lon);if(h.alt<0)continue;const [x,y]=P(h.alt,h.az),r=Math.max(2.5,4.5-o.mag*0.8);g.fillStyle=COL[v.p];g.shadowColor=COL[v.p];g.shadowBlur=8;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowBlur=0;g.fillStyle='#ffe7a8';g.font='700 13px "Saira Condensed",sans-serif';g.fillText(v.name.toUpperCase(),x+r+3,y+4)}
@@ -310,7 +323,64 @@ $('nakOn').addEventListener('change',drawSky);
 // checks for the nakshatra card: a Moon position checked against NASA JPL's DE421, and a published full Moon
 (()=>{const b=moonSid(jdOf(Date.UTC(2000,7,12,18,40)));let x=Date.UTC(2026,10,24,13,0);while(tithiOf(jdOf(x))===14&&x<Date.UTC(2026,10,24,17))x+=60000;const pub=Date.UTC(2026,10,24,14,53),d=Math.abs(x-pub)/60000;
   $('check').insertAdjacentHTML('beforeend',`<tr><td>Moon’s sidereal longitude, 12 Aug 2000 18:40 UTC (Lahiri)</td><td>269.70° (NASA JPL DE421)</td><td>${b.toFixed(2)}°</td><td class="n ${Math.abs(b-269.70)<0.05?'ok':'mid'}">${(Math.abs(b-269.70)*60).toFixed(1)}′</td></tr><tr><td>Purnima ends at the full Moon, 24 Nov 2026</td><td>${new Date(pub).toISOString().slice(0,16).replace('T',' ')}</td><td>${new Date(x).toISOString().slice(0,16).replace('T',' ')}</td><td class="n ${d<10?'ok':'mid'}">${Math.round(d)} min</td></tr>`)})();
+// ---- constellations on the sky map (Yale Bright Star Catalogue; figures from d3-celestial, BSD) ----
+const SKY_INLINE=/*golapada-data:sky*/null;let SKYD=null,SKYO=[];
+function setSky(d){SKYD=d;SKYO=d.s.map(s=>({ra:s[0]*D,dec:s[1]*D,m:s[2]}));drawSky();if(GZ)gazeRender()}
+function skyLayer(g,P,jd,sa){if(!SKYD||!N)return;const day=sa>-6,H=SKYO.map(o=>altaz(o,jd,N.lat,N.lon));g.save();
+  if($('conOn').checked){g.lineWidth=1;g.strokeStyle=`rgba(116,199,255,${day?0.12:0.34})`;
+    for(const c of SKYD.c)for(const p of c.l){g.beginPath();let pen=false;for(const i of p){const h=H[i];if(h.alt<0){pen=false;continue}const [x,y]=P(h.alt,h.az);if(pen)g.lineTo(x,y);else g.moveTo(x,y);pen=true}g.stroke()}
+    g.fillStyle=`rgba(157,184,255,${day?0.25:0.6})`;g.font='500 11px "Saira Condensed",sans-serif';
+    for(const c of SKYD.c){if(c.r>2)continue;const h=altaz({ra:c.p[0]*D,dec:c.p[1]*D},jd,N.lat,N.lon);if(h.alt<8)continue;const [x,y]=P(h.alt,h.az);g.fillText(c.n.toUpperCase(),x-12,y)}}
+  for(let i=0;i<SKYO.length;i++){const s=SKYO[i],h=H[i];if(s.m>4.6||h.alt<0)continue;const [x,y]=P(h.alt,h.az);g.fillStyle=`rgba(220,228,255,${(day?0.25:0.85)*Math.min(1,1.25-s.m*0.15)})`;g.beginPath();g.arc(x,y,Math.max(0.6,2.3-s.m*0.4),0,7);g.fill()}
+  g.restore()}
+$('conOn').addEventListener('change',drawSky);
+
+// ---- stargazing tonight: cloud forecast from Open-Meteo, darkness and moonlight worked out here ----
+const OMF='https://api.open-meteo.com/v1/forecast',r1=x=>Math.round(x*10)/10;
+// 0-10 for one hour: darkness x clear sky x moonlight x haze. City lights are not known, so not counted.
+function gazeScore(o){const dark=o.sa<=-18?1:o.sa<=-12?0.7:o.sa<=-6?0.3:0,clear=1-Math.min(100,Math.max(0,o.cloud))/100,
+  moon=o.mAlt>0?1-0.6*o.mk*Math.min(1,(o.mAlt+5)/35):1,haze=o.vis==null?1:o.vis<5000?0.5:o.vis<15000?0.8:1;return Math.round(10*dark*clear*moon*haze)}
+let gzT=null,GZ=null;
+const gzAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
+function gazeSoon(){clearTimeout(gzT);gzT=setTimeout(gaze,500)}
+async function gaze(){if(!N)return;const sunA=t=>altaz(sun(jdOf(t)),jdOf(t),N.lat,N.lon).alt,hrs=[];
+  for(let t=Math.ceil(N.t0/36e5)*36e5;t<=N.t1;t+=36e5)if(sunA(t)<-6)hrs.push(t);
+  const la=r1(N.lat),lo=r1(N.lon);$('gazeSrc').textContent='';
+  if(!hrs.length){GZ=null;$('gazeV').textContent='No real darkness tonight here: the Sun never sinks far enough below the horizon.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
+  if(hrs[0]>Date.now()+15*864e5||hrs[hrs.length-1]<Date.now()-88*864e5){GZ=null;$('gazeV').textContent='The cloud forecast covers the last three months and the next 15 days. Pick a night in that range to score it.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
+  const d0=new Date(hrs[0]).toISOString().slice(0,10),d1=new Date(hrs[hrs.length-1]).toISOString().slice(0,10);
+  const url=`${OMF}?latitude=${la}&longitude=${lo}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,relative_humidity_2m&timezone=GMT&start_date=${d0}&end_date=${d1}`;
+  if(GZ&&GZ.k===url){GZ.hrs=hrs;gazeRender();return}
+  $('gazeV').textContent='Checking the cloud forecast…';
+  let f=null,at=Date.now(),cached=false;
+  try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000),r=await fetch(url,{signal:c.signal});clearTimeout(tm);if(!r.ok)throw 0;f=await r.json();try{localStorage.setItem('gp-stargaze-last',JSON.stringify({k:url,t:at,f}))}catch(e){}}
+  catch(e){try{const c=JSON.parse(localStorage.getItem('gp-stargaze-last')||'null');if(c&&c.k===url){f=c.f;at=c.t;cached=true}}catch(e2){}}
+  if(!N||r1(N.lat)!==la||r1(N.lon)!==lo)return;
+  if(!f){GZ=null;$('gazeV').textContent='The cloud forecast did not load. Darkness and the Moon above still hold; check the connection and reload for clouds.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
+  GZ={k:url,f,at,cached,hrs,la,lo};gazeRender()}
+function gazeRender(){const {f,hrs,at,cached,la,lo}=GZ,T=f.hourly.time,rows=[];
+  for(const t of hrs){const i=T.indexOf(new Date(t).toISOString().slice(0,13)+':00');if(i<0)continue;const jd=jdOf(t),mh=altaz(moon(jd),jd,N.lat,N.lon),o={t,sa:altaz(sun(jd),jd,N.lat,N.lon).alt,cloud:f.hourly.cloud_cover[i],hi:f.hourly.cloud_cover_high[i],lowmid:Math.max(f.hourly.cloud_cover_low[i],f.hourly.cloud_cover_mid[i]),vis:f.hourly.visibility[i],rh:f.hourly.relative_humidity_2m[i],mAlt:mh.alt,mk:moonPhase(jd).k};
+    if(o.cloud==null)continue;o.s=gazeScore(o);rows.push(o)}
+  if(!rows.length){$('gazeV').textContent='No cloud forecast for these hours yet.';$('gazeBar').innerHTML='';$('gazeWhy').innerHTML='';return}
+  const best=Math.max(...rows.map(r=>r.s)),bi=rows.findIndex(r=>r.s===best);let a=bi,b=bi;while(a>0&&rows[a-1].s>=best-1)a--;while(b<rows.length-1&&rows[b+1].s>=best-1)b++;
+  const verdict=best>=7?['A good night for stars','var(--ok)']:best>=4?['Patchy: some good spells','var(--gold)']:best>=1?['A poor night for stars','var(--bad)']:['Clouded out','var(--bad)'];
+  $('gazeV').innerHTML=`<b style="color:${verdict[1]}">${verdict[0]}</b>${best?` · best ${best}/10, ${a===b?'around '+tf.format(rows[a].t):'from '+tf.format(rows[a].t)+' to '+tf.format(rows[b].t+36e5)}`:''}`;
+  $('gazeBar').innerHTML=rows.map(r=>`<div class="${r.s>=7?'g3':r.s>=4?'g2':'g1'}"><b>${r.s}</b>${tf.format(r.t).replace(/:00| local/g,'')}</div>`).join('');
+  const dk=rows.filter(r=>r.sa<-12),use=dk.length?dk:rows,avg=k=>use.reduce((s,r)=>s+r[k],0)/use.length,why=[];
+  const ac=avg('cloud');why.push(ac<20?'Mostly clear skies through the dark hours.':avg('hi')>40&&avg('lowmid')<25?`Mostly thin high cloud (about ${Math.round(ac)}%): bright stars and planets show through, faint stars and the Milky Way don't.`:`Cloud cover about ${Math.round(ac)}% on average through the dark hours.`);
+  const mu=rows.filter(r=>r.mAlt>0&&r.mk>0.3);if(mu.length)why.push(`The Moon, ${Math.round(mu[0].mk*100)}% lit, is up from ${tf.format(mu[0].t)} to ${tf.format(mu[mu.length-1].t)} and washes out faint stars${mu.length<rows.length?'; the sky is darker without it':''}.`);
+  else if(rows.some(r=>r.mk>0.3))why.push('The Moon is below the horizon through the dark hours: good for faint stars.');
+  const vmin=Math.min(...rows.map(r=>r.vis??99999));if(vmin<10000)why.push(`Hazy or misty air at times (visibility down to about ${(vmin/1000).toFixed(1)} km).`);
+  if(Math.max(...rows.map(r=>r.rh))>=90)why.push('Damp air: dew will form on binoculars and telescopes, so keep them covered until you use them.');
+  if(SKYD&&best>0){const t=rows[bi].t,jd=jdOf(t),up=SKYD.c.filter(c=>c.r===1).map(c=>({c,a:altaz({ra:c.p[0]*D,dec:c.p[1]*D},jd,N.lat,N.lon).alt})).filter(x=>x.a>40).sort((x,y)=>y.a-x.a).slice(0,5);
+    if(up.length)why.push(`High at ${tf.format(t)}: ${up.map(x=>`<a href="stars.html?c=${x.c.id}">${x.c.n}</a>`).join(', ')}. Tap one to draw it first, then go and find it.`)}
+  $('gazeWhy').innerHTML=why.map(w=>`<li>${w}</li>`).join('');
+  $('gazeSrc').innerHTML=`<b>Source:</b> cloud, visibility and humidity from the Open-Meteo forecast API (its best-match blend of weather models), ${cached?'<b>saved copy</b> from ':'fetched '}${gzAgo(at)}. Darkness and moonlight are worked out on this page. Only ${la.toFixed(1)}°, ${lo.toFixed(1)}° is sent. <b>Score:</b> Golapada's own rule of thumb: darkness × clear sky × moonlight × haze, out of 10. City lights are not counted: from a city centre you will see only the brightest stars whatever the score.`}
+// checks for the score
+(()=>{const row=(n,e,g)=>`<tr><td>${n}</td><td>${e}</td><td>${g}</td><td class="n ${String(e)===String(g)?'ok':'bad'}">${String(e)===String(g)?'match':'differs'}</td></tr>`,base={sa:-30,cloud:0,mAlt:-10,mk:0,vis:30000},S=o=>gazeScore(Object.assign({},base,o));
+  $('check').insertAdjacentHTML('beforeend',row('Stargazing score: dark, clear, no Moon','10 (rule)',S({})+' (rule)')+row('Stargazing score: fully cloudy','0 (rule)',S({cloud:100})+' (rule)')+row('Stargazing score: full Moon high up','4 (rule)',S({mAlt:60,mk:1})+' (rule)')+row('Stargazing score: Sun 8° down (twilight)','3 (rule)',S({sa:-8})+' (rule)')+row('Stargazing score: 3 km haze','5 (rule)',S({vis:3000})+' (rule)'))})();
 const c=$('sky');size(c);new ResizeObserver(()=>{size(c);drawSky()}).observe(c);run();
+if(SKY_INLINE)setSky(SKY_INLINE);else fetch('data/sky.json').then(r=>r.ok?r.json():null).then(d=>{if(d)setSky(d)}).catch(()=>{});
 window.__tn={run,get N(){return N},planet,moon,moonPhase,altaz,sun,moonSid,nakOf,tithiOf,backDir,lookedAt,setPT:p=>{PT=p;ptOn=!!p},nextChange};
 })();
 </script>

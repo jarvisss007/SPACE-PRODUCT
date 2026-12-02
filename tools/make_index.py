@@ -9,7 +9,8 @@ import html, sys, json
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "index.html"
 # file, title, one line, use cases, school topics, accent
 LABS = [
- ("tonight.html","Tonight's Sky","What you can see tonight with your own eyes: the planets and where to look, the Moon, and the space station passing over.","tonight","night",'#9db8ff'),
+ ("tonight.html","Tonight's Sky","What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.","tonight","night",'#9db8ff'),
+ ("stars.html","Connect the Stars","Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.","tonight learn","night",'#74c7ff'),
  ("earth-from-above.html","Earth from Above","Today's photographs of the whole sunlit Earth from NASA's camera 1.5 million km away. Spin the day and find India.","tonight explore","",'#6ec3ff'),
  ("space-weather.html","Space Weather Now","Live from NOAA and NASA: the Sun right now, solar flares, the solar wind and storm levels, plus a storm launcher that predicts when a solar cloud hits Earth.","tonight explore learn india","energy",'#ffb347'),
     ("meteor-showers.html","Meteor Showers","The next showers from your city, hour by hour with the Moon, and each shower's date worked out from its parent comet's orbit.","tonight learn","night orbits",'#9ee7ff'),
@@ -84,6 +85,7 @@ WS = {'gravity':'gravity','orbits':'gravity','motion':'motion','energy':'energy'
 PATHS = [
  ("sky","Your first night under the stars","For anyone: go outside tonight knowing what you are looking at.",'#9db8ff',[
    ("tonight.html","Find the planets and the Moon from your own city."),
+   ("stars.html","Learn the constellations by drawing them yourself."),
    ("satellite-watch.html","Catch the space station gliding over."),
    ("meteor-showers.html","Learn when shooting stars come, and why on those nights."),
    ("comets.html","See where the dust for those shooting stars comes from."),

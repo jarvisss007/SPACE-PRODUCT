@@ -20,6 +20,7 @@ PAGES = [
     ("weather.html", "Weather", None),
     ("born.html", "Astrology", None),
     ("tonight.html", "Tonight", "3aUGRPdpk6vgQBkzKSAZWb"),
+    ("stars.html", "Connect the stars", None),
     ("earth-from-above.html", "Earth", "DgLUJmgCAWUQ5pQsEG9Afj"),
     ("satellite-watch.html", "Live satellites", "HRrym68cV7YcEbuycixy2p"),
     ("space-weather.html", "Space weather", "JPono7cjiSTiPThfrCKzXm"),
@@ -151,7 +152,8 @@ LANG_SWITCH = ('<p style="max-width:1200px;margin:10px auto 0;padding:0 max(16px
 # "Keep exploring": three related labs at the foot of every lab, so no page is a dead end.
 # Titles and one-line descriptions come from the home page's list in tools/make_index.py.
 RELATED = {
-    "tonight.html": ["satellite-watch.html", "meteor-showers.html", "kundli.html"],
+    "tonight.html": ["stars.html", "satellite-watch.html", "meteor-showers.html"],
+    "stars.html": ["tonight.html", "indian-astronomy.html", "meteor-showers.html"],
     "earth-from-above.html": ["satellite-watch.html", "space-weather.html", "iss-life.html"],
     "satellite-watch.html": ["iss-life.html", "navic-lab.html", "space-debris-lab.html"],
     "space-weather.html": ["aditya-l1.html", "touch-the-sun.html", "earth-from-above.html"],
