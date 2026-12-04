@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/riddle.html">
+<meta name="description" content="One sky riddle a day, the same for everyone: five true clues, hardest first, worked out from real star data and tonight&#x27;s sky over your town. Keep a streak, share your score, then go and find it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="Sky Riddle · Golapada">
+<meta property="og:description" content="One sky riddle a day, the same for everyone: five true clues, hardest first, worked out from real star data and tonight&#x27;s sky over your town. Keep a streak, share your score, then go and find it.">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/riddle.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Sky Riddle", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/riddle.html", "description": "One sky riddle a day, the same for everyone: five true clues, hardest first, worked out from real star data and tonight's sky over your town. Keep a streak, share your score, then go and find it.", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sky Riddle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one sky riddle a day. The game card (clues, guesses, the answer), then your record, then how the clues
+   are made, then the checks. Everything is worked out on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;background:transparent}*{box-sizing:border-box}
+.wrap{max-width:880px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+
+/* the night behind the page: three tiled layers of dots that slowly breathe (CSS only, no script) */
+.skybg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#0d1a33 0,#04060b 60%)}
+.skybg i{position:absolute;inset:0;animation:tw 6s ease-in-out infinite alternate}
+.skybg i:nth-child(1){background-image:radial-gradient(circle at 23px 41px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 141px 17px,#cfe3ff 0 .8px,transparent 1.4px),radial-gradient(circle at 88px 133px,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 177px 96px,#ffe9c4 0 .8px,transparent 1.4px),radial-gradient(circle at 52px 182px,#fff 0 .7px,transparent 1.3px),radial-gradient(circle at 199px 168px,#cfe3ff 0 .9px,transparent 1.5px);background-size:211px 197px;opacity:.55}
+.skybg i:nth-child(2){background-image:radial-gradient(circle at 61px 29px,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 211px 77px,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 131px 201px,#ffe9c4 0 .9px,transparent 1.5px),radial-gradient(circle at 17px 131px,#cfe3ff 0 .7px,transparent 1.3px),radial-gradient(circle at 239px 223px,#fff 0 .8px,transparent 1.4px);background-size:263px 241px;animation-duration:8s;animation-delay:-3s;opacity:.35}
+.skybg i:nth-child(3){background-image:radial-gradient(circle at 97px 61px,#e8c46a 0 1.2px,transparent 2px),radial-gradient(circle at 281px 251px,#fff 0 1.4px,transparent 2.2px),radial-gradient(circle at 190px 160px,#9ee7ff 0 1px,transparent 1.7px);background-size:331px 307px;animation-duration:11s;animation-delay:-6s;opacity:.4}
+@keyframes tw{from{opacity:.12}to{opacity:.7}}
+
+/* the game */
+.game{position:relative;background:linear-gradient(180deg,#0e1830 0%,#0b1017 55%);border:1px solid #2a3a55;border-radius:10px;padding:18px 16px;min-width:0;transition:box-shadow .6s,border-color .6s}
+.game.won{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 46px #e8c46a40}
+.game.lost{border-color:#5a4a6a}
+.ghead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.ghead .when{font:600 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ghead label.f{flex:1 1 200px;max-width:280px}
+.badge{display:inline-block;font:700 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#1a1206;background:var(--met);border-radius:3px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.riddle{font:700 clamp(24px,5vw,34px)/1.1 var(--display);text-transform:uppercase;margin:4px 0 14px;color:#f6ecd4}
+.riddle span{color:var(--gold)}
+ol.clues{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+ol.clues li{display:flex;gap:10px;align-items:flex-start;border-radius:6px;padding:10px 12px;min-width:0}
+ol.clues li .n{flex:0 0 auto;font:700 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);width:52px;padding-top:4px}
+ol.clues li .t{min-width:0;overflow-wrap:anywhere}
+ol.clues li.open{background:linear-gradient(90deg,#172440,#0f1828);border:1px solid #2c3d5c;color:#eef2f7;font-size:15.5px}
+ol.clues li.shut{border:1px dashed #2a3646;color:var(--dim);font-size:14px}
+ol.clues li.shut .n{color:#8a97a8}
+ol.clues li.new{animation:unveil .9s ease-out}
+@keyframes unveil{0%{opacity:0;filter:blur(6px);transform:translateY(8px) scale(.98)}60%{opacity:1;filter:blur(0)}100%{transform:none}}
+.moonrow{font-size:20px;letter-spacing:4px;margin:0 0 10px}
+.guess{display:flex;flex-direction:column;gap:8px}
+.grow{display:flex;gap:8px}.grow input{flex:1 1 auto}.grow button{flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+button.chip{font:500 14px var(--body);letter-spacing:0;text-transform:none;min-height:40px;padding:6px 11px;border-radius:20px;background:#101a28;border-color:#2c3d55}
+button.chip:hover{border-color:var(--gold)}
+.wrong{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.wrong li{font-size:13.5px;color:#ffb3ab;border:1px solid #5a2e2e;border-radius:20px;padding:3px 10px;text-decoration:line-through}
+details.all>summary{cursor:pointer;color:var(--met);font-size:14px;padding:6px 0}
+details.all h3{font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:10px 0 6px}
+#status{min-height:1.5em;margin:10px 0 0;color:#dfe6ee}
+/* the answer */
+.reveal{margin-top:6px;border-top:1px solid #2a3a55;padding-top:14px}
+.reveal .k{font:600 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.reveal h3{font:700 clamp(34px,8vw,52px)/1 var(--display);text-transform:uppercase;margin:4px 0 6px;color:#fff6d6;outline:none}
+.game.won .reveal h3{animation:pop .9s cubic-bezier(.2,1.4,.4,1);text-shadow:0 0 24px #e8c46a99}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:10px}
+.burst b{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:fly 1.4s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+.score{font:700 22px var(--display);letter-spacing:.1em;color:var(--gold);margin:0 0 8px}
+.find{background:#0e1626;border:1px solid #24344c;border-left:4px solid var(--ok);border-radius:4px;padding:9px 12px;margin:10px 0;color:#e7edf3}
+.find b{color:var(--ok)}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 12px;font-size:14.5px}
+.next{font-size:14px;color:var(--dim);margin:10px 0 0}.next b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* your record */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.stats div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center}
+.stats b{display:block;font:700 30px/1 var(--display);color:var(--gold)}.stats span{font-size:12.5px;color:var(--dim)}
+ul.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-width:420px}
+ul.hist li{display:grid;grid-template-columns:64px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13.5px;color:#c3ccd6}
+ul.hist i{display:block;height:14px;border-radius:2px;background:linear-gradient(90deg,#3a4c66,#e8c46a);min-width:3px}
+ul.hist li.miss i{background:#5a4a6a}ul.hist li.me i{box-shadow:0 0 0 1px #fff}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.skybg i{opacity:.4}}
+</style>
+
+<div class="skybg" aria-hidden="true"><i></i><i></i><i></i></div>
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="postcard.html">Postcard</a><a href="riddle.html" aria-current="page">Riddle</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="passport.html">Passport</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="postcard.html">Postcard</a><a href="riddle.html" aria-current="page">Riddle</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="passport.html">Passport</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Look up · Sky Riddle</div>
+  <h1>Sky Riddle</h1>
+  <p>One riddle a day, the same for everyone. Something in the night sky describes itself in five clues, hardest first. Guess it in as few clues as you can, then go outside and find it.</p>
+</header>
+
+<!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">A guessing game about the sky. Read a clue, guess a planet, star or star pattern. A wrong guess opens the next clue. There is a new riddle every day.</p><p class="gs-try"><b>Try this first:</b> Read clue 1 and make a guess, even a wild one. Solve it on clue 1 for five stars. Come back tomorrow to keep your streak going.</p><ul><li>The clues are true. Most are worked out from real star data and from where things really are in your sky tonight.</li><li>Clues that talk about "tonight" use the place you pick, so pick your town.</li><li>Your streak stays on this phone only. Nothing is sent anywhere.</li></ul></section>
+<!-- golapada-simple:end -->
+
+<section class="game" id="game" aria-labelledby="g-title">
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <div class="ghead">
+    <div><h2 id="g-title" style="margin:0">Today's riddle<span class="badge" id="pBadge" hidden>Practice</span></h2><div class="when" id="gWhen"></div></div>
+    <label class="f">Your place, for the "tonight" clues<select id="city"></select></label>
+  </div>
+  <p class="sub" id="placeTxt" hidden style="margin:-4px 0 8px"></p>
+  <p class="riddle">I am something in the sky. <span>Who am I?</span></p>
+  <ol class="clues" id="clues" aria-label="Clues"></ol>
+  <div class="guess" id="guessBox" hidden>
+    <ul class="wrong" id="wrong" aria-label="Wrong guesses so far"></ul>
+    <label class="f" for="gIn">Your guess: type a name, then pick it</label>
+    <div class="grow"><input id="gIn" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g. Vega, Orion, Jupiter" aria-describedby="gHelp"><button type="button" class="go" id="gGo">Guess</button></div>
+    <p class="sub" id="gHelp" style="margin:0">Matching answers appear below as buttons. Press one to guess it.</p>
+    <ul class="chips" id="matches" aria-label="Matching answers"></ul>
+    <details class="all"><summary>Show all the possible answers</summary><div id="allList"></div></details>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="reveal" id="reveal" hidden>
+    <div class="k" id="rKind"></div>
+    <h3 id="rName" tabindex="-1"></h3>
+    <p class="score" id="rScore"></p>
+    <p class="moonrow" id="rMoons" aria-hidden="true"></p>
+    <p class="find" id="rFind"></p>
+    <div class="links" id="rLinks"></div>
+    <div class="btns"><button type="button" class="go" id="bShare">Share my result</button><button type="button" id="bPractice">Play a practice riddle</button><button type="button" id="bBack" hidden>Back to today's riddle</button></div>
+    <p class="sub" id="shareMsg" role="status" aria-live="polite" style="margin:8px 0 0"></p>
+    <p class="next" id="next"></p>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="st-h">
+  <h2 id="st-h">Your record</h2>
+  <div class="stats"><div><b id="sCur">0</b><span>day streak</span></div><div><b id="sBest">0</b><span>best streak</span></div><div><b id="sPlayed">0</b><span>days played</span></div></div>
+  <ul class="hist" id="hist" aria-label="How many clues you needed"></ul>
+  <p class="sub" style="margin:10px 0 0">Your streak counts days in a row that you solved. Practice riddles do not count. All of this is kept only on this phone, in its own storage, and you can clear it with the browser's site settings.</p>
+  <div class="btns" style="margin-top:10px"><button type="button" id="bPractice2">Play a practice riddle</button></div>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+  <h2 id="how-h">How the clues are made</h2>
+  <p>Each answer comes with a set of clue kinds. The page works most of them out from data, for your place and today's date: a star's real colour (from its B−V colour index), how many stars on this site's map outshine it, which star figure it belongs to, how many stars a figure joins, where something is in your sky tonight and when it is best seen. Planets get one fact from NASA's Planetary Fact Sheet and their real brightness tonight.</p>
+  <p>The clues are sorted hardest first. The fifth clue nearly gives it away: the first letter and length of the name, and an Indian name where this site uses one (nakshatra names from <a href="tonight.html">Tonight's Sky</a>, figure names from the Hindi star map of <a href="stars.html">Connect the Stars</a>). The answer is the same for everyone on a date; the "tonight" clues change with your place.</p>
+</section>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="ridchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody><tr><td>Checks ran</td><td>after the star map loads</td><td>waiting for the star map…</td></tr></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Every row runs the page's own code on fixed inputs (Riverside and Delhi, 4 December 2026, made-up records), so the answers do not change from day to day. They need no network beyond the star map.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="tonight.html" style="--k:#9db8ff"><b>Tonight&#x27;s Sky</b><span>What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.</span></a><a href="passport.html" style="--k:#ffd27a"><b>Sky Passport</b><span>A stamp book for the real sky: thirty sights, from tonight&#x27;s Moon to Jupiter&#x27;s moons, a meteor, an eclipse or the Milky Way. Tap &quot;I saw it&quot; to ink a stamp. On your honour, kept only on your phone.</span></a><a href="stars.html" style="--k:#74c7ff"><b>Connect the Stars</b><span>Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.</span></a></div></section>
+<footer class="card">
+  <b>Sources and data.</b> <span id="skyAbout">Stars: Yale Bright Star Catalogue 5th rev. ed. (public domain). Figures and names: d3-celestial by Olaf Frohn (BSD 3-Clause).</span> One numeric fact per planet and the Moon: NASA, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">Planetary Fact Sheet</a>. Planet positions and brightness: E. M. Standish and J. G. Williams (JPL), <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>. Sun and Moon: the short series used in <a href="tonight.html">Tonight's Sky</a>. Messier numbers: Charles Messier's catalogue (1781). Nakshatra names: as used in Tonight's Sky.
+  <br><b>Kept on your phone only:</b> your daily results and streak (browser storage key <code>gp-riddle</code>, at most 400 days). The page reads the place saved in <a href="me.html">My Space</a>, if any, and never changes it. Nothing leaves the phone unless you press Share. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the riddle engine: pure functions, no page needed (the checks table and tests run these) ----
+const RD=(()=>{
+'use strict';
+const D=Math.PI/180,EPS=23.4393*D;
+const norm=a=>((a%360)+360)%360;
+const jdOf=ms=>ms/86400000+2440587.5;
+// ---- planets: JPL Table 2a (EL, helio, eclToEq, radec, MAGF, planet from tools/lib/planets.js) ----
+/* ---- tools/lib/planets.js: where the planets are (one shared copy) ----
+   Source: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets":
+   Keplerian elements and rates of Table 2a (valid 3000 BC to AD 3000), plus the extra mean-anomaly
+   terms b, c, s, f of Table 2b for Jupiter to Neptune. https://ssd.jpl.nasa.gov/planets/approx_pos.html
+   EL[name] = [[a AU, e, I°, L°, long. perihelion°, node°], [the same per Julian century], (b, c, s, f)].
+   Accuracy: JPL's own error table for this span is on that page (worst for the outer planets); for the
+   bright planets the error is far below a degree, and each page's checks table compares results with
+   published positions. Kepler's equation is solved with 20 Newton steps.
+   Gives: EL · helio(name,jd) heliocentric ecliptic x,y,z (AU, J2000 ecliptic) · eclToEq(v) ecliptic to
+   equatorial (mean obliquity 23.4393°) · radec(v) {ra, dec (radians), r} · MAGF[name](r,d,phase°)
+   apparent magnitude (Mercury to Saturn) · planet(name,jd) geocentric {ra, dec, r, mag}.
+   jd = Julian Date (TT; UT is close enough here). Self-contained: needs nothing from the page.
+   Used by: tonight.html, tonight.hi.html, kundli.html, kundli.hi.html, jupiter-moons.html, bhaskara.html,
+   clues-in-old-books.html, solar-system-lab.html, solar-system-lab.hi.html; build_site.py and
+   tools/make_index.py also paste it into me.html, aaj.html and the home page's Today strip. */
+const EL={mercury:[[0.38709843,0.20563661,7.00559432,252.25166724,77.45771895,48.33961819],[0,0.00002123,-0.00590158,149472.67486623,0.15940013,-0.12214182]],
+ venus:[[0.72332102,0.00676399,3.39777545,181.97970850,131.76755713,76.67261496],[-0.00000026,-0.00005107,0.00043494,58517.81560260,0.05679648,-0.27274174]],
+ earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]],
+ uranus:[[19.18797948,0.04685740,0.77298127,314.20276625,172.43404441,73.96250215],[-0.00020455,-0.00001550,-0.00180155,428.49512595,0.09266985,0.05739699],[0.00058331,-0.97731848,0.17689245,7.67025000]],
+ neptune:[[30.06952752,0.00895439,1.77005520,304.22289287,46.68158724,131.78635853],[0.00006447,0.00000818,0.00022400,218.46515314,0.01009938,-0.00606302],[-0.00041348,0.68346318,-0.10162547,7.67025000]]};
+function helio(name,jd){const R=Math.PI/180,[b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*R)+x[2]*Math.sin(x[3]*T*R);M=(((M+180)%360)+360)%360-180;
+  const es=e/R;let E=M+es*Math.sin(M*R);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*R)))/(1-e*Math.cos(E*R));const w=wb-O,xp=a*(Math.cos(E*R)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*R),cw=Math.cos(w*R),sw=Math.sin(w*R),cO=Math.cos(O*R),sO=Math.sin(O*R),cI=Math.cos(I*R),sI=Math.sin(I*R);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
+const eclToEq=([x,y,z])=>{const ob=23.4393*(Math.PI/180);return [x,y*Math.cos(ob)-z*Math.sin(ob),y*Math.sin(ob)+z*Math.cos(ob)]};
+const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+const MAGF={mercury:(r,d,a)=>-0.6+5*Math.log10(r*d)+0.0498*a-0.000488*a*a+0.000003*a*a*a,venus:(r,d,a)=>-4.47+5*Math.log10(r*d)+0.0103*a+0.000057*a*a,mars:(r,d,a)=>-1.6+5*Math.log10(r*d)+0.016*a,jupiter:(r,d,a)=>-9.4+5*Math.log10(r*d)+0.005*a,saturn:(r,d,a)=>-8.9+5*Math.log10(r*d)};
+function planet(name,jd){const p=helio(name,jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],r=Math.hypot(...p),d=Math.hypot(...g),re=Math.hypot(...e),pa=Math.acos(Math.max(-1,Math.min(1,(r*r+d*d-re*re)/(2*r*d))))/(Math.PI/180);return {...radec(eclToEq(g)),mag:MAGF[name](r,d,pa)}}
+// ---- Sun, Moon and horizon: same as tonight.html (copied as postcard.html does) ----
+function sun(jd){const n=jd-2451545,L=(280.460+0.9856474*n)*D,g=(357.528+0.9856003*n)*D,lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*D;return {...radec([Math.cos(lam),Math.cos(EPS)*Math.sin(lam),Math.sin(EPS)*Math.sin(lam)]),lam}}
+function moon(jd){const d=jd-2451545,Lp=218.316+13.176396*d,Mp=(134.963+13.064993*d)*D,F=(93.272+13.229350*d)*D,Dm=(297.850+12.190749*d)*D,Ms=(357.529+0.98560028*d)*D;
+  const lam=(Lp+6.289*Math.sin(Mp)+1.274*Math.sin(2*Dm-Mp)+0.658*Math.sin(2*Dm)+0.214*Math.sin(2*Mp)-0.186*Math.sin(Ms)-0.114*Math.sin(2*F)-0.059*Math.sin(2*Dm-2*Mp)-0.057*Math.sin(2*Dm-Ms-Mp)+0.053*Math.sin(2*Dm+Mp)+0.046*Math.sin(2*Dm-Ms)+0.041*Math.sin(Ms-Mp)-0.035*Math.sin(Dm)-0.031*Math.sin(Ms+Mp))*D,
+    bet=(5.128*Math.sin(F)+0.281*Math.sin(Mp+F)+0.278*Math.sin(Mp-F)+0.173*Math.sin(2*Dm-F))*D;
+  const v=[Math.cos(bet)*Math.cos(lam),Math.cos(bet)*Math.sin(lam),Math.sin(bet)];return {...radec(eclToEq(v)),lam,bet}}
+function moonPhase(jd){const m=moon(jd),s=sun(jd);let el=norm((m.lam-s.lam)/D);const k=(1-Math.cos(Math.acos(Math.cos(m.bet)*Math.cos(m.lam-s.lam))))/2;return {el,k}}
+function gmst(jd){return norm(280.46061837+360.98564736629*(jd-2451545))*D}
+function altaz(o,jd,lat,lon){const H=gmst(jd)+lon*D-o.ra,la=lat*D,sa=Math.sin(la)*Math.sin(o.dec)+Math.cos(la)*Math.cos(o.dec)*Math.cos(H),alt=Math.asin(sa);const az=Math.atan2(-Math.sin(H)*Math.cos(o.dec),Math.cos(la)*Math.sin(o.dec)-Math.sin(la)*Math.cos(o.dec)*Math.cos(H));return {alt:alt/D,az:norm(az/D)}}
+const dir=a=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(norm(a)/45)%8];
+// time zones (as postcard.html): a wall-clock time in a place's zone -> the real moment (ms)
+function tzOff(tz,ms){const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)))p[x.type]=x.value;
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function wall(y,mo,d,h,mi,tz){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(tz,g);t=g-tzOff(tz,t);return t}
+const fmtTime=(t,tz)=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(t).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
+// ---- end of the copied maths ----
+
+// ---- dates (the riddle's date is the phone's own calendar date, YYYY-MM-DD) ----
+const DS_RE=/^\d{4}-\d{2}-\d{2}$/;
+const p2=n=>String(n).padStart(2,'0');
+const localDS=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const dayNum=ds=>{const [y,m,d]=ds.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/86400000)};
+const addDays=(ds,k)=>new Date((dayNum(ds)+k)*86400000).toISOString().slice(0,10);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDay=ds=>{const [y,m,d]=ds.split('-').map(Number);return `${d} ${MON[m-1]} ${y}`};
+const msToMidnight=now=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+1).getTime()-now.getTime();
+
+// ---- the answers. Ids are fixed here, so the daily answer never depends on the star data or the place ----
+const PLANETS=['mercury','venus','mars','jupiter','saturn'];
+const STARS=['Sirius','Canopus','Arcturus','Vega','Capella','Rigel','Procyon','Achernar','Betelgeuse','Altair','Aldebaran','Antares','Spica','Pollux','Fomalhaut','Deneb','Regulus','Polaris'];
+const CONS=['Ori','UMa','UMi','Cas','Cyg','Lyr','Aql','Sco','Sgr','Leo','Tau','Gem','Vir','Boo','Aur','Per','Peg','And','CMa','Cru','Aqr','Cap','Psc','Ari'];
+const DEEP=['pleiades','orion-nebula','andromeda'];
+const POOL_IDS=[...PLANETS,'moon',...STARS.map(s=>'s:'+s),...CONS.map(c=>'c:'+c),...DEEP];
+
+const PN={mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn',moon:'Moon'};
+const PHI={mercury:['बुध','Budh'],venus:['शुक्र','Shukra'],mars:['मंगल','Mangal'],jupiter:['बृहस्पति','Brihaspati'],saturn:['शनि','Shani'],moon:['चंद्रमा','Chandrama']};
+const ORD={mercury:'1st',venus:'2nd',mars:'4th',jupiter:'5th',saturn:'6th'};
+// One numeric fact each, from NASA's Planetary Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+// (Mercury: length of day 4222.6 h; Venus: mean temperature 464 °C; Mars: length of day 24.7 h;
+//  Jupiter: diameter 142,984 km; Saturn: density 687 kg/m³; Moon: orbital period 27.3 days.)
+const FACT={mercury:'From one sunrise to the next takes 4,222.6 hours on me: about 176 of your days.',
+  venus:'My surface averages 464 °C, hotter than any kitchen oven.',
+  mars:'My day lasts 24.7 hours, just a little longer than yours.',
+  jupiter:'I am 142,984 km wide, more than 11 Earths side by side.',
+  saturn:'My average density is 687 kg per cubic metre: less than water.',
+  moon:'I go once round my path among the stars every 27.3 days.'};
+// Indian names for stars, as Tonight's Sky lists them (the nakshatra stars) and the Sky Passport (Dhruva)
+const STAR_IN={Polaris:['Dhruva','ध्रुव','In India I am Dhruva (ध्रुव), "the fixed one".'],
+  Aldebaran:['Rohini','रोहिणी'],Betelgeuse:['Ardra','आर्द्रा'],Regulus:['Magha','मघा'],Spica:['Chitra','चित्रा'],
+  Arcturus:['Swati','स्वाति'],Antares:['Jyeshtha','ज्येष्ठा'],Altair:['Shravana','श्रवण'],
+  Pollux:['Punarvasu','पुनर्वसु','With my twin I mark the nakshatra Punarvasu (पुनर्वसु).']};
+// what a figure's name means, or who it is named after
+const MEAN={Ori:'I am named after a great hunter in Greek myth.',UMa:'My Latin name means "the Great Bear".',UMi:'My Latin name means "the Little Bear".',
+  Cas:'I am named after a proud queen in Greek myth.',Cyg:'My Latin name means "the Swan".',Lyr:'My Latin name means "the Lyre", a small harp.',
+  Aql:'My Latin name means "the Eagle".',Sco:'My Latin name means "the Scorpion".',Sgr:'My Latin name means "the Archer".',Leo:'My Latin name means "the Lion".',
+  Tau:'My Latin name means "the Bull".',Gem:'My Latin name means "the Twins".',Vir:'My Latin name means "the Maiden".',Boo:'My Greek name means "the Herdsman".',
+  Aur:'My Latin name means "the Charioteer".',Per:'I am named after a Greek hero who rode to the rescue.',Peg:'I am named after a winged horse in Greek myth.',
+  And:'I am named after a princess chained to a rock in Greek myth.',CMa:'My Latin name means "the Great Dog".',Cru:'My Latin name means "the Cross".',
+  Aqr:'My Latin name means "the Water-Bearer".',Cap:'My Latin name means "the Horned Goat".',Psc:'My Latin name means "the Fishes".',Ari:'My Latin name means "the Ram".'};
+const ZOD=new Set(['Ari','Tau','Gem','Leo','Vir','Sco','Sgr','Cap','Aqr','Psc']);
+// three famous sights (Sky Passport stamps); positions J2000, Messier numbers from Messier's 1781 catalogue
+const DEEPD={pleiades:{n:'Pleiades',kind:'Star cluster',ra:56.75,dec:24.12,m:45,search:['Krittika','M45','Seven Sisters'],in:['Krittika','कृत्तिका'],
+    host:'I sit in Taurus (the Bull), north-west of its red eye.',what:'I am not one star but a family of young stars: sharp eyes see six or seven in a tiny dipper shape.',
+    fin:'In India I am Krittika (कृत्तिका), a nakshatra.'},
+  'orion-nebula':{n:'Orion Nebula',kind:'Nebula',ra:83.82,dec:-5.39,m:42,search:['M42'],in:[],
+    host:'I hang in the sword that dangles below a famous belt of three stars.',what:'I am a glowing cloud of gas where new stars are being born. To the eye I look like one fuzzy star.'},
+  andromeda:{n:'Andromeda Galaxy',kind:'Galaxy',ra:10.68,dec:41.27,m:31,search:['M31'],in:[],
+    host:'I lie in the figure of a chained princess, beside the Great Square of Pegasus.',what:'I am a whole galaxy of stars. My light set off millions of years before it reached your eye.'}};
+const STAMP={venus:'venus',jupiter:'jupiter',saturn:'saturn',mars:'mars',mercury:'mercury','s:Polaris':'polaris','s:Sirius':'sirius','c:Ori':'orion','c:UMa':'saptarishi',pleiades:'pleiades','orion-nebula':'orion-nebula',andromeda:'andromeda'};
+
+// ---- the daily pick: a seeded shuffle of all answers, one shuffle per block of N days, so no answer repeats inside a block ----
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry(a){return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function shuffle(c){const r=mulberry(hash('golapada-sky-riddle-'+c)),a=POOL_IDS.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function answerFor(ds){if(!DS_RE.test(ds))return POOL_IDS[0];const n=dayNum(ds),N=POOL_IDS.length,c=Math.floor(n/N),i=n-c*N,p=shuffle(c);
+  if(p[0]===shuffle(c-1)[N-1])[p[0],p[1]]=[p[1],p[0]];  // never the same answer two days running across blocks
+  return POOL_IDS[p[i]]}
+
+// ---- build the answers from the star map ----
+const sp=x=>String(x).replace(/\s/g,' ');
+const figLabel=c=>{const n=sp(c.n),e=sp(c.en);return e&&e!==n?`${n} (the ${e})`:n};
+function buildPool(sky){const idx={};for(const [i,n] of Object.entries(sky.n))idx[n]=+i;const con={};for(const c of sky.c)con[c.id]=c;
+  const big=sky.c.filter(c=>c.r<=2),figStars=[],starFig={};
+  for(const c of big)for(const l of c.l)for(const i of l){figStars.push([i,c]);if(!starFig[i]||(starFig[i].r>c.r))starFig[i]=c}
+  const items=[];
+  for(const p of [...PLANETS,'moon'])items.push({id:p,kind:p==='moon'?'moon':'planet',name:PN[p],alias:[],indian:PHI[p].slice(),search:[PHI[p][1]],fixed:false,
+    pos:p==='moon'?jd=>moon(jd):jd=>planet(p,jd)});
+  for(const s of STARS){const i=idx[s];if(i==null)continue;const r=sky.s[i],o={ra:r[0]*D,dec:r[1]*D};
+    items.push({id:'s:'+s,kind:'star',name:s,alias:[],indian:STAR_IN[s]?STAR_IN[s].slice(0,2):[],search:STAR_IN[s]?[STAR_IN[s][0]]:[],fixed:true,i,mag:r[2],pos:()=>o})}
+  for(const k of CONS){const c=con[k];if(!c)continue;const o={ra:c.p[0]*D,dec:c.p[1]*D};
+    items.push({id:'c:'+k,kind:'con',name:sp(c.n),alias:[],indian:c.hi?[c.hi]:[],search:[sp(c.en)],fixed:true,c,pos:()=>o})}
+  for(const k of DEEP){const d=DEEPD[k],o={ra:d.ra*D,dec:d.dec*D};
+    items.push({id:k,kind:'deep',name:d.n,alias:k==='pleiades'?[]:[d.n.split(' ')[0]],indian:d.in.slice(),search:d.search,fixed:true,d,pos:()=>o})}
+  const byId={};for(const it of items)byId[it.id]=it;
+  return {sky,items,byId,mags:sky.s.map(s=>s[2]),figStars,starFig,big,named:items.filter(x=>x.kind==='star')}}
+
+const mag=m=>m.toFixed(1).replace('-','−');
+const sep=(a,b)=>Math.acos(Math.max(-1,Math.min(1,Math.sin(a.dec)*Math.sin(b.dec)+Math.cos(a.dec)*Math.cos(b.dec)*Math.cos(a.ra-b.ra))))/D;
+function nearestFig(P,o){let best=null;for(const [i,c] of P.figStars){const s=P.sky.s[i],d=sep(o,{ra:s[0]*D,dec:s[1]*D});if(!best||d<best.d)best={d,c}}return best}
+function starColour(bv){return bv<0?'blue-white':bv<0.3?'white':bv<=0.6?'yellow-white':bv<0.9?'yellow':bv<1.4?'orange':'orange-red'}
+const placeName=n=>String(n||'your place').replace(/\s*\(.*\)$/,'');
+const midOf=(pl,ds)=>{const [y,m,d]=ds.split('-').map(Number);return wall(y,m,d+1,0,0,pl.tz)};
+
+// ---- where something is tonight: sample local noon to noon every 10 minutes ----
+function vis(P,it,pl,ds){const [y,m,d]=ds.split('-').map(Number),t0=wall(y,m,d,12,0,pl.tz),S=[],o0=it.fixed?it.pos():null;
+  for(let k=0;k<=144;k++){const t=t0+k*6e5,jd=jdOf(t),s=altaz(sun(jd),jd,pl.lat,pl.lon).alt,h=altaz(o0||it.pos(jd),jd,pl.lat,pl.lon);S.push({t,s,alt:h.alt,az:h.az})}
+  if(it.fixed){const dec=o0.dec/D,maxA=90-Math.abs(pl.lat-dec),minA=Math.abs(pl.lat+dec)-90;if(maxA<0)return {k:'never'};it._circ=minA>0}
+  else{const jd=jdOf(midOf(pl,ds)),el=sep(it.pos(jd),sun(jd));if(el<15)return {k:'glare'}}
+  let dark=S.filter(x=>x.s<-12);if(!dark.length)dark=S.filter(x=>x.s<-6);if(!dark.length)return {k:'nodark'};
+  const b=dark.reduce((a,x)=>x.alt>a.alt?x:a);
+  if(b.alt>=10)return {k:it.fixed&&it._circ?'circ':'up',t:b.t,alt:b.alt,az:b.az};
+  if(b.alt>0)return {k:'low',t:b.t,alt:b.alt,az:b.az};
+  return {k:'day'}}
+function posWords(alt,az){const d=dir(az);return alt>=75?'almost straight overhead':alt>=55?`high in the ${d}`:alt>=20?`in the ${d}ern sky`:`low in the ${d}`}
+function tonightClue(v,pl){const P=placeName(pl.name),tm=v.t?fmtTime(v.t,pl.tz):'';
+  switch(v.k){case 'up':return `Tonight from ${P} I am best seen at about ${tm}, ${posWords(v.alt,v.az)}.`;
+    case 'circ':return `From ${P} I never set. Tonight at about ${tm} I am ${posWords(v.alt,v.az)}.`;
+    case 'low':return `Tonight from ${P} I only peep over the horizon, low in the ${dir(v.az)} at about ${tm}.`;
+    case 'day':return `Tonight from ${P} I stay below the horizon while it is dark. I am up in the daytime.`;
+    case 'glare':return `Tonight I sit too close to the Sun to see from ${P}: I am lost in its glare.`;
+    case 'never':return `I never rise at ${P}. You would have to travel ${pl.lat>=0?'south':'north'} to see me.`;
+    default:return `The sky over ${P} does not get dark tonight, so I am hard to see.`}}
+
+function finalClue(it){const w=it.name.split(' '),L=it.name[0],lens=w.map(x=>x.replace(/[^A-Za-zÀ-ÿ]/g,'').length);
+  let s=w.length===1?`My name has ${lens[0]} letters and starts with ${L}.`:`My name is ${w.length} words (${lens.join(' and ')} letters) and starts with ${L}.`;
+  if(it.kind==='planet')s+=` I am the ${ORD[it.id]} planet from the Sun; in Hindi I am ${PHI[it.id][0]} (${PHI[it.id][1]}).`;
+  else if(it.kind==='moon')s+=` In Hindi I am ${PHI.moon[0]} (${PHI.moon[1]}).`;
+  else if(it.kind==='star'&&STAR_IN[it.name]){const x=STAR_IN[it.name];s+=' '+(x[2]||`In India I mark the nakshatra ${x[0]} (${x[1]}).`)}
+  else if(it.kind==='con'&&it.c.hi)s+=` On this site's Hindi star map I am ${it.c.hi}.`;
+  else if(it.kind==='deep'&&it.d.fin)s+=' '+it.d.fin;
+  return s}
+
+// the five clues for one answer, place and date: four sorted hardest first, then the near give-away
+function clues(P,it,pl,ds){const c={},v=vis(P,it,pl,ds),jd=jdOf(midOf(pl,ds)),N=P.sky.s.length.toLocaleString('en-US');let pref;
+  c.tonight={d:5,t:tonightClue(v,pl)};
+  if(it.kind==='star'){const s=P.sky.s[it.i],n=P.mags.filter(m=>m<s[2]).length,f=P.starFig[it.i];
+    c.colour={d:8,t:`Look closely: my light is ${starColour(s[3])}. (My B−V colour index is ${s[3].toFixed(2).replace('-','−')}.)`};
+    c.rank={d:6,t:n===0?`Of the ${N} stars on this site's sky map, none outshines me.`:`Of the ${N} stars on this site's sky map, ${n<=10?'only ':''}${n} ${n===1?'is':'are'} brighter than me.`};
+    if(f)c.fig={d:3,t:`I am one of the stars that draw ${figLabel(f)}.`};
+    pref=['colour','rank','tonight','fig']}
+  else if(it.kind==='planet'||it.kind==='moon'){const q=it.pos(jd),nf=nearestFig(P,q);
+    c.wander={d:7,t:nf.d<10?`Tonight I wander in front of the stars of ${figLabel(nf.c)}.`:`Tonight the nearest star figure to me is ${figLabel(nf.c)}.`};
+    if(it.kind==='planet'){const n=P.mags.filter(m=>m<q.mag).length;c.fact={d:8,t:FACT[it.id]};
+      c.bright={d:6,t:n===0?`Tonight I outshine every star in the night sky (I am magnitude ${mag(q.mag)}).`:`Tonight ${n} star${n===1?'':'s'} on this site's map outshine${n===1?'s':''} me (I am magnitude ${mag(q.mag)}).`};
+      pref=['fact','wander','bright','tonight']}
+    else{const ph=moonPhase(jd);c.fact={d:4,t:FACT.moon};c.phase={d:3,t:`At midnight tonight about ${Math.round(ph.k*100)}% of my face is lit by the Sun, and that is ${ph.el<180?'growing':'shrinking'} night by night.`};
+      pref=['wander','tonight','fact','phase']}}
+  else if(it.kind==='con'){const k=it.c,set=[...new Set(k.l.flat())],bi=set.reduce((a,i)=>P.sky.s[i][2]<P.sky.s[a][2]?i:a,set[0]),bn=P.sky.n[bi];
+    c.lines={d:8,t:`My figure on this site's star map joins ${set.length} stars with lines.`};
+    c.bright=bn?{d:4,t:`My brightest star is ${bn}.`}:{d:7,t:`My brightest star on this site's map shines at magnitude ${P.sky.s[bi][2].toFixed(1)}.`};
+    const mean=(MEAN[k.id]||'')+(ZOD.has(k.id)?' The Sun passes through me every year: I am a zodiac figure.':'');if(mean.trim())c.mean={d:3,t:mean.trim()};
+    const nb=P.big.filter(x=>x.id!==k.id).map(x=>[sep({ra:x.p[0]*D,dec:x.p[1]*D},{ra:k.p[0]*D,dec:k.p[1]*D}),x]).sort((a,b)=>a[0]-b[0])[0];
+    if(nb)c.nb={d:6,t:`My nearest neighbour on the star map is ${figLabel(nb[1])}.`};
+    pref=['lines','tonight','bright','mean','nb']}
+  else{const d=it.d;c.mess={d:8,t:`In Charles Messier's 1700s list of star clusters, glowing clouds and galaxies, I am number ${d.m}.`};c.host={d:6,t:d.host};c.what={d:4,t:d.what};
+    pref=['mess','host','tonight','what']}
+  const four=pref.filter(k=>c[k]).slice(0,4).map(k=>c[k]).sort((a,b)=>b.d-a.d).map(x=>x.t);
+  return [...four,finalClue(it)]}
+
+// "Find it tonight", in plain words; if it is not up in the dark, suggest the brightest star or planet that is
+function findLine(P,it,pl,ds){const v=vis(P,it,pl,ds),Pn=placeName(pl.name),tm=v.t?fmtTime(v.t,pl.tz):'';
+  if(v.k==='up')return {ok:true,t:`Find it tonight from ${Pn}: best at about ${tm}, ${posWords(v.alt,v.az)}.`};
+  if(v.k==='circ')return {ok:true,t:`Find it tonight from ${Pn}: it never sets there. At about ${tm} it is ${posWords(v.alt,v.az)}.`};
+  const why={low:`only peeps over the horizon tonight from ${Pn}, low in the ${dir(v.az||0)} at about ${tm}`,day:`is below the horizon while it is dark tonight at ${Pn}`,glare:`is lost in the Sun's glare tonight`,never:`never rises at ${Pn}`,nodark:`is hard to see: the sky over ${Pn} stays light tonight`}[v.k];
+  const jd=jdOf(midOf(pl,ds));let best=null;
+  for(const x of P.items){if(x===it||(x.kind!=='star'&&x.kind!=='planet'))continue;const w=vis(P,x,pl,ds);if(w.k!=='up'&&w.k!=='circ')continue;const m=x.kind==='star'?x.mag:x.pos(jd).mag;if(!best||m<best.m)best={x,w,m}}
+  const t=`It ${why}.`+(best?` Try ${best.x.name} instead: best at about ${fmtTime(best.w.t,pl.tz)}, ${posWords(best.w.alt,best.w.az)}.`:'');
+  return {ok:false,t}}
+
+const KIND={planet:'A planet',moon:"Earth's own Moon",star:'A bright star',con:'A star pattern (constellation)'};
+const kindOf=it=>it.kind==='deep'?'A '+it.d.kind.toLowerCase():KIND[it.kind];
+
+// ---- your record (kept only on the phone): {v:1,days:{'YYYY-MM-DD':score}}, score 1-5 = solved on that clue, 0 = missed ----
+const CAP=400;
+function capDays(days,max=CAP){const out={};for(const k of Object.keys(days).sort().reverse().slice(0,max))out[k]=days[k];return out}
+function loadStore(raw){const empty={v:1,days:{}};let o;try{o=JSON.parse(raw)}catch(e){return empty}
+  if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==1||!o.days||typeof o.days!=='object'||Array.isArray(o.days))return empty;
+  const days={};for(const [k,v] of Object.entries(o.days))if(DS_RE.test(k)&&Number.isInteger(v)&&v>=0&&v<=5)days[k]=v;
+  const out={v:1,days:capDays(days)};
+  const c=o.cur;if(c&&typeof c==='object'&&DS_RE.test(c.d)&&Array.isArray(c.w))out.cur={d:c.d,w:c.w.filter(x=>typeof x==='string'&&POOL_IDS.includes(x)).slice(0,4)};
+  return out}
+function streaks(days,today){const won=d=>days[d]>=1&&days[d]<=5;let cur=0,d=days[today]==null?addDays(today,-1):today;while(won(d)){cur++;d=addDays(d,-1)}
+  let best=0,run=0,prev=null;for(const k of Object.keys(days).sort()){if(won(k)){run=prev&&won(prev)&&addDays(prev,1)===k?run+1:1;best=Math.max(best,run)}else run=0;prev=k}
+  return {cur,best}}
+function hist(days){const h=[0,0,0,0,0,0];for(const v of Object.values(days))h[v]++;return h}  // h[0] = missed
+
+// ---- the spoiler-free share text ----
+const SITE='https://jarvisss007.github.io/SPACE-PRODUCT/riddle.html';
+function shareText(ds,score){const st=score?'★'.repeat(6-score)+'☆'.repeat(score-1):'☆☆☆☆☆',row=score?'🌑'.repeat(score-1)+'🌕':'🌑🌑🌑🌑🌑';
+  return `Golapada Sky Riddle ${fmtDay(ds)} ${st} ${score?`solved on clue ${score}`:'not solved'}\n${row}\n${SITE}`}
+
+// guesses: match names without accents or case
+const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+
+// ---- checks on fixed inputs ----
+function checks(P){const rows=[],ok=(c,e,v,pass)=>rows.push([c,e,String(v),!!pass]);
+  const RV={name:'Riverside',lat:33.95,lon:-117.40,tz:'America/Los_Angeles'},DL={name:'Delhi',lat:28.61,lon:77.21,tz:'Asia/Kolkata'},DS='2026-12-04';
+  const a1=answerFor(DS),a2=answerFor(DS);ok('Same date, same answer (4 Dec 2026, asked twice)','the same both times',`${P.byId[a1].name}, then ${P.byId[a2].name}`,a1===a2);
+  ok('Every answer in the list is built from the star map','all '+POOL_IDS.length,`${P.items.length} of ${POOL_IDS.length}`,P.items.length===POOL_IDS.length);
+  const seen=new Set();for(let k=0;k<60;k++)seen.add(answerFor(addDays('2026-12-01',k)));ok('60 days from 1 Dec 2026 use many different answers','at least 20 different',`${seen.size} different`,seen.size>=20);
+  let rep=0;for(let k=0;k<730;k++)if(answerFor(addDays('2026-12-01',k))===answerFor(addDays('2026-12-01',k+1)))rep++;ok('No riddle repeats the day before (730 days from 1 Dec 2026)','0 repeats',rep,rep===0);
+  const short=P.items.filter(it=>clues(P,it,RV,DS).filter(t=>typeof t==='string'&&t.length>12).length<4);
+  ok(`Every answer gets at least 4 clues (Riverside, 4 Dec 2026)`,`all ${P.items.length}`,`${P.items.length-short.length} of ${P.items.length}`+(short.length?'; short: '+short.map(i=>i.name).join(', '):''),!short.length);
+  const leaks=[];for(const pl of [RV,DL])for(const it of P.items){const cl=clues(P,it,pl,DS);for(let i=0;i<4;i++)for(const n of [it.name,...it.alias,...it.indian])if(n&&fold(cl[i]).includes(fold(n)))leaks.push(`${it.name}, clue ${i+1} (${pl.name})`)}
+  ok('Clues 1 to 4 never say the answer, in English or its Indian name (all answers; Riverside and Delhi)','no slips',leaks.length?leaks.slice(0,4).join('; '):'none',!leaks.length);
+  const c5=P.items.filter(it=>!clues(P,it,RV,DS)[4].includes(`starts with ${it.name[0]}`));ok('Clue 5 gives the first letter of the name, for every answer','all',c5.length?c5.map(i=>i.name).join(', '):'all',!c5.length);
+  const pol=vis(P,P.byId['s:Polaris'],RV,DS),cru=vis(P,P.byId['c:Cru'],RV,DS),cruD=vis(P,P.byId['c:Cru'],{name:'Thiruvananthapuram',lat:8.52,lon:76.94,tz:'Asia/Kolkata'},DS);
+  ok('From Riverside (34° N) Polaris never sets and the Cross never rises','circ, never',`${pol.k}, ${cru.k}`,pol.k==='circ'&&cru.k==='never');
+  ok('From Thiruvananthapuram (8.5° N) the Cross does rise','not "never"',cruD.k,cruD.k!=='never');
+  const bv1=starColour(P.sky.s[P.byId['s:Betelgeuse'].i][3]),bv2=starColour(P.sky.s[P.byId['s:Rigel'].i][3]);
+  ok('Star colour from B−V: Betelgeuse (1.85) and Rigel (−0.03)','orange-red, blue-white',`${bv1}, ${bv2}`,bv1==='orange-red'&&bv2==='blue-white');
+  const nS=P.mags.filter(m=>m<P.byId['s:Sirius'].mag).length;ok('Brightness rank: no star on the map is brighter than Sirius','0 brighter',nS,nS===0);
+  const A={'2026-12-01':3,'2026-12-02':5,'2026-12-03':2,'2026-12-04':1},sA=streaks(A,'2026-12-04');
+  ok('Streak: solved 1 to 4 Dec, today 4 Dec','current 4, best 4',`current ${sA.cur}, best ${sA.best}`,sA.cur===4&&sA.best===4);
+  const B={'2026-11-28':1,'2026-11-29':2,'2026-12-01':3,'2026-12-02':4},sB=streaks(B,'2026-12-03');
+  ok('Streak: a missing day (30 Nov) breaks it; today (3 Dec) not played yet still counts yesterday','current 2, best 2',`current ${sB.cur}, best ${sB.best}`,sB.cur===2&&sB.best===2);
+  const C={'2026-12-02':2,'2026-12-03':0,'2026-12-04':1},sC=streaks(C,'2026-12-04');
+  ok('Streak: a missed riddle (3 Dec) breaks it','current 1, best 1',`current ${sC.cur}, best ${sC.best}`,sC.cur===1&&sC.best===1);
+  const big={};for(let k=0;k<520;k++)big[addDays('2025-06-01',k)]=1+k%5;const capd=capDays(big),ck=Object.keys(capd).sort();
+  ok('Stored days are capped (520 made-up days in)','400 kept, newest kept',`${ck.length} kept, newest ${ck[ck.length-1]}`,ck.length===400&&ck[ck.length-1]===addDays('2025-06-01',519));
+  const bad=['{','null','[]','42','{"v":2,"days":{}}','{"v":1,"days":"x"}','{"v":1,"days":{"2026-12-04":"9","bad":3,"2026-12-05":2,"2026-12-06":7}}'];let thrown=0,outs=[];
+  for(const b of bad){try{outs.push(loadStore(b))}catch(e){thrown++}}const last=outs[outs.length-1];
+  ok('Broken or strange saved data never crashes the page (7 bad inputs)','0 errors; only the one good day kept',`${thrown} errors; kept ${last?Object.keys(last.days).join(', '):'?'}`,thrown===0&&last&&Object.keys(last.days).join()==='2026-12-05'&&outs.every(o=>o&&o.v===1&&typeof o.days==='object'));
+  const sh=shareText('2026-12-04',3).split('\n');
+  ok('Share text, solved on clue 3 on 4 Dec 2026 (no answer in it)','Golapada Sky Riddle 4 Dec 2026 ★★★☆☆ solved on clue 3 / 🌑🌑🌕',sh.slice(0,2).join(' / '),sh[0]==='Golapada Sky Riddle 4 Dec 2026 ★★★☆☆ solved on clue 3'&&sh[1]==='🌑🌑🌕'&&!P.items.some(it=>sh.join(' ').includes(it.name)));
+  const mm=msToMidnight(new Date(2026,11,4,23,59,0));ok('Countdown: one minute before midnight','60 s',`${mm/1000} s`,mm===60000);
+  return rows}
+
+return {POOL_IDS,answerFor,buildPool,clues,vis,findLine,kindOf,loadStore,capDays,streaks,hist,shareText,fmtDay,localDS,addDays,msToMidnight,fold,checks,starColour,STAMP,CAP}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+const place=()=>{const c=CITIES[+$('city').value]||CITIES[0];return {name:c[0],lat:+c[1],lon:+c[2],tz:gpOkTZ(c[3])?c[3]:'UTC'}};
+
+// ---- the record, on this phone only ----
+const KEY='gp-riddle';
+const lsGet=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+const save=()=>{try{STORE.days=RD.capDays(STORE.days);localStorage.setItem(KEY,JSON.stringify(STORE))}catch(e){}};
+let STORE=RD.loadStore(lsGet());
+
+let P=null,G=null,TODAY=RD.localDS(new Date()),CL=null,CLK='';
+const LONGDAY=ds=>{const [y,m,d]=ds.split('-').map(Number);return new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d))};
+
+function startDaily(){TODAY=RD.localDS(new Date());const id=RD.answerFor(TODAY),done=STORE.days[TODAY];
+  G={mode:'daily',ds:TODAY,id,wrong:[],shown:1,done:false,score:null,fresh:false};
+  if(done!=null){G.done=true;G.score=done;G.shown=done||5}
+  else if(STORE.cur&&STORE.cur.d===TODAY){G.wrong=STORE.cur.w.filter(x=>x!==id).slice(0,4);G.shown=G.wrong.length+1}
+  render()}
+function startPractice(){const ids=RD.POOL_IDS.filter(x=>x!==RD.answerFor(TODAY)&&(!G||x!==G.id));
+  G={mode:'practice',ds:TODAY,id:ids[Math.floor(Math.random()*ids.length)],wrong:[],shown:1,done:false,score:null};render();$('status').textContent='Practice riddle: clue 1 is open. This one does not count for your streak.';$('gIn').focus()}
+
+function curClues(){const pl=place(),k=[G.id,G.ds,pl.name,pl.lat,pl.lon].join('|');if(k!==CLK){CLK=k;CL=RD.clues(P,P.byId[G.id],pl,G.ds)}return CL}
+
+function render(){const pr=G.mode==='practice';$('pBadge').hidden=!pr;$('g-title').firstChild.textContent=pr?'Practice riddle':"Today's riddle";
+  $('gWhen').textContent=pr?'Does not count for your streak':LONGDAY(G.ds);
+  if(!P){$('clues').innerHTML='<li class="shut"><span class="t">Loading the star map…</span></li>';$('guessBox').hidden=true;return}
+  const cl=curClues(),ol=$('clues');let h='';
+  for(let i=0;i<5;i++){if(i<G.shown||G.done)h+=`<li class="open${G.fresh&&i===G.shown-1&&!G.done?' new':''}"><span class="n">Clue ${i+1}</span><span class="t">${gpEsc(cl[i])}</span></li>`;
+    else h+=`<li class="shut"><span class="n">Clue ${i+1}</span><span class="t">Hidden until you guess</span></li>`}
+  ol.innerHTML=h;G.fresh=false;
+  $('wrong').innerHTML=G.wrong.map(x=>`<li>${gpEsc(P.byId[x].name)}</li>`).join('');$('wrong').hidden=!G.wrong.length;
+  $('guessBox').hidden=G.done;
+  const game=$('game');game.classList.toggle('won',G.done&&G.score>0);game.classList.toggle('lost',G.done&&G.score===0);
+  renderReveal();renderStats()}
+
+function renderReveal(){const r=$('reveal');if(!G.done){r.hidden=true;return}r.hidden=false;
+  const it=P.byId[G.id],pl=place(),pr=G.mode==='practice';
+  $('rKind').textContent=RD.kindOf(it)+(G.score?' · solved':' · the answer was');$('rName').textContent=it.name;
+  $('rScore').textContent=G.score?`${'★'.repeat(6-G.score)}${'☆'.repeat(G.score-1)} Solved on clue ${G.score}`:'☆☆☆☆☆ Not this time';
+  $('rMoons').textContent=G.score?'🌑'.repeat(G.score-1)+'🌕':'🌑🌑🌑🌑🌑';
+  const f=RD.findLine(P,it,pl,G.ds);$('rFind').innerHTML=`<b>${f.ok?'Find it tonight.':'Not up in the dark tonight.'}</b> ${gpEsc(f.t)}`;
+  const L=[];const st=RD.STAMP[G.id];if(st)L.push(`<a href="passport.html#${st}">Collect its Sky Passport stamp</a>`);
+  if(it.kind==='con')L.push(`<a href="stars.html">Draw it in Connect the Stars</a>`);L.push(`<a href="tonight.html">See tonight's whole sky</a>`);
+  $('rLinks').innerHTML=L.join('');
+  $('bShare').hidden=pr;$('bBack').hidden=!pr;$('next').hidden=pr;tick()}
+
+function renderStats(){const s=RD.streaks(STORE.days,TODAY),h=RD.hist(STORE.days),n=Object.keys(STORE.days).length,mx=Math.max(1,...h);
+  $('sCur').textContent=s.cur;$('sBest').textContent=s.best;$('sPlayed').textContent=n;
+  const me=G&&G.mode==='daily'&&G.done?G.score:-1;
+  $('hist').innerHTML=[1,2,3,4,5,0].map(k=>`<li class="${k?'':'miss'}${k===me?' me':''}"><span>${k?'Clue '+k:'Missed'}</span><i style="width:${Math.round(h[k]/mx*100)}%" aria-hidden="true"></i><span>${h[k]}</span></li>`).join('')}
+
+function tick(){if(!G||G.mode!=='daily'||!G.done)return;const now=new Date();if(RD.localDS(now)!==TODAY){startDaily();return}
+  const ms=RD.msToMidnight(now),s=Math.floor(ms/1000);$('next').innerHTML=`Next riddle in <b>${Math.floor(s/3600)} h ${String(Math.floor(s/60)%60).padStart(2,'0')} m ${String(s%60).padStart(2,'0')} s</b>, at midnight on this phone.`}
+setInterval(tick,1000);
+
+// ---- guessing ----
+function matches(q){const f=RD.fold(q);if(!f)return [];return P.items.filter(it=>[it.name,...it.search].some(n=>RD.fold(n).includes(f))).sort((a,b)=>(RD.fold(a.name).startsWith(f)?0:1)-(RD.fold(b.name).startsWith(f)?0:1)||a.name.localeCompare(b.name)).slice(0,10)}
+const chip=it=>`<li><button type="button" class="chip" data-id="${gpEsc(it.id)}"${G&&G.wrong.includes(it.id)?' disabled':''}>${gpEsc(it.name)}</button></li>`;
+function showMatches(){const q=$('gIn').value,m=P?matches(q):[];$('matches').innerHTML=m.map(chip).join('');$('matches').hidden=!m.length}
+function fillAll(){const grp=[['Planets and the Moon',x=>x.kind==='planet'||x.kind==='moon'],['Bright stars',x=>x.kind==='star'],['Star patterns',x=>x.kind==='con'],['A cluster, a cloud and a galaxy',x=>x.kind==='deep']];
+  $('allList').innerHTML=grp.map(([t,f])=>`<h3>${t}</h3><ul class="chips">${P.items.filter(f).sort((a,b)=>a.name.localeCompare(b.name)).map(chip).join('')}</ul>`).join('')}
+function guess(id){if(!G||G.done||!P.byId[id])return;const it=P.byId[id],ans=P.byId[G.id];
+  if(G.wrong.includes(id)){$('status').textContent=`You already tried ${it.name}.`;return}
+  $('gIn').value='';showMatches();
+  if(id===G.id){G.done=true;G.score=G.shown;finish(true);return}
+  G.wrong.push(id);
+  if(G.shown>=5){G.done=true;G.score=0;finish(false);return}
+  G.shown++;G.fresh=true;if(G.mode==='daily'){STORE.cur={d:G.ds,w:G.wrong.slice()};save()}
+  render();fillAll();$('status').textContent=`Not ${it.name}. Clue ${G.shown}: ${curClues()[G.shown-1]}`;$('gIn').focus()}
+function finish(won){const it=P.byId[G.id];
+  if(G.mode==='daily'){STORE.days[G.ds]=G.score;delete STORE.cur;save()}
+  render();fillAll();
+  $('status').textContent=won?`Yes! It is ${it.name}. Solved on clue ${G.score}.`:`Not this time. The answer was ${it.name}.`;
+  if(won)burst();$('rName').focus()}
+function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=$('burst');let h='';
+  for(let i=0;i<26;i++){const a=i/26*Math.PI*2,r=90+Math.random()*140;h+=`<b style="left:50%;top:62%;--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;animation-delay:${Math.round(Math.random()*200)}ms;background:${i%3?'#e8c46a':'#9ee7ff'}"></b>`}
+  b.innerHTML=h;setTimeout(()=>{b.innerHTML=''},1900)}
+function tryTyped(){const q=$('gIn').value;if(!RD.fold(q)){$('status').textContent='Type a name first, or open the list of all answers.';return}
+  const ex=P.items.find(it=>[it.name,...it.search].some(n=>RD.fold(n)===RD.fold(q))),m=matches(q);
+  if(ex)guess(ex.id);else if(m.length===1)guess(m[0].id);else $('status').textContent=m.length?'Several answers match. Press the one you mean.':`"${q.slice(0,40)}" is not one of the answers. Try another name.`}
+$('gIn').addEventListener('input',showMatches);
+$('gIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryTyped()}});
+$('gGo').addEventListener('click',tryTyped);
+document.addEventListener('click',e=>{const b=e.target.closest('button.chip');if(b&&b.dataset.id)guess(b.dataset.id)});
+$('city').addEventListener('change',()=>{$('placeTxt').hidden=true;CLK='';if(P)render()});
+$('bPractice').addEventListener('click',startPractice);$('bPractice2').addEventListener('click',()=>{if(!P)return;startPractice();$('game').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('bBack').addEventListener('click',()=>{startDaily();if(P)fillAll();$('status').textContent='';});
+
+// ---- share: spoiler-free text, only when you press the button ----
+$('bShare').addEventListener('click',async()=>{if(!G||!G.done||G.mode!=='daily')return;const txt=RD.shareText(G.ds,G.score),msg=$('shareMsg');
+  if(navigator.share){try{await navigator.share({text:txt});msg.textContent='Shared.';return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste it in a message to a friend.';return}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const okc=document.execCommand('copy');ta.remove();msg.textContent=okc?'Copied. Paste it in a message to a friend.':'Could not copy here. Your result: '+txt.split('\n')[0]}catch(e){msg.textContent='Could not copy here. Your result: '+txt.split('\n')[0]}});
+
+// ---- the star catalogue (same pattern as postcard.html), then the game and the checks ----
+const SKY_INLINE=/*golapada-data:sky*/null;
+function setSky(d){if(!(d&&Array.isArray(d.s)&&Array.isArray(d.c)&&d.n)){failSky();return}
+  if(d.about)$('skyAbout').textContent=d.about;
+  try{P=RD.buildPool(d)}catch(e){failSky();return}
+  render();fillAll();showMatches();
+  const tb=document.querySelector('#ridchk tbody');let rows;try{rows=RD.checks(P)}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+  tb.innerHTML=rows.map(([c,e,v,p])=>`<tr><td>${gpEsc(c)}</td><td>${gpEsc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${gpEsc(v)}</td></tr>`).join('')}
+function failSky(){$('clues').innerHTML='<li class="shut"><span class="t">The star map could not load, so the riddle cannot start. Please reload the page.</span></li>';
+  document.querySelector('#ridchk tbody').innerHTML='<tr><td>Star map loaded</td><td>yes</td><td class="bad">✗ could not load data/sky.json</td></tr>'}
+startDaily();
+if(SKY_INLINE)setSky(SKY_INLINE);else fetch('data/sky.json').then(r=>r.ok?r.json():null).then(setSky).catch(failSky);
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=riddle.html&amp;title=Mistake%20on%20riddle.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>
