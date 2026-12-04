@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/postcard.html">
+<meta name="description" content="Tonight&#x27;s real sky over your town as a keepsake poster: stars, planets and the Moon at its true phase. Four styles, add your own line, save the picture. A new card every night.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="Sky Postcard · Golapada">
+<meta property="og:description" content="Tonight&#x27;s real sky over your town as a keepsake poster: stars, planets and the Moon at its true phase. Four styles, add your own line, save the picture. A new card every night.">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/postcard.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Sky Postcard", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/postcard.html", "description": "Tonight's real sky over your town as a keepsake poster: stars, planets and the Moon at its true phase. Four styles, add your own line, save the picture. A new card every night.", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sky Postcard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: tonight's real sky over your place, drawn as a portrait poster (1080 x 1350) you can keep. Controls on the
+   left, the card on the right (stacked on a phone), then the checks. Everything is drawn on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media (max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}.studio .cardbox{order:-1}}
+.ctl{display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+label.f output{color:var(--ink);font-size:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
+input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--gold)}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--gold);margin:0}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#c3ccd6}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:12.5px;color:var(--dim);padding:0;margin-bottom:6px}
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.styles label{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#c3ccd6}
+.styles input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.styles i{display:block;width:100%;aspect-ratio:4/5;border-radius:4px;border:2px solid var(--line)}
+.styles input:checked+i{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.styles input:focus-visible+i{outline:2px solid var(--met);outline-offset:3px}
+.sw-ink{background:radial-gradient(circle at 50% 55%,#13265a 0 34%,transparent 35%),linear-gradient(#0b1736,#040814);box-shadow:inset 0 0 0 3px #04081400,inset 0 0 0 4px #d9b45a}
+.sw-chalk{background:radial-gradient(circle at 50% 55%,transparent 0 33%,#eef0ea 34% 35%,transparent 36%),linear-gradient(#2a322e,#1a1f1d)}
+.sw-blue{background:radial-gradient(circle at 50% 55%,transparent 0 33%,#fff 34% 35%,transparent 36%),repeating-linear-gradient(0deg,#ffffff22 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,#ffffff22 0 1px,transparent 1px 8px),#123f7a}
+.sw-riso{background:radial-gradient(circle at 46% 53%,transparent 0 33%,#ff5fa2 34% 36%,transparent 37%),radial-gradient(circle at 54% 57%,#3fd8c855 0 34%,transparent 35%),#1b1428}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.cardbox{display:flex;flex-direction:column;gap:10px;align-items:center}
+#post{display:block;width:100%;max-width:560px;height:auto;aspect-ratio:1080/1350;border-radius:4px;box-shadow:0 18px 50px #000a,0 0 0 1px #1f2a38;background:#060a14}
+#capTxt{font-size:14.5px;color:#d6dde5;max-width:560px;margin:0;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
+.sa-nav .sa-in::-webkit-scrollbar{display:none}
+.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
+.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
+.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
+.sa-nav .sa-panel[hidden]{display:none}
+.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
+@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button><div class="sa-in"><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="postcard.html" aria-current="page">Postcard</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="passport.html">Passport</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div><button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button><button type="button" class="sa-all" aria-expanded="false">All labs</button></div><div class="sa-panel" hidden><a href="me.html">My Space</a><a href="weather.html">Weather</a><a href="born.html">Astrology</a><a href="tonight.html">Tonight</a><a href="stars.html">Connect the stars</a><a href="postcard.html" aria-current="page">Postcard</a><a href="earth-from-above.html">Earth</a><a href="satellite-watch.html">Live satellites</a><a href="space-weather.html">Space weather</a><a href="meteor-showers.html">Meteors</a><a href="asteroid-watch.html">Asteroids</a><a href="eclipse-lab.html">Eclipses</a><a href="isro-launches.html">ISRO launches</a><a href="launch-watch.html">Launches now</a><a href="starship-catch.html">Catch</a><a href="rocket-lab.html">Rockets</a><a href="navic-lab.html">NavIC</a><a href="satnav-lab.html">Find me</a><a href="space-debris-lab.html">Debris</a><a href="gaganyaan-lab.html">Gaganyaan</a><a href="chandrayaan-3.html">Moon</a><a href="chandrayaan-4.html">Chandrayaan-4</a><a href="mangalyaan.html">Mangalyaan</a><a href="mars-landing-lab.html">Landing</a><a href="mars-campaign.html">Mars</a><a href="solar-system-lab.html">Planets</a><a href="gravity-assist-lab.html">Flybys</a><a href="ion-engine-lab.html">Ion engines</a><a href="touch-the-sun.html">Sun</a><a href="aditya-l1.html">Aditya-L1</a><a href="lagrange-lab.html">L-points</a><a href="voyager-now.html">Voyager</a><a href="milky-way-atlas.html">Galaxy</a><a href="telescope-lab.html">Telescopes</a><a href="exoplanet-explorer.html">Exoplanets</a><a href="black-hole-lab.html">Black holes</a><a href="spacecraft-archive.html">Missions</a><a href="reentry-lab.html">Re-entry</a><a href="one-sky-lab.html">One Sky</a><a href="space-startups.html">Startups</a><a href="mars-now.html">Mars Now</a><a href="mars-colony.html">Mars Colony</a><a href="iss-life.html">ISS life</a><a href="eht-lab.html">EHT image</a><a href="comets.html">Comets</a><a href="moon-sites.html">Moon sites</a><a href="planetary-defense-lab.html">Defense</a><a href="schools.html">For schools</a><a href="space-day.html">Space Day</a><a href="worksheets.html">Worksheets</a><a href="kundli.html">Kundli</a><a href="know-yourself.html">Know yourself</a><a href="reading-test.html">Reading test</a><a href="aryabhata-lab.html">Aryabhata</a><a href="eratosthenes.html">Eratosthenes</a><a href="jupiter-moons.html">Galileo</a><a href="bhaskara.html">Bhaskara</a><a href="newton.html">Newton</a><a href="einstein.html">Einstein</a><a href="passport.html">Passport</a><a href="saha.html">Saha</a><a href="chandrasekhar.html">Chandrasekhar</a><a href="sky-colour.html">Sky colour</a><a href="hubble.html">Hubble</a><a href="precession.html">Precession</a><a href="quakes.html">Quakes</a><a href="outdoors.html">Outdoors</a><a href="fires.html">Fires</a><a href="rivers.html">Rivers</a><a href="sea.html">Sea</a><a href="indian-astronomy.html">Indian astronomy</a><a href="vedas.html">Vedas map</a><a href="nalanda.html">Nalanda</a><a href="starship-through-time.html">Through time</a><a href="clues-in-old-books.html">Old books</a><a href="weekly.html">This week</a><a href="facts.html">Numbers</a><a href="aaj.html">आज (हिन्दी)</a><a href="about.html">About</a></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
+const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
+l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
+s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
+const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Look up · Sky Postcard</div>
+  <h1>Sky Postcard</h1>
+  <p>Tonight's real sky over your place, drawn as a little poster you can keep: every bright star, the planets where they really are, and the Moon at its true phase. The sky turns and the planets wander, so there is a new card every night.</p>
+</header>
+
+<!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">A picture of tonight's real sky over your town, made as a postcard you can save. The stars, planets and Moon are drawn where they really are.</p><p class="gs-try"><b>Try this first:</b> Pick your place and a style, then press <b>Save as picture</b>. Come back tomorrow: the Moon and planets will have moved, so you get a new card.</p><ul><li>The middle of the circle is the point straight above your head. The edge is the horizon.</li><li>North is at the top and east is on the left, because you are looking up at the sky, not down at a map.</li><li>Bigger dots are brighter stars. Each dot has the star's real colour, from blue-white to orange.</li></ul></section>
+<!-- golapada-simple:end -->
+
+<section class="studio" aria-label="Make your postcard">
+  <div class="card ctl">
+    <h2>Make your card</h2>
+    <label class="f">Your place<select id="city"></select></label>
+    <p class="sub" id="placeTxt" hidden style="margin:-6px 0 0"></p>
+    <div class="pair">
+      <label class="f">Night of<input type="date" id="day"></label>
+      <label class="f">Moment<select id="when"><option value="eve">Evening, after dark</option><option value="mid">Midnight</option><option value="dawn">Before dawn</option><option value="own">My own time</option></select></label>
+    </div>
+    <label class="f">Time: <output id="tOut" for="tm"></output><input type="range" id="tm" min="0" max="100" step="1" value="0" aria-label="Time of night"></label>
+    <fieldset><legend>Style</legend>
+      <div class="styles">
+        <label><input type="radio" name="sty" value="ink" checked><i class="sw-ink"></i>Ink</label>
+        <label><input type="radio" name="sty" value="chalk"><i class="sw-chalk"></i>Chalk</label>
+        <label><input type="radio" name="sty" value="blue"><i class="sw-blue"></i>Blueprint</label>
+        <label><input type="radio" name="sty" value="riso"><i class="sw-riso"></i>Riso</label>
+      </div>
+    </fieldset>
+    <div class="pair">
+      <label class="f">Names of the figures<select id="lang"><option value="en">English</option><option value="hi">Hindi (हिन्दी)</option></select></label>
+      <label class="chk" style="align-self:end;min-height:42px"><input type="checkbox" id="figOn" checked>Highlight tonight's figure</label>
+    </div>
+    <label class="f">A line of your own (optional, up to 60 letters)<input type="text" id="note" maxlength="60" autocomplete="off" spellcheck="false" placeholder="For Amma"></label>
+    <p class="sub" style="margin:-6px 0 0">Your line goes only into the picture. It is never saved or sent anywhere.</p>
+    <div class="btns"><button type="button" class="go" id="bSave">Save as picture</button><button type="button" id="bShare" hidden>Share</button></div>
+    <p class="sub" id="msg" role="status" style="margin:0"></p>
+    <p class="note">Positions are worked out for your place and time; good to a fraction of a degree, more than enough for the eye. The Moon and planets are drawn larger than life so you can see them.</p>
+  </div>
+  <div class="cardbox">
+    <canvas id="post" width="1080" height="1350" role="img" aria-label="Sky postcard, being drawn"></canvas>
+    <p id="capTxt"></p>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+  <h2 id="how-h">How to read your card</h2>
+  <p>Hold the card above your head with its top towards north. Now it matches the sky: the edge of the circle is your horizon, all the way round, and the centre is straight up. That is why east is on the left. The faint dotted curve is the <b>ecliptic</b>, the Sun's yearly path; the Moon and planets always stay near it.</p>
+  <p><b>Tonight's figure</b> is one of the big, easy constellations that is well up at the time you chose. It changes from night to night, so your cards make a set.</p>
+</section>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="postchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Every row runs the page's own maths on fixed inputs, so the answers do not change from day to day. They need no network.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="tonight.html" style="--k:#9db8ff"><b>Tonight&#x27;s Sky</b><span>What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.</span></a><a href="stars.html" style="--k:#74c7ff"><b>Connect the Stars</b><span>Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.</span></a><a href="passport.html" style="--k:#ffd27a"><b>Sky Passport</b><span>A stamp book for the real sky: thirty sights, from tonight&#x27;s Moon to Jupiter&#x27;s moons, a meteor, an eclipse or the Milky Way. Tap &quot;I saw it&quot; to ink a stamp. On your honour, kept only on your phone.</span></a></div></section>
+<footer class="card">
+  <b>Sources and data.</b> <span id="skyAbout">Stars: Yale Bright Star Catalogue 5th rev. ed. (public domain). Figures and names: d3-celestial by Olaf Frohn (BSD 3-Clause).</span> Star positions are for the year 2000; stars drift far too slowly for that to show here. Planets: E. M. Standish and J. G. Williams (JPL), <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>. Sun and Moon: the short series used in <a href="tonight.html">Tonight's Sky</a>. Everything is calculated live, in your browser, for the time you pick; nothing on the card comes from a stored or dated feed.
+  <br><b>Kept on your phone only:</b> nothing. The page reads the place saved in <a href="me.html">My Space</a>, if any, and never changes it. Your own line exists only inside the picture. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the maths: pure functions, no page needed (the checks table and tests run these) ----
+const PC=(()=>{
+'use strict';
+const D=Math.PI/180,EPS=23.4393*D;
+const norm=a=>((a%360)+360)%360;
+const jdOf=ms=>ms/86400000+2440587.5;
+// ---- planets: JPL Table 2a (EL, helio, eclToEq, radec, MAGF, planet from tools/lib/planets.js) ----
+/* ---- tools/lib/planets.js: where the planets are (one shared copy) ----
+   Source: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets":
+   Keplerian elements and rates of Table 2a (valid 3000 BC to AD 3000), plus the extra mean-anomaly
+   terms b, c, s, f of Table 2b for Jupiter to Neptune. https://ssd.jpl.nasa.gov/planets/approx_pos.html
+   EL[name] = [[a AU, e, I°, L°, long. perihelion°, node°], [the same per Julian century], (b, c, s, f)].
+   Accuracy: JPL's own error table for this span is on that page (worst for the outer planets); for the
+   bright planets the error is far below a degree, and each page's checks table compares results with
+   published positions. Kepler's equation is solved with 20 Newton steps.
+   Gives: EL · helio(name,jd) heliocentric ecliptic x,y,z (AU, J2000 ecliptic) · eclToEq(v) ecliptic to
+   equatorial (mean obliquity 23.4393°) · radec(v) {ra, dec (radians), r} · MAGF[name](r,d,phase°)
+   apparent magnitude (Mercury to Saturn) · planet(name,jd) geocentric {ra, dec, r, mag}.
+   jd = Julian Date (TT; UT is close enough here). Self-contained: needs nothing from the page.
+   Used by: tonight.html, tonight.hi.html, kundli.html, kundli.hi.html, jupiter-moons.html, bhaskara.html,
+   clues-in-old-books.html, solar-system-lab.html, solar-system-lab.hi.html; build_site.py and
+   tools/make_index.py also paste it into me.html, aaj.html and the home page's Today strip. */
+const EL={mercury:[[0.38709843,0.20563661,7.00559432,252.25166724,77.45771895,48.33961819],[0,0.00002123,-0.00590158,149472.67486623,0.15940013,-0.12214182]],
+ venus:[[0.72332102,0.00676399,3.39777545,181.97970850,131.76755713,76.67261496],[-0.00000026,-0.00005107,0.00043494,58517.81560260,0.05679648,-0.27274174]],
+ earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]],
+ uranus:[[19.18797948,0.04685740,0.77298127,314.20276625,172.43404441,73.96250215],[-0.00020455,-0.00001550,-0.00180155,428.49512595,0.09266985,0.05739699],[0.00058331,-0.97731848,0.17689245,7.67025000]],
+ neptune:[[30.06952752,0.00895439,1.77005520,304.22289287,46.68158724,131.78635853],[0.00006447,0.00000818,0.00022400,218.46515314,0.01009938,-0.00606302],[-0.00041348,0.68346318,-0.10162547,7.67025000]]};
+function helio(name,jd){const R=Math.PI/180,[b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*R)+x[2]*Math.sin(x[3]*T*R);M=(((M+180)%360)+360)%360-180;
+  const es=e/R;let E=M+es*Math.sin(M*R);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*R)))/(1-e*Math.cos(E*R));const w=wb-O,xp=a*(Math.cos(E*R)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*R),cw=Math.cos(w*R),sw=Math.sin(w*R),cO=Math.cos(O*R),sO=Math.sin(O*R),cI=Math.cos(I*R),sI=Math.sin(I*R);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
+const eclToEq=([x,y,z])=>{const ob=23.4393*(Math.PI/180);return [x,y*Math.cos(ob)-z*Math.sin(ob),y*Math.sin(ob)+z*Math.cos(ob)]};
+const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+const MAGF={mercury:(r,d,a)=>-0.6+5*Math.log10(r*d)+0.0498*a-0.000488*a*a+0.000003*a*a*a,venus:(r,d,a)=>-4.47+5*Math.log10(r*d)+0.0103*a+0.000057*a*a,mars:(r,d,a)=>-1.6+5*Math.log10(r*d)+0.016*a,jupiter:(r,d,a)=>-9.4+5*Math.log10(r*d)+0.005*a,saturn:(r,d,a)=>-8.9+5*Math.log10(r*d)};
+function planet(name,jd){const p=helio(name,jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],r=Math.hypot(...p),d=Math.hypot(...g),re=Math.hypot(...e),pa=Math.acos(Math.max(-1,Math.min(1,(r*r+d*d-re*re)/(2*r*d))))/(Math.PI/180);return {...radec(eclToEq(g)),mag:MAGF[name](r,d,pa)}}
+// ---- Sun, Moon and horizon: same as tonight.html ----
+function sun(jd){const n=jd-2451545,L=(280.460+0.9856474*n)*D,g=(357.528+0.9856003*n)*D,lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*D;return {...radec([Math.cos(lam),Math.cos(EPS)*Math.sin(lam),Math.sin(EPS)*Math.sin(lam)]),lam}}
+function moon(jd){const d=jd-2451545,Lp=218.316+13.176396*d,Mp=(134.963+13.064993*d)*D,F=(93.272+13.229350*d)*D,Dm=(297.850+12.190749*d)*D,Ms=(357.529+0.98560028*d)*D;
+  const lam=(Lp+6.289*Math.sin(Mp)+1.274*Math.sin(2*Dm-Mp)+0.658*Math.sin(2*Dm)+0.214*Math.sin(2*Mp)-0.186*Math.sin(Ms)-0.114*Math.sin(2*F)-0.059*Math.sin(2*Dm-2*Mp)-0.057*Math.sin(2*Dm-Ms-Mp)+0.053*Math.sin(2*Dm+Mp)+0.046*Math.sin(2*Dm-Ms)+0.041*Math.sin(Ms-Mp)-0.035*Math.sin(Dm)-0.031*Math.sin(Ms+Mp))*D,
+    bet=(5.128*Math.sin(F)+0.281*Math.sin(Mp+F)+0.278*Math.sin(Mp-F)+0.173*Math.sin(2*Dm-F))*D;
+  const v=[Math.cos(bet)*Math.cos(lam),Math.cos(bet)*Math.sin(lam),Math.sin(bet)];return {...radec(eclToEq(v)),lam,bet}}
+function moonPhase(jd){const m=moon(jd),s=sun(jd);let el=norm((m.lam-s.lam)/D);const k=(1-Math.cos(Math.acos(Math.cos(m.bet)*Math.cos(m.lam-s.lam))))/2;return {el,k}}
+function gmst(jd){return norm(280.46061837+360.98564736629*(jd-2451545))*D}
+function altaz(o,jd,lat,lon){const H=gmst(jd)+lon*D-o.ra,la=lat*D,sa=Math.sin(la)*Math.sin(o.dec)+Math.cos(la)*Math.cos(o.dec)*Math.cos(H),alt=Math.asin(sa);const az=Math.atan2(-Math.sin(H)*Math.cos(o.dec),Math.cos(la)*Math.sin(o.dec)-Math.sin(la)*Math.cos(o.dec)*Math.cos(H));return {alt:alt/D,az:norm(az/D)}}
+const dir=a=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(norm(a)/45)%8];
+// ---- end of the copy from tonight.html ----
+
+const PL=['mercury','venus','mars','jupiter','saturn'];
+const PN={mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn'};
+const PN_HI={mercury:'बुध',venus:'शुक्र',mars:'मंगल',jupiter:'बृहस्पति',saturn:'शनि',moon:'चंद्रमा'};
+
+// The chart: a stereographic view of the dome, looking up. Zenith at the centre, the horizon at radius R,
+// north at the top and east on the LEFT (as the sky looks when you lie on your back with your head to the north).
+function proj(alt,az,cx,cy,R){const r=R*Math.tan((90-alt)/2*D);return [cx-r*Math.sin(az*D),cy-r*Math.cos(az*D)]}
+
+// Star colour from its B-V colour index: blue-white for hot stars, orange-red for cool ones.
+const BV=[[-0.4,[155,178,255]],[-0.1,[180,200,255]],[0.15,[220,228,255]],[0.4,[248,247,255]],[0.65,[255,244,226]],[0.9,[255,226,184]],[1.2,[255,206,142]],[1.5,[255,183,108]],[1.9,[255,150,84]]];
+function starRGB(bv){if(bv==null||!isFinite(bv))bv=0.6;if(bv<=BV[0][0])return BV[0][1].slice();
+  for(let i=1;i<BV.length;i++)if(bv<=BV[i][0]){const [a,ca]=BV[i-1],[b,cb]=BV[i],f=(bv-a)/(b-a);return ca.map((v,j)=>Math.round(v+(cb[j]-v)*f))}
+  return BV[BV.length-1][1].slice()}
+
+// time zones: a wall-clock time in a place's zone -> the real moment (ms)
+function tzOff(tz,ms){const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)))p[x.type]=x.value;
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function wall(y,mo,d,h,mi,tz){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(tz,g);t=g-tzOff(tz,t);return t}
+
+// one night at a place: local noon of the chosen day to local noon of the next
+function nightOf(dateStr,lat,lon,tz){const [y,m,d]=dateStr.split('-').map(Number),t0=wall(y,m,d,12,0,tz),t1=wall(y,m,d+1,12,0,tz),
+  sa=t=>altaz(sun(jdOf(t)),jdOf(t),lat,lon).alt;
+  const cross=(lvl,up)=>{let p=sa(t0);for(let t=t0+6e5;t<=t1;t+=6e5){const v=sa(t);if(up?p<lvl&&v>=lvl:p>=lvl&&v<lvl){let a=t-6e5,b=t;for(let i=0;i<22;i++){const c=(a+b)/2,f=sa(c);if(up?f<lvl:f>=lvl)a=c;else b=c}return (a+b)/2}p=v}return null};
+  let low=t0,lv=99;for(let t=t0;t<=t1;t+=6e5){const v=sa(t);if(v<lv){lv=v;low=t}}
+  const set=cross(-0.833,false),rise=cross(-0.833,true),dusk=cross(-18,false),dawn=cross(-18,true),mid=wall(y,m,d+1,0,0,tz);
+  const eve=dusk!=null?dusk+3600000:low,pre=dawn!=null?dawn-3600000:low;
+  return {t0,t1,set,rise,dusk,dawn,low,mid,eve:Math.min(eve,rise??t1),pre:Math.max(pre,set??t0),a:set??t0,b:rise??t1}}
+
+// everything the card shows, for one moment and place (stars only when the catalogue is given)
+function scene(t,lat,lon,sky,dayKey){const jd=jdOf(t),o={t,jd,lat,lon};
+  o.sun=altaz(sun(jd),jd,lat,lon);
+  o.planets=PL.map(p=>{const q=planet(p,jd);return {p,n:PN[p],mag:q.mag,...altaz(q,jd,lat,lon)}});
+  const ph=moonPhase(jd);o.moon={...altaz(moon(jd),jd,lat,lon),k:ph.k,el:ph.el};
+  o.limb=limbAngle(o.moon,o.sun);
+  o.ecl=[];for(let l=0;l<=360;l+=3){const v=eclToEq([Math.cos(l*D),Math.sin(l*D),0]),r=radec(v);o.ecl.push(altaz(r,jd,lat,lon))}
+  o.fig=null;o.cons=[];o.stars=null;
+  if(sky){o.stars=sky.s.map(s=>altaz({ra:s[0]*D,dec:s[1]*D},jd,lat,lon));
+    o.cons=sky.c.map(c=>({c,...altaz({ra:c.p[0]*D,dec:c.p[1]*D},jd,lat,lon)}));
+    const cand=o.cons.filter(x=>x.c.r===1&&x.alt>35).sort((a,b)=>a.c.id<b.c.id?-1:1);
+    if(cand.length)o.fig=cand[((dayKey|0)%cand.length+cand.length)%cand.length];
+    let best=null;for(const [i,nm] of Object.entries(sky.n)){const h=o.stars[+i];if(h&&h.alt>10&&(!best||sky.s[+i][2]<best.m))best={n:nm,m:sky.s[+i][2],...h}}o.star=best}
+  return o}
+
+// which way the Moon's lit side points on the chart: along the great circle from the Moon towards the Sun
+function vec(h){return [Math.cos(h.alt*D)*Math.sin(h.az*D),Math.cos(h.alt*D)*Math.cos(h.az*D),Math.sin(h.alt*D)]}
+function limbAngle(m,s){const a=vec(m),b=vec(s),d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2];let u=[b[0]-d*a[0],b[1]-d*a[1],b[2]-d*a[2]];const n=Math.hypot(...u)||1;u=u.map(x=>x/n);
+  const e=2*D,p=a.map((x,i)=>Math.cos(e)*x+Math.sin(e)*u[i]),alt=Math.asin(p[2])/D,az=norm(Math.atan2(p[0],p[1])/D),
+    [x0,y0]=proj(m.alt,m.az,0,0,1000),[x1,y1]=proj(alt,az,0,0,1000);return Math.atan2(y1-y0,x1-x0)}
+
+// ---- the caption: one or two plain, true sentences built from the scene ----
+function where(o){const d=dir(o.az),meri=Math.abs(norm(o.az)-180)<12||norm(o.az)<12||norm(o.az)>348;
+  if(o.alt>75)return 'stands almost overhead';if(o.alt>=55)return `rides high in the ${d}`;
+  if(meri)return o.alt<20?`hangs low in the ${d}`:`crowns the ${d}ern sky`;
+  const east=norm(o.az)<180;return east?(o.alt<20?`is rising in the ${d}`:`climbs in the ${d}`):(o.alt<20?`is setting in the ${d}`:`sinks toward the ${d}`)}
+function moonWords(m){const pct=Math.round(m.k*100),wax=m.el<180;
+  if(m.k>=0.97)return `full, ${pct}% lit`;if(m.k<0.03)return `a hair-thin crescent, ${pct}% lit`;
+  if(m.k<0.25)return `a thin ${wax?'waxing':'waning'} crescent, ${pct}% lit`;if(m.k<0.45)return `a ${wax?'waxing':'waning'} crescent, ${pct}% lit`;
+  if(m.k<0.55)return `half lit, at ${wax?'first':'last'} quarter`;return `${wax?'waxing':'waning'} gibbous, ${pct}% lit`}
+const sp=x=>String(x).replace(/\s/g,' ');
+function figName(c){const n=sp(c.n),e=sp(c.en);return e&&e!==n?`${n}, the ${e},`:n}
+function caption(sc){const up=sc.planets.filter(p=>p.alt>5).sort((a,b)=>a.mag-b.mag),subs=[];
+  if(up[0])subs.push(`${up[0].n} ${where(up[0])}`);
+  if(sc.fig)subs.push(`${figName(sc.fig.c)} ${where(sc.fig)}`);
+  else if(up[1])subs.push(`${up[1].n} ${where(up[1])}`);
+  if(subs.length<2&&sc.star)subs.push(`${sc.star.n} ${where(sc.star)}`);
+  let s=subs.length?subs[0][0].toUpperCase()+subs[0].slice(1)+(subs[1]?`, while ${subs[1]}`:'')+'.':'The sky is quiet tonight.';
+  const used=new Set(subs.map(x=>x.split(' ')[0])),more=up.filter(p=>!used.has(p.n)).map(p=>p.n);
+  if(more.length)s+=` ${more.length===1?more[0]+' is':more.slice(0,-1).join(', ')+' and '+more[more.length-1]+' are'} up too.`;
+  const m=sc.moon;
+  if(m.alt>0){const h=m.alt<15?'low in the ':m.alt>=55?'high in the ':'in the ';s+=` The Moon is ${moonWords(m)}, ${h}${dir(m.az)}.`}
+  else s+=m.k>=0.97?' The full Moon is still below the horizon.':' The Moon is below the horizon, so the stars have the sky to themselves.';
+  return s}
+
+// ---- checks on fixed inputs ----
+function checks(){const rows=[],ok=(c,e,v,pass)=>rows.push([c,e,v,!!pass]);
+  const RV=[33.95,-117.40,'America/Los_Angeles'],tR=Date.UTC(2026,11,5,5,0);  // Riverside, 4 Dec 2026, 9:00 pm PST
+  const pol=altaz({ra:37.955*D,dec:89.264*D},jdOf(tR),RV[0],RV[1]);
+  ok('Polaris stands at your latitude (Riverside, 33.95° N, 9 pm on 4 Dec 2026)','33.95° ± 1°',pol.alt.toFixed(2)+'°',Math.abs(pol.alt-RV[0])<1);
+  const z=proj(90,123,540,630,360),h=[0,90,200,315].map(a=>Math.hypot(...proj(0,a,540,630,360).map((v,i)=>v-[540,630][i])));
+  ok('Chart: the zenith (altitude 90°) lands on the centre','(540, 630)',`(${z[0].toFixed(3)}, ${z[1].toFixed(3)})`,Math.hypot(z[0]-540,z[1]-630)<1e-9);
+  ok('Chart: the horizon (altitude 0°) lands on the circle, any direction','radius 360',h.map(v=>v.toFixed(3)).join(', '),h.every(v=>Math.abs(v-360)<1e-9));
+  const [ex]=proj(0,90,540,630,360),[nx,ny]=proj(0,0,540,630,360);
+  ok('Chart: north at the top, east on the left','N above centre, E left of centre',`N y=${ny.toFixed(0)}, E x=${ex.toFixed(0)}`,ny<630&&ex<540);
+  const fm=moonPhase(jdOf(Date.UTC(2026,10,24,14,53)));
+  ok('Moon at full Moon (24 Nov 2026, 14:53 UTC)','lit fraction > 0.97',fm.k.toFixed(3),fm.k>0.97);
+  const nm=moonPhase(jdOf(Date.UTC(2026,11,9,0,52)));
+  ok('Moon at new Moon (9 Dec 2026)','lit fraction < 0.03',nm.k.toFixed(3),nm.k<0.03);
+  const sc=scene(tR,RV[0],RV[1],null,0),cap=caption(sc),upN=sc.planets.filter(p=>p.alt>5).map(p=>p.n);
+  ok('Caption names a planet that is really up (Riverside, 9 pm, 4 Dec 2026)','one of: '+(upN.join(', ')||'none up'),cap,upN.length>0&&upN.some(n=>cap.includes(n)));
+  const down=sc.planets.filter(p=>p.alt<0).map(p=>p.n);
+  ok('Caption never names a planet below the horizon','none of: '+(down.join(', ')||'(none)'),down.filter(n=>cap.includes(n)).join(', ')||'none named',!down.some(n=>cap.includes(n)));
+  const cr=starRGB(1.8),cb=starRGB(-0.3);
+  ok('Star colour: B−V 1.8 (a cool star) is reddish','red > blue',`rgb(${cr})`,cr[0]>cr[2]+60);
+  ok('Star colour: B−V −0.3 (a hot star) is bluish','blue > red',`rgb(${cb})`,cb[2]>cb[0]+40);
+  const tC=Date.UTC(2026,11,13,2,0),c2=scene(tC,RV[0],RV[1],null,0),la=c2.limb,[sx,sy]=proj(0,c2.sun.az,0,0,1),[mx,my]=proj(c2.moon.alt,c2.moon.az,0,0,1),toSun=Math.atan2(sy-my,sx-mx),dd=Math.abs(((la-toSun)/D+540)%360-180);
+  ok("Moon's lit side faces the Sun (Riverside, 6 pm, 12 Dec 2026, crescent in the south-west)",'within 45° of the Sun\'s direction',`${dd.toFixed(1)}° off; Moon ${c2.moon.alt.toFixed(0)}° up, ${Math.round(c2.moon.k*100)}% lit`,c2.moon.alt>0&&dd<45);
+  const n=nightOf('2026-12-04',RV[0],RV[1],RV[2]),hm=t=>{const x=new Date(t+tzOff(RV[2],t));return x.getUTCHours()+':'+String(x.getUTCMinutes()).padStart(2,'0')};
+  ok('Night of 4 Dec 2026, Riverside: sunset (December sunsets there come at about 4:40 pm) and "midnight"','sunset 4:36–4:46 pm, midnight 0:00',`sunset ${hm(n.set)}, midnight ${hm(n.mid)}`,Math.abs((n.set-Date.UTC(2026,11,5,0,41))/60000)<5&&hm(n.mid)==='0:00');
+  ok('File name for the night of 4 Dec 2026','golapada-sky-2026-12-04.png',fileName('2026-12-04'),fileName('2026-12-04')==='golapada-sky-2026-12-04.png');
+  return rows}
+const fileName=d=>`golapada-sky-${d}.png`;
+return {figName,D,jdOf,norm,sun,moon,moonPhase,gmst,altaz,planet,dir,proj,starRGB,tzOff,wall,nightOf,scene,caption,checks,fileName,PN_HI,limbAngle,eclToEq,radec}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=PC.D;
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+const td=new Date();$('day').value=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+
+// ---- the four looks ----
+const SANS='"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',DISP='"Saira Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif',DEVA='"Noto Sans Devanagari","Nirmala UI","Mangal","Kohinoor Devanagari",'+SANS;
+const STY={
+ ink:{bg:['#0c1838','#03060f'],disc:['#06102a','#0f2150'],frame:'#d9b45a',text:'#f6ecd4',dim:'#cbb889',line:'rgba(217,180,90,.42)',hl:'#ffd979',ring:'rgba(217,180,90,.8)',grid:'rgba(217,180,90,.13)',ecl:'rgba(255,217,121,.45)',name:'rgba(233,217,168,.78)',starMix:.55,glow:true,
+   pl:{mercury:'#d8c8b0',venus:'#fff6d6',mars:'#ff8a5c',jupiter:'#ffe0a8',saturn:'#f4d98e'},moonLit:'#fbf4de',moonDark:'#16244a'},
+ chalk:{bg:['#2b3330','#191e1c'],disc:['#1b211f','#242c29'],frame:'#eef0ea',text:'#f3f3ec',dim:'#c9cdc3',line:'rgba(240,240,228,.36)',hl:'#f7e58a',ring:'rgba(240,240,228,.75)',grid:'rgba(240,240,228,.1)',ecl:'rgba(247,229,138,.42)',name:'rgba(245,190,210,.85)',starMix:.25,chalk:true,
+   pl:{mercury:'#e6e1d3',venus:'#fffbe3',mars:'#ffab8a',jupiter:'#f7e58a',saturn:'#e9dda0'},moonLit:'#f6f5ee',moonDark:'#2c3532'},
+ blue:{bg:['#134485','#0a2a58'],disc:['#0e3770','#134485'],frame:'#ffffff',text:'#ffffff',dim:'#cfe3ff',line:'rgba(255,255,255,.5)',hl:'#ffe08a',ring:'rgba(255,255,255,.9)',grid:'rgba(255,255,255,.08)',ecl:'rgba(255,224,138,.55)',name:'rgba(225,238,255,.85)',starMix:0,blueprint:true,
+   pl:{mercury:'#ffffff',venus:'#ffffff',mars:'#ffd0b8',jupiter:'#ffe08a',saturn:'#ffe08a'},moonLit:'#ffffff',moonDark:'#0b2f62'},
+ riso:{bg:['#1d1530','#110c1d'],disc:['#160f26','#1d1530'],frame:'#ff5fa2',text:'#ff7ab3',dim:'#43dccb',line:'rgba(255,95,162,.55)',hl:'#ff5fa2',ring:'rgba(255,95,162,.85)',grid:'rgba(63,216,200,.1)',ecl:'rgba(63,216,200,.6)',name:'rgba(63,216,200,.9)',starMix:0,riso:true,
+   pl:{mercury:'#43dccb',venus:'#ff7ab3',mars:'#ff7ab3',jupiter:'#ff7ab3',saturn:'#ff7ab3'},moonLit:'#ffd3e6',moonDark:'#2a1d44'}};
+
+// seeded random, so a card's texture is the same each time it is drawn
+const rnd=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+
+let SKY=null,skyState='wait';
+const W=1080,H=1350,CX=540,CY=640,R=360;
+const cv=$('post'),g=cv.getContext('2d');
+const setLS=(px)=>{if('letterSpacing' in g)g.letterSpacing=px+'px'};
+
+function state(){const c=CITIES[+$('city').value],tz=gpOkTZ(c[3])?c[3]:'UTC',day=/^\d{4}-\d{2}-\d{2}$/.test($('day').value)?$('day').value:td.toISOString().slice(0,10);
+  return {c,lat:+c[1],lon:+c[2],tz,day,sty:(document.querySelector('input[name=sty]:checked')||{}).value||'ink',hi:$('lang').value==='hi',fig:$('figOn').checked,note:clean($('note').value)}}
+const clean=s=>String(s||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,60);
+
+let N=null,NK='';
+function night(s){const k=[s.c[0],s.lat,s.lon,s.tz,s.day].join('|');if(k!==NK){NK=k;N=PC.nightOf(s.day,s.lat,s.lon,s.tz);const tm=$('tm');tm.min=0;tm.max=Math.max(1,Math.round((N.b-N.a)/300000));pickMoment(s)}return N}
+function pickMoment(s){const w=$('when').value;if(w==='own')return;const t=w==='mid'?N.mid:w==='dawn'?N.pre:N.eve;$('tm').value=String(Math.round((Math.min(Math.max(t,N.a),N.b)-N.a)/300000))}
+
+const fmtTime=(t,tz)=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(t).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
+const fmtDate=(t,tz)=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(t);
+const latlon=(a,b)=>`${Math.abs(a).toFixed(2)}° ${a>=0?'N':'S'} · ${Math.abs(b).toFixed(2)}° ${b>=0?'E':'W'}`;
+
+function wrap(text,maxW){const words=text.split(' '),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+function fitFont(text,weight,family,maxPx,maxW){let px=maxPx;do{g.font=`${weight} ${px}px ${family}`;if(g.measureText(text).width<=maxW)break;px-=2}while(px>20);return px}
+
+function background(T,r){const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,T.bg[0]);bg.addColorStop(1,T.bg[1]);g.fillStyle=bg;g.fillRect(0,0,W,H);
+  if(T.blueprint){g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=1;for(let x=0;x<=W;x+=27){g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,H);g.stroke()}for(let y=0;y<=H;y+=27){g.beginPath();g.moveTo(0,y+.5);g.lineTo(W,y+.5);g.stroke()}
+    g.strokeStyle='rgba(255,255,255,.14)';for(let x=0;x<=W;x+=135){g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,H);g.stroke()}for(let y=0;y<=H;y+=135){g.beginPath();g.moveTo(0,y+.5);g.lineTo(W,y+.5);g.stroke()}}
+  if(T.chalk){for(let i=0;i<70;i++){const x=r()*W,y=r()*H,rr=60+r()*220,gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,`rgba(255,255,255,${.02+r()*.035})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-rr,y-rr,2*rr,2*rr)}
+    g.strokeStyle='rgba(255,255,255,.035)';g.lineWidth=18;g.lineCap='round';for(let i=0;i<9;i++){g.beginPath();const y=r()*H;g.moveTo(r()*200,y);g.bezierCurveTo(300,y+r()*80-40,700,y+r()*80-40,W-r()*200,y+r()*60-30);g.stroke()}}
+  if(T.riso){g.fillStyle='rgba(255,95,162,.06)';for(let y=8;y<H;y+=14)for(let x=(y/14%2)*7;x<W;x+=14){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}}
+  if(T.glow){for(let i=0;i<500;i++){g.fillStyle=`rgba(246,236,212,${r()*.12})`;g.fillRect(r()*W,r()*H,1.2,1.2)}
+    const v=g.createRadialGradient(CX,CY,R*.9,CX,CY,W*.95);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=v;g.fillRect(0,0,W,H)}
+  // the frame: a double rule with small four-pointed stars at the corners
+  g.strokeStyle=T.frame;g.globalAlpha=.85;g.lineWidth=3;g.strokeRect(30,30,W-60,H-60);g.lineWidth=1;g.strokeRect(42,42,W-84,H-84);g.globalAlpha=1;
+  for(const [x,y] of [[42,42],[W-42,42],[42,H-42],[W-42,H-42]])spark(x,y,13,T.frame,T.bg[1])}
+function spark(x,y,s,col,under){g.save();if(under){g.fillStyle=under;g.beginPath();g.arc(x,y,s*.62,0,7);g.fill()}g.fillStyle=col;g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);g.quadraticCurveTo(x,y,x,y-s);g.fill();g.restore()}
+
+function dome(T){const P=(a,z)=>PC.proj(a,z,CX,CY,R);
+  const dg=g.createRadialGradient(CX,CY,0,CX,CY,R);dg.addColorStop(0,T.disc[0]);dg.addColorStop(1,T.disc[1]);g.fillStyle=dg;g.beginPath();g.arc(CX,CY,R,0,7);g.fill();
+  // altitude rings at 30° and 60°, and the cross through the zenith
+  g.strokeStyle=T.grid;g.lineWidth=1.2;g.setLineDash(T.blueprint?[6,6]:[2,7]);for(const a of [30,60]){const r=R*Math.tan((90-a)/2*D);g.beginPath();g.arc(CX,CY,r,0,7);g.stroke()}
+  g.beginPath();g.moveTo(CX-R,CY);g.lineTo(CX+R,CY);g.moveTo(CX,CY-R);g.lineTo(CX,CY+R);g.stroke();g.setLineDash([]);
+  if(T.blueprint){g.fillStyle='rgba(255,255,255,.55)';g.font=`500 15px ${SANS}`;g.textAlign='left';for(const a of [30,60]){const r=R*Math.tan((90-a)/2*D);g.fillText(`ALT ${a}°`,CX+5,CY-r-5)}}
+  return P}
+function rim(T){g.strokeStyle=T.ring;g.lineWidth=T.chalk?3.2:2.4;g.beginPath();g.arc(CX,CY,R,0,7);g.stroke();
+  g.lineWidth=1;g.beginPath();g.arc(CX,CY,R+12,0,7);g.globalAlpha=.6;g.stroke();g.globalAlpha=1;
+  for(let a=0;a<360;a+=5){const big=a%45===0,mid=a%15===0,l=big?14:mid?9:5,s=Math.sin(a*D),c=Math.cos(a*D);g.lineWidth=big?2:1;g.beginPath();g.moveTo(CX-(R)*s,CY-(R)*c);g.lineTo(CX-(R+l)*s,CY-(R+l)*c);g.stroke()}
+  g.fillStyle=T.text;g.textAlign='center';g.textBaseline='middle';
+  for(const [lbl,a,big] of [['N',0,1],['NE',45,0],['E',90,1],['SE',135,0],['S',180,1],['SW',225,0],['W',270,1],['NW',315,0]]){g.font=big?`700 34px ${DISP}`:`600 19px ${DISP}`;g.globalAlpha=big?1:.7;const rr=R+(big?38:32);g.fillText(lbl,CX-rr*Math.sin(a*D),CY-rr*Math.cos(a*D))}
+  g.globalAlpha=1;g.textBaseline='alphabetic'}
+
+function inDome(x,y,pad=0){return Math.hypot(x-CX,y-CY)<=R-pad}
+// boxes already holding a label on this card
+let PLACED=[];
+function take(x,y,w,h,force){x-=3;y-=2;w+=6;h+=4;if(!force){if(![[x,y],[x+w,y],[x,y+h],[x+w,y+h]].every(([a,b])=>inDome(a,b,2)))return false;
+  for(const b of PLACED)if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return false}PLACED.push([x,y,w,h]);return true}
+function bodyLabels(sc,s){const P=(a,z)=>PC.proj(a,z,CX,CY,R),out=[];g.font=s.hi?`600 22px ${DEVA}`:`700 22px ${DISP}`;setLS(s.hi?0:3);
+  for(const p of sc.planets){if(p.alt<0)continue;const [x,y]=P(p.alt,p.az),rad=Math.max(5,8-p.mag*0.9),lbl=s.hi?PC.PN_HI[p.p]:p.n.toUpperCase();take(x-rad,y-rad,rad*2,rad*2,true);take(x+rad+10,y+7-19,g.measureText(lbl).width,24,true)}
+  const m=sc.moon;if(m.alt>-0.5){const [x,y]=P(m.alt,m.az),lbl=(s.hi?PC.PN_HI.moon:'MOON')+` · ${Math.round(m.k*100)}%`;take(x-21,y-21,42,42,true);take(x+30,y+7-19,g.measureText(lbl).width,24,true)}
+  setLS(0)}
+
+function stars(T,sc,s){if(!SKY||!sc.stars)return;const P=(a,z)=>PC.proj(a,z,CX,CY,R);
+  g.save();g.beginPath();g.arc(CX,CY,R,0,7);g.clip();
+  // the ecliptic: the Sun's yearly path, where the planets and Moon stay
+  g.strokeStyle=T.ecl;g.lineWidth=1.6;g.setLineDash([2,6]);g.beginPath();let pen=false;for(const h of sc.ecl){if(h.alt<-2){pen=false;continue}const [x,y]=P(h.alt,h.az);if(pen)g.lineTo(x,y);else g.moveTo(x,y);pen=true}g.stroke();g.setLineDash([]);
+  // constellation figures
+  const fid=s.fig&&sc.fig?sc.fig.c.id:'';
+  const figLines=(c,col,w,off)=>{g.strokeStyle=col;g.lineWidth=w;for(const p of c.l){g.beginPath();let pen=false;for(const i of p){const h=sc.stars[i];if(!h||h.alt<-1){pen=false;continue}const [x,y]=P(h.alt,h.az);if(pen)g.lineTo(x+off,y+off);else g.moveTo(x+off,y+off);pen=true}g.stroke()}};
+  g.lineCap='round';g.lineJoin='round';
+  for(const c of SKY.c){if(c.id===fid)continue;figLines(c,T.line,T.chalk?1.6:1.2,0);if(T.riso)figLines(c,'rgba(63,216,200,.25)',1.2,2.5)}
+  if(fid){const c=sc.fig.c;g.shadowColor=T.hl;g.shadowBlur=T.blueprint?0:14;figLines(c,T.hl,3.2,0);g.shadowBlur=0}
+  // stars, brightest last so they sit on top
+  const idx=SKY.s.map((_,i)=>i).filter(i=>SKY.s[i][2]<=5.0&&sc.stars[i].alt>-0.5).sort((a,b)=>SKY.s[b][2]-SKY.s[a][2]);
+  for(const i of idx){const [,, m,bv]=SKY.s[i],h=sc.stars[i],[x,y]=P(h.alt,h.az),rad=Math.max(0.9,(5.4-m)*1.18),col=PC.starRGB(bv);
+    let rgb;if(T.riso)rgb=m<2.5?[255,122,179]:[67,220,203];else if(T.blueprint)rgb=[255,255,255];else{const base=T.chalk?[245,245,236]:[255,248,232];rgb=col.map((v,j)=>Math.round(v*(T.starMix+(T.chalk?.4:.45))+base[j]*(1-T.starMix-(T.chalk?.4:.45))))}
+    const a=Math.min(1,0.45+(5.2-m)*0.18);
+    if(T.glow&&m<2.2){const gr=g.createRadialGradient(x,y,0,x,y,rad*4.2);gr.addColorStop(0,`rgba(${rgb},${.5*a})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,rad*4.2,0,7);g.fill()}
+    if(T.riso&&m<3.2){g.fillStyle='rgba(255,95,162,.55)';g.beginPath();g.arc(x+2.5,y+2.5,rad,0,7);g.fill()}
+    g.fillStyle=`rgba(${rgb},${a})`;g.beginPath();g.arc(x,y,rad,0,7);g.fill();
+    if(T.blueprint&&m<1.6){g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1;g.beginPath();g.arc(x,y,rad+5,0,7);g.stroke()}
+    if(T.chalk&&m<1.8){g.strokeStyle=`rgba(${rgb},.55)`;g.lineWidth=1.5;g.beginPath();g.moveTo(x-rad*2.6,y);g.lineTo(x+rad*2.6,y);g.moveTo(x,y-rad*2.6);g.lineTo(x,y+rad*2.6);g.stroke()}}
+  // labels, most important first; a label that would overlap one already placed, or the rim, is left out
+  const cf=s.hi?DEVA:DISP;
+  if(fid){const [px,py]=P(sc.fig.alt,sc.fig.az);g.font=s.hi?`600 30px ${cf}`:`700 30px ${cf}`;setLS(s.hi?0:5);g.textAlign='center';const label=s.hi?sc.fig.c.hi:sc.fig.c.n.replace(/\s/g,' ').toUpperCase();
+    const w=g.measureText(label).width;take(px-w/2,py+40-26,w,32,true);
+    g.lineWidth=7;g.strokeStyle=T.disc[0];g.lineJoin='round';g.strokeText(label,px,py+40);g.fillStyle=T.hl;g.fillText(label,px,py+40);setLS(0)}
+  // bright star names
+  g.font=`italic 400 17px ${SANS}`;g.textAlign='left';
+  for(const [i,nm] of Object.entries(SKY.n)){const h=sc.stars[+i];if(!h||h.alt<6)continue;const [x,y]=P(h.alt,h.az),w=g.measureText(nm).width;if(!take(x+9,y-8-14,w,18))continue;g.fillStyle=T.dim;g.globalAlpha=.9;g.fillText(nm,x+9,y-8)}
+  g.globalAlpha=1;
+  // constellation names: the big and middling figures, if well up
+  for(const x of sc.cons){if(x.c.r>2||x.alt<14||x.c.id===fid)continue;const [px,py]=P(x.alt,x.az),lb=s.hi?x.c.hi:x.c.n.replace(/\s/g,' ').toUpperCase();g.font=s.hi?`500 19px ${cf}`:`600 18px ${cf}`;setLS(s.hi?0:3);
+    const w=g.measureText(lb).width;if(!(s.hi?take(px-w/2,py-20,w,27):take(px-w/2,py-15,w,19))){setLS(0);continue}g.fillStyle=T.name;g.textAlign='center';g.globalAlpha=.85;g.fillText(lb,px,py);g.globalAlpha=1;setLS(0)}
+  g.globalAlpha=1;g.restore()}
+
+function moonDisc(x,y,r,k,ang,T){g.save();g.translate(x,y);g.rotate(ang);
+  if(T.glow||T.chalk){const gr=g.createRadialGradient(0,0,r,0,0,r*3.2);gr.addColorStop(0,`rgba(255,250,230,${.18+.25*k})`);gr.addColorStop(1,'rgba(255,250,230,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,r*3.2,0,7);g.fill()}
+  g.fillStyle=T.moonDark;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.strokeStyle=T.moonLit;g.globalAlpha=.35;g.lineWidth=1.2;g.stroke();g.globalAlpha=1;
+  // lit part: the half towards the Sun (+x), plus or minus the terminator's half-ellipse
+  const e=r*Math.abs(2*k-1);g.fillStyle=T.moonLit;g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2,false);g.ellipse(0,0,Math.max(e,0.01),r,0,Math.PI/2,-Math.PI/2,k<0.5);g.fill();
+  if(T.riso){g.globalCompositeOperation='source-atop';g.fillStyle='rgba(63,216,200,.35)';g.beginPath();g.arc(3,3,r,0,7);g.fill()}
+  g.restore()}
+
+function bodies(T,sc,s){const P=(a,z)=>PC.proj(a,z,CX,CY,R);g.save();g.beginPath();g.arc(CX,CY,R+2,0,7);g.clip();
+  for(const p of sc.planets){if(p.alt<0)continue;const [x,y]=P(p.alt,p.az),col=T.pl[p.p],rad=Math.max(5,8-p.mag*0.9);
+    if(!T.blueprint){const gr=g.createRadialGradient(x,y,0,x,y,rad*3.4);gr.addColorStop(0,col+'99');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.beginPath();g.arc(x,y,rad*3.4,0,7);g.fill()}
+    g.fillStyle=col;g.beginPath();g.arc(x,y,rad,0,7);g.fill();
+    if(p.p==='saturn'){g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.ellipse(x,y,rad*2.1,rad*.7,-0.35,0,7);g.stroke()}
+    if(T.blueprint){g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.arc(x,y,rad+6,0,7);g.moveTo(x-rad-12,y);g.lineTo(x-rad-4,y);g.moveTo(x+rad+4,y);g.lineTo(x+rad+12,y);g.stroke()}
+    const lbl=s.hi?PC.PN_HI[p.p]:p.n.toUpperCase();g.font=s.hi?`600 22px ${DEVA}`:`700 22px ${DISP}`;setLS(s.hi?0:3);g.textAlign='left';
+    g.lineWidth=5;g.strokeStyle=T.disc[0];g.lineJoin='round';g.strokeText(lbl,x+rad+10,y+7);g.fillStyle=col;g.fillText(lbl,x+rad+10,y+7);setLS(0)}
+  const m=sc.moon;if(m.alt>-0.5){const [x,y]=P(m.alt,m.az);moonDisc(x,y,21,m.k,sc.limb,T);
+    const lbl=(s.hi?PC.PN_HI.moon:'MOON')+` · ${Math.round(m.k*100)}%`;g.font=s.hi?`600 22px ${DEVA}`:`700 22px ${DISP}`;setLS(s.hi?0:3);g.textAlign='left';g.lineWidth=5;g.strokeStyle=T.disc[0];g.strokeText(lbl,x+30,y+7);g.fillStyle=T.moonLit;g.fillText(lbl,x+30,y+7);setLS(0)}
+  g.restore()}
+
+function words(T,sc,s,cap){g.textAlign='center';g.fillStyle=T.dim;g.font=`600 21px ${DISP}`;setLS(7);g.fillText('A SKY POSTCARD FROM GOLAPADA',CX,98);setLS(0);
+  const title=`The sky over ${s.c[0].replace(/\s*\(.*\)$/,'')}`;const px=fitFont(title,700,DISP,74,W-180);g.fillStyle=T.text;g.font=`700 ${px}px ${DISP}`;
+  if(T.riso){g.fillStyle='#43dccb';g.fillText(title,CX+3,170+3);g.fillStyle=T.text}g.fillText(title,CX,170);
+  g.font=`400 23px ${SANS}`;g.fillStyle=T.dim;g.fillText(`${fmtDate(sc.t,s.tz)} · ${fmtTime(sc.t,s.tz)} · ${latlon(s.lat,s.lon)}`,CX,212);
+  // facts row
+  const up=sc.planets.filter(p=>p.alt>0).sort((a,b)=>a.mag-b.mag).map(p=>p.n),bits=[];
+  if(sc.fig&&s.fig)bits.push(['FIGURE',PC.figName(sc.fig.c).replace(/,$/,'').replace(', the ',' · the ')]);bits.push(['MOON',sc.moon.alt>0?`${Math.round(sc.moon.k*100)}% lit`:`below horizon, ${Math.round(sc.moon.k*100)}% lit`]);bits.push(['PLANETS',up.length?up.join(', '):'none up']);
+  let y=1076;g.font=`600 18px ${DISP}`;setLS(3);const segs=bits.map(([k,v])=>{g.font=`600 18px ${DISP}`;setLS(3);const kw=g.measureText(k+'  ').width;g.font=`500 19px ${SANS}`;setLS(0);return {k,v,kw,w:kw+g.measureText(v).width}}),gap=40;
+  let tot=segs.reduce((a,b)=>a+b.w,0)+gap*(segs.length-1),x=CX-tot/2;
+  if(tot>W-160){x=null}
+  g.strokeStyle=T.frame;g.globalAlpha=.5;g.lineWidth=1;g.beginPath();g.moveTo(140,y-34);g.lineTo(W-140,y-34);g.stroke();g.globalAlpha=1;
+  if(x!==null){g.textAlign='left';for(const sg of segs){g.font=`600 18px ${DISP}`;setLS(3);g.fillStyle=T.hl;g.fillText(sg.k,x,y);setLS(0);g.font=`500 19px ${SANS}`;g.fillStyle=T.text;g.fillText(sg.v,x+sg.kw,y);x+=sg.w+gap}}
+  else{g.textAlign='center';g.font=`500 19px ${SANS}`;g.fillStyle=T.text;g.fillText(segs.map(sg=>`${sg.k} ${sg.v}`).join('   ·   '),CX,y,W-160)}
+  // caption
+  g.textAlign='center';g.font=`400 28px ${SANS}`;g.fillStyle=T.text;let lines=wrap(cap,W-220);if(lines.length>4){g.font=`400 24px ${SANS}`;lines=wrap(cap,W-200)}
+  y=1130;for(const l of lines.slice(0,4)){g.fillText(l,CX,y);y+=g.font.startsWith('400 24')?32:38}
+  if(s.note){g.font=`600 40px ${DISP}`;setLS(1);g.fillStyle=T.hl;const ny=Math.max(y+34,1262);const nw=g.measureText(s.note).width;g.fillText(s.note,CX,ny,W-200);setLS(0);spark(CX-Math.min(nw,W-200)/2-26,ny-13,9,T.hl);spark(CX+Math.min(nw,W-200)/2+26,ny-13,9,T.hl)}
+  g.font=`400 15px ${SANS}`;g.fillStyle=T.dim;g.globalAlpha=.8;g.fillText('golapada · stars: Yale Bright Star Catalogue · figures: d3-celestial · planets: JPL approximate elements',CX,H-60);g.globalAlpha=1}
+
+let lastCap='',lastS=null,raf=0;
+function draw(){raf=0;const s=state(),n=night(s),t=n.a+(+$('tm').value)*300000,T=STY[s.sty]||STY.ink;
+  $('tOut').textContent=`${fmtTime(t,s.tz)}, ${new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:s.tz}).format(t)}`;$('tm').setAttribute('aria-valuetext',$('tOut').textContent);
+  const dayKey=Math.floor(Date.UTC(...s.day.split('-').map((v,i)=>i===1?v-1:+v))/86400000);
+  const sc=PC.scene(t,s.lat,s.lon,SKY,dayKey);if(!s.fig)sc.fig=null;
+  const cap=PC.caption(sc);lastCap=cap;lastS=s;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);const r=rnd(dayKey*7+s.sty.length);
+  PLACED=[];bodyLabels(sc,s);background(T,r);dome(T);stars(T,sc,s);bodies(T,sc,s);rim(T);words(T,sc,s,cap);
+  const alt=`Sky postcard: the sky over ${s.c[0]}, ${fmtDate(t,s.tz)}, ${fmtTime(t,s.tz)}. ${cap}${s.note?' Your line: '+s.note:''}`;
+  cv.setAttribute('aria-label',alt);$('capTxt').textContent=cap;
+  if(sc.sun.alt>-6)$('msg').textContent='The Sun is barely down at this time, so the real sky is still bright; the card shows the stars anyway.';
+  else if(skyState==='fail')$('msg').textContent='The star catalogue could not load, so this card shows only the Moon and planets.';
+  else if(skyState==='wait')$('msg').textContent='Loading the stars…';else $('msg').textContent=''}
+const soon=()=>{if(!raf)raf=setTimeout(draw,16)};
+
+$('city').addEventListener('change',()=>{$('placeTxt').hidden=true;NK='';soon()});
+$('day').addEventListener('change',()=>{NK='';soon()});
+$('when').addEventListener('change',()=>{if(N)pickMoment(state());soon()});
+$('tm').addEventListener('input',()=>{$('when').value='own';soon()});
+for(const id of ['lang','figOn','note'])$(id).addEventListener('input',soon);
+document.querySelectorAll('input[name=sty]').forEach(e=>e.addEventListener('change',soon));
+
+// ---- save and share: made on the phone; the picture goes only where you send it ----
+const blob=()=>new Promise(res=>cv.toBlob(res,'image/png'));
+$('bSave').addEventListener('click',async()=>{draw();const b=await blob();if(!b){$('msg').textContent='This browser could not make the picture.';return}
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=PC.fileName(lastS.day);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  $('msg').textContent=`Saved ${PC.fileName(lastS.day)}.`});
+try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}))$('bShare').hidden=false}catch(e){}
+$('bShare').addEventListener('click',async()=>{draw();const b=await blob();if(!b)return;const f=new File([b],PC.fileName(lastS.day),{type:'image/png'});
+  try{await navigator.share({files:[f],title:'Sky postcard',text:lastCap})}catch(e){if(e&&e.name!=='AbortError')$('msg').textContent='Sharing did not work here; use Save as picture instead.'}});
+
+// ---- checks table ----
+(()=>{const tb=document.querySelector('#postchk tbody');let rows;try{rows=PC.checks()}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+  tb.innerHTML=rows.map(([c,e,v,p])=>`<tr><td>${gpEsc(c)}</td><td>${gpEsc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${gpEsc(v)}</td></tr>`).join('')})();
+
+// ---- the star catalogue (same pattern as tonight.html), then draw once the fonts are in ----
+const SKY_INLINE=/*golapada-data:sky*/null;
+function setSky(d){if(d&&Array.isArray(d.s)&&Array.isArray(d.c)){SKY=d;skyState='ok';if(d.about)$('skyAbout').textContent=d.about}else skyState='fail';soon()}
+const fontsIn=(document.fonts?Promise.all([`700 74px "Saira Condensed"`,`600 20px "Saira Condensed"`,`400 28px "IBM Plex Sans"`,`500 19px "IBM Plex Sans"`].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>document.fonts.ready):Promise.resolve()).catch(()=>null);
+fontsIn.then(()=>{draw();if(SKY_INLINE)setSky(SKY_INLINE);else fetch('data/sky.json').then(r=>r.ok?r.json():null).then(d=>{if(d)setSky(d);else{skyState='fail';soon()}}).catch(()=>{skyState='fail';soon()})});
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=postcard.html&amp;title=Mistake%20on%20postcard.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>
