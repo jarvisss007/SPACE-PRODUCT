@@ -44,7 +44,7 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
 
 const only = process.argv.slice(2);
-const pages = readdirSync(ROOT).filter((f) => f.endsWith(".html") && f !== "404.html" && (!only.length || only.includes(f))).sort();
+const pages = readdirSync(ROOT).filter((f) => f.endsWith(".html") && f !== "404.html" && !readFileSync(join(ROOT, f), "utf8").includes('http-equiv="refresh"') && (!only.length || only.includes(f))).sort();
 
 // what to look at inside a loaded page (runs in the browser)
 const PROBE = () => {
@@ -92,7 +92,7 @@ for (const page of pages) {
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   const t0 = Date.now();
   let loadMs = null;
-  try { await tab.goto(BASE + page, { waitUntil: "load", timeout: 60000 }); loadMs = Date.now() - t0; }
+  try { await tab.goto(BASE + page + "?stay", { waitUntil: "load", timeout: 60000 }); loadMs = Date.now() - t0; }
   catch (e) { fails.push(`${page}: did not finish loading on slow 4G within 60 s`); }
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   await tab.waitForTimeout(2500); // let the page compute and draw
@@ -112,7 +112,7 @@ for (const page of pages) {
   const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const tab2 = await ctx2.newPage();
   tab2.on("pageerror", (e) => crashes.push(`[desktop] ${String(e.message || e).slice(0, 200)}`));
-  try { await tab2.goto(BASE + page, { waitUntil: "load", timeout: 30000 }); await tab2.waitForTimeout(1500); } catch (_) {}
+  try { await tab2.goto(BASE + page + "?stay", { waitUntil: "load", timeout: 30000 }); await tab2.waitForTimeout(1500); } catch (_) {}
   await ctx2.close();
 
   if (crashes.length) fails.push(`${page}: script error: ${[...new Set(crashes)].join(" | ")}`);

@@ -42,7 +42,7 @@
   {
    "name": "Birthday, astrology and numerology",
    "short_name": "Astrology",
-   "url": "born.html",
+   "url": "astrology.html#born",
    "icons": [
     {
      "src": "icon-192.png",

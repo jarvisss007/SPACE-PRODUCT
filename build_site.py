@@ -12,6 +12,9 @@ import re
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
+import sys as _sys
+_sys.path.insert(0, str(HERE / "tools"))
+from merges import MERGES, PART_OF, HUBS, HINDI_GONE, slug, href_for  # noqa: E402
 
 # page file -> (nav label, published artifact id that other pages link to)
 PAGES = [
@@ -94,7 +97,6 @@ PAGES = [
     ("clues-in-old-books.html", "Old books", "RHr7yep3A95fUrPY78nS57"),
     ("weekly.html", "This week", "9ac5wSwHMBS4HUMmdwtM4a"),
     ("facts.html", "Numbers", None),
-    ("aaj.html", "आज (हिन्दी)", "LrvZuvG39fRqjNq3PPjPiw"),
     ("about.html", "About", "Sr4HjpkwPpx5d1mojsoH2v"),
 ]
 
@@ -107,39 +109,30 @@ TOUCH_CSS = ("<style>input[type=range]{min-height:32px}"
 # Desktop shows the group names; each opens its own list. Phones get one Menu button with every group
 # and a "Find a lab" box. Labels here are the menu's words; PAGES keeps the short names used elsewhere.
 NAV_GROUPS = [
-    ("Today", [("me.html", "My Space"), ("weather.html", "Weather"), ("weekly.html", "This week"),
+    ("Today", [("me.html", "My Space"), ("weather-outdoors.html", "Weather and outdoors"), ("weekly.html", "This week"),
                ("facts.html", "Space in numbers"), ("passport.html", "Sky Passport"), ("riddle.html", "Sky Riddle"),
-               ("postcard.html", "Sky Postcard"), ("aaj.html", "आज (हिन्दी)")]),
+               ("postcard.html", "Sky Postcard")]),
     ("Night sky", [("tonight.html", "Tonight's sky"), ("stars.html", "Connect the stars"),
                    ("satellite-watch.html", "Live satellites"), ("meteor-showers.html", "Meteor showers"),
                    ("eclipse-lab.html", "Eclipses"), ("comets.html", "Comets"), ("telescope-lab.html", "Telescopes")]),
-    ("Live Earth", [("earth-from-above.html", "Earth from above"), ("quakes.html", "Earthquakes"),
-                    ("outdoors.html", "Best hour outdoors"), ("fires.html", "Fire and smoke"), ("rivers.html", "Rivers and floods"),
-                    ("sea.html", "Coast and sea"), ("space-weather.html", "Space weather"), ("asteroid-watch.html", "Asteroid watch")]),
-    ("India", [("isro-launches.html", "ISRO launches"), ("gaganyaan-lab.html", "Gaganyaan"),
-               ("chandrayaan-3.html", "Chandrayaan-3 Moon"), ("chandrayaan-4.html", "Chandrayaan-4"),
-               ("moon-sites.html", "Moon landing sites"), ("mangalyaan.html", "Mangalyaan"), ("aditya-l1.html", "Aditya-L1"),
-               ("navic-lab.html", "NavIC"), ("satnav-lab.html", "How NavIC finds you"), ("space-startups.html", "Space startups")]),
-    ("Rockets", [("launch-watch.html", "Launches now"), ("rocket-lab.html", "Rocket lab"), ("starship-catch.html", "Starship catch"),
+    ("Live Earth", [("earth-from-above.html", "Earth from above"), ("live-earth.html", "Quakes, fires, rivers, sea"),
+                    ("space-weather.html", "Space weather"), ("asteroid-watch.html", "Asteroid watch")]),
+    ("India", [("launches.html", "Launches"), ("gaganyaan-lab.html", "Gaganyaan"), ("moon.html", "The Moon"),
+               ("mangalyaan.html", "Mangalyaan"), ("aditya-l1-lagrange.html", "Aditya-L1 and L-points"),
+               ("navic.html", "NavIC"), ("space-startups.html", "Space startups")]),
+    ("Rockets", [("rocket-lab.html", "Rocket lab"), ("starship-catch.html", "Starship catch"),
                  ("reentry-lab.html", "Re-entry"), ("iss-life.html", "Life on the ISS"), ("space-debris-lab.html", "Space debris"),
                  ("planetary-defense-lab.html", "Planetary defense"), ("ion-engine-lab.html", "Ion engines"),
-                 ("gravity-assist-lab.html", "Gravity assists"), ("mars-landing-lab.html", "Mars landing"),
-                 ("mars-campaign.html", "Mars campaign"), ("mars-colony.html", "Mars colony"), ("one-sky-lab.html", "One Sky")]),
+                 ("gravity-assist-lab.html", "Gravity assists"), ("mars.html", "Mars"), ("one-sky-lab.html", "One Sky")]),
     ("Planets", [("solar-system-lab.html", "Solar system"), ("touch-the-sun.html", "Touch the Sun"),
-                 ("lagrange-lab.html", "Lagrange points"), ("mars-now.html", "Mars now"), ("voyager-now.html", "Voyager now"),
-                 ("milky-way-atlas.html", "Milky Way atlas"), ("exoplanet-explorer.html", "Exoplanets"),
-                 ("black-hole-lab.html", "Black holes"), ("eht-lab.html", "Photographing a black hole"),
+                 ("voyager-now.html", "Voyager now"), ("milky-way-atlas.html", "Milky Way atlas"),
+                 ("exoplanet-explorer.html", "Exoplanets"), ("black-holes.html", "Black holes"),
                  ("spacecraft-archive.html", "Every mission")]),
-    ("Discoveries", [("aryabhata-lab.html", "Aryabhata"), ("eratosthenes.html", "Eratosthenes"), ("jupiter-moons.html", "Galileo"),
-                     ("bhaskara.html", "Bhaskara"), ("newton.html", "Newton"), ("einstein.html", "Einstein"), ("saha.html", "Saha"),
-                     ("chandrasekhar.html", "Chandrasekhar"), ("sky-colour.html", "Why the sky is blue"), ("hubble.html", "How far is a galaxy"),
-                     ("precession.html", "The wobbling Earth"), ("indian-astronomy.html", "Indian astronomy"),
-                     ("vedas.html", "The Vedas mapped"), ("nalanda.html", "Nalanda"), ("starship-through-time.html", "Starship through time"),
-                     ("clues-in-old-books.html", "Clues in old books")]),
-    ("You", [("born.html", "Space birthday and astrology"), ("kundli.html", "Kundli"), ("know-yourself.html", "Know yourself"),
-             ("reading-test.html", "The reading test")]),
-    ("Teachers", [("schools.html", "For schools"), ("worksheets.html", "Worksheets"), ("space-day.html", "Space Day kit"),
-                  ("about.html", "About Golapada")]),
+    ("Discoveries", [("aryabhata-lab.html", "Aryabhata"), ("discoveries.html", "Do what they did"),
+                     ("indian-astronomy-vedas.html", "Indian astronomy and the Vedas"), ("nalanda.html", "Nalanda"),
+                     ("old-records.html", "Old books, ancient numbers")]),
+    ("You", [("astrology.html", "Space birthday and kundli"), ("personality.html", "Know yourself")]),
+    ("Teachers", [("teachers.html", "For teachers"), ("about.html", "About Golapada")]),
 ]
 
 NAV_CSS = """<style>
@@ -197,17 +190,112 @@ addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
 _NAV_TITLES: dict = {}
 
 
+_LINK = re.compile(r'(href=")([a-z0-9\-]+\.html)(#[^"]*)?(")')
+
+
+def relink(src: str) -> str:
+    """Links to a lab that now lives in a tab point straight at that tab (old links still forward)."""
+    def sub(m):
+        f = m.group(2)
+        if f not in PART_OF:
+            return m.group(0)
+        inner = m.group(3)[1:] if m.group(3) else ""
+        return f'{m.group(1)}{PART_OF[f]}#{slug(f)}{"/" + inner if inner else ""}{m.group(4)}'
+    return _LINK.sub(sub, src)
+
+
+def part_head(fname: str) -> str:
+    """For a lab shown as a tab: opened on its own it forwards to its tab (add ?stay to stop that);
+    inside the tab, links to other pages open in the whole window."""
+    hub = PART_OF[fname]
+    return ("<script>(()=>{if(window.top===window.self){if(!/[?&]stay\\b/.test(location.search))"
+            f"location.replace('{hub}#{slug(fname)}'+(location.hash.length>1?'/'+location.hash.slice(1):''));return}}"
+            "document.documentElement.classList.add('in-tab');"
+            "document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;"
+            "const h=a.getAttribute('href');if(h.startsWith('#')||h.startsWith('javascript:'))return;a.target='_top'},true)})()</script>"
+            "<style>html.in-tab .gcv{display:none}html.in-tab body{min-height:0!important}</style>")
+
+
+def forward_page(to: str) -> str:
+    return (f'<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>Moved · Golapada</title>'
+            f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}">'
+            f'<link rel="canonical" href="{SITE_URL}{to.split("#")[0]}">'
+            f'<style>html,body{{background:#04060b;color:#e7edf3;font-family:system-ui,sans-serif}}a{{color:#74c7ff}}</style>'
+            f'<script>location.replace({json.dumps(to)})</script>'
+            f'<p style="margin:15vh auto;max-width:640px;padding:0 16px">This page has moved: <a href="{to}">continue</a>.</p></html>\n')
+
+
+HUB_CSS = """<style>
+:root{color-scheme:dark}html,body{background:#04060b;color:#e7edf3;margin:0}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.hub{max-width:1200px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 0}
+.hub .ey{font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin:6px 0 4px}
+.hub h1{font:700 clamp(28px,5vw,44px)/1.05 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 8px}
+.hub p.ln{color:#c3ccd6;max-width:75ch;margin:0 0 14px;line-height:1.5}
+.hub-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 45px);z-index:40;background:rgba(4,6,11,.96);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 10px;border-bottom:1px solid #1f2a38}
+.hub-tabs button{font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c3ccd6;background:#0b1017;border:1px solid #2c3a4d;border-radius:999px;padding:7px 14px;cursor:pointer}
+.hub-tabs button:hover{color:#e7edf3;border-color:#4a5d75}
+.hub-tabs button[aria-selected="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.hub-tabs button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+.hub-frame{display:block;width:100%;border:0;min-height:70vh;background:#04060b}
+.hub-alone{max-width:1200px;margin:6px auto 30px;padding:0 max(16px,env(safe-area-inset-left,0px));color:#8f9cad;font-size:13px}
+.hub-alone a{color:#74c7ff}
+@media (max-width:1060px){.hub-tabs{top:calc(env(safe-area-inset-top,0px) + 47px)}}
+@media (max-width:560px){.hub-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:8px 16px 10px}.hub-tabs::-webkit-scrollbar{display:none}.hub-tabs button{flex:none}}
+</style>"""
+
+HUB_JS = """<script>
+(()=>{const tabs=[...document.querySelectorAll('.hub-tabs button')],f=document.getElementById('hubFrame'),alone=document.getElementById('hubAlone');
+let cur='',ro=null,last=0,grow=0;
+const fit=()=>{let d;try{d=f.contentDocument}catch(e){}if(!d||!d.documentElement){f.style.height='85vh';return}
+  const h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);
+  // a page sized to the window would grow with its frame forever: stop following it after a few rounds
+  if(h>last){grow=h-last<=4||h-last===grow?grow+1:0}if(grow>6)return;last=h;f.style.height=h+'px'};
+const show=(id,sub,scroll)=>{const b=tabs.find(t=>t.dataset.p===id)||tabs[0];id=b.dataset.p;
+  tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});
+  {const st=b.parentNode;if(st.scrollWidth>st.clientWidth)st.scrollLeft=b.offsetLeft-st.offsetLeft-(st.clientWidth-b.offsetWidth)/2}
+  if(id!==cur){cur=id;last=0;grow=0;if(ro){ro.disconnect();ro=null}f.style.height='';f.title=b.textContent;
+    f.src=id+'.html'+(sub?'#'+sub:'');alone.href=id+'.html?stay'}
+  else if(sub){try{const el=f.contentDocument.getElementById(sub);if(el)window.scrollTo(0,f.getBoundingClientRect().top+scrollY+el.getBoundingClientRect().top-110)}catch(e){}}
+  if(scroll){const t=document.querySelector('.hub-tabs');if(t.getBoundingClientRect().top<0||scroll==='top')window.scrollTo(0,document.querySelector('.hub').offsetTop+t.offsetTop-50)}};
+f.addEventListener('load',()=>{fit();try{const d=f.contentDocument;ro=new ResizeObserver(fit);ro.observe(d.documentElement);if(d.body)ro.observe(d.body);
+  const sub=(location.hash.split('/')[1]||'');if(sub){const el=d.getElementById(decodeURIComponent(sub));if(el)window.scrollTo(0,f.getBoundingClientRect().top+scrollY+el.getBoundingClientRect().top-110)}}catch(e){}});
+const fromHash=()=>{const [id,sub]=location.hash.slice(1).split('/');show(decodeURIComponent(id||''),sub&&decodeURIComponent(sub),!!id)};
+tabs.forEach((t,i)=>{t.onclick=()=>{history.replaceState(null,'','#'+t.dataset.p);show(t.dataset.p,'', 'tabs')};
+  t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;const n=tabs[(i+k+tabs.length)%tabs.length];n.focus();n.click()}});
+addEventListener('hashchange',fromHash);fromHash()})();
+</script>"""
+
+
+def hub_page(hub: str, title: str, line: str, parts: list) -> str:
+    """A merged lab: a short header, one tab per original lab, and the chosen lab in a frame sized to fit."""
+    import html as h
+    group = next((g for g, items in NAV_GROUPS if any(f == hub for f, _ in items)), "")
+    tabs = "".join(f'<button type="button" role="tab" data-p="{slug(f)}" aria-selected="false" aria-controls="hubFrame">{h.escape(t)}</button>'
+                   for f, t in parts)
+    return ("<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n"
+            "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap\">\n"
+            f"<title>{h.escape(title)}</title>\n{HUB_CSS}\n"
+            + NAV_CSS + TOUCH_CSS + nav_html(hub)
+            + f'<div class="hub"><p class="ey">{h.escape(group)} · {len(parts)} labs in one</p><h1>{h.escape(title)}</h1>'
+            f'<p class="ln">{h.escape(line)}</p><div class="hub-tabs" role="tablist" aria-label="{h.escape(title)}">{tabs}</div></div>'
+            '<iframe class="hub-frame" id="hubFrame" title="" loading="eager"></iframe>'
+            '<p class="hub-alone">Want this part on its own page, to share or print? <a id="hubAlone" href="#">Open it alone</a>.</p>'
+            + HUB_JS + "\n")
+
+
 def _check_nav_groups():
     grouped = [f for _, items in NAV_GROUPS for f, _ in items]
     dup = {f for f in grouped if grouped.count(f) > 1}
-    missing = [f for f, _, _ in PAGES[1:] if f not in grouped]
-    extra = [f for f in grouped if f not in {p[0] for p in PAGES}]
+    missing = [f for f, _, _ in PAGES[1:] if f not in grouped and f not in PART_OF]
+    missing += [h for h in HUBS if h not in grouped]
+    extra = [f for f in grouped if f not in {p[0] for p in PAGES} | HUBS] + [f for f in grouped if f in PART_OF]
     if dup or missing or extra:
         raise SystemExit(f"NAV_GROUPS out of step with PAGES: doubled {sorted(dup)}, missing {missing}, unknown {extra}")
 
 
 def nav_html(current: str) -> str:
-    current = current.replace(".hi.html", ".html")
+    current = PART_OF.get(current, current)
     brand_cur = ' aria-current="page"' if current == PAGES[0][0] else ""
     here, here_g, buttons, secs = "", "", [], []
     import html as _h
@@ -629,7 +717,7 @@ def build() -> None:
     OUT.mkdir(exist_ok=True)
     _check_nav_groups()
     id_to_file = {aid: fname for fname, _, aid in PAGES}
-    hindi = [f"{p}.hi.html" for p in HINDI if (HERE / f"{p}.hi.html").exists()]
+    hindi = []  # Hindi pages were removed on 7 December 2026 (see HINDI_GONE in tools/merges.py)
     for fname in [f for f, _, _ in PAGES] + hindi:
         src = (HERE / fname).read_text(encoding="utf-8")
         hi = fname.replace(".html", ".hi.html")
@@ -647,7 +735,10 @@ def build() -> None:
         marker = '<div class="wrap">'
         if marker not in src:
             raise SystemExit(f"{fname}: no {marker} to place the navigation before")
-        src = src.replace(marker, NAV_CSS + TOUCH_CSS + nav_html(fname) + marker, 1)
+        if fname in PART_OF:  # shown as a tab of a merged lab: no menu of its own
+            src = src.replace(marker, TOUCH_CSS + part_head(fname) + marker, 1)
+        else:
+            src = src.replace(marker, NAV_CSS + TOUCH_CSS + nav_html(fname) + marker, 1)
         if fname in RELATED:  # labs: the Classroom view button sits just under the navigation
             src = src.replace(marker, CLASS_CSS + '<div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div>' + CLASS_JS + marker, 1)
         if fname == "me.html":  # My Space: the Moon and planet maths, plus meteor peaks and eclipses
@@ -735,6 +826,7 @@ def build() -> None:
         src = re.sub(r'<div class="scroll"(?![^>]*tabindex)',
                      '<div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"', src)
         src = src.rstrip() + "\n" + trust_strip(fname)  # after the page's own column, at the very foot
+        src = relink(src)
         if fname != "index.html" and not src.lstrip().lower().startswith("<!doctype"):
             # extra pages are served without the artifact skeleton, so they need their own doctype
             src = "<!doctype html>\n" + src
@@ -743,6 +835,14 @@ def build() -> None:
         WEB.mkdir(exist_ok=True)
         (WEB / fname).write_text(web_page(src, fname), encoding="utf-8")
         print(f"built {fname}")
+    for hub, title, line, parts in MERGES:
+        page = relink(hub_page(hub, title, line, parts))
+        (OUT / hub).write_text(page, encoding="utf-8")
+        (WEB / hub).write_text(web_page(page, hub), encoding="utf-8")
+        print(f"built {hub} ({len(parts)} tabs)")
+    for old, new in HINDI_GONE.items():
+        (OUT / old).unlink(missing_ok=True)
+        (WEB / old).write_text(forward_page(href_for(new)), encoding="utf-8")
     # GitHub Pages: serve files as they are, without Jekyll processing
     (WEB / ".nojekyll").write_text("", encoding="utf-8")
     (WEB / "404.html").write_text(web_page(
@@ -816,7 +916,7 @@ def write_offline_zip() -> None:
     """docs/golapada-offline.zip: every web page, for schools without steady internet.
     Fixed timestamps keep the zip byte-identical unless a page changes."""
     import zipfile
-    pages = sorted(p for p in WEB.glob("*.html") if p.name != "404.html")
+    pages = sorted(p for p in WEB.glob("*.html") if p.name != "404.html" and p.name not in HINDI_GONE)
     readme = "\r\n".join([
         "Golapada offline", "",
         "Unzip this folder and open index.html in any web browser.",
@@ -851,6 +951,8 @@ def page_desc(fname: str, body: str) -> str:
     """A short, unique description for search results and link previews: the home-page card, else the
     simple-words summary, else the first paragraph."""
     import html as h, json
+    if fname in HUBS:
+        return next(line for hub, _, line, _ in MERGES if hub == fname)
     if fname == "index.html":  # its first header paragraph is only the Devanagari name
         return ("Space science you can play with: free interactive labs built on real mission data, from tonight's "
                 "sky and India's Moon and Mars missions to the edge of the galaxy.")
@@ -882,7 +984,7 @@ def web_page(src: str, fname: str) -> str:
     full = t if fname == "index.html" else t + " · Golapada"
     desc = page_desc(fname, body)
     hi = fname.endswith(".hi.html") or fname == "aaj.html"
-    url = SITE_URL + ("" if fname == "index.html" else fname)
+    url = SITE_URL + ("" if fname == "index.html" else PART_OF.get(fname, fname))
     e = lambda x: h.escape(x, quote=True)
     ld = ({"@context": "https://schema.org", "@type": "WebSite", "name": "Golapada", "url": SITE_URL,
            "description": desc, "inLanguage": "en-IN"} if fname == "index.html" else
@@ -898,14 +1000,15 @@ def web_page(src: str, fname: str) -> str:
             f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#04060b">\n'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
-    return f'<!doctype html>\n<html lang="{"hi" if hi else "en"}">\n<meta charset="utf-8">\n' + head + body + APP_JS + "\n</html>\n"
+    app = "" if fname in PART_OF else APP_JS
+    return f'<!doctype html>\n<html lang="{"hi" if hi else "en"}">\n<meta charset="utf-8">\n' + head + body + app + "\n</html>\n"
 
 
 def write_seo() -> None:
     """sitemap.xml (each page with the date its source last changed in git), robots.txt, and the shared
     link-preview picture og-image.png (drawn once with Pillow; kept as committed when Pillow is missing)."""
     import subprocess
-    pages = sorted(p.name for p in WEB.glob("*.html") if p.name != "404.html")
+    pages = sorted(p.name for p in WEB.glob("*.html") if p.name != "404.html" and p.name not in HINDI_GONE and p.name not in PART_OF)
     rows = []
     for name in pages:
         try:
@@ -1040,14 +1143,14 @@ def write_app() -> None:
         # long-press the app icon: straight to the most-used pages
         "shortcuts": [{"name": "My Space: today for my city and birthday", "short_name": "My Space", "url": "me.html",
                        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
-                      {"name": "Birthday, astrology and numerology", "short_name": "Astrology", "url": "born.html",
+                      {"name": "Birthday, astrology and numerology", "short_name": "Astrology", "url": "astrology.html#born",
                        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
                       {"name": "What's in my sky tonight", "short_name": "Tonight", "url": "tonight.html",
                        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
                       {"name": "Space in Numbers", "short_name": "Numbers", "url": "facts.html",
                        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}]}
     (WEB / "manifest.webmanifest").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
-    pages = sorted(p.name for p in WEB.glob("*.html") if p.name != "404.html")
+    pages = sorted(p.name for p in WEB.glob("*.html") if p.name != "404.html" and p.name not in HINDI_GONE)
     h = hashlib.sha256()
     data = data_files()
     for name in pages + data:

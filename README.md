@@ -19,6 +19,12 @@ Each `*.html` file at the top level is one self-contained lab: one file with no 
 | Deep space | Voyager Now, Telescope Lab, Milky Way Atlas, Exoplanet Explorer, Black Hole and Wormhole Lab, Spacecraft Archive |
 | Ancient astronomy | Aryabhata Lab, Nalanda, Starship Through Time, Clues in Old Books |
 
+## Fewer pages: merged labs
+
+Labs on the same subject share one page with tabs (for example `moon.html`: Chandrayaan-3, Chandrayaan-4 and every landing site). The list is `tools/merges.py`. Each original lab keeps its file and still builds as before; opened directly it forwards to its tab, so old links keep working (add `?stay` to the address to see it alone). The home page shows one card per merged lab and the menu one entry.
+
+The Hindi pages were removed on 7 December 2026; their old addresses forward to the English page (and `aaj.html` to My Space). They remain in the git history.
+
 ## Build the website
 
 ```bash

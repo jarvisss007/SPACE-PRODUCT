@@ -98,6 +98,25 @@ TOPICS = [
  ("night","The night sky and the solar system","The planets, the Moon's phases and finding your way around the sky."),
  ("maths","Mathematics from history","π, the sine and big numbers from Aryabhata's and Nalanda's India."),
 ]
+# Labs that share one page with tabs (tools/merges.py) get one card: the merged lab's own line, every
+# use and school topic of its tabs, the first tab's colour. TITLE_ALL keeps each tab's own title for the paths.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from merges import MERGES, PART_OF
+TITLE_ALL = {f: t for f, t, *_ in LABS}
+_merged, _done = [], set()
+for _f, _t, _d, _u, _tp, _c in LABS:
+    if _f not in PART_OF:
+        _merged.append((_f, _t, _d, _u, _tp, _c)); continue
+    _hub = PART_OF[_f]
+    if _hub in _done:
+        continue
+    _done.add(_hub)
+    _, _ht, _hl, _parts = next(m for m in MERGES if m[0] == _hub)
+    _rows = [r for r in LABS if r[0] in {pf for pf, _ in _parts}]
+    _uses = " ".join(dict.fromkeys(w for r in _rows for w in r[3].split()))
+    _tops = " ".join(dict.fromkeys(w for r in _rows for w in r[4].split()))
+    _merged.append((_hub, _ht, _hl, _uses, _tops, _c))
+LABS = _merged
 WS = {'gravity':'gravity','orbits':'gravity','motion':'motion','energy':'energy','light':'light','night':'sky'}
 # Guided paths: a few labs in a sensible order, each with one line on why it comes next.
 # Progress is ticked from the labs you have opened, remembered only in your own browser.
@@ -192,7 +211,7 @@ e = html.escape
 cards = "\n".join(
   f'      <a class="lab" href="{f}" data-use="{u}" data-topic="{tp}" data-text="{e((t+" "+d).lower())}" style="--acc:{c}"><b>{e(t)}</b><span>{e(d)}</span><em>{" · ".join(dict(USES)[x] for x in u.split())}</em></a>'
   for f,t,d,u,tp,c in LABS)
-TITLE = {f: t for f, t, *_ in LABS}
+TITLE = TITLE_ALL
 for _k, _n, _d, _c, steps in PATHS:
     for f, _ in steps:
         assert f in TITLE, f"path {_k}: {f} is not on the home page list"
@@ -305,7 +324,7 @@ footer{{color:var(--dim);font-size:12.5px;max-width:100ch;line-height:1.6}}
 
   <section id="today">
     <h2>Today in space</h2>
-    <p class="sub">Changes every day, from the same live data the labs use. <a href="aaj.html" lang="hi">हिन्दी में पढ़ें: आज अंतरिक्ष में</a> · <a href="facts.html">Space in Numbers</a></p>
+    <p class="sub">Changes every day, from the same live data the labs use. <a href="facts.html">Space in Numbers</a></p>
     <p class="since" id="tdSince" hidden></p>
     <p class="shr"><button type="button" id="tdShare" class="shb">Share today’s sky</button> <span class="note" id="tdShareNote">Makes a picture on your phone for WhatsApp or any app. Nothing is uploaded.</span></p>
     <div class="today">
