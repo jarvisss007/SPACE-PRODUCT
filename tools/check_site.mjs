@@ -51,7 +51,7 @@ const PROBE = () => {
   const W = document.documentElement.clientWidth;
   const sideways = document.documentElement.scrollWidth - W;
   const culprits = [...document.querySelectorAll("body *")]
-    .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > W + 1 && !e.closest(".scroll,.sa-in,.sa-panel"); })
+    .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > W + 1 && !e.closest(".scroll,.sa-panel"); })
     .slice(0, 3).map((e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : ""}`);
   const zones = [...document.querySelectorAll('details.gx, table[id*="check" i], table[id*="chk" i]')];
   const red = new Set(), amber = new Set();

@@ -103,59 +103,135 @@ TOUCH_CSS = ("<style>input[type=range]{min-height:32px}"
              "input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}"
              ".gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}"
              "@media (pointer:coarse){summary{min-height:32px}}</style>")
+# The menu: every page sits in exactly one group (the build stops if a page is missing or doubled).
+# Desktop shows the group names; each opens its own list. Phones get one Menu button with every group
+# and a "Find a lab" box. Labels here are the menu's words; PAGES keeps the short names used elsewhere.
+NAV_GROUPS = [
+    ("Today", [("me.html", "My Space"), ("weather.html", "Weather"), ("weekly.html", "This week"),
+               ("facts.html", "Space in numbers"), ("passport.html", "Sky Passport"), ("riddle.html", "Sky Riddle"),
+               ("postcard.html", "Sky Postcard"), ("aaj.html", "आज (हिन्दी)")]),
+    ("Night sky", [("tonight.html", "Tonight's sky"), ("stars.html", "Connect the stars"),
+                   ("satellite-watch.html", "Live satellites"), ("meteor-showers.html", "Meteor showers"),
+                   ("eclipse-lab.html", "Eclipses"), ("comets.html", "Comets"), ("telescope-lab.html", "Telescopes")]),
+    ("Live Earth", [("earth-from-above.html", "Earth from above"), ("quakes.html", "Earthquakes"),
+                    ("outdoors.html", "Best hour outdoors"), ("fires.html", "Fire and smoke"), ("rivers.html", "Rivers and floods"),
+                    ("sea.html", "Coast and sea"), ("space-weather.html", "Space weather"), ("asteroid-watch.html", "Asteroid watch")]),
+    ("India", [("isro-launches.html", "ISRO launches"), ("gaganyaan-lab.html", "Gaganyaan"),
+               ("chandrayaan-3.html", "Chandrayaan-3 Moon"), ("chandrayaan-4.html", "Chandrayaan-4"),
+               ("moon-sites.html", "Moon landing sites"), ("mangalyaan.html", "Mangalyaan"), ("aditya-l1.html", "Aditya-L1"),
+               ("navic-lab.html", "NavIC"), ("satnav-lab.html", "How NavIC finds you"), ("space-startups.html", "Space startups")]),
+    ("Rockets", [("launch-watch.html", "Launches now"), ("rocket-lab.html", "Rocket lab"), ("starship-catch.html", "Starship catch"),
+                 ("reentry-lab.html", "Re-entry"), ("iss-life.html", "Life on the ISS"), ("space-debris-lab.html", "Space debris"),
+                 ("planetary-defense-lab.html", "Planetary defense"), ("ion-engine-lab.html", "Ion engines"),
+                 ("gravity-assist-lab.html", "Gravity assists"), ("mars-landing-lab.html", "Mars landing"),
+                 ("mars-campaign.html", "Mars campaign"), ("mars-colony.html", "Mars colony"), ("one-sky-lab.html", "One Sky")]),
+    ("Planets", [("solar-system-lab.html", "Solar system"), ("touch-the-sun.html", "Touch the Sun"),
+                 ("lagrange-lab.html", "Lagrange points"), ("mars-now.html", "Mars now"), ("voyager-now.html", "Voyager now"),
+                 ("milky-way-atlas.html", "Milky Way atlas"), ("exoplanet-explorer.html", "Exoplanets"),
+                 ("black-hole-lab.html", "Black holes"), ("eht-lab.html", "Photographing a black hole"),
+                 ("spacecraft-archive.html", "Every mission")]),
+    ("Discoveries", [("aryabhata-lab.html", "Aryabhata"), ("eratosthenes.html", "Eratosthenes"), ("jupiter-moons.html", "Galileo"),
+                     ("bhaskara.html", "Bhaskara"), ("newton.html", "Newton"), ("einstein.html", "Einstein"), ("saha.html", "Saha"),
+                     ("chandrasekhar.html", "Chandrasekhar"), ("sky-colour.html", "Why the sky is blue"), ("hubble.html", "How far is a galaxy"),
+                     ("precession.html", "The wobbling Earth"), ("indian-astronomy.html", "Indian astronomy"),
+                     ("vedas.html", "The Vedas mapped"), ("nalanda.html", "Nalanda"), ("starship-through-time.html", "Starship through time"),
+                     ("clues-in-old-books.html", "Clues in old books")]),
+    ("You", [("born.html", "Space birthday and astrology"), ("kundli.html", "Kundli"), ("know-yourself.html", "Know yourself"),
+             ("reading-test.html", "The reading test")]),
+    ("Teachers", [("schools.html", "For schools"), ("worksheets.html", "Worksheets"), ("space-day.html", "Space Day kit"),
+                  ("about.html", "About Golapada")]),
+]
+
 NAV_CSS = """<style>
-.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
-.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
-.sa-nav .sa-in{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding:2px 6px}
-.sa-nav .sa-in::-webkit-scrollbar{display:none}
-.sa-nav a{flex:none;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c2;text-decoration:none;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
 .sa-nav a:hover{color:#e7edf3;background:#121a25}
-.sa-nav a:focus-visible,.sa-nav button:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
-.sa-nav a[aria-current="page"]{color:#0a0d12;background:#e7edf3}
-.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:2px}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
 .sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
-.sa-nav button{flex:none;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7edf3;background:#121a25;border:1px solid #2c3a4d;border-radius:4px;cursor:pointer;padding:5px 10px;line-height:1.2}
-.sa-nav .sa-arr{padding:5px 8px;font-size:16px}.sa-nav .sa-arr[disabled]{opacity:.3;cursor:default}
-.sa-nav .sa-all[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
-.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:6px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-height:70vh;overflow:auto}
-.sa-nav .sa-panel[hidden]{display:none}
-.sa-nav .sa-panel a{background:#0b1017;border:1px solid #1f2a38}.sa-nav .sa-panel a[aria-current="page"]{background:#e7edf3;color:#0a0d12;border-color:#e7edf3}
-@media (max-width:560px){.sa-nav .sa-arr{display:none}}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
 @media print{.sa-nav{display:none}}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
 </style>
 """
 
 NAV_JS = """<script>
-(()=>{const n=document.currentScript.previousElementSibling,s=n.querySelector('.sa-in'),[l,r]=n.querySelectorAll('.sa-arr'),b=n.querySelector('.sa-all'),p=n.querySelector('.sa-panel');
-const upd=()=>{l.disabled=s.scrollLeft<=2;r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2};
-l.onclick=()=>{s.scrollLeft-=s.clientWidth*0.7};r.onclick=()=>{s.scrollLeft+=s.clientWidth*0.7};
-s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
-s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
-const c=s.querySelector('[aria-current]');if(c)s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2;upd();
-const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
-b.onclick=()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const a=p.querySelector('a');if(a)a.focus()}};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
 addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
 </script>
 """
 
 
+_NAV_TITLES: dict = {}
+
+
+def _check_nav_groups():
+    grouped = [f for _, items in NAV_GROUPS for f, _ in items]
+    dup = {f for f in grouped if grouped.count(f) > 1}
+    missing = [f for f, _, _ in PAGES[1:] if f not in grouped]
+    extra = [f for f in grouped if f not in {p[0] for p in PAGES}]
+    if dup or missing or extra:
+        raise SystemExit(f"NAV_GROUPS out of step with PAGES: doubled {sorted(dup)}, missing {missing}, unknown {extra}")
+
+
 def nav_html(current: str) -> str:
-    links, brand = [], ""
-    for i, (fname, label, _) in enumerate(PAGES):
-        cur = ' aria-current="page"' if fname == current else ""
-        if i == 0:
-            brand = f'<a href="{fname}" class="sa-brand"{cur}>Golapada</a>'
-            continue
-        links.append(f'<a href="{fname}"{cur}>{label}</a>')
-    tabs = "".join(links)
+    current = current.replace(".hi.html", ".html")
+    brand_cur = ' aria-current="page"' if current == PAGES[0][0] else ""
+    here, here_g, buttons, secs = "", "", [], []
+    import html as _h
+    titles = _NAV_TITLES or _NAV_TITLES.update({k: v[0] for k, v in lab_cards().items()}) or _NAV_TITLES
+    for gi, (gname, items) in enumerate(NAV_GROUPS):
+        links = []
+        for fname, label in items:
+            cur = ""
+            if fname == current:
+                cur, here, here_g = ' aria-current="page"', label, str(gi)
+            full = titles.get(fname, "")
+            k = f' data-k="{_h.escape(full, quote=True)}"' if full and full.lower() != label.lower() else ""
+            links.append(f'<a href="{fname}"{cur}{k}>{label}</a>')
+        on = ' class="on"' if here_g == str(gi) else ""
+        buttons.append(f'<button type="button" data-g="{gi}"{on} aria-expanded="false" aria-controls="sa-panel">{gname}</button>')
+        secs.append(f'<section data-g="{gi}" data-n="{gname.lower()}"><h2>{gname}</h2>{"".join(links)}</section>')
     return ('<nav class="sa-nav" aria-label="Golapada">'
-            f'<div class="sa-bar">{brand}<button type="button" class="sa-arr" aria-label="Scroll the lab list left">‹</button>'
-            f'<div class="sa-in">{tabs}</div>'
-            '<button type="button" class="sa-arr" aria-label="Scroll the lab list right">›</button>'
-            '<button type="button" class="sa-all" aria-expanded="false">All labs</button></div>'
-            f'<div class="sa-panel" hidden>{tabs}</div></nav>\n' + NAV_JS)
+            f'<div class="sa-bar"><a href="{PAGES[0][0]}" class="sa-brand"{brand_cur}>Golapada</a>'
+            f'<div class="sa-g">{"".join(buttons)}</div>'
+            f'<span class="sa-here">{here}</span>'
+            '<button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div>'
+            '<div class="sa-panel" id="sa-panel" hidden>'
+            '<input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off">'
+            f'<div class="sa-cols">{"".join(secs)}</div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>\n' + NAV_JS)
 
 
 # Hindi versions: <page>.hi.html, built when present, reached from a switch on the English page
@@ -551,6 +627,7 @@ def build() -> None:
     if missing:
         print(f"note: no home-page card for {sorted(set(missing))}")
     OUT.mkdir(exist_ok=True)
+    _check_nav_groups()
     id_to_file = {aid: fname for fname, _, aid in PAGES}
     hindi = [f"{p}.hi.html" for p in HINDI if (HERE / f"{p}.hi.html").exists()]
     for fname in [f for f, _, _ in PAGES] + hindi:
@@ -669,7 +746,7 @@ def build() -> None:
     # GitHub Pages: serve files as they are, without Jekyll processing
     (WEB / ".nojekyll").write_text("", encoding="utf-8")
     (WEB / "404.html").write_text(web_page(
-        '<title>Not found · Golapada</title><style>html,body{background:#04060b;color:#e7edf3;font-family:system-ui,sans-serif}'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Golapada</title><style>html,body{background:#04060b;color:#e7edf3;font-family:system-ui,sans-serif}'
         '.wrap{max-width:640px;margin:15vh auto;padding:0 16px}a{color:#74c7ff}</style>'
         '<div class="wrap"><h1>Lost in orbit</h1><p>That page is not here. <a href="./">Go to the Golapada home page</a>.</p></div>',
         "404.html"), encoding="utf-8")
@@ -774,6 +851,9 @@ def page_desc(fname: str, body: str) -> str:
     """A short, unique description for search results and link previews: the home-page card, else the
     simple-words summary, else the first paragraph."""
     import html as h, json
+    if fname == "index.html":  # its first header paragraph is only the Devanagari name
+        return ("Space science you can play with: free interactive labs built on real mission data, from tonight's "
+                "sky and India's Moon and Mars missions to the edge of the galaxy.")
     if not _DESC_CACHE:
         _DESC_CACHE.update({k: v[1] for k, v in lab_cards().items()})
     d = _DESC_CACHE.get(fname)

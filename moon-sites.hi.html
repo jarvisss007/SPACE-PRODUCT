@@ -194,7 +194,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <tr><td>Chang'e 6 लैंडर</td><td>41.6385° दक्षिण, 153.9852° पश्चिम</td><td>लगभग 42° दक्षिण, 206° पूर्व (यह 154° पश्चिम के बराबर है)</td><td>NASA LRO release, जून 2024; LROC "First Look: Chang'e 6"</td><td class="ok">हाँ</td></tr>
       <tr><td>SLIM लैंडर</td><td>13.316° दक्षिण, 25.251° पूर्व</td><td>13.3160° दक्षिण, 25.2510° पूर्व</td><td>LROC "JAXA SLIM Landing", जनवरी 2024</td><td class="ok">हाँ</td></tr>
       <tr><td>दूरी, Apollo 11 से Apollo 17</td><td>630 km</td><td>कोई आधिकारिक आँकड़ा नहीं मिला; LROC की स्थितियों से दोबारा निकालने पर यह 629.7 से 630.4 km आती है, इस पर निर्भर करते हुए कि नासा की ध्रुवीय त्रिज्या ली जाए या भूमध्य रेखा वाली</td><td>LROC 2016 तालिका + NASA fact sheet की त्रिज्याएँ</td><td class="mid">हाँ, दोबारा गणना से</td></tr>
-      <tr><td>Apollo 12 से Surveyor 3</td><td>पेज की स्थितियों से लगभग 157 m (टूल इसे पूर्णांक बनाकर 0 km दिखाता है)</td><td>लगभग 164 m (538 ft); नासा के दूसरे पेज 160 से 180 m बताते हैं</td><td>NASA, LRO की तस्वीरों से (2011)</td><td class="mid">लगभग बराबर</td></tr>
+      <tr><td>Apollo 12 से Surveyor 3</td><td>पेज की स्थितियों से लगभग 157 m, जिसे टूल 160 m दिखाता है</td><td>लगभग 164 m (538 ft); नासा के दूसरे पेज 160 से 180 m बताते हैं</td><td>NASA, LRO की तस्वीरों से (2011)</td><td class="mid">लगभग बराबर</td></tr>
     </table></div>
     <p>"उतरा, पर पलट गया" कहना कुछ हद तक अपनी राय पर टिका है: SLIM, Odysseus और Athena तीनों धीरे से उतरे और आँकड़े भेजे, पर योजना के अनुसार सीधे खड़े नहीं रहे। Luna 23 उतरा, पर टूट गया और अपना काम नहीं कर पाया।</p>
   </details>
@@ -394,7 +394,7 @@ function measure(turn){
  $("#from").value=mA;$("#to").value=mB;const a=S[mA],b=S[mB];const d=hav(a,b);const half=Math.PI*RM;
  const pts=gc(a,b);let mn=90,mx=-90;pts.forEach(p=>{mn=Math.min(mn,p[0]);mx=Math.max(mx,p[0]);});
  const days=d/5/24;
- $("#mstats").innerHTML=[["a","दूरी",`${Math.round(d).toLocaleString("en-IN")} km`],["g","पूरे चक्कर का हिस्सा",`${(d/(2*half)*100).toFixed(1)}%`],["o","5 km/h से पैदल",days<1?`${(d/5).toFixed(1)} घंटे`:`${days.toFixed(1)} दिन`],["b","सबसे दक्षिणी बिंदु",`${Math.abs(mn).toFixed(0)}° ${mn<0?"दक्षिण":"उत्तर"}`]].map(([c,t,v])=>`<div class="stat ${c}"><span>${t}</span><b>${v}</b></div>`).join("");
+ $("#mstats").innerHTML=[["a","दूरी",d<1?`${Math.round(d*1000/10)*10} m`:d<10?`${d.toFixed(1)} km`:`${Math.round(d).toLocaleString("en-IN")} km`],["g","पूरे चक्कर का हिस्सा",`${(d/(2*half)*100).toFixed(1)}%`],["o","5 km/h से पैदल",d<5?`${Math.max(1,Math.round(d/5*60))} मिनट`:days<1?`${(d/5).toFixed(1)} घंटे`:`${days.toFixed(1)} दिन`],["b","सबसे दक्षिणी बिंदु",`${Math.abs(mn).toFixed(0)}° ${mn<0?"दक्षिण":"उत्तर"}`]].map(([c,t,v])=>`<div class="stat ${c}"><span>${t}</span><b>${v}</b></div>`).join("");
  let v=`चंद्रमा की सतह पर <b>${a.n}</b> से <b>${b.n}</b> तक की दूरी लगभग <b>${Math.round(d).toLocaleString("en-IN")} km</b> है। चंद्रमा का पूरा चक्कर ${Math.round(2*half).toLocaleString("en-IN")} km का है, इसलिए कोई भी दो जगहें ज़्यादा-से-ज़्यादा ${Math.round(half).toLocaleString("en-IN")} km दूर हो सकती हैं।`;
  if(mn<-80)v+=` सबसे छोटा रास्ता <b>दक्षिणी ध्रुव</b> के पास से होकर जाता है: गेंद पर, आमने-सामने की दो दक्षिणी जगहों के बीच सबसे छोटा रास्ता बीच के घेरे से घूमकर नहीं, बल्कि नीचे की ओर से होकर जाता है।`;
  else if(mx>80)v+=` सबसे छोटा रास्ता <b>उत्तरी ध्रुव</b> के पास से होकर जाता है।`;

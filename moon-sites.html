@@ -193,7 +193,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <tr><td>Chang'e 6 lander</td><td>41.6385° S, 153.9852° W</td><td>About 42° S, 206° E (the same as 154° W)</td><td>NASA LRO release, June 2024; LROC "First Look: Chang'e 6"</td><td class="ok">Yes</td></tr>
       <tr><td>SLIM lander</td><td>13.316° S, 25.251° E</td><td>13.3160° S, 25.2510° E</td><td>LROC "JAXA SLIM Landing", Jan 2024</td><td class="ok">Yes</td></tr>
       <tr><td>Distance, Apollo 11 to Apollo 17</td><td>630 km</td><td>No official figure found; worked out again from the LROC positions it is 629.7 to 630.4 km, depending on whether NASA's polar or equatorial radius is used</td><td>LROC 2016 table + NASA fact sheet radii</td><td class="mid">Yes, by recalculation</td></tr>
-      <tr><td>Apollo 12 to Surveyor 3</td><td>About 157 m from the page's positions (the tool rounds this to 0 km)</td><td>About 164 m (538 ft); other NASA pages say 160 to 180 m</td><td>NASA, from LRO images (2011)</td><td class="mid">Close</td></tr>
+      <tr><td>Apollo 12 to Surveyor 3</td><td>About 157 m from the page's positions, which the tool shows as 160 m</td><td>About 164 m (538 ft); other NASA pages say 160 to 180 m</td><td>NASA, from LRO images (2011)</td><td class="mid">Close</td></tr>
     </table></div>
     <p>"Landed but tipped" is a judgement call: SLIM, Odysseus and Athena all touched down softly and sent back data, but did not end up standing as planned. Luna 23 landed but was damaged and could not do its job.</p>
   </details>
@@ -393,7 +393,7 @@ function measure(turn){
  $("#from").value=mA;$("#to").value=mB;const a=S[mA],b=S[mB];const d=hav(a,b);const half=Math.PI*RM;
  const pts=gc(a,b);let mn=90,mx=-90;pts.forEach(p=>{mn=Math.min(mn,p[0]);mx=Math.max(mx,p[0]);});
  const days=d/5/24;
- $("#mstats").innerHTML=[["a","Distance",`${Math.round(d).toLocaleString("en-IN")} km`],["g","Share of the way around",`${(d/(2*half)*100).toFixed(1)}%`],["o","Walking at 5 km/h",days<1?`${(d/5).toFixed(1)} hours`:`${days.toFixed(1)} days`],["b","Furthest point south",`${Math.abs(mn).toFixed(0)}° ${mn<0?"S":"N"}`]].map(([c,t,v])=>`<div class="stat ${c}"><span>${t}</span><b>${v}</b></div>`).join("");
+ $("#mstats").innerHTML=[["a","Distance",d<1?`${Math.round(d*1000/10)*10} m`:d<10?`${d.toFixed(1)} km`:`${Math.round(d).toLocaleString("en-IN")} km`],["g","Share of the way around",`${(d/(2*half)*100).toFixed(1)}%`],["o","Walking at 5 km/h",d<5?`${Math.max(1,Math.round(d/5*60))} minutes`:days<1?`${(d/5).toFixed(1)} hours`:`${days.toFixed(1)} days`],["b","Furthest point south",`${Math.abs(mn).toFixed(0)}° ${mn<0?"S":"N"}`]].map(([c,t,v])=>`<div class="stat ${c}"><span>${t}</span><b>${v}</b></div>`).join("");
  let v=`From <b>${a.n}</b> to <b>${b.n}</b> is about <b>${Math.round(d).toLocaleString("en-IN")} km</b> across the Moon's surface. Going all the way round the Moon is ${Math.round(2*half).toLocaleString("en-IN")} km, so the farthest any two places can be is ${Math.round(half).toLocaleString("en-IN")} km.`;
  if(mn<-80)v+=` The shortest path runs close to the <b>south pole</b>: on a ball, the quickest way between two southern places on opposite sides goes over the bottom, not around the middle.`;
  else if(mx>80)v+=` The shortest path runs close to the <b>north pole</b>.`;

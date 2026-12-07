@@ -1,6 +1,7 @@
 """Generate Golapada's home page (index.html) from one list of labs.
 
 Add a lab: add a line to LABS (file, title, one line, use cases, school topics, accent colour),
+add it to PAGES and one NAV_GROUPS group in build_site.py,
 then run  py tools/make_index.py  and  py build_site.py.
 """
 from pathlib import Path
