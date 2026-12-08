@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who builds India's space programme · Kakshya</title>
+<meta name="description" content="ISRO, the public companies and India's new private rocket and satellite makers: a searchable, sourced directory and a timeline of the reforms that opened the sector.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message||e));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});addEventListener('unhandledrejection',function(e){__errs.push('promise: '+String(e.reason));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters input[type=search]{flex:1 1 220px;min-height:40px;font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line2);border-radius:5px;padding:8px 12px}
+.orgs{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.org{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.org h3{font-size:17px;margin:0}
+.org .where{font-size:12.5px;color:var(--dim)}
+.org p{margin:0;color:var(--soft);font-size:14.5px}
+.org .tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--line2);color:var(--soft)}
+.tag.gov{border-color:#5a4a1c;color:var(--warn)}
+.tag.pvt{border-color:#1f5a40;color:var(--ok)}
+.org .src{font-size:12.5px;margin-top:auto}
+.org .src a{color:var(--blue)}
+#count{font-size:13px;color:var(--dim)}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line2)}
+.timeline li{position:relative;padding:0 0 12px 16px;color:var(--soft)}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--saffron)}
+.timeline b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ff9933"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#7b98ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="28.3" cy="10.6" r="2.2" fill="#e7edf3"/></svg>Kakshya<small>space lessons from India</small></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#lessons">Lessons</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="lesson-head">
+    <div class="eyebrow"><span class="tri"></span>Lesson 6 · People and companies</div>
+    <h1>Who builds India's space programme</h1>
+    <p class="lede">For decades ISRO designed India's rockets and satellites while Indian companies made many of the parts. Since 2020, reforms have let private companies build whole rockets and satellites of their own.</p>
+  </div>
+
+  <section class="card prose">
+    <h2>How the pieces fit</h2>
+    <p><strong>ISRO</strong>, under the Department of Space, designs missions and launchers and runs the launch site at Sriharikota. <strong>NSIL</strong> (NewSpace India Limited), a government company set up in 2019, sells ISRO's launches and transfers its technology to industry<sup class="ref"><a href="#r-nsil">●</a></sup>. <strong>IN-SPACe</strong>, created in 2020, authorises private space activities and helps companies use ISRO facilities<sup class="ref"><a href="#r-inspace">●</a></sup>. The Indian Space Policy 2023 set out who may do what<sup class="ref"><a href="#r-policy">●</a></sup>.</p>
+    <p>The government puts India's space economy at about US$8.4 billion, around 2% of the world's, and has set a target of US$44 billion by 2033<sup class="ref"><a href="#r-econ">●</a></sup><sup class="ref"><a href="#r-target">●</a></sup>. ISRO has said India has more than 450 space start-ups<sup class="ref"><a href="#r-startups">●</a></sup>; counts differ by date and by what is counted as a "space" start-up.</p>
+  </section>
+
+  <section class="card" aria-labelledby="dir">
+    <h2 id="dir">Directory</h2>
+    <p style="color:var(--soft);margin-top:0">A sample, not a complete list. Each card links to its source. Where the only source is the company itself, the card says so.</p>
+    <div class="filters" role="group" aria-label="Filter">
+      <input type="search" id="q" placeholder="Search: engine, Hyderabad, satellite…" aria-label="Search the directory">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="gov">Government</button>
+      <button type="button" data-f="launch">Rockets</button>
+      <button type="button" data-f="sat">Satellites</button>
+      <button type="button" data-f="parts">Parts and engines</button>
+    </div>
+    <div id="count" aria-live="polite"></div>
+    <ul class="orgs" id="orgs"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Timeline: opening up the sector</h2>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section class="card try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Filter by "Rockets". How many organisations in this list have flown a rocket of their own? Which reached orbit?</li>
+      <li>Search for "Hyderabad". Why might a city become a cluster for aerospace suppliers?</li>
+      <li>Open one source link per card you find interesting. Is it the company's own claim, a newspaper, or the government? Why does that matter?</li>
+      <li>Pick one part of PSLV from Lesson 2. Who makes it?</li>
+    </ul>
+  </section>
+
+  <section class="card sources" aria-labelledby="src">
+    <h2 id="src">Sources</h2>
+    <ol id="srclist"></ol>
+  </section>
+
+  <nav class="pager" aria-label="Lessons"><a href="gaganyaan.html"><span>Previous</span>← Gaganyaan: keeping a crew safe</a><a class="next" href="mars.html"><span>Next</span>Mangalyaan: the road to Mars →</a></nav>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="indep"><strong>Independent educational project.</strong> Kakshya is not affiliated with, endorsed by, or connected to ISRO, the Department of Space, IN-SPACe or any government body or company named here. Mission names are used only to describe real events, with sources on each page.</p>
+  <p>Simulations are simplified models for learning, not engineering tools. No login, no cookies, no analytics, no ads.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+/* Sources, referenced by key from the cards, the timeline and the prose (#r-key anchors). */
+const SRC={
+ nsil:['ISRO, "NewSpace India Limited (NSIL)"','https://www.isro.gov.in/NSIL.html'],
+ inspace:['PIB, Cabinet approves reforms in the space sector and creation of IN-SPACe, 24 June 2020','https://www.pib.gov.in/Pressreleasepage.Aspx?PRID=1633892'],
+ policy:['IN-SPACe, norms and guidelines document citing the Indian Space Policy 2023 (released 20 April 2023)','https://www.inspace.gov.in/sys_attachment.do?sys_id=5d532e37877102503b0f0d060cbb35cf'],
+ econ:['PIB, parliamentary reply on the size of India\'s space economy (about US$8.4 billion)','https://www.pib.gov.in/PressReleasePage.aspx?PRID=2248424'],
+ target:['PIB, decadal vision: US$44 billion space economy by 2033','https://www.pib.gov.in/PressReleasePage.aspx?PRID=2068155'],
+ startups:['ISRO, "Clarification regarding media reports" (more than 450 space start-ups)','https://www.isro.gov.in/Clarification_regarding_media_reports.html'],
+ pslv:['ISRO, PSLV launcher page','https://www.isro.gov.in/PSLV_CON.html'],
+ pslvlist:['ISRO, list of PSLV launches','https://www.isro.gov.in/PSLV_Launchers.html'],
+ nsilpslv:['NSIL, press release: contract signed for production of five PSLV-XL (5 September 2022, ₹860 crore, HAL-led consortium with L&T)','https://www.nsilindia.co.in/sites/default/files/Press%20Release-%20Contract%20signed%20for%20production%20of%2005%20nos%20PSLV-XL.pdf'],
+ sslv:['ISRO, technology transfer agreement for SSLV signed with HAL (10 September 2025)','https://www.isro.gov.in/Technology_Transfer_Agreement_SSLV.html'],
+ prarambh:['ISRO, Mission Prarambh: launch of Vikram-S (18 November 2022)','https://www.isro.gov.in/mission_prarambh.html'],
+ vikram1:['ISRO, "First private orbital launch lifts off from Sriharikota" (Vikram-1, 18 July 2026)','https://www.isro.gov.in/First_private_orbital_launch_lifts_from_Sriharikota.html'],
+ agnikul:['PIB, Agnikul Cosmos launches Agnibaan SOrTeD from its own launch pad (30 May 2024)','https://www.pib.gov.in/PressReleasePage.aspx?PRID=2022161'],
+ pixxel:['TechCrunch, "Google-backed Pixxel launches India\'s first private satellite constellation", 14 January 2025','https://techcrunch.com/2025/01/14/google-backed-pixxel-launches-indias-first-private-satellite-constellation'],
+ dhruva:['Dhruva Space, LEAP-1 mission page (company source)','https://www.dhruvaspace.com/leap-1-mission'],
+ godrej:['Godrej Enterprises, Aerospace business page (company source)','https://www.godrejenterprises.com/aerospace'],
+ mtar:['Bizz Buzz, "MTAR Tech lauds Chandrayaan-3 success" (supplier of Vikas engines and cryogenic engine parts)','https://bizzbuzz.news/national/mtar-tech-lauds-chandrayaan-3-success-1242594'],
+ ananth:['Siasat, "Hyderabad-based ATL supplied key components to ISRO PSLV"','https://www.siasat.com/hyderabad-based-atl-supplied-key-components-to-isro-pslv-2655094'],
+ ch3:['ISRO, Chandrayaan-3 mission page','https://www.isro.gov.in/Chandrayaan3.html']};
+
+const ORGS=[
+ {n:'ISRO',w:'Bengaluru (HQ) · Department of Space',k:['gov','launch','sat'],tags:['Government'],
+  d:'India\'s space agency. Designs and flies the PSLV, GSLV and LVM3 rockets and missions such as Chandrayaan-3, and runs the Satish Dhawan Space Centre at Sriharikota.',s:['pslv','ch3']},
+ {n:'NSIL (NewSpace India Limited)',w:'Bengaluru · government company, 2019',k:['gov'],tags:['Government company'],
+  d:'ISRO\'s commercial arm: sells launches and satellite services, and contracts industry to build ISRO-designed rockets, such as five PSLV-XLs from an HAL-led consortium.',s:['nsil','nsilpslv']},
+ {n:'IN-SPACe',w:'Ahmedabad · created 2020',k:['gov'],tags:['Government'],
+  d:'Authorises and supports private space activity: licences for launches and satellites, and access to ISRO test and launch facilities.',s:['inspace']},
+ {n:'HAL (Hindustan Aeronautics Limited)',w:'Bengaluru · public sector',k:['launch','parts'],tags:['Public sector'],
+  d:'Leads the consortium with L&T contracted in 2022 to build five complete PSLV-XL rockets; in 2025 it also signed a technology transfer agreement to build the Small Satellite Launch Vehicle (SSLV). The first industry-built PSLV had not flown as of November 2026.',s:['nsilpslv','sslv','pslvlist']},
+ {n:'Larsen & Toubro (L&T)',w:'Mumbai · private',k:['launch','parts'],tags:['Private'],
+  d:'Partner in the HAL-led consortium building five PSLV-XLs end to end.',s:['nsilpslv']},
+ {n:'Skyroot Aerospace',w:'Hyderabad · private',k:['launch'],tags:['Private','Flown to orbit'],
+  d:'Launched Vikram-S, India\'s first privately built rocket, on a suborbital flight in November 2022. On 18 July 2026 its Vikram-1 became the first Indian private rocket to reach orbit, on its first attempt.',s:['prarambh','vikram1']},
+ {n:'Agnikul Cosmos',w:'Chennai · private',k:['launch'],tags:['Private','Suborbital test'],
+  d:'Flew Agnibaan SOrTeD on 30 May 2024 from its own launch pad at Sriharikota, India\'s first privately run pad. The engine was 3D-printed in a single piece and runs on semi-cryogenic propellants.',s:['agnikul']},
+ {n:'Pixxel',w:'Bengaluru · private',k:['sat'],tags:['Private','In orbit'],
+  d:'Builds hyperspectral imaging satellites, which see many more colours than a normal camera. Its first three Firefly satellites launched in January 2025, reported as India\'s first private satellite constellation.',s:['pixxel']},
+ {n:'Dhruva Space',w:'Hyderabad · private',k:['sat','parts'],tags:['Private'],
+  d:'Builds small-satellite platforms ("buses") and deployers; its LEAP missions carry customer payloads on its own satellite platform.',s:['dhruva'],own:true},
+ {n:'Godrej Aerospace',w:'Mumbai · private',k:['parts'],tags:['Private','Engines'],
+  d:'Has made Vikas liquid engines for PSLV\'s second stage since 1989, plus engines and thrust chambers for LVM3, including parts of the CE20 cryogenic engine.',s:['godrej'],own:true},
+ {n:'MTAR Technologies',w:'Hyderabad · private',k:['parts'],tags:['Private','Engines'],
+  d:'Precision engineering firm supplying Vikas engine hardware, cryogenic engine parts such as turbopumps and injector heads, and electro-pneumatic modules for ISRO rockets.',s:['mtar']},
+ {n:'Ananth Technologies',w:'Hyderabad · private, 1992',k:['parts','sat'],tags:['Private','Avionics'],
+  d:'Makes avionics and integrates PSLV sub-assemblies; reported to have supplied 29 subsystems for PSLV-C60, and has worked on satellite assembly and testing.',s:['ananth']}];
+
+const EVENTS=[
+ ['2019','NSIL set up as ISRO\'s commercial arm','nsil'],
+ ['Jun 2020','Cabinet approves space-sector reforms and creates IN-SPACe','inspace'],
+ ['Sep 2022','HAL-led consortium with L&T contracted to build five PSLV-XLs','nsilpslv'],
+ ['Nov 2022','Skyroot\'s Vikram-S: first privately built Indian rocket (suborbital)','prarambh'],
+ ['Apr 2023','Indian Space Policy 2023 released','policy'],
+ ['May 2024','Agnikul\'s Agnibaan SOrTeD flies from India\'s first private launch pad','agnikul'],
+ ['Jan 2025','Pixxel launches its first three Firefly satellites','pixxel'],
+ ['Sep 2025','SSLV technology transfer agreement signed with HAL','sslv'],
+ ['Jul 2026','Skyroot\'s Vikram-1: first Indian private rocket to reach orbit','vikram1']];
+
+const order=Object.keys(SRC), num=k=>order.indexOf(k)+1;
+const sup=k=>`<sup class="ref"><a href="#r-${k}">${num(k)}</a></sup>`;
+K.$('srclist').innerHTML=order.map(k=>`<li id="r-${k}">${SRC[k][0]}. <a href="${SRC[k][1]}">${new URL(SRC[k][1]).hostname.replace(/^www\./,'')}</a></li>`).join('');
+document.querySelectorAll('.prose sup.ref a').forEach(a=>{const k=a.getAttribute('href').slice(3);a.textContent=num(k)});
+K.$('timeline').innerHTML=EVENTS.map(([d,t,k])=>`<li><b>${d}</b> · ${t}${sup(k)}</li>`).join('');
+
+let filter='all';
+function render(){
+  const q=K.$('q').value.trim().toLowerCase();
+  const list=ORGS.filter(o=>(filter==='all'||o.k.includes(filter))&&(!q||(o.n+' '+o.w+' '+o.d+' '+o.tags.join(' ')).toLowerCase().includes(q)));
+  K.$('orgs').innerHTML=list.map(o=>`<li class="org"><h3>${o.n}</h3><div class="where">${o.w}</div>
+    <div class="tags">${o.tags.map(t=>`<span class="tag ${/Government/.test(t)?'gov':/Private/.test(t)?'pvt':''}">${t}</span>`).join('')}</div>
+    <p>${o.d}</p><div class="src">Source${o.s.length>1?'s':''}: ${o.s.map(k=>`<a href="${SRC[k][1]}">${SRC[k][0].split(',')[0]}</a> ${sup(k)}`).join(' · ')}${o.own?' (company\'s own description)':''}</div></li>`).join('')
+    || '<li style="color:var(--dim)">Nothing matches. Try another word.</li>';
+  K.$('count').textContent=`Showing ${list.length} of ${ORGS.length}`;
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render()}));
+K.$('q').addEventListener('input',render);
+render();
+
+K.test('every card and event cites a known source',()=>{ORGS.forEach(o=>o.s.forEach(k=>K.assert(SRC[k],o.n+' '+k)));EVENTS.forEach(e=>K.assert(SRC[e[2]],e[1]))});
+K.test('all sources are cited somewhere',()=>{const used=new Set([...ORGS.flatMap(o=>o.s),...EVENTS.map(e=>e[2]),...[...document.querySelectorAll('.prose sup.ref a')].map(a=>a.getAttribute('href').slice(3))]);order.forEach(k=>K.assert(used.has(k),'unused '+k))});
+K.test('rockets filter shows launch makers',()=>{document.querySelector('[data-f=launch]').click();K.assert(/Skyroot/.test(K.$('orgs').textContent)&&!/Pixxel/.test(K.$('orgs').textContent))});
+K.test('search finds Hyderabad firms',()=>{document.querySelector('[data-f=all]').click();K.$('q').value='hyderabad';render();K.assert(K.$('orgs').children.length>=4,K.$('orgs').children.length);K.$('q').value='';render()});
+K.test('prose citation numbers resolve',()=>{document.querySelectorAll('sup.ref a').forEach(a=>K.assert(document.querySelector(a.getAttribute('href')),a.getAttribute('href')))});
+K.ready();
+})();
+</script>
+</body>
+</html>

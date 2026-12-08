@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mangalyaan: the road to Mars · Kakshya</title>
+<meta name="description" content="Why India's Mars Orbiter Mission launched in November 2013: find the launch window yourself and fly a spacecraft from Earth's orbit to Mars.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message||e));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});addEventListener('unhandledrejection',function(e){__errs.push('promise: '+String(e.reason));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+#sys{aspect-ratio:1/1;max-height:600px}
+.playgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.playgrid{grid-template-columns:minmax(0,1fr)}}
+.hud{position:absolute;left:10px;top:8px;font-size:12.5px;color:var(--soft);pointer-events:none;text-shadow:0 1px 4px #000}
+.phase{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.phase svg{flex:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ff9933"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#7b98ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="28.3" cy="10.6" r="2.2" fill="#e7edf3"/></svg>Kakshya<small>space lessons from India</small></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#lessons">Lessons</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="lesson-head">
+    <div class="eyebrow"><span class="tri"></span>Lesson 7 · Interplanetary travel</div>
+    <h1>Mangalyaan: the road to Mars</h1>
+    <p class="lede">You can't aim a spacecraft at Mars. By the time it gets there, Mars will have moved. You aim at where Mars <em>will be</em>, and the right moment to leave only comes around about once every two years.</p>
+  </div>
+
+  <section class="card prose" id="story">
+    <h2>India's first trip to another planet</h2>
+    <p>On 5 November 2013 a PSLV rocket, flight C25, lifted off from Sriharikota carrying the Mars Orbiter Mission, which most people call <strong>Mangalyaan</strong><sup class="ref"><a href="#s1">1</a>,<a href="#s2">2</a></sup>. PSLV could not throw it straight to Mars, so the spacecraft first raised its orbit around Earth step by step with its own engine. A last burn on 1 December 2013 sent it off towards Mars<sup class="ref"><a href="#s1">1</a>,<a href="#s3">3</a></sup>.</p>
+    <p>About 298 days later the main engine had to fire again, to brake so that Mars's gravity could catch it. The engine had been silent since December, so on 22 September 2014 ISRO tested it with a four-second burn. It worked. On 24 September 2014 Mangalyaan slowed down and went into orbit around Mars<sup class="ref"><a href="#s1">1</a>,<a href="#s3">3</a></sup>. India became the first country to reach Mars orbit on its first attempt<sup class="ref"><a href="#s4">4</a></sup>.</p>
+    <p>The mission cost about ₹450 crore, roughly US$74 million<sup class="ref"><a href="#s1">1</a>,<a href="#s4">4</a></sup>. The spacecraft weighed about 1,337 kg at launch and carried five science instruments<sup class="ref"><a href="#s1">1</a>,<a href="#s5">5</a></sup>. It was built to work for six months and lasted about eight years, until contact was lost during a long eclipse in April 2022. In October 2022 ISRO said it could not be recovered<sup class="ref"><a href="#s6">6</a></sup>.</p>
+  </section>
+
+  <section class="card prose">
+    <h2>The cheapest way to Mars</h2>
+    <p>Earth and Mars both circle the Sun, Earth faster and closer in. The fuel-saving route between them is half of an ellipse that just touches Earth's orbit at one end and Mars's orbit at the other. It is called a <strong>Hohmann transfer</strong>, after the German engineer Walter Hohmann, who described it in 1925<sup class="ref"><a href="#m1">a</a></sup>.</p>
+    <p>The spacecraft leaves Earth's side of the Sun and arrives on the far side about eight and a half months later. For Mars to be there to meet it, Mars has to be a certain distance <strong>ahead of Earth</strong> on the day you leave: about 44° around the Sun. Earth and Mars only line up like that once every 26 months or so<sup class="ref"><a href="#m2">b</a></sup>. That gap is called a <strong>launch window</strong>, and missing it means waiting two years.</p>
+  </section>
+
+  <section class="card" aria-labelledby="play">
+    <h2 id="play">Try it: catch Mars</h2>
+    <p class="model-tag">Simplified model: Earth and Mars move on flat, circular orbits; the spacecraft follows an exact Hohmann ellipse and only the Sun's gravity acts. Real orbits are slightly oval and tilted, so real missions need small corrections on the way.</p>
+    <div class="playgrid">
+      <div class="canvas-box"><canvas id="sys" aria-label="Sun, Earth and Mars orbits with the spacecraft's path"></canvas><div class="hud" id="hud"></div></div>
+      <div>
+        <label class="ctl"><span class="lab">Wait before launching <output for="wait"></output></span>
+          <input type="range" id="wait" min="0" max="900" step="1" value="0"></label>
+        <div class="phase"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="4" fill="#ffd166"/><circle cx="23" cy="23" r="13" fill="none" stroke="#2c3a4d"/><circle cx="23" cy="23" r="20" fill="none" stroke="#2c3a4d"/><path id="phArc" fill="none" stroke="#ff9933" stroke-width="2"/></svg>
+          <span>Mars is <b id="phase">0°</b> <span id="phWord">ahead of</span> Earth. Aim for about <b id="ideal">44°</b>.</span></div>
+        <div class="row" style="margin:12px 0"><button type="button" class="primary" id="go">Launch</button><button type="button" id="best">Jump to next window</button><button type="button" id="reset">Reset</button></div>
+        <p class="verdict" id="verdict" aria-live="polite">Move the slider to wait, then launch.</p>
+        <div class="stats" style="margin-top:12px">
+          <div class="stat"><span class="k">Trip time</span><b id="trip">0</b><span class="u">days</span></div>
+          <div class="stat"><span class="k">Miss distance</span><b id="miss">–</b><span class="u">million km</span></div>
+          <div class="stat"><span class="k">Windows repeat every</span><b id="syn">0</b><span class="u">days</span></div>
+          <div class="stat"><span class="k">Extra speed to leave</span><b id="dv">0</b><span class="u">km/s</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Launch straight away without waiting. How far from Mars does the spacecraft end up?</li>
+      <li>Find a launch window by hand. How many days did you have to wait? Then find the one after it: how far apart are they?</li>
+      <li>The trip takes about 259 days in this model. Why can't you speed it up just by leaving at a different time?</li>
+      <li>The "extra speed to leave" is on top of Earth's own speed around the Sun of about 30 km/s. Where does the spacecraft get that 30 km/s for free?</li>
+    </ul>
+  </section>
+
+  <section class="card sources" aria-labelledby="src">
+    <h2 id="src">Sources</h2>
+    <ol id="srcMom">
+      <li id="s1">"Mars Orbiter Mission", Wikipedia (launch on PSLV-C25, 5 November 2013; trans-Mars injection 30 November 2013 UTC; arrival 24 September 2014 after a 298-day transit; cost ₹450 crore; launch mass 1,337 kg). <a href="https://en.wikipedia.org/wiki/Mars_Orbiter_Mission">en.wikipedia.org</a></li>
+      <li id="s2">ISRO, "PSLV-C25" (launched from the First Launch Pad, Satish Dhawan Space Centre SHAR, Sriharikota). <a href="https://www.isro.gov.in/PSLV_C25.html">www.isro.gov.in</a></li>
+      <li id="s3">Universe Today, "2 days out from the Red Planet, India's MOM probe test-fires main engine for Mars orbit insertion" (engine last fired 1 December 2013; test burn 22 September 2014). <a href="https://www.universetoday.com/articles/2-days-out-from-the-red-planet-indias-mom-probe-test-fires-main-engine-for-mars-orbit-insertion">www.universetoday.com</a></li>
+      <li id="s4">Al Jazeera, "India triumphs with first mission to Mars", 24 September 2014 (first country to do it on its maiden attempt; about $74 million). <a href="https://www.aljazeera.com/news/2014/09/24/india-triumphs-with-first-mission-to-mars/">www.aljazeera.com</a></li>
+      <li id="s5">ISRO, "Mars Orbiter Mission" (five science payloads). <a href="https://www.isro.gov.in/MOM.html">www.isro.gov.in</a></li>
+      <li id="s6">ThePrint, "Mars orbiter craft non-recoverable, Mangalyaan mission over, confirms ISRO", October 2022 (designed for six months, lasted about eight years; contact lost in April 2022). <a href="https://theprint.in/india/mars-orbiter-craft-non-recoverable-mangalyaan-mission-over-confirms-isro/1153488">theprint.in</a></li>
+    </ol>
+    <p class="kicker" style="margin-top:12px">Physics</p>
+    <ol type="a">
+      <li id="m1">"Hohmann transfer orbit", Wikipedia. <a href="https://en.wikipedia.org/wiki/Hohmann_transfer_orbit">en.wikipedia.org</a></li>
+      <li id="m2">NASA, "Mars Fact Sheet" (orbit 227.9 million km from the Sun, period 687 days, synodic period 779.9 days). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">nssdc.gsfc.nasa.gov</a></li>
+      <li id="m3">NASA, "Sun Fact Sheet" (GM of the Sun) and "Earth Fact Sheet" (orbit 149.6 million km, 365.256 days). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html">sunfact</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">earthfact</a></li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Lessons"><a href="industry.html"><span>Previous</span>← Who builds India's space programme</a><a class="next" href="aditya-l1.html"><span>Next</span>Aditya-L1: parking near the Sun →</a></nav>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="indep"><strong>Independent educational project.</strong> Kakshya is not affiliated with, endorsed by, or connected to ISRO, the Department of Space, IN-SPACe or any government body or company named here. Mission names are used only to describe real events, with sources on each page.</p>
+  <p>Simulations are simplified models for learning, not engineering tools. No login, no cookies, no analytics, no ads.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+const AU=149.6e6, RE=AU, RM=227.9e6, GMS=1.32712e11, DAY=86400;           // km, km^3/s^2
+const nE=Math.sqrt(GMS/RE**3), nM=Math.sqrt(GMS/RM**3);                       // rad/s
+const aT=(RE+RM)/2, TT=Math.PI*Math.sqrt(aT**3/GMS);                          // transfer time, s
+const IDEAL=Math.PI-nM*TT;                                                    // Mars lead angle at launch
+const SYN=2*Math.PI/(nE-nM)/DAY;                                              // synodic period, days
+const DV=Math.sqrt(GMS/RE)*(Math.sqrt(2*RM/(RE+RM))-1);                       // km/s beyond Earth's speed
+const PHASE0=-75*Math.PI/180;      // Mars starts 75 degrees behind Earth (an arbitrary starting day)
+const norm=a=>{a%=2*Math.PI;return a<-Math.PI?a+2*Math.PI:a>Math.PI?a-2*Math.PI:a};
+let started=false, flight=null, raf=0;
+const wait=K.slider('wait',v=>K.fmt0.format(v)+' days',()=>{if(started){flight=null;cancelAnimationFrame(raf);update();draw(+K.$('wait').value)}});
+const phaseAt=d=>norm(PHASE0+(nM-nE)*d*DAY);
+/* the next launch window after day `from`: leave the window we may be in, then take its best day */
+const errAt=d=>Math.abs(norm(phaseAt(d)-IDEAL)), TOL=Math.abs(nM-nE)*DAY*3;
+function nextWindow(from){let d=Math.ceil(from)+1;const end=from+SYN+5;while(d<end&&errAt(d)<TOL)d++;
+  while(d<end&&errAt(d)>=TOL)d++;if(d>=end)return from;while(errAt(d+1)<errAt(d))d++;return d}
+function update(){
+  const ph=phaseAt(wait())*180/Math.PI;K.$('phase').textContent=K.fmt0.format(Math.abs(ph))+'°';K.$('phWord').textContent=ph<0?'behind':'ahead of';
+  const r=20,a=Math.max(-179.9,Math.min(179.9,ph))*Math.PI/180,x=23+r*Math.sin(a),y=23-r*Math.cos(a);
+  K.$('phArc').setAttribute('d',`M23 3 A20 20 0 0 ${ph>=0?1:0} ${x.toFixed(2)} ${y.toFixed(2)}`);
+}
+/* outcome of launching on day d: where is Mars when the craft reaches Mars's orbit? */
+function outcome(d){const lead=phaseAt(d), err=norm(lead-IDEAL);   // radians Mars is ahead of the meeting point
+  const miss=2*RM*Math.abs(Math.sin(err/2));return {err,miss}}
+function verdictFor(o){const v=K.$('verdict'),m=o.miss/1e6;
+  K.$('miss').textContent=m<0.05?'< 0.1':K.fmt1.format(m);
+  if(m<1.5){v.className='verdict ok';v.textContent=`Mars is there to meet you! A miss of ${m<0.05?'under 0.1':K.fmt1.format(m)} million km is fixed with small correction burns on the way.`}
+  else if(m<15){v.className='verdict mid';v.textContent=`Close, but Mars is ${K.fmt1.format(m)} million km away when you arrive. Correcting that would take far more fuel than you carry.`}
+  else{v.className='verdict bad';v.textContent=`Missed: Mars is ${K.fmt0.format(m)} million km away when you reach its orbit, ${o.err>0?'too far ahead':'still behind'}. Wait for a better line-up.`}}
+
+const cv=K.$('sys');
+function pos(r,ang){return [Math.cos(ang)*r,Math.sin(ang)*r]}
+function draw(day,craft){
+  const {ctx,w,h}=K.fitCanvas(cv);ctx.fillStyle='#04060b';ctx.fillRect(0,0,w,h);
+  let seed=9;const rr=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  for(let i=0;i<120;i++){ctx.fillStyle=`rgba(255,255,255,${(.15+rr()*.5).toFixed(2)})`;ctx.fillRect(rr()*w,rr()*h,1.1,1.1)}
+  const sc=Math.min(w,h)/2/(RM*1.12),cx=w/2,cy=h/2,P=([x,y])=>[cx+x*sc,cy-y*sc];
+  ctx.strokeStyle='#2c3a4d';ctx.lineWidth=1;[RE,RM].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,r*sc,0,7);ctx.stroke()});
+  ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(cx,cy,7,0,7);ctx.fill();
+  // Earth angle is nE*t from 0 on day 0; Mars = Earth + phase
+  const t=day*DAY, eA=nE*t, mA=eA+phaseAt(day);
+  if(flight){ // transfer ellipse from the launch point
+    const L=flight.day, la=nE*L*DAY, e=(RM-RE)/(RM+RE);
+    ctx.strokeStyle='rgba(255,153,51,.35)';ctx.setLineDash([4,4]);ctx.beginPath();
+    for(let k=0;k<=60;k++){const nu=Math.PI*k/60,r=aT*(1-e*e)/(1+e*Math.cos(nu));const [x,y]=P(pos(r,la+nu));k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.setLineDash([]);
+    if(craft){const [x,y]=P(pos(craft.r,craft.a));ctx.fillStyle='#ff9933';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill()}
+  }
+  const [ex,ey]=P(pos(RE,eA)),[mx,my]=P(pos(RM,mA));
+  ctx.fillStyle='#3b7bd0';ctx.beginPath();ctx.arc(ex,ey,6,0,7);ctx.fill();
+  ctx.fillStyle='#d1603d';ctx.beginPath();ctx.arc(mx,my,5,0,7);ctx.fill();
+  ctx.font='12px system-ui,sans-serif';ctx.fillStyle='#c3ccd6';ctx.fillText('Earth',ex+8,ey-6);ctx.fillText('Mars',mx+8,my-6);
+  K.$('hud').textContent=`Day ${K.fmt0.format(day)} · seen from above the Sun · orbits to scale, planets enlarged`;
+}
+/* time-of-flight to true anomaly: Kepler's equation for the transfer ellipse */
+function craftAt(sinceLaunch){const e=(RM-RE)/(RM+RE),n=Math.PI/TT,M=Math.min(Math.PI,n*sinceLaunch);let E=M;
+  for(let k=0;k<10;k++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const nu=2*Math.atan2(Math.sqrt(1+e)*Math.sin(E/2),Math.sqrt(1-e)*Math.cos(E/2));return {r:aT*(1-e*Math.cos(E)),a:nE*flight.day*DAY+nu}}
+function launch(instant){cancelAnimationFrame(raf);flight={day:wait()};const o=outcome(flight.day);K.$('verdict').className='verdict';K.$('verdict').textContent='Cruising to Mars…';K.$('miss').textContent='–';
+  if(instant===true){draw(flight.day+TT/DAY,craftAt(TT));verdictFor(o);return}
+  let s=K.reducedMotion?TT:0,last=performance.now();
+  const loop=now=>{s=Math.min(TT,s+(now-last)/1000*TT/7);last=now;draw(flight.day+s/DAY,craftAt(s));
+    if(s<TT)raf=requestAnimationFrame(loop);else verdictFor(o)};raf=requestAnimationFrame(loop)}
+K.$('go').addEventListener('click',()=>launch(false));
+K.$('best').addEventListener('click',()=>{const d=nextWindow(wait());K.$('wait').value=Math.min(900,d);K.$('wait').dispatchEvent(new Event('input'))});
+K.$('reset').addEventListener('click',()=>{K.$('wait').value=0;K.$('wait').dispatchEvent(new Event('input'));K.$('verdict').className='verdict';K.$('verdict').textContent='Move the slider to wait, then launch.';K.$('miss').textContent='–'});
+addEventListener('resize',()=>draw(flight?flight.day:wait()));
+K.$('trip').textContent=K.fmt0.format(TT/DAY);K.$('syn').textContent=K.fmt0.format(SYN);K.$('dv').textContent=K.fmt1.format(DV);K.$('ideal').textContent=K.fmt0.format(IDEAL*180/Math.PI)+'°';
+
+K.test('Hohmann trip to Mars is about 259 days',()=>{K.assert(Math.abs(TT/DAY-259)<2,TT/DAY)});
+K.test('Mars must lead Earth by about 44 degrees',()=>{const a=IDEAL*180/Math.PI;K.assert(Math.abs(a-44)<1.5,a)});
+K.test('windows repeat about every 780 days',()=>{K.assert(Math.abs(SYN-780)<3,SYN)});
+K.test('phase reads as behind, never a negative ahead',()=>{K.$('reset').click();K.assert(K.$('phWord').textContent==='behind'&&!K.$('phase').textContent.includes('-'),K.$('phase').textContent)});
+K.test('launching on day 0 misses badly',()=>{K.assert(outcome(0).miss>50e6,outcome(0).miss)});
+K.test('next-window button finds a hit, twice, about 780 days apart',()=>{const a=nextWindow(0),b=nextWindow(a);K.assert(outcome(a).miss<1.5e6&&outcome(b).miss<1.5e6&&Math.abs(b-a-SYN)<3,[a,b].join(','))});
+K.test('launch at a window ends with a hit message',async()=>{K.$('best').click();launch(true);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,50)));K.assert(K.$('verdict').classList.contains('ok'),K.$('verdict').textContent)});
+K.test('launch now ends with a miss message',async()=>{K.$('reset').click();launch(true);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,50)));K.assert(K.$('verdict').classList.contains('bad'),K.$('verdict').textContent)});
+
+started=true;update();draw(0);K.ready();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LVM3 and the cryogenic engine · Kakshya</title>
+<meta name="description" content="India's heaviest rocket, LVM3, and the super-cold hydrogen engine on top of it. Swap the upper stage and see why cryogenic engines matter.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message||e));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});addEventListener('unhandledrejection',function(e){__errs.push('promise: '+String(e.reason));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+#tank{height:300px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line2)}
+.timeline li{position:relative;padding:0 0 12px 16px;color:var(--soft)}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--saffron)}
+.timeline li.bad::before{background:var(--bad)}
+.timeline b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ff9933"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#7b98ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="28.3" cy="10.6" r="2.2" fill="#e7edf3"/></svg>Kakshya<small>space lessons from India</small></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#lessons">Lessons</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="lesson-head">
+    <div class="eyebrow"><span class="tri"></span>Lesson 9 · Engines</div>
+    <h1>LVM3 and the cryogenic engine</h1>
+    <p class="lede">Hydrogen is the best rocket fuel there is, and one of the hardest to use: it only stays liquid at about −253 °C. Learning to fly it took India decades, and it is what lets LVM3 throw heavy satellites far from Earth.</p>
+  </div>
+
+  <section class="card prose">
+    <h2>The best fuel, and the hardest</h2>
+    <p>Rocket engineers rate an engine by its <strong>specific impulse</strong>, measured in seconds: how long one kilogram of propellant can push with a force equal to its own weight. The higher it is, the more speed each kilogram buys. India's Vikas engine, which burns liquids that stay liquid at room temperature, gets about 293 s in space<sup class="ref"><a href="#s1">1</a></sup>. The CE-20, which burns liquid hydrogen with liquid oxygen, gets about 442 s<sup class="ref"><a href="#s2">2</a></sup>.</p>
+    <p>The catch is temperature. Liquid oxygen has to be kept below about −183 °C and liquid hydrogen below about −253 °C, only 20 degrees above absolute zero<sup class="ref"><a href="#s3">3</a></sup>. Hydrogen is also so light that it needs huge, well-insulated tanks, and the pumps that feed the engine have to work at these temperatures. Engines that use such super-cold propellants are called <strong>cryogenic</strong>.</p>
+  </section>
+
+  <section class="card prose">
+    <h2>LVM3: India's heaviest rocket</h2>
+    <p>LVM3 lifts off on two huge solid boosters, the S200s, together with a liquid-fuelled core stage, the L110. On top sits the C25 cryogenic upper stage, carrying about 28 tonnes of liquid hydrogen and oxygen and driven by a single CE-20 engine of about 200 kN (20 tonnes) of thrust<sup class="ref"><a href="#s4">4</a>,<a href="#s2">2</a></sup>. ISRO rates it at about 4 tonnes to geosynchronous transfer orbit (GTO), the long oval orbit communication satellites start from, and 8 tonnes to a low orbit<sup class="ref"><a href="#s4">4</a></sup>.</p>
+  </section>
+
+  <section class="card prose">
+    <h2>India's long road to a cryogenic engine</h2>
+    <ul class="timeline">
+      <li><b>1991:</b> India signs a deal with the Russian company Glavkosmos for cryogenic stages and the know-how to build them<sup class="ref"><a href="#s5">5</a></sup>.</li>
+      <li class="bad"><b>11 May 1992:</b> the United States puts two-year sanctions on ISRO and Glavkosmos, saying the deal breaks the Missile Technology Control Regime<sup class="ref"><a href="#s6">6</a></sup>. The technology transfer is stopped; India instead orders seven ready-made Russian stages, without the know-how<sup class="ref"><a href="#s7">7</a>,<a href="#s5">5</a></sup>.</li>
+      <li class="bad"><b>15 April 2010:</b> GSLV-D3 flies India's own cryogenic stage for the first time and fails: the stage's fuel booster turbopump stops<sup class="ref"><a href="#s8">8</a>,<a href="#s9">9</a></sup>.</li>
+      <li><b>5 January 2014:</b> GSLV-D5 flies the Indian cryogenic stage again and succeeds, putting GSAT-14 in orbit<sup class="ref"><a href="#s10">10</a></sup>.</li>
+      <li><b>5 June 2017:</b> LVM3's first full flight, with the new C25 stage and CE-20 engine, launches the 3,136 kg GSAT-19<sup class="ref"><a href="#s11">11</a></sup>.</li>
+      <li><b>14 July 2023:</b> LVM3 launches Chandrayaan-3 to the Moon<sup class="ref"><a href="#s12">12</a></sup>.</li>
+      <li><b>December 2024:</b> ISRO completes the human-rating of LVM3; the crew version, HLVM3, is being readied for the first uncrewed Gaganyaan flight<sup class="ref"><a href="#s13">13</a></sup>.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="play">
+    <h2 id="play">Try it: swap LVM3's upper stage</h2>
+    <p class="model-tag">Simplified model: LVM3's lower stages are lumped into one; the target speed is calibrated so the real cryogenic upper stage carries about 4,000 kg to GTO; every other choice is a "what if" using the rocket equation from Lesson 1. Tank sizes use typical propellant densities.</p>
+    <div class="grid2">
+      <div>
+        <div class="ctl"><span class="lab">Upper-stage propellant</span>
+          <div class="row" id="kind" role="group" aria-label="Upper-stage propellant">
+            <button type="button" data-k="cryo" aria-pressed="true">Cryogenic (liquid hydrogen + liquid oxygen)</button>
+            <button type="button" data-k="store">Storable (like Vikas: UDMH + N₂O₄)</button></div></div>
+        <label class="ctl" style="margin-top:10px"><span class="lab">Propellant loaded <output for="load"></output></span>
+          <input type="range" id="load" min="8" max="60" step="1" value="28"></label>
+        <div class="stats" style="margin-top:10px">
+          <div class="stat"><span class="k">Payload to GTO</span><b id="pay">0</b><span class="u">kg</span></div>
+          <div class="stat"><span class="k">Engine efficiency</span><b id="isp">0</b><span class="u">s</span></div>
+          <div class="stat"><span class="k">Tank volume</span><b id="vol">0</b><span class="u">m³</span></div>
+        </div>
+        <p class="verdict" id="verdict" style="margin-top:12px" aria-live="polite"></p>
+      </div>
+      <div class="canvas-box"><canvas id="tank" aria-label="Size of the upper stage's tanks compared with the real C25 stage"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Switch to storable propellant with the same 28 tonnes. How much payload is lost? Why?</li>
+      <li>Now load more storable propellant until the payload matches the cryogenic stage. Can you? What happens to the rocket's weight?</li>
+      <li>Compare the tank volumes. Hydrogen is very light for its size. Why does a bigger tank cost payload too?</li>
+      <li>Liquid hydrogen boils at about −253 °C and liquid oxygen at about −183 °C. What problems would that cause on a launch pad near the sea at Sriharikota?</li>
+    </ul>
+  </section>
+
+  <section class="card sources" aria-labelledby="src">
+    <h2 id="src">Sources</h2>
+    <ol>
+      <li id="s1">"Vikas (rocket engine)", Wikipedia (specific impulse 293 s in vacuum). <a href="https://en.wikipedia.org/wiki/Vikas_%28rocket_engine%29">en.wikipedia.org</a></li>
+      <li id="s2">"CE-20", Wikipedia (specific impulse 442 s in vacuum; 200 kN nominal thrust, later uprated). <a href="https://en.wikipedia.org/wiki/CE-20">en.wikipedia.org</a></li>
+      <li id="s3">"Cryogenic rocket engine", Wikipedia (liquid oxygen below −183 °C, liquid hydrogen below −253 °C). <a href="https://en.wikipedia.org/wiki/Cryogenic_rocket_engine">en.wikipedia.org</a></li>
+      <li id="s4">ISRO, "GSLV Mk III" (S200, L110 and C25 stages; 28 t of cryogenic propellant; 4-tonne class to GTO, 8 tonnes to low orbit). <a href="https://www.isro.gov.in/GSLVmk3_CON.html">www.isro.gov.in</a></li>
+      <li id="s5">"Geosynchronous Satellite Launch Vehicle", Wikipedia (1991 Glavkosmos deal; seven KVD-1 cryogenic stages bought without technology transfer). <a href="https://en.wikipedia.org/wiki/Geosynchronous_Satellite_Launch_Vehicle">en.wikipedia.org</a></li>
+      <li id="s6">UPI, "US imposes limited sanctions on India and Russia", 11 May 1992. <a href="https://www.upi.com/Archives/1992/05/11/US-imposes-limited-sanctions-on-India-and-Russia/9926705556800/">www.upi.com</a></li>
+      <li id="s7">Spaceflight Now, GSLV launch report, 2010 (the deal quashed in 1992; "We ordered seven cryogenic stages"). <a href="https://spaceflightnow.com/news/n1010/12gslv/">spaceflightnow.com</a></li>
+      <li id="s8">DNA, on the GSLV-D3 failure report (fuel booster turbopump of the cryogenic stage stopped). <a href="https://www.dnaindia.com/india/report-non-availability-of-liquid-hydrogen-reason-for-gslv-d3-failure-1407576">www.dnaindia.com</a></li>
+      <li id="s9">"CE-7.5", Wikipedia (first flight 15 April 2010, failure; success on GSLV-D5). <a href="https://en.wikipedia.org/wiki/CE-7.5">en.wikipedia.org</a></li>
+      <li id="s10">ISRO, "GSLV-D5/GSAT-14" (5 January 2014, with the indigenous cryogenic stage). <a href="https://www.isro.gov.in/mission_GSLV_D5GSAT_14.html">www.isro.gov.in</a></li>
+      <li id="s11">ISRO, first developmental flight of GSLV Mk III (5 June 2017; C25 stage with CE-20; GSAT-19). <a href="https://www.isro.gov.in/FirstDevelopmentalFlight.html">www.isro.gov.in</a></li>
+      <li id="s12">ISRO, "Chandrayaan-3" (launched by LVM3-M4). <a href="https://www.isro.gov.in/Chandrayaan3.html">www.isro.gov.in</a></li>
+      <li id="s13">ISRO, LVM3 for the first uncrewed Gaganyaan flight (human-rating of LVM3 completed, 18 December 2024). <a href="https://www.isro.gov.in/LVM3_first_uncrewed_flight_Gaganyaan.html">www.isro.gov.in</a></li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Lessons"><a href="aditya-l1.html"><span>Previous</span>← Aditya-L1: parking near the Sun</a><a class="next" href="../index.html"><span>Done</span>Back to all lessons</a></nav>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="indep"><strong>Independent educational project.</strong> Kakshya is not affiliated with, endorsed by, or connected to ISRO, the Department of Space, IN-SPACe or any government body or company named here. Mission names are used only to describe real events, with sources on each page.</p>
+  <p>Simulations are simplified models for learning, not engineering tools. No login, no cookies, no analytics, no ads.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+/* Two-part model of LVM3 to GTO.
+   Lower part (two S200 boosters + L110 core) lumped into one stage: about 525 t of propellant
+   (2 x ~205 t + ~115 t), an estimated 75 t of structure and engines, average specific impulse 275 s.
+   Upper stage: structure = 0.6 t of engine + 55 kg per m^3 of tank. Propellant bulk densities from
+   liquid densities: LH2 70.8, LOX 1141, UDMH 791, N2O4 1440 kg/m^3 at mixture ratios 5.0 and 1.7.
+   The target speed is set so that the real case (cryogenic, 28 t, 442 s) carries 4,000 kg. */
+const G0=K.G0, LOW={prop:525e3,dry:75e3,isp:275};
+const KIND={cryo:{isp:442,rho:6/(5/1141+1/70.8),label:'cryogenic'},store:{isp:293,rho:2.7/(1.7/1440+1/791),label:'storable'}};
+const upperDry=(kind,prop)=>600+55*prop/KIND[kind].rho;
+function dv(kind,prop,P){const ud=upperDry(kind,prop),U=prop+ud;
+  const m0=LOW.prop+LOW.dry+U+P, m1=LOW.dry+U+P;
+  return LOW.isp*G0*Math.log(m0/m1)+KIND[kind].isp*G0*Math.log((U+P)/(ud+P))}
+const TARGET=dv('cryo',28e3,4000);
+function payload(kind,prop){if(dv(kind,prop,0)<TARGET)return 0;let lo=0,hi=20000;for(let i=0;i<50;i++){const m=(lo+hi)/2;dv(kind,prop,m)>=TARGET?lo=m:hi=m}return lo}
+let kind='cryo',started=false;
+const load=K.slider('load',v=>v+' t',()=>started&&calc());
+function calc(){const prop=load()*1000,P=payload(kind,prop),ref=payload('cryo',28e3),vol=prop/KIND[kind].rho;
+  K.$('pay').textContent=K.fmt0.format(Math.round(P/10)*10);K.$('isp').textContent=KIND[kind].isp;K.$('vol').textContent=K.fmt0.format(vol);
+  const v=K.$('verdict');
+  if(kind==='cryo'&&load()===28){v.className='verdict ok';v.textContent='This is the real setup: the C25 stage with about 28 tonnes of propellant. In this model it carries about 4,000 kg to GTO, matching ISRO\'s figure.'}
+  else if(P<=0){v.className='verdict bad';v.textContent='Can\'t reach GTO at all with this upper stage.'}
+  else{const d=P-ref;v.className=d>=0?'verdict ok':'verdict mid';v.textContent=`${d>=0?'More':'Less'} than the real C25 stage: ${d>=0?'+':'−'}${K.fmt0.format(Math.abs(Math.round(d/10)*10))} kg. `+(kind==='store'?'Storable propellant is dense and easy to handle, but it gives each kilogram less push.':'More hydrogen means a bigger, heavier stage for the lower stages to lift.')}
+  draw(vol)}
+const cv=K.$('tank');
+function draw(vol){const {ctx,w,h}=K.fitCanvas(cv);ctx.fillStyle='#04060b';ctx.fillRect(0,0,w,h);
+  const ref=28e3/KIND.cryo.rho, maxV=60e3/KIND.cryo.rho, unit=Math.min((w-60)/2.4,(h-70))/Math.cbrt(maxV);
+  const box=(x,v,col,label)=>{const s=Math.cbrt(v)*unit, y=h-34-s;ctx.fillStyle=col;ctx.fillRect(x,y,s,s);
+    ctx.fillStyle='#c3ccd6';ctx.font='12px system-ui,sans-serif';ctx.fillText(label,x,h-16);ctx.fillText(K.fmt0.format(v)+' m³',x,y-6)};
+  box(20,ref,'#2c3a4d','Real C25 tanks');
+  box(w/2+10,vol,kind==='cryo'?'#7b98ff':'#ff9933','Your stage');
+  ctx.fillStyle='#8f9cad';ctx.font='12px system-ui,sans-serif';ctx.fillText('Cubes drawn to the same scale (by volume)',12,16)}
+K.$('kind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;
+  K.$('kind').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));calc()});
+addEventListener('resize',calc);
+
+K.test('model is calibrated: cryogenic 28 t carries about 4,000 kg',()=>{const P=payload('cryo',28e3);K.assert(Math.abs(P-4000)<20,P)});
+K.test('storable 28 t carries much less',()=>{K.assert(payload('store',28e3)<0.75*payload('cryo',28e3),payload('store',28e3))});
+K.test('no storable load beats the real cryogenic stage',()=>{let best=0;for(let t=8;t<=60;t++)best=Math.max(best,payload('store',t*1e3));K.assert(best<payload('cryo',28e3),best)});
+K.test('hydrogen tanks are about 3 times bigger for the same mass',()=>{const r=KIND.store.rho/KIND.cryo.rho;K.assert(r>2.8&&r<3.8,r)});
+K.test('buttons and slider update the page',()=>{K.$('kind').querySelector('[data-k=store]').click();K.assert(K.$('isp').textContent==='293');K.$('kind').querySelector('[data-k=cryo]').click();K.$('load').value=28;K.$('load').dispatchEvent(new Event('input'));K.assert(K.$('verdict').classList.contains('ok'))});
+
+started=true;calc();K.ready();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kakshya · Space lessons from India</title>
+<meta name="description" content="Free, interactive space lessons for Indian students, teachers and space fans: rocket stages, PSLV, orbits, Chandrayaan-3, Gaganyaan and India's space industry.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message||e));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});addEventListener('unhandledrejection',function(e){__errs.push('promise: '+String(e.reason));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{position:relative;padding:34px 0 10px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
+.hero h1{font-size:clamp(36px,8vw,64px);margin-top:6px}
+.hero .lede{font-size:clamp(17px,2.4vw,20px)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.pills li{font-size:13px;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:3px 12px;background:rgba(11,16,23,.8)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.lessons a{display:flex;flex-direction:column;gap:6px;height:100%;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;transition:border-color .2s,transform .2s}
+.lessons a:hover{border-color:var(--saffron);transform:translateY(-2px)}
+.lessons .n{font-family:var(--display);font-weight:700;color:var(--saffron);font-size:14px;letter-spacing:.12em}
+.lessons h3{font-family:var(--display);font-size:22px;margin:0;line-height:1.15}
+.lessons p{margin:0;color:var(--soft);font-size:15px}
+.lessons .play{margin-top:auto;padding-top:6px;font-size:13px;color:var(--dim)}
+.lessons .play b{color:var(--ink);font-weight:600}
+.lessons svg{width:100%;height:84px;display:block;margin-bottom:4px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+@media (prefers-reduced-motion:reduce){.lessons a{transition:none}.lessons a:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ff9933"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#7b98ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="28.3" cy="10.6" r="2.2" fill="#e7edf3"/></svg>Kakshya<small>space lessons from India</small></a>
+  <nav aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="#lessons">Lessons</a><a href="#about">About</a></nav>
+</div></header>
+
+<div class="hero"><canvas id="sky" aria-hidden="true"></canvas><div class="wrap">
+  <div class="eyebrow"><span class="tri"></span>Free · no login · no tracking</div>
+  <h1>Learn how India goes to space, by playing with it</h1>
+  <p class="lede"><em>Kakshya</em> (कक्षा) means both <strong>orbit</strong> and <strong>classroom</strong>. Each lesson here explains one idea in plain language and gives you something to try: launch a PSLV, throw a satellite into orbit, fly Chandrayaan-3 to the Moon, bring a Gaganyaan capsule home.</p>
+  <ul class="pills"><li>For classes 8 to 12 and beyond</li><li>Works on phones</li><li>Every number sourced</li><li>Simplified models are labelled</li></ul>
+</div></div>
+
+<main class="wrap">
+  <section id="lessons" aria-labelledby="lh">
+    <h2 id="lh">Lessons</h2>
+    <p style="color:var(--soft);margin-top:0">Best taken in order, but each one stands on its own. About 10 to 15 minutes each.</p>
+    <ol class="lessons">
+      <li><a href="lessons/stages.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><rect x="40" y="16" width="26" height="56" fill="#e7edf3"/><rect x="66" y="26" width="18" height="46" fill="#c3ccd6"/><rect x="84" y="34" width="14" height="38" fill="#8f9cad"/><path d="M98 34l12 19-12 19z" fill="#ff9933"/><path d="M130 52h120" stroke="#2c3a4d" stroke-width="10" stroke-linecap="round"/><path d="M130 52h92" stroke="#ff9933" stroke-width="10" stroke-linecap="round"/><text x="130" y="34" fill="#8f9cad" font-size="12">speed gained</text></svg>
+        <span class="n">LESSON 1</span><h3>Why rockets have stages</h3>
+        <p>The rocket equation in one slider. See why a single-stage rocket can't reach orbit, and why throwing away empty tanks fixes it.</p>
+        <span class="play">You play with: <b>stages, fuel, engine efficiency</b></span></a></li>
+      <li><a href="lessons/pslv.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><path d="M20 78 Q140 74 200 30 T290 8" fill="none" stroke="#ff9933" stroke-width="3"/><circle cx="200" cy="30" r="5" fill="#fff"/><path d="M0 80h300" stroke="#1f2a38" stroke-width="4"/></svg>
+        <span class="n">LESSON 2</span><h3>Launch a PSLV</h3>
+        <p>Fly India's workhorse rocket from Sriharikota to orbit. Change the version and the satellite, and see if it still makes it.</p>
+        <span class="play">You play with: <b>strap-ons, satellite mass, target orbit</b></span></a></li>
+      <li><a href="lessons/orbit.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><circle cx="150" cy="42" r="22" fill="#1b4a7a"/><ellipse cx="150" cy="42" rx="70" ry="34" fill="none" stroke="#7b98ff" stroke-width="2" stroke-dasharray="4 4"/><path d="M150 8 Q100 30 128 42" fill="none" stroke="#ff6b5e" stroke-width="2"/><circle cx="220" cy="42" r="4" fill="#fff"/></svg>
+        <span class="n">LESSON 3</span><h3>Getting to orbit</h3>
+        <p>Orbit is falling and missing the ground. Pick a speed and watch your satellite crash, circle Earth, or escape.</p>
+        <span class="play">You play with: <b>speed, height</b></span></a></li>
+      <li><a href="lessons/chandrayaan3.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><circle cx="60" cy="42" r="14" fill="#1b4a7a"/><ellipse cx="80" cy="42" rx="36" ry="16" fill="none" stroke="#2c3a4d"/><ellipse cx="100" cy="42" rx="58" ry="22" fill="none" stroke="#2c3a4d"/><path d="M150 42 Q200 6 248 36" fill="none" stroke="#ff9933" stroke-width="2"/><circle cx="256" cy="42" r="9" fill="#c3ccd6"/></svg>
+        <span class="n">LESSON 4</span><h3>Chandrayaan-3: to the Moon</h3>
+        <p>Follow the real 2023 mission day by day, from orbit-raising burns to the landing near the lunar south pole. Then try landing Vikram yourself.</p>
+        <span class="play">You play with: <b>mission timeline, a landing game</b></span></a></li>
+      <li><a href="lessons/gaganyaan.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><path d="M120 20h40l14 40h-68z" fill="#c3ccd6"/><path d="M106 60h68" stroke="#ff9933" stroke-width="6"/><path d="M100 70 Q140 82 180 70" fill="none" stroke="#ffb04a" stroke-width="3" opacity=".7"/><path d="M200 20 Q230 40 260 20" fill="none" stroke="#7b98ff" stroke-width="2"/></svg>
+        <span class="n">LESSON 5</span><h3>Gaganyaan: keeping a crew safe</h3>
+        <p>How India plans to fly astronauts: the escape system that pulls the crew away from a failing rocket, and the heat shield that survives re-entry.</p>
+        <span class="play">You play with: <b>re-entry angle, speed</b></span></a></li>
+      <li><a href="lessons/industry.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><g fill="#121a25" stroke="#2c3a4d"><rect x="20" y="14" width="76" height="26" rx="4"/><rect x="112" y="14" width="76" height="26" rx="4"/><rect x="204" y="14" width="76" height="26" rx="4"/><rect x="66" y="50" width="76" height="26" rx="4"/><rect x="158" y="50" width="76" height="26" rx="4"/></g><g fill="#ff9933"><circle cx="34" cy="27" r="4"/><circle cx="126" cy="27" r="4"/></g><g fill="#3fbf74"><circle cx="218" cy="27" r="4"/><circle cx="80" cy="63" r="4"/><circle cx="172" cy="63" r="4"/></g></svg>
+        <span class="n">LESSON 6</span><h3>Who builds India's space programme</h3>
+        <p>ISRO, the public companies, and the new private rocket and satellite makers. Filter by what they build, with a source for every line.</p>
+        <span class="play">You play with: <b>a searchable directory, a timeline</b></span></a></li>
+      <li><a href="lessons/mars.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><circle cx="150" cy="42" r="5" fill="#ffd166"/><circle cx="150" cy="42" r="20" fill="none" stroke="#2c3a4d"/><circle cx="150" cy="42" r="36" fill="none" stroke="#2c3a4d"/><path d="M170 42 A28 26 0 0 1 114 42" fill="none" stroke="#ff9933" stroke-width="2" stroke-dasharray="4 3"/><circle cx="170" cy="42" r="4" fill="#3b7bd0"/><circle cx="116" cy="34" r="4" fill="#d1603d"/></svg>
+        <span class="n">LESSON 7</span><h3>Mangalyaan: the road to Mars</h3>
+        <p>Why India's Mars Orbiter Mission had to leave in November 2013. Find the launch window yourself and fly to Mars.</p>
+        <span class="play">You play with: <b>launch date, a Hohmann transfer</b></span></a></li>
+      <li><a href="lessons/aditya-l1.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><circle cx="-10" cy="42" r="52" fill="#ffb04a" opacity=".85"/><path d="M60 42h200" stroke="#2c3a4d" stroke-dasharray="3 4"/><circle cx="260" cy="42" r="8" fill="#3b7bd0"/><circle cx="200" cy="42" r="5" fill="#ff9933"/><path d="M200 26v32" stroke="#5fd6a0"/></svg>
+        <span class="n">LESSON 8</span><h3>Aditya-L1: parking near the Sun</h3>
+        <p>How a spacecraft can hover between the Sun and Earth. Balance the pulls and find the Lagrange point L1.</p>
+        <span class="play">You play with: <b>distance, gravity, a drift test</b></span></a></li>
+      <li><a href="lessons/cryogenic.html">
+        <svg viewBox="0 0 300 84" aria-hidden="true"><rect x="60" y="30" width="150" height="24" rx="4" fill="#c3ccd6"/><rect x="40" y="36" width="20" height="12" fill="#8f9cad"/><rect x="210" y="34" width="40" height="16" rx="3" fill="#e7edf3"/><path d="M250 42l14-8v16z" fill="#7b98ff"/><text x="70" y="24" fill="#8f9cad" font-size="12">−253 °C</text></svg>
+        <span class="n">LESSON 9</span><h3>LVM3 and the cryogenic engine</h3>
+        <p>India's heaviest rocket and the super-cold hydrogen engine that took decades to master. Swap the upper stage and see what changes.</p>
+        <span class="play">You play with: <b>engine type, fuel load, payload</b></span></a></li>
+    </ol>
+  </section>
+
+  <section id="about" class="how" aria-label="About this site">
+    <div class="card"><h2>For students</h2><p style="color:var(--soft);margin:0">Read the short explanation, then play. Every lesson ends with "Try this" challenges. You don't need any maths beyond class 10 to follow along; the formulas are there if you want them.</p></div>
+    <div class="card"><h2>For teachers</h2><p style="color:var(--soft);margin:0">Each page works on a projector or a phone, needs no account and keeps no data. Sources are listed at the bottom of every lesson so students can check them. Where the physics is simplified, the page says so.</p></div>
+    <div class="card"><h2>How we check facts</h2><p style="color:var(--soft);margin:0">Mission dates and numbers come from ISRO's own mission pages and press releases, government releases (PIB) and established newspapers, linked on each page. If you find a mistake, the sources let you check us.</p></div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="indep"><strong>Independent educational project.</strong> Kakshya is not affiliated with, endorsed by, or connected to ISRO, the Department of Space, IN-SPACe or any government body or company named here. Mission names are used only to describe real events, with sources on each page.</p>
+  <p>Simulations are simplified models for learning, not engineering tools. No login, no cookies, no analytics, no ads.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  const cv=K.$('sky');let stars=[];let seed=7;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  for(let i=0;i<160;i++)stars.push([r(),r(),.25+r()*.75,r()*6.28]);
+  function draw(t){const {ctx,w,h}=K.fitCanvas(cv);ctx.clearRect(0,0,w,h);
+    const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(10,18,40,.9)');g.addColorStop(1,'rgba(4,6,11,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    stars.forEach(s=>{const a=s[2]*(K.reducedMotion?1:.75+.25*Math.sin(t/900+s[3]));ctx.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';ctx.fillRect(s[0]*w,s[1]*h,1.3,1.3)});
+    if(!K.reducedMotion)requestAnimationFrame(draw)}
+  addEventListener('resize',()=>{if(K.reducedMotion)draw(0)});
+  draw(0);K.ready();
+})();
+</script>
+</body>
+</html>

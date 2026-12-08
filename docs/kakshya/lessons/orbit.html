@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Getting to orbit · Kakshya</title>
+<meta name="description" content="Orbit is falling and missing the ground. Choose a speed and a height, and watch a satellite crash, orbit or escape Earth.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message||e));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});addEventListener('unhandledrejection',function(e){__errs.push('promise: '+String(e.reason));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+#sky{aspect-ratio:1/1;max-height:640px}
+.playgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.playgrid{grid-template-columns:minmax(0,1fr)}}
+.hudtxt{position:absolute;left:10px;top:8px;font-size:12.5px;color:var(--soft);pointer-events:none;text-shadow:0 1px 4px #000}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ff9933"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#7b98ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="28.3" cy="10.6" r="2.2" fill="#e7edf3"/></svg>Kakshya<small>space lessons from India</small></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#lessons">Lessons</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="lesson-head">
+    <div class="eyebrow"><span class="tri"></span>Lesson 3 · Orbits</div>
+    <h1>Getting to orbit</h1>
+    <p class="lede">A satellite in orbit is not floating. It is falling towards Earth all the time, but moving sideways so fast that the ground curves away beneath it before it can land.</p>
+  </div>
+
+  <section class="card prose">
+    <h2>Newton's cannon</h2>
+    <p>Isaac Newton imagined a cannon on a very tall mountain<sup class="ref"><a href="#s1">1</a></sup>. Fire it gently and the ball lands nearby. Fire it faster and it lands further away. Fire it fast enough and the ball falls exactly as fast as Earth's surface curves away: it keeps falling, and never lands. That is an <strong>orbit</strong>.</p>
+    <p>Near Earth that "fast enough" is about <strong>7.8 km/s</strong>, roughly 28,000 km/h<sup class="ref"><a href="#s2">2</a></sup>. The International Space Station, about 400 km up, moves at 7.6 to 7.7 km/s<sup class="ref"><a href="#s3">3</a></sup> and goes once around Earth in about an hour and a half (try it below). Go faster and the orbit stretches into an ellipse. At about <strong>11.2 km/s</strong> from Earth's surface, the escape speed, you never come back<sup class="ref"><a href="#s5">5</a></sup>.</p>
+    <p>This is why rockets fly sideways. Most of a launcher's work is not going up, it is building horizontal speed. Lesson 2's PSLV climbs to about 600 km but travels thousands of kilometres downrange while doing it.</p>
+  </section>
+
+  <section class="card" aria-labelledby="play">
+    <h2 id="play">Try it: launch a satellite sideways</h2>
+    <p class="model-tag">Simplified model: Earth is a perfect sphere with no air above 100 km and no spin; the satellite starts moving exactly sideways; only Earth's gravity acts.</p>
+    <div class="playgrid">
+      <div class="canvas-box"><canvas id="sky" aria-label="Earth with the satellite's path drawn around it"></canvas><div class="hudtxt" id="hud"></div></div>
+      <div>
+        <div class="ctls" style="grid-template-columns:1fr">
+          <label class="ctl"><span class="lab">Sideways speed <output for="v"></output></span>
+            <input type="range" id="v" min="3" max="12.5" step="0.01" value="7.67"></label>
+          <label class="ctl"><span class="lab">Starting height <output for="h"></output></span>
+            <input type="range" id="h" min="150" max="2000" step="10" value="400"></label>
+        </div>
+        <div class="row" style="margin:6px 0 12px">
+          <button type="button" class="primary" id="go">Launch</button>
+          <button type="button" id="pSlow">Too slow</button>
+          <button type="button" id="pCirc">Just right (circle)</button>
+          <button type="button" id="pEll">Ellipse</button>
+          <button type="button" id="pEsc">Escape</button>
+        </div>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <div class="stats" style="margin-top:12px">
+          <div class="stat"><span class="k">Circle speed here</span><b id="vc">0</b><span class="u">km/s</span></div>
+          <div class="stat"><span class="k">Escape speed here</span><b id="ve">0</b><span class="u">km/s</span></div>
+          <div class="stat"><span class="k">Lowest point</span><b id="per">0</b><span class="u">km</span></div>
+          <div class="stat"><span class="k">Highest point</span><b id="apo">0</b><span class="u">km</span></div>
+          <div class="stat"><span class="k">Time for one orbit</span><b id="per2">0</b><span class="u" id="perU">min</span></div>
+          <div class="stat"><span class="k">In km/h</span><b id="kmh">0</b><span class="u">km/h</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Start at 400 km. Find the slowest speed that does not hit the atmosphere. How close is it to the ISS's speed of 7.6 to 7.7 km/s?<sup class="ref"><a href="#s3">3</a></sup></li>
+      <li>Raise the starting height to 2,000 km. Is the circle speed higher or lower than at 400 km? Why might a higher orbit be slower?</li>
+      <li>Find the speed where the time for one orbit is about 24 hours (hint: you can't from this low; geostationary satellites orbit about 35,786 km up<sup class="ref"><a href="#s4">4</a></sup>).</li>
+      <li>Push the speed up slowly until the satellite escapes. How does the escape speed compare with the circle speed? (It is always about 1.41 times, the square root of 2.)</li>
+    </ul>
+  </section>
+
+  <section class="card prose">
+    <h2>The formulas</h2>
+    <div class="formula">circle speed = √( GM ÷ r )        escape speed = √( 2 GM ÷ r )</div>
+    <p style="margin-top:12px">Here GM for Earth is 398,600 km³/s² and r is the distance from Earth's centre: Earth's radius (6,371 km on average<sup class="ref"><a href="#s5">5</a></sup>) plus the height. A bigger r means a slower circle speed and a longer orbit. The path you see is calculated step by step from gravity alone, then checked against these formulas.</p>
+  </section>
+
+  <section class="card sources" aria-labelledby="src">
+    <h2 id="src">Sources</h2>
+    <ol>
+      <li id="s1">"Newton's cannonball", Wikipedia (the thought experiment from Newton's <em>A Treatise of the System of the World</em>). <a href="https://en.wikipedia.org/wiki/Newton%27s_cannonball">en.wikipedia.org</a></li>
+      <li id="s2">"Delta-v budget", Wikipedia: reaching low Earth orbit means going from 0 to about 7.8 km/s. <a href="https://en.wikipedia.org/wiki/Delta-v_budget">en.wikipedia.org</a></li>
+      <li id="s3">ESA, "International Space Station" fact page: orbital altitude 370–460 km, orbital velocity 7.6–7.7 km/s. <a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/ISS_International_Space_Station">esa.int</a></li>
+      <li id="s4">ESA, "Types of orbits" (geostationary orbit 35,786 km above the equator). <a href="https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits">esa.int</a></li>
+      <li id="s5">NASA, "Earth Fact Sheet" (escape velocity 11.186 km/s; mean radius 6,371 km; GM 0.39860 × 10⁶ km³/s²). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">nssdc.gsfc.nasa.gov</a></li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Lessons"><a href="pslv.html"><span>Previous</span>← Launch a PSLV</a><a class="next" href="chandrayaan3.html"><span>Next</span>Chandrayaan-3: to the Moon →</a></nav>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="indep"><strong>Independent educational project.</strong> Kakshya is not affiliated with, endorsed by, or connected to ISRO, the Department of Space, IN-SPACe or any government body or company named here. Mission names are used only to describe real events, with sources on each page.</p>
+  <p>Simulations are simplified models for learning, not engineering tools. No login, no cookies, no analytics, no ads.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  const R=K.RE, MU=K.MU, ATM=100e3;let started=false;
+  const gv=K.slider('v',v=>K.fmt2.format(v)+' km/s',info), gh=K.slider('h',v=>K.fmt0.format(v)+' km',info);
+  let path=[], idx=0, run=null, playing=false, last=0, simT=0;
+
+  function elements(h,v){const r=R+h, E=v*v/2-MU/r, hm=r*v;
+    if(E>=0)return {esc:true,E};
+    const a=-MU/(2*E), e=Math.sqrt(Math.max(0,1+2*E*hm*hm/MU/MU));
+    return {esc:false,a,e,per:a*(1-e)-R,apo:a*(1+e)-R,T:2*Math.PI*Math.sqrt(a*a*a/MU)};}
+  function info(){
+    if(!started)return;
+    const h=gh()*1000, v=gv()*1000, r=R+h, el=elements(h,v);
+    K.$('vc').textContent=K.fmt2.format(Math.sqrt(MU/r)/1000);K.$('ve').textContent=K.fmt2.format(Math.sqrt(2*MU/r)/1000);
+    K.$('kmh').textContent=K.fmt0.format(v*3.6);
+    const vd=K.$('verdict');
+    if(el.esc){K.$('per').textContent=K.fmt0.format(h/1000);K.$('apo').textContent='∞';K.$('per2').textContent='never';K.$('perU').textContent='';
+      vd.className='verdict mid';vd.textContent='Escape! This is faster than escape speed: the satellite leaves Earth for good (until the Sun\'s gravity takes over).';}
+    else{K.$('per').textContent=el.per<-R*0.99?'centre':K.fmt0.format(Math.max(el.per,-R)/1000);K.$('apo').textContent=K.fmt0.format(el.apo/1000);
+      const T=el.T/60;K.$('per2').textContent=T>180?K.fmt1.format(T/60):K.fmt0.format(T);K.$('perU').textContent=T>180?'hours':'min';
+      if(el.per<0){vd.className='verdict bad';vd.textContent='Crash: too slow. The path dips below the ground, so the satellite falls back to Earth.';K.$('per2').textContent='—';K.$('perU').textContent='';}
+      else if(el.per<ATM){vd.className='verdict bad';vd.textContent=`Re-enters: the lowest point is ${K.fmt0.format(el.per/1000)} km, inside the atmosphere. Air drag would slow it down and bring it down within one orbit.`;}
+      else if(el.e<0.01){vd.className='verdict ok';vd.textContent='Orbit: a near-perfect circle. The satellite keeps falling around Earth.';}
+      else{vd.className='verdict ok';vd.textContent=`Orbit: an ellipse. It swings out to ${K.fmt0.format(el.apo/1000)} km and back down to ${K.fmt0.format(el.per/1000)} km every lap.`;}
+    }
+    if(!playing)preview();
+  }
+
+  /* Integrate with velocity Verlet; store points for drawing and animation. */
+  function integrate(h,v){
+    let x=0,y=R+h,vx=v,vy=0,t=0;const pts=[[x,y,t]];
+    const el=elements(h,v), Tmax=el.esc?6*3600:Math.min(el.T*1.02,48*3600);
+    const acc=(x,y)=>{const r2=x*x+y*y,r=Math.sqrt(r2),k=-MU/(r2*r);return [k*x,k*y]};
+    let [ax,ay]=acc(x,y);let ang=0,prevA=Math.atan2(x,y);
+    for(let i=0;i<200000&&t<Tmax;i++){
+      const r=Math.hypot(x,y), dt=K.clamp(0.002*r*r/Math.sqrt(MU*r)*1.0,1,30);
+      x+=vx*dt+.5*ax*dt*dt;y+=vy*dt+.5*ay*dt*dt;const [nx,ny]=acc(x,y);vx+=.5*(ax+nx)*dt;vy+=.5*(ay+ny)*dt;ax=nx;ay=ny;t+=dt;
+      if(i%3===0)pts.push([x,y,t]);
+      if(Math.hypot(x,y)<=R){pts.push([x,y,t]);pts.crash=true;break}
+      if(Math.hypot(x,y)>R*9){pts.push([x,y,t]);break}
+    }
+    return pts;
+  }
+  const cv=K.$('sky');let SC=1,W=0,H=0,ctx;
+  function setup(){const f=K.fitCanvas(cv);ctx=f.ctx;W=f.w;H=f.h}
+  function viewScale(){const h=gh()*1000,v=gv()*1000,el=elements(h,v);
+    const far=el.esc?R*4:Math.min(R*4.2,el.apo+R);return Math.min(W,H)/2/(Math.max(far,R+h)*1.08)}
+  function earth(){
+    ctx.fillStyle='#04060b';ctx.fillRect(0,0,W,H);
+    let seed=3;const rr=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+    for(let i=0;i<120;i++){ctx.fillStyle=`rgba(255,255,255,${(.2+rr()*.6).toFixed(2)})`;ctx.fillRect(rr()*W,rr()*H,1.2,1.2)}
+    const cx=W/2,cy=H/2,r=R*SC;
+    const g=ctx.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r);g.addColorStop(0,'#2f6db0');g.addColorStop(1,'#0c2c52');
+    ctx.beginPath();ctx.arc(cx,cy,(R+ATM)*SC,0,7);ctx.fillStyle='rgba(120,170,255,.16)';ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle=g;ctx.fill();
+    // launch site marker on the surface
+    ctx.fillStyle='#ff9933';ctx.beginPath();ctx.arc(cx,cy-r,3,0,7);ctx.fill();
+    // launch tower
+    const hy=cy-(R+gh()*1000)*SC;ctx.strokeStyle='#8f9cad';ctx.lineWidth=1;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(cx,cy-r);ctx.lineTo(cx,hy);ctx.stroke();ctx.setLineDash([]);
+  }
+  const P=(x,y)=>[W/2+x*SC,H/2-y*SC];
+  function drawPath(n,color){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<n&&i<path.length;i++){const [X,Y]=P(path[i][0],path[i][1]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke()}
+  function preview(){setup();SC=viewScale();path=integrate(gh()*1000,gv()*1000);earth();
+    ctx.setLineDash([5,5]);drawPath(path.length,'rgba(123,152,255,.55)');ctx.setLineDash([]);
+    const [X,Y]=P(0,R+gh()*1000);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X,Y,4,0,7);ctx.fill();
+    K.$('hud').textContent='Dashed line: predicted path. Press Launch.'}
+  function frame(now){if(!playing)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+    const total=path[path.length-1][2], warp=total/9; simT+=dt*warp;
+    while(idx<path.length-1&&path[idx][2]<simT)idx++;
+    setup();earth();ctx.setLineDash([5,5]);drawPath(path.length,'rgba(123,152,255,.25)');ctx.setLineDash([]);drawPath(idx+1,'#ff9933');
+    const p=path[idx],[X,Y]=P(p[0],p[1]);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X,Y,4.5,0,7);ctx.fill();
+    const hh=(Math.hypot(p[0],p[1])-R)/1000,mins=p[2]/60;
+    K.$('hud').textContent=`Time ${mins<120?K.fmt0.format(mins)+' min':K.fmt1.format(mins/60)+' h'} · height ${K.fmt0.format(Math.max(0,hh))} km · ${Math.round(warp)}× speed`;
+    if(idx>=path.length-1){playing=false;K.$('go').textContent='Launch again';if(path.crash)K.$('hud').textContent+=' · impact';return}
+    requestAnimationFrame(frame)}
+  function launch(){setup();SC=viewScale();path=integrate(gh()*1000,gv()*1000);idx=0;simT=0;playing=true;K.$('go').textContent='Launching…';
+    if(K.reducedMotion){simT=1e12}
+    requestAnimationFrame(t=>{last=t;frame(t)})}
+  K.$('go').addEventListener('click',launch);
+  const setV=v=>{playing=false;K.$('go').textContent='Launch';K.$('v').value=v;K.$('v').dispatchEvent(new Event('input'))};
+  K.$('pSlow').addEventListener('click',()=>setV(6.2));
+  K.$('pCirc').addEventListener('click',()=>setV((Math.sqrt(MU/(R+gh()*1000))/1000).toFixed(2)));
+  K.$('pEll').addEventListener('click',()=>setV((Math.sqrt(MU/(R+gh()*1000))/1000*1.12).toFixed(2)));
+  K.$('pEsc').addEventListener('click',()=>setV((Math.sqrt(2*MU/(R+gh()*1000))/1000*1.03).toFixed(2)));
+  ['v','h'].forEach(id=>K.$(id).addEventListener('input',()=>{playing=false;K.$('go').textContent='Launch'}));
+  addEventListener('resize',()=>{if(!playing)preview()});
+  K.test('circle speed at 400 km is about 7.67 km/s',()=>{const v=Math.sqrt(MU/(R+400e3))/1000;K.assert(Math.abs(v-7.67)<.01,v)});
+  K.test('default ISS-like start is an orbit',()=>{K.assert(K.$('verdict').classList.contains('ok'),K.$('verdict').textContent)});
+  K.test('too slow crashes',()=>{K.$('pSlow').click();K.assert(K.$('verdict').classList.contains('bad'));K.assert(integrate(400e3,6200).crash,'no crash in integration')});
+  K.test('escape preset escapes',()=>{K.$('pEsc').click();K.assert(/Escape/.test(K.$('verdict').textContent))});
+  K.test('integrated circular orbit closes on itself',()=>{const v=Math.sqrt(MU/(R+400e3)),p=integrate(400e3,v),e=p[p.length-1];
+    K.assert(Math.abs(Math.hypot(e[0],e[1])-(R+400e3))<20e3,'radius drift '+(Math.hypot(e[0],e[1])-R-400e3))});
+  K.test('launch animation starts',()=>{K.$('pCirc').click();K.$('go').click();K.assert(playing&&path.length>100)});
+  started=true;info();K.ready();
+})();
+</script>
+</body>
+</html>

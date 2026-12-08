@@ -375,6 +375,12 @@ footer{{color:var(--dim);font-size:12.5px;max-width:100ch;line-height:1.6}}
   </section>
 
   <section>
+    <h2>Kakshya: nine short lessons</h2>
+    <p class="sub">India's space programme step by step: how orbits work, rocket stages, the PSLV, cryogenic engines, Chandrayaan-3, Mangalyaan, Aditya-L1, Gaganyaan and India's space start-ups. Each lesson has a small simulation, and every fact is sourced.</p>
+    <p><a href="kakshya/" style="color:#74c7ff;font-weight:600">Open Kakshya &rarr;</a></p>
+  </section>
+
+  <section>
     <h2>Why you can trust it</h2>
     <div class="trust">
       <div><b>Real numbers</b><span>Mission figures come from ISRO, NASA, ESA and JPL, cited at the bottom of every lab.</span></div>

@@ -25,6 +25,10 @@ Labs on the same subject share one page with tabs (for example `moon.html`: Chan
 
 The Hindi pages were removed on 7 December 2026; their old addresses forward to the English page (and `aaj.html` to My Space). They remain in the git history.
 
+## Kakshya lessons (docs/kakshya/)
+
+Kakshya, nine short sourced lessons on India's space programme, is served at `kakshya/` and linked from the home page. Its source, checker (`tools/check.py`) and maintenance notes live in its own folder (`C:\Users\binap\space-learning` on the build PC). `docs/kakshya/` is a plain copy of that folder's `index.html`, `lessons/` and `assets/`: edit there, run its checker, then copy those three over again. `build_site.py` does not touch this folder.
+
 ## Build the website
 
 ```bash

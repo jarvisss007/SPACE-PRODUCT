@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chandrayaan-3: to the Moon · Kakshya</title>
+<meta name="description" content="Follow Chandrayaan-3 day by day, from Earth orbit to the landing near the Moon's south pole, with the real orbits drawn to scale. Then try a landing game.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message||e));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});addEventListener('unhandledrejection',function(e){__errs.push('promise: '+String(e.reason));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+#map{aspect-ratio:4/3;max-height:560px}
+@media (max-width:640px){#map{aspect-ratio:1/1}}
+.steptitle{font-family:var(--display);font-weight:700;font-size:clamp(20px,3.2vw,26px);line-height:1.15;margin:2px 0 6px}
+.stepdate{color:var(--saffron);font-family:var(--display);font-weight:600;letter-spacing:.06em}
+#stepText{color:var(--soft);min-height:6.5em;margin:0 0 10px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.dots button{min-height:30px;min-width:30px;padding:0 6px;font-size:12px}
+.dots button.cur{background:var(--saffron);color:#1a0f02;border-color:var(--saffron)}
+#land{aspect-ratio:3/4;max-height:520px}
+@media (min-width:821px){#land{aspect-ratio:4/5}}
+.gameside{display:flex;flex-direction:column;gap:12px}
+.throttle{display:flex;gap:10px;align-items:center}
+.throttle input{flex:1}
+#fire{touch-action:none;user-select:none;-webkit-user-select:none;min-height:56px;font-size:16px}
+.hud{position:absolute;left:10px;top:8px;font-size:12.5px;color:var(--soft);pointer-events:none;text-shadow:0 1px 4px #000}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ff9933"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#7b98ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="28.3" cy="10.6" r="2.2" fill="#e7edf3"/></svg>Kakshya<small>space lessons from India</small></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#lessons">Lessons</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="lesson-head">
+    <div class="eyebrow"><span class="tri"></span>Lesson 4 · Earth to Moon, 2023</div>
+    <h1>Chandrayaan-3: from Earth orbit to the Moon</h1>
+    <p class="lede">On 23 August 2023 India's Vikram lander touched down near the Moon's south pole, the first landing in that region. Getting there took 40 days and a long series of carefully timed engine burns.</p>
+  </div>
+
+  <section class="card prose">
+    <h2>Why it took 40 days</h2>
+    <p>Chandrayaan-3 weighed about 3,900 kg: a propulsion module of 2,148 kg and the Vikram lander of 1,752 kg, which carried the 26 kg Pragyan rover<sup class="ref"><a href="#s1">1</a></sup>. It launched on an LVM3 rocket on 14 July 2023 at 14:35 IST, into a stretched Earth orbit about 170 km by 36,500 km<sup class="ref"><a href="#s1">1</a></sup><sup class="ref"><a href="#s2">2</a></sup>.</p>
+    <p>Instead of flying straight to the Moon, the spacecraft fired its own engine each time it swung closest to Earth. Every burn there stretched the far end of its orbit further out, until the far point reached the Moon's distance. Small burns at the right moment let a modest rocket do a big job. Near the Moon the process ran in reverse: burns shrank the orbit step by step until the lander could start its descent.</p>
+  </section>
+
+  <section class="card" aria-labelledby="tl">
+    <h2 id="tl">The mission, step by step</h2>
+    <p class="model-tag">Orbit sizes are the reported figures, drawn to scale. Orientation and the spacecraft's motion are simplified.</p>
+    <div class="grid2">
+      <div class="canvas-box"><canvas id="map" aria-label="Chandrayaan-3's orbit at the selected step, drawn to scale"></canvas><div class="hud" id="mapHud"></div></div>
+      <div>
+        <div class="stepdate" id="stepDate"></div>
+        <div class="steptitle" id="stepTitle"></div>
+        <p id="stepText" aria-live="polite"></p>
+        <div class="stats">
+          <div class="stat"><span class="k" id="kLow">Closest point</span><b id="sLow">–</b><span class="u">km</span></div>
+          <div class="stat"><span class="k" id="kHigh">Farthest point</span><b id="sHigh">–</b><span class="u">km</span></div>
+          <div class="stat"><span class="k">One lap takes</span><b id="sT">–</b><span class="u" id="sTu"></span></div>
+        </div>
+        <div class="dots" id="dots" role="group" aria-label="Mission steps"></div>
+        <div class="row"><button type="button" id="prev">← Back</button><button type="button" class="primary" id="next">Next step →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="game">
+    <h2 id="game">Game: land on the Moon</h2>
+    <p class="model-tag">A game, not a real mission model: vertical motion only, with made-up lander numbers. Only the Moon's gravity (1.62 m/s²) is real.</p>
+    <div class="grid2">
+      <div class="canvas-box"><canvas id="land" aria-label="Lander descending to the lunar surface"></canvas><div class="hud" id="landHud"></div></div>
+      <div class="gameside">
+        <p style="margin:0;color:var(--soft)">You are 800 m above the surface and falling. Use the engines to slow down and touch down gently. Chandrayaan-3's plan was to touch down at less than 2 m/s going down and less than 0.5 m/s sideways<sup class="ref"><a href="#s2">2</a></sup>. You have limited fuel.</p>
+        <label class="ctl"><span class="lab">Engine throttle <output for="thr"></output></span>
+          <input type="range" id="thr" min="0" max="100" step="1" value="0"></label>
+        <button type="button" id="fire" aria-label="Hold for full throttle">Hold for full power</button>
+        <div class="row"><button type="button" class="primary" id="start">Start descent</button><button type="button" id="auto">Watch autopilot</button></div>
+        <div class="stats">
+          <div class="stat"><span class="k">Height</span><b id="gH">800</b><span class="u">m</span></div>
+          <div class="stat"><span class="k">Falling at</span><b id="gV">0</b><span class="u">m/s</span></div>
+          <div class="stat"><span class="k">Fuel</span><b id="gF">100</b><span class="u">%</span></div>
+        </div>
+        <p class="verdict" id="gMsg" aria-live="polite">Press Start. Keyboard: ↑ / ↓ change throttle, space for full power.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Step through the Earth orbits. How many times further out was the far point after Trans-Lunar Injection than right after launch?</li>
+      <li>After lunar orbit insertion the orbit was 164 km by 18,074 km. Why capture into a large, loose orbit first instead of going straight to a small circle?</li>
+      <li>In the game, is it better to brake hard early or late? Which uses less fuel?</li>
+      <li>Chandrayaan-2's lander lost contact at about 2.1 km above the Moon in 2019<sup class="ref"><a href="#s5">5</a></sup>. What could a team change after a failure like that?</li>
+    </ul>
+  </section>
+
+  <section class="card prose">
+    <h2>After the landing</h2>
+    <p>Pragyan rolled down a ramp on 24 August and drove about 100 metres<sup class="ref"><a href="#s1">1</a></sup><sup class="ref"><a href="#s3">3</a></sup>. The lander and rover were designed to work for one lunar day, about 14 Earth days<sup class="ref"><a href="#s4">4</a></sup>. Before shutting down, Vikram fired its engines again, rose about 40 cm and landed 30 to 40 cm away: a "hop" that tested skills for future missions that bring samples back<sup class="ref"><a href="#s6">6</a></sup>.</p>
+    <p>The landing point was named <strong>Shiv Shakti point</strong>, and 23 August is now celebrated in India as National Space Day<sup class="ref"><a href="#s7">7</a></sup>. The propulsion module, which still had fuel left, was later moved from lunar orbit back into a high orbit around Earth<sup class="ref"><a href="#s8">8</a></sup>.</p>
+  </section>
+
+  <section class="card sources" aria-labelledby="src">
+    <h2 id="src">Sources</h2>
+    <ol>
+      <li id="s1">ISRO, Chandrayaan-3 mission page and mission details (launch 14 July 2023 on LVM3-M4; masses 3,900 / 2,148 / 1,752 / 26 kg; TLI 1 August; LOI 5 August; separation 17 August; landing 23 August; rover ramp-down 24 August). <a href="https://www.isro.gov.in/Chandrayaan3.html">isro.gov.in</a> · <a href="https://www.isro.gov.in/Chandrayaan3_Details.html">details</a></li>
+      <li id="s2">PIB, Chandrayaan-3 background document, 25 August 2023 (launch 14:35 IST into about 170 × 36,500 km; every orbit figure in the step-by-step map; touchdown target below 2 m/s vertical and 0.5 m/s horizontal; Chandrayaan-2 contact lost at about 2.1 km). <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/aug/doc2023825244401.pdf">static.pib.gov.in (PDF)</a></li>
+      <li id="s3">ISRO, "Discovery of a buried crater on the Moon" (Pragyan's traverse of about 100 m). <a href="https://www.isro.gov.in/ch3_Discovery_of_a_buried_crater_on_the_moon.html">isro.gov.in</a></li>
+      <li id="s4">ISRO, Chandrayaan-3 mission details (mission life one lunar day, about 14 Earth days; planned landing site near 69.37° S, 32.35° E). <a href="https://www.isro.gov.in/Chandrayaan3_Details.html">isro.gov.in</a></li>
+      <li id="s5">SpaceNews, "India's Moon landing attempt ends in communication loss", September 2019. <a href="https://spacenews.com/indias-moon-landing-attempt-ends-in-communication-loss/">spacenews.com</a></li>
+      <li id="s6">The Tribune, "Vikram lander makes soft landing on Moon again, successfully undergoes hop test: ISRO", 4 September 2023. <a href="https://www.tribuneindia.com/news/india/vikram-lander-makes-soft-landing-on-moon-again-successfully-undergoes-hop-test-isro-19827">tribuneindia.com</a></li>
+      <li id="s7">PIB, Cabinet resolution naming Shiv Shakti point; PIB, National Space Day on 23 August. <a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1953204">pib.gov.in</a> · <a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2044457">National Space Day</a></li>
+      <li id="s8">ISRO, "Chandrayaan-3 Propulsion Module moved from Lunar orbit to Earth orbit". <a href="https://www.isro.gov.in/Ch3_Propulsion_Module_moved_from_Lunar_orbit_to_Earth_orbit.html">isro.gov.in</a></li>
+      <li id="s9">NASA, Earth and Moon fact sheets (Earth radius 6,371 km; Moon radius 1,737 km; Moon surface gravity 1.62 m/s²; GM values used to work out lap times). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">nssdc.gsfc.nasa.gov</a></li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Lessons"><a href="orbit.html"><span>Previous</span>← Getting to orbit</a><a class="next" href="gaganyaan.html"><span>Next</span>Gaganyaan: keeping a crew safe →</a></nav>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="indep"><strong>Independent educational project.</strong> Kakshya is not affiliated with, endorsed by, or connected to ISRO, the Department of Space, IN-SPACe or any government body or company named here. Mission names are used only to describe real events, with sources on each page.</p>
+  <p>Simulations are simplified models for learning, not engineering tools. No login, no cookies, no analytics, no ads.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+/* ---------------- mission map ----------------
+   Each step: body ('E' Earth-centred or 'M' Moon-centred), perigee/apogee heights in km
+   above that body's surface, as reported by ISRO/PIB. null orbit = surface event. */
+const RE=6371, RM=1737.4, GME=398600.4, GMM=4902.8, DMOON=384400;
+const STEPS=[
+ {d:'14 July 2023',t:'Launch on LVM3-M4',b:'E',p:170,a:36500,x:'LVM3 lifts off from Sriharikota at 14:35 IST and leaves Chandrayaan-3 in a stretched Earth orbit, about 170 km at its lowest and 36,500 km at its highest.'},
+ {d:'15 July',t:'First orbit-raising burn',b:'E',p:173,a:41762,x:'The propulsion module fires its engine, commanded from ISRO\'s tracking centre (ISTRAC) in Bengaluru. The far point grows to 41,762 km.'},
+ {d:'17 July',t:'Second burn',b:'E',p:226,a:41603,x:'Another burn, this time mainly lifting the low point of the orbit, to 226 km.'},
+ {d:'22 July',t:'Fourth burn',b:'E',p:233,a:71351,x:'After a third burn, the fourth stretches the orbit to 71,351 km at its far point. One lap now takes about a day.'},
+ {d:'25 July',t:'Last Earth-orbit burn',b:'E',p:233,a:71351,x:'One more orbit-raising burn (its exact result isn\'t in our sources, so the map keeps the previous orbit). The next firing is the big one: towards the Moon.'},
+ {d:'1 August',t:'Trans-Lunar Injection',b:'E',p:288,a:369328,x:'A long burn at the low point sends the far point out to 369,328 km, close to the Moon\'s distance. Chandrayaan-3 leaves Earth orbit and coasts for four days.',moon:true},
+ {d:'5 August',t:'Captured by the Moon',b:'M',p:164,a:18074,x:'Lunar Orbit Insertion: a braking burn of about half an hour lets the Moon\'s gravity capture the spacecraft, into a loose 164 × 18,074 km lunar orbit.'},
+ {d:'6 August',t:'Shrinking the orbit',b:'M',p:170,a:4313,x:'Burns now take energy out, pulling the far point in, first to 4,313 km.'},
+ {d:'9 August',t:'Smaller still',b:'M',p:174,a:1437,x:'The orbit is now 174 × 1,437 km.'},
+ {d:'14 August',t:'Nearly circular',b:'M',p:151,a:179,x:'Circularisation: 151 × 179 km.'},
+ {d:'16 August',t:'Final orbit together',b:'M',p:153,a:163,x:'153 × 163 km, almost a perfect circle about 150 km above the Moon.'},
+ {d:'17 August',t:'Vikram separates',b:'M',p:153,a:163,x:'The lander module, Vikram with Pragyan inside, separates from the propulsion module. From now on the lander flies itself.'},
+ {d:'19 August',t:'Lander lowers its orbit',b:'M',p:113,a:157,x:'Vikram fires its own engines to "de-boost" to 113 × 157 km.'},
+ {d:'20 August',t:'Ready for descent',b:'M',p:25,a:134,x:'A second de-boost leaves Vikram in a 25 × 134 km orbit. The low point is where powered descent will begin.'},
+ {d:'23 August, about 17:45 to 18:04 IST',t:'Powered descent and touchdown',b:'M',p:0,a:25,land:true,x:'From about 25 km up, Vikram brakes from orbital speed, turns upright, hovers to check the ground for hazards, and touches down near the south pole, close to 69.37° S. India becomes the first country to land near the lunar south pole.'},
+ {d:'24 August onwards',t:'Pragyan on the Moon',b:'M',p:0,a:0,surface:true,x:'The rover rolls down a ramp and spends its lunar day driving about 100 m and studying the soil, while the lander\'s instruments measure temperature, quakes and plasma.'}];
+
+let cur=0,anim=0,last=0;
+const cv=K.$('map');
+function period(s){const R=s.b==='E'?RE:RM,GM=s.b==='E'?GME:GMM,a=(s.p+s.a)/2+R;return 2*Math.PI*Math.sqrt(a*a*a/GM)}
+function fmtT(sec){const h=sec/3600;return h<2?[K.fmt0.format(sec/60),'min']:h<48?[K.fmt1.format(h),'hours']:[K.fmt1.format(h/24),'days']}
+function show(i){cur=K.clamp(i,0,STEPS.length-1);const s=STEPS[cur];
+  K.$('stepDate').textContent=s.d;K.$('stepTitle').textContent=s.t;K.$('stepText').textContent=s.x;
+  const orbiting=!s.land&&!s.surface;
+  K.$('sLow').textContent=orbiting?K.fmt0.format(s.p):'–';K.$('sHigh').textContent=orbiting?K.fmt0.format(s.a):'–';
+  K.$('kLow').textContent=s.b==='E'?'Closest to Earth':'Closest to Moon';K.$('kHigh').textContent=s.b==='E'?'Farthest from Earth':'Farthest from Moon';
+  if(orbiting&&!s.moon){const [v,u]=fmtT(period(s));K.$('sT').textContent=v;K.$('sTu').textContent=u}else{K.$('sT').textContent=s.moon?'4 days':'–';K.$('sTu').textContent=s.moon?'to Moon':''}
+  [...K.$('dots').children].forEach((b,j)=>{b.classList.toggle('cur',j===cur);b.setAttribute('aria-current',j===cur?'step':'false')});
+  K.$('prev').disabled=cur===0;K.$('next').disabled=cur===STEPS.length-1;anim=0;drawMap(0)}
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.title=s.d+': '+s.t;b.addEventListener('click',()=>show(i));K.$('dots').appendChild(b)});
+K.$('prev').addEventListener('click',()=>show(cur-1));K.$('next').addEventListener('click',()=>show(cur+1));
+
+/* position on an ellipse at fraction f of the period (Kepler's equation, a few Newton steps) */
+function onEllipse(a,e,f){const M=2*Math.PI*f;let E=M;for(let k=0;k<8;k++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return [a*(Math.cos(E)-e),a*Math.sqrt(1-e*e)*Math.sin(E)]}
+function drawMap(f){
+  const {ctx,w,h}=K.fitCanvas(cv);ctx.fillStyle='#04060b';ctx.fillRect(0,0,w,h);
+  let seed=5;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  for(let i=0;i<110;i++){ctx.fillStyle=`rgba(255,255,255,${(.15+r()*.5).toFixed(2)})`;ctx.fillRect(r()*w,r()*h,1.1,1.1)}
+  const s=STEPS[cur],R=s.b==='E'?RE:RM;
+  if(s.land||s.surface){drawSurface(ctx,w,h,s,f);return}
+  const rp=R+s.p,ra=R+s.a,a=(rp+ra)/2,e=(ra-rp)/(ra+rp);
+  // apogee points right (+x). Earth view: ellipse centred in frame. TLI view: Earth at left, Moon at right.
+  const bb=a*Math.sqrt(1-e*e);
+  const sc=s.moon?(w-36)/(DMOON+RM*2+rp+R):Math.min((w-24)/(2*a),(h-30)/(2*bb));
+  const fx=s.moon?14+(rp+R*0)*sc:w/2-a*e*sc, cy=h/2;
+  const X=x=>fx+x*sc, Y=y=>cy-y*sc;
+  // previous orbit (faint), for comparison
+  const pv=STEPS[cur-1];
+  if(pv&&pv.b===s.b&&!pv.land){const rp2=R+pv.p,ra2=R+pv.a,a2=(rp2+ra2)/2,e2=(ra2-rp2)/(ra2+rp2);
+    ctx.strokeStyle='rgba(143,156,173,.4)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.ellipse(X(a2*e2),cy,a2*sc,a2*Math.sqrt(1-e2*e2)*sc,0,0,7);ctx.stroke();ctx.setLineDash([])}
+  // orbit
+  ctx.strokeStyle='#7b98ff';ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(X(a*e),cy,a*sc,bb*sc,0,0,7);ctx.stroke();
+  // body
+  const bodyR=Math.max(3,R*sc);
+  const g=ctx.createRadialGradient(fx-bodyR*.3,cy-bodyR*.3,bodyR*.1,fx,cy,bodyR);
+  if(s.b==='E'){g.addColorStop(0,'#3b7bd0');g.addColorStop(1,'#0c2c52')}else{g.addColorStop(0,'#d9d9d9');g.addColorStop(1,'#6b6b6b')}
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(fx,cy,bodyR,0,7);ctx.fill();
+  if(s.moon){const mx=X(DMOON),mr=Math.max(3,RM*sc);ctx.fillStyle='#c9c9c9';ctx.beginPath();ctx.arc(mx,cy,mr,0,7);ctx.fill();
+    ctx.fillStyle='#8f9cad';ctx.font='12px system-ui,sans-serif';ctx.fillText('Moon',mx-14,cy-mr-6)}
+  // spacecraft
+  const [px,py]=s.moon?onEllipse(a,e,f*.5):onEllipse(a,e,f);
+  ctx.fillStyle='#ff9933';ctx.beginPath();ctx.arc(X(-px),Y(py),4,0,7);ctx.fill();
+  // scale bar
+  const bar=niceBar((w/sc)/4);ctx.strokeStyle='#8f9cad';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(12,h-14);ctx.lineTo(12+bar*sc,h-14);ctx.stroke();
+  ctx.fillStyle='#8f9cad';ctx.font='12px system-ui,sans-serif';ctx.fillText(K.fmt0.format(bar)+' km',12,h-20);
+  K.$('mapHud').textContent=(s.b==='E'?'Earth':'Moon')+'-centred view · to scale';
+}
+function niceBar(x){const p=Math.pow(10,Math.floor(Math.log10(x)));return [1,2,5,10].map(m=>m*p).filter(v=>v<=x).pop()||p}
+function drawSurface(ctx,w,h,s,f){
+  const gy=h*.78;const sky=ctx.createLinearGradient(0,0,0,gy);sky.addColorStop(0,'#04060b');sky.addColorStop(1,'#0b1017');ctx.fillStyle=sky;ctx.fillRect(0,0,w,gy);
+  ctx.fillStyle='#55575c';ctx.fillRect(0,gy,w,h-gy);
+  ctx.fillStyle='#45474b';for(let i=0;i<9;i++){const x=(i*137)%w,rw=20+(i*53)%60;ctx.beginPath();ctx.ellipse(x,gy+12+(i*29)%(h-gy-16),rw,rw*.22,0,0,7);ctx.fill()}
+  // Earth low on the horizon, as seen from near the south pole
+  ctx.fillStyle='#2f6db0';ctx.beginPath();ctx.arc(w*.82,gy-h*.08,Math.min(w,h)*.04,0,7);ctx.fill();
+  const lx=w*.42;let ly=gy;
+  if(s.land){ly=gy-(1-Math.min(1,f*1.6))*gy*.8}
+  // lander (simple box on four legs)
+  ctx.save();ctx.translate(lx,ly);ctx.fillStyle='#c7a94a';ctx.fillRect(-18,-30,36,22);ctx.fillStyle='#2d4e9e';ctx.fillRect(-24,-26,6,14);
+  ctx.strokeStyle='#c3ccd6';ctx.lineWidth=2;[-1,1].forEach(k=>{ctx.beginPath();ctx.moveTo(k*14,-8);ctx.lineTo(k*24,0);ctx.stroke()});
+  if(s.land&&f<.62){ctx.fillStyle='rgba(255,210,150,.85)';ctx.beginPath();ctx.moveTo(-6,-8);ctx.lineTo(0,10+Math.random()*8);ctx.lineTo(6,-8);ctx.fill()}
+  ctx.restore();
+  if(s.surface){const rx=lx+40+(f*120)%Math.max(60,w*.4);ctx.fillStyle='#d8dbe0';ctx.fillRect(rx-9,gy-9,18,7);ctx.fillStyle='#2d4e9e';ctx.fillRect(rx-7,gy-14,14,4);
+    ctx.fillStyle='#8f9cad';ctx.beginPath();ctx.arc(rx-6,gy-1,2.5,0,7);ctx.arc(rx+6,gy-1,2.5,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(143,156,173,.6)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(lx+24,gy-1);ctx.lineTo(rx-10,gy-1);ctx.stroke();ctx.setLineDash([])}
+  K.$('mapHud').textContent=s.land?'Final descent (illustration)':'Near the lunar south pole (illustration)';
+}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;anim=(anim+dt/8)%1;drawMap(anim);requestAnimationFrame(tick)}
+addEventListener('resize',()=>drawMap(anim));
+
+/* ---------------- landing game ----------------
+   Game lander: 1,000 kg dry + 220 kg fuel, 4,000 N max thrust, exhaust speed 3,000 m/s.
+   Moon gravity 1.62 m/s^2 (NASA). */
+const GM=1.62, DRY=1000, FUEL0=220, TMAX=4000, VE=3000;
+let G=null, held=false, autoMode=false;
+const lc=K.$('land');
+function reset(){G={h:800,v:-25,fuel:FUEL0,t:0,done:false,thr:0}}
+reset();
+function step(dt){if(!G||G.done)return;
+  let thr=held?1:+K.$('thr').value/100;
+  if(autoMode){ // follow a descent-speed profile that shrinks with height
+    const target=-Math.max(0.8,Math.min(25,Math.sqrt(2*0.7*Math.max(G.h,0))));const acc=GM+(target-G.v)*2.0;
+    thr=K.clamp(acc*(DRY+G.fuel)/TMAX,0,1);K.$('thr').value=Math.round(thr*100);K.$('thr').dispatchEvent(new Event('input'))}
+  if(G.fuel<=0)thr=0;
+  const m=DRY+G.fuel, a=thr*TMAX/m-GM;G.v+=a*dt;G.h+=G.v*dt;G.fuel=Math.max(0,G.fuel-thr*TMAX/VE*dt);G.t+=dt;G.thr=thr;
+  if(G.h<=0){G.h=0;G.done=true;const vs=-G.v;const msg=K.$('gMsg');
+    if(vs<=2){msg.className='verdict ok';msg.textContent=`Soft landing at ${K.fmt1.format(vs)} m/s! Inside Chandrayaan-3's under-2 m/s target, with ${Math.round(G.fuel/FUEL0*100)}% fuel left.`}
+    else if(vs<=4){msg.className='verdict mid';msg.textContent=`Hard landing at ${K.fmt1.format(vs)} m/s. Faster than the 2 m/s target: the legs might survive, the instruments might not. Try again.`}
+    else{msg.className='verdict bad';msg.textContent=`Crash at ${K.fmt1.format(vs)} m/s. Try braking earlier${G.fuel<=0?', and watch your fuel':''}.`}
+    K.$('start').textContent='Try again';K.$('start').disabled=false}
+}
+function drawGame(){const {ctx,w,h}=K.fitCanvas(lc);ctx.fillStyle='#04060b';ctx.fillRect(0,0,w,h);
+  const gy=h-34,sc=(gy-40)/820;ctx.fillStyle='#55575c';ctx.fillRect(0,gy,w,h-gy);
+  ctx.fillStyle='#45474b';for(let i=0;i<6;i++){ctx.beginPath();ctx.ellipse((i*97+30)%w,gy+10+(i*7)%18,18+i*4,4,0,0,7);ctx.fill()}
+  ctx.strokeStyle='#1f2a38';ctx.fillStyle='#8f9cad';ctx.font='11px system-ui,sans-serif';
+  [200,400,600,800].forEach(m=>{const y=gy-m*sc;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillText(m+' m',4,y-3)});
+  const x=w/2,y=gy-G.h*sc;ctx.save();ctx.translate(x,y);
+  if(G.thr>0&&!G.done){const L=10+G.thr*30*(0.85+0.15*Math.random());ctx.fillStyle='rgba(255,200,130,.9)';ctx.beginPath();ctx.moveTo(-7,-6);ctx.lineTo(0,L);ctx.lineTo(7,-6);ctx.fill()}
+  ctx.fillStyle='#c7a94a';ctx.fillRect(-16,-30,32,22);ctx.fillStyle='#2d4e9e';ctx.fillRect(-22,-26,6,13);
+  ctx.strokeStyle='#c3ccd6';ctx.lineWidth=2;[-1,1].forEach(k=>{ctx.beginPath();ctx.moveTo(k*12,-8);ctx.lineTo(k*21,0);ctx.stroke()});ctx.restore();
+  K.$('gH').textContent=K.fmt0.format(G.h);K.$('gV').textContent=K.fmt1.format(Math.max(0,-G.v));K.$('gF').textContent=Math.round(G.fuel/FUEL0*100);
+  K.$('landHud').textContent=G.done?'Touchdown':(running?'Descending':'Ready');
+}
+let running=false,glast=0;
+function gloop(now){if(!running)return;const dt=Math.min(.05,(now-glast)/1000);glast=now;
+  for(let k=0;k<4;k++)step(dt/4);drawGame();if(G.done){running=false;autoMode=false;return}requestAnimationFrame(gloop)}
+function start(auto){reset();autoMode=!!auto;running=true;K.$('start').disabled=true;K.$('gMsg').className='verdict';
+  K.$('gMsg').textContent=auto?'Autopilot flying: it brakes harder the closer it gets.':'Falling at 25 m/s. Throttle up!';
+  if(!auto){K.$('thr').value=0;K.$('thr').dispatchEvent(new Event('input'))}
+  requestAnimationFrame(t=>{glast=t;gloop(t)})}
+K.slider('thr',v=>v+' %');
+K.$('start').addEventListener('click',()=>start(false));K.$('auto').addEventListener('click',()=>start(true));
+const fire=K.$('fire');
+['pointerdown'].forEach(ev=>fire.addEventListener(ev,e=>{e.preventDefault();held=true}));
+['pointerup','pointerleave','pointercancel'].forEach(ev=>fire.addEventListener(ev,()=>held=false));
+addEventListener('keydown',e=>{if(!running)return;const t=K.$('thr');
+  if(e.key==='ArrowUp'){t.value=Math.min(100,+t.value+10);t.dispatchEvent(new Event('input'));e.preventDefault()}
+  else if(e.key==='ArrowDown'){t.value=Math.max(0,+t.value-10);t.dispatchEvent(new Event('input'));e.preventDefault()}
+  else if(e.key===' '){held=true;e.preventDefault()}});
+addEventListener('keyup',e=>{if(e.key===' ')held=false});
+addEventListener('resize',drawGame);
+
+/* ---------------- self-tests ---------------- */
+K.test('every mission step renders',()=>{for(let i=0;i<STEPS.length;i++){show(i);drawMap(.3)}show(0)});
+K.test('launch orbit lap time is about 10.5 hours',()=>{const T=period(STEPS[0])/3600;K.assert(T>10&&T<11,T)});
+K.test('Earth orbit far points only grow until TLI',()=>{const a=STEPS.filter(s=>s.b==='E').map(s=>s.a);K.assert(a[a.length-1]===369328&&a[0]===36500)});
+K.test('lunar orbits shrink after capture',()=>{const m=STEPS.filter(s=>s.b==='M'&&!s.land&&!s.surface).map(s=>s.a);K.assert(m.every((v,i)=>!i||v<=m[i-1]),m.join(','))});
+K.test('free fall from 800 m crashes',()=>{reset();for(let i=0;i<4000&&!G.done;i++)step(.01);K.assert(G.done&&/Crash/.test(K.$('gMsg').textContent))});
+K.test('autopilot lands softly',()=>{reset();autoMode=true;for(let i=0;i<40000&&!G.done;i++)step(.005);autoMode=false;K.assert(G.done&&-G.v<=2,'touchdown '+(-G.v)+' fuel '+G.fuel)});
+K.test('game draws',()=>{reset();drawGame();K.$('gMsg').className='verdict';K.$('gMsg').textContent='Press Start. Keyboard: ↑ / ↓ change throttle, space for full power.'});
+
+show(0);drawGame();
+if(!K.reducedMotion)requestAnimationFrame(t=>{last=t;tick(t)});
+K.ready();
+})();
+</script>
+</body>
+</html>

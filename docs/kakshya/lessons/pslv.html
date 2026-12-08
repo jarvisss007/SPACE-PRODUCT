@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Launch a PSLV · Kakshya</title>
+<meta name="description" content="Fly India's PSLV from Sriharikota to orbit in a physics-based simulator. Change the version, the satellite and the orbit, and see if it still makes it.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message||e));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});addEventListener('unhandledrejection',function(e){__errs.push('promise: '+String(e.reason));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{--navy:#7b98ff}
+.sim{display:flex;flex-direction:column;gap:14px}
+.stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+#view{display:block;width:100%;aspect-ratio:16/9}
+@media (max-width:640px){#view{aspect-ratio:4/5}}
+.hud{position:absolute;left:12px;top:10px;pointer-events:none;max-width:70%}
+.camtag{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.camtag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4d4d;margin-right:7px;vertical-align:1px}
+.banner{font-family:var(--display);font-weight:700;font-size:clamp(22px,4.4vw,42px);line-height:1;text-transform:uppercase;letter-spacing:.02em;
+  text-shadow:0 2px 14px rgba(0,0,0,.7);opacity:0;transition:opacity .35s}
+
+.telemetry{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.clockcell,.nums{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.clockcell{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:200px;text-align:center}
+#clock{font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+#phase{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--saffron);font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:4px 14px;align-items:end}
+.num .k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.num b{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,28px);line-height:1.05;font-variant-numeric:tabular-nums}
+.num .u{font-size:11px;color:var(--dim);margin-left:4px}
+.propw{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:10.5px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.bar{flex:1;height:5px;background:#18212d;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--saffron)}
+@media (max-width:700px){.telemetry{grid-template-columns:1fr}.clockcell{min-width:0}}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.sim button,.sim select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;
+  font-family:var(--display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.sim button:hover,.sim select:hover{border-color:#3a4a5f}
+.sim button[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:#1a0f02}
+#play,#apply{min-width:84px;background:var(--ink);color:#0a0d12;border-color:var(--ink)}
+.seg{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.seg .lbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+#scrub{flex:1 1 100%;width:100%;margin:0;accent-color:var(--saffron)}
+
+.sim h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:14px;margin:0 0 10px;color:var(--dim)}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px;align-items:end}
+.setgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;letter-spacing:.06em;color:var(--dim);min-width:0}
+.setgrid .row{display:flex;justify-content:space-between;gap:8px}
+.setgrid output{font-family:var(--display);font-weight:600;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.setgrid input[type=range]{width:100%;margin:0;accent-color:var(--saffron)}
+.fcrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#fc{margin:0;max-width:78ch;color:#c3ccd6;flex:1 1 320px}
+#fc b{color:var(--ok);font-weight:600}#fc b.bad{color:var(--bad)}
+
+.below{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.below{grid-template-columns:minmax(0,1fr)}}
+#seq{list-style:none;margin:0;padding:0}
+#seq li{margin:0 0 2px}
+#seq button{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;background:transparent;border-color:transparent;padding:4px 8px;
+  font-family:var(--body);text-transform:none;letter-spacing:0;font-weight:400;font-size:13.5px;color:var(--dim)}
+#seq .tm{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;min-width:74px;font-size:14px}
+#seq li.done button{color:var(--ink)}
+#seq li.cur button{background:var(--panel2);border-color:var(--saffron);color:var(--ink)}
+#seq li.cur .tm{color:var(--saffron)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+#nowN{font-family:var(--display);font-weight:700;font-size:26px;text-transform:uppercase;line-height:1.05;margin:0 0 6px}
+#nowT{font-family:var(--display);font-weight:600;color:var(--saffron);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#nowD{margin:0;color:#c3ccd6;min-height:5em}
+#traj{display:block;width:100%;height:210px}
+.legend{font-size:12px;color:var(--dim);margin-top:6px}
+
+.india{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.blk{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--panel2);transition:border-color .3s,box-shadow .3s}
+.blk.on{border-color:var(--saffron);box-shadow:0 0 0 1px var(--saffron) inset}
+.blk h3{margin:0 0 4px;font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.blk .what{color:var(--dim);font-size:12.5px;margin:0 0 6px}
+.blk ul{margin:0;padding-left:18px;font-size:13.5px}
+.blk li{margin:2px 0}
+.blk a{color:var(--navy)}
+.note{color:var(--dim);font-size:13px;margin:10px 0 0}
+.sim button,.sim select{min-height:36px}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ff9933"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#7b98ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="28.3" cy="10.6" r="2.2" fill="#e7edf3"/></svg>Kakshya<small>space lessons from India</small></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#lessons">Lessons</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="lesson-head">
+    <div class="eyebrow"><span class="tri"></span>Lesson 2 · Sriharikota to orbit</div>
+    <h1>Launch a PSLV</h1>
+    <p class="lede">The Polar Satellite Launch Vehicle is a 44-metre, four-stage rocket that has flown from Sriharikota since 1993. Watch it fly, then change the rocket and the satellite and see whether it still reaches orbit.</p>
+  </div>
+
+  <section class="card prose">
+    <h2>What you are watching</h2>
+    <p>PSLV alternates <strong>solid</strong> and <strong>liquid</strong> stages: a solid first stage (PS1) helped by up to six solid strap-on boosters, the liquid Vikas engine on the second stage (PS2), a solid third stage (PS3) and a small liquid fourth stage (PS4) with two engines<sup class="ref"><a href="#s1">1</a></sup>. The biggest version, PSLV-XL, weighs about 320 tonnes at liftoff and can put about 1,750 kg into a 600 km sun-synchronous orbit<sup class="ref"><a href="#s1">1</a></sup>.</p>
+    <p>Watch for the moments that matter: the strap-ons falling away, the heat shield (fairing) opening once the air is thin, and the long, gentle PS4 burn that turns a steep climb into a circular orbit. Notice how the vehicle tips over to fly sideways, as Lesson 3 explains.</p>
+  </section>
+
+  <div class="sim">
+<div class="stage">
+    <canvas id="view" aria-label="Animated view of the PSLV flight"></canvas>
+    <div class="hud"><div class="camtag" id="camtag">Tracking · PSLV</div><div class="banner" id="banner"></div></div>
+  </div>
+
+  <div class="telemetry">
+    <div class="clockcell"><div id="clock">T−00:10</div><div id="phase">Countdown</div></div>
+    <div class="nums">
+      <div class="num"><span class="k">Altitude</span><b id="tAlt">0</b><span class="u">km</span></div>
+      <div class="num"><span class="k">Speed</span><b id="tVel">0</b><span class="u">km/h</span></div>
+      <div class="num"><span class="k">Downrange</span><b id="tDr">0</b><span class="u">km</span></div>
+      <div class="num"><span class="k">Acceleration</span><b id="tAcc">0</b><span class="u">g</span></div>
+      <div class="num"><span class="k">Vehicle mass</span><b id="tMass">0</b><span class="u">t</span></div>
+      <div class="propw"><span id="tStage">PS1</span><div class="bar"><i id="tProp"></i></div><span id="tPropPct">100%</span></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="play" type="button">Pause</button>
+    <button id="restart" type="button">Restart</button>
+    <div class="seg" id="speeds"><span class="lbl">Speed</span>
+      <button type="button" data-speed="5" aria-pressed="false">5×</button>
+      <button type="button" data-speed="20" aria-pressed="true">20×</button>
+      <button type="button" data-speed="60" aria-pressed="false">60×</button>
+    </div>
+    <input id="scrub" type="range" min="-10" max="1100" step="0.5" value="-10" aria-label="Flight timeline">
+  </div>
+
+  <div class="card">
+    <h2>Mission setup</h2>
+    <p class="model-tag">Simplified model: see "About this model" below.</p>
+    <div class="setgrid">
+      <label>Vehicle version
+        <select id="iVar">
+          <option value="XL">PSLV-XL · six strap-ons</option>
+          <option value="QL">PSLV-QL · four strap-ons</option>
+          <option value="DL">PSLV-DL · two strap-ons</option>
+          <option value="CA">PSLV-CA · core alone</option>
+        </select></label>
+      <label><span class="row">Satellite mass <output id="oPay"></output></span><input id="iPay" type="range" min="0" max="2600" step="25" value="1750"></label>
+      <label><span class="row">Target orbit altitude <output id="oAlt"></output></span><input id="iAlt" type="range" min="400" max="900" step="10" value="600"></label>
+    </div>
+    <div class="fcrow"><p id="fc"></p><button id="apply" type="button">Apply and relaunch</button></div>
+  </div>
+
+  <div class="below">
+    <div class="card"><h2>Flight sequence</h2><ol id="seq"></ol></div>
+    <div class="side">
+      <div class="card"><div id="nowT">T−00:10</div><div id="nowN">Countdown</div><p id="nowD"></p></div>
+      <div class="card"><h2>Trajectory</h2><canvas id="traj"></canvas><div class="legend">Altitude against distance downrange · dot marks the vehicle</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Built in India: who makes the parts</h2>
+    <div class="india" id="india"></div>
+    <p class="note">Company roles are as reported in the linked sources; descriptions from a company's own pages are marked as such, and suppliers change between missions. Lesson 6 has the wider picture.</p>
+  </div>
+
+  
+  </div>
+
+  <section class="card try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Switch to PSLV-CA (no strap-ons), keep a 1,750 kg satellite and press Apply. What goes wrong?</li>
+      <li>Find the heaviest satellite each version can carry to 600 km. How much does each pair of strap-ons add?</li>
+      <li>Raise the target orbit to 900 km. Why does the payload drop? (Hint: Lesson 3.)</li>
+      <li>Tap "Max-Q" in the flight sequence. Why does the highest air load come about a minute after liftoff and not at the start?</li>
+    </ul>
+  </section>
+
+  <section class="card prose">
+    <h2>PSLV's record, good and bad</h2>
+    <p>PSLV's first flight, PSLV-D1 on 20 September 1993, failed because of a software error in its guidance; the next, PSLV-D2 on 15 October 1994, succeeded<sup class="ref"><a href="#s2">2</a></sup>. It went on to launch Chandrayaan-1 to the Moon in October 2008<sup class="ref"><a href="#s3">3</a></sup> and the Mars Orbiter Mission in November 2013<sup class="ref"><a href="#s4">4</a></sup>, and on 15 February 2017 PSLV-C37 placed 104 satellites in orbit on one flight<sup class="ref"><a href="#s5">5</a></sup>.</p>
+    <p>Rockets are hard, even reliable ones. PSLV-C61 failed on 18 May 2025 after a problem in the third stage<sup class="ref"><a href="#s2">2</a></sup>, and PSLV-C62 failed on 12 January 2026, again near the end of the third-stage burn, losing 16 satellites<sup class="ref"><a href="#s6">6</a></sup>. On 12 November 2026 ISRO ground-tested a modified third stage; at the time of writing (November 2026) no return-to-flight date had been announced<sup class="ref"><a href="#s7">7</a></sup>. Engineers learn as much from failures as from successes, which is why every failure gets an investigation.</p>
+  </section>
+
+  <section class="card prose">
+    <h2>About this model</h2>
+    <p>The flight is calculated, not animated by hand. Each stage's thrust comes from its propellant mass, burn time and engine efficiency (rounded published figures), and the simulation adds an exponential atmosphere, round-Earth gravity, simplified steering, and a single loss factor for the "dog-leg" turn a southward launch from Sriharikota has to make. Event times come out of the physics, so they are in the right range for a PSLV flight but will not match any one mission exactly. Scene time is compressed and the rocket is drawn larger than life so you can see it.</p>
+  </section>
+
+  <section class="card sources" aria-labelledby="src">
+    <h2 id="src">Sources</h2>
+    <ol>
+      <li id="s1">ISRO, "PSLV" launcher page: four stages; 44 m; XL liftoff mass 320 t; S139 first stage, Vikas second stage (UDMH + N₂O₄), S7 third stage, two-engine MMH/MON fourth stage; 1,750 kg to a 600 km sun-synchronous orbit. <a href="https://www.isro.gov.in/PSLV_CON.html">isro.gov.in</a></li>
+      <li id="s2">ISRO, list of PSLV launches. <a href="https://www.isro.gov.in/PSLV_Launchers.html">isro.gov.in</a></li>
+      <li id="s3">ISRO, PSLV-C11 / Chandrayaan-1 mission page (22 October 2008). <a href="https://www.isro.gov.in/mission_PSLV_C11.html">isro.gov.in</a></li>
+      <li id="s4">ISRO, PSLV-C25 / Mars Orbiter Mission page (5 November 2013). <a href="https://www.isro.gov.in/mission_PSLV_C25.html">isro.gov.in</a></li>
+      <li id="s5">ISRO, "PSLV-C37 successfully launches 104 satellites in a single flight". <a href="https://www.isro.gov.in/ISRO_EN/SuccessfullyLaunches104.html">isro.gov.in</a></li>
+      <li id="s6">Spaceflight Now, "India's PSLV suffers second consecutive launch failure; 16 satellites lost", 12 January 2026. <a href="https://spaceflightnow.com/2026/01/12/indias-pslv-suffers-second-consecutive-launch-failure-16-satellites-lost/">spaceflightnow.com</a></li>
+      <li id="s7">ISRO, "Ground test of third stage of PSLV (PS3)", November 2026. <a href="https://www.isro.gov.in/Ground_test_of_third_stage_of_PSLV_PS3.html">isro.gov.in</a></li>
+    </ol>
+    <p class="note">Sources for the companies in "Built in India" are linked in that panel.</p>
+  </section>
+
+  <nav class="pager" aria-label="Lessons"><a href="stages.html"><span>Previous</span>← Why rockets have stages</a><a class="next" href="orbit.html"><span>Next</span>Getting to orbit →</a></nav>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="indep"><strong>Independent educational project.</strong> Kakshya is not affiliated with, endorsed by, or connected to ISRO, the Department of Space, IN-SPACe or any government body or company named here. Mission names are used only to describe real events, with sources on each page.</p>
+  <p>Simulations are simplified models for learning, not engineering tools. No login, no cookies, no analytics, no ads.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+
+(()=>{
+const $=K.$;
+const lerp=(a,b,k)=>a+(b-a)*k, clamp=(x,a,b)=>x<a?a:x>b?b:x;
+const D=Math.PI/180, TAU=Math.PI*2, R=6371e3, MU=3.986e14, G0=9.81;
+const nf0=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}), nf1=new Intl.NumberFormat('en-IN',{maximumFractionDigits:1,minimumFractionDigits:1});
+
+/* ---------- vehicle data (published figures, rounded) ---------- */
+const PS1={p:138e3,i:30.2e3,b:107,iv:269,isl:237}, SO={p:12.2e3,i:2.9e3,b:49.5,iv:262,isl:237},
+      PS2={p:41.5e3,i:5.3e3,b:148,iv:293}, PS3={p:7.6e3,i:1.1e3,b:100,iv:295}, PS4={p:2.5e3,i:920,b:520,iv:308};
+const FAIR=1150, EFF=.915, KP=.12, AIM=1.19, CDA=8, DT=.1, SAMPLE=5;
+const VAR={CA:[0,0],DL:[2,0],QL:[4,0],XL:[4,2]};
+const PITCH=[[0,0],[8,0],[15,4],[30,14],[60,30],[110,52],[160,66],[260,80],[400,88],[600,90]];
+const pitchAt=t=>{for(let i=1;i<PITCH.length;i++)if(t<=PITCH[i][0])return lerp(PITCH[i-1][1],PITCH[i][1],(t-PITCH[i-1][0])/(PITCH[i][0]-PITCH[i-1][0]));return 90};
+function orbitOf(h,vx,vy){const r=R+h,E=(vx*vx+vy*vy)/2-MU/r,hm=r*vx;if(E>=0)return null;
+  const a=-MU/(2*E),e=Math.sqrt(Math.max(0,1+2*E*hm*hm/MU/MU));return{per:a*(1-e)-R,apo:a*(1+e)-R}}
+
+/* flags: which parts are attached; burn: which engine group is firing */
+function simulate(cfg){
+  const [ng,na]=VAR[cfg.v], hT=cfg.alt*1000, pay=cfg.pay;
+  let m=PS1.p+PS1.i+(ng+na)*(SO.p+SO.i)+PS2.p+PS2.i+PS3.p+PS3.i+PS4.p+PS4.i+FAIR+pay;
+  let p1=PS1.p,pg=ng?SO.p:0,pa=na?SO.p:0,p2=PS2.p,p3=PS3.p,p4=PS4.p;
+  let x=0,h=0,vx=0,vy=0,t=0,ph=1,fair=true,gOn=ng>0,aOn=na>0,qmax=0,tQ=0,res=null;
+  const S=[],EV=[], ev=(k,extra)=>EV.push({t,k,h,v:Math.hypot(vx,vy),...extra});
+  for(let i=0;i<20000;i++){
+    const rho=1.225*Math.exp(-h/7600),v=Math.hypot(vx,vy),q=.5*rho*v*v,g=G0*Math.pow(R/(R+h),2),cen=vx*vx/(R+h),pf=1-Math.exp(-h/7600);
+    let T=0,md=0,th=pitchAt(t)*D,burn='',pfrac=0;
+    if(q>qmax){qmax=q;tQ=t}
+    if(ph===1){
+      const m1=PS1.p/PS1.b;T+=m1*G0*lerp(PS1.isl,PS1.iv,pf);md+=m1;p1-=m1*DT;burn='PS1';pfrac=p1/PS1.p;
+      const ms=SO.p/SO.b,Ts=ms*G0*lerp(SO.isl,SO.iv,pf);
+      if(gOn&&pg>0){T+=ng*Ts;md+=ng*ms;pg-=ms*DT}
+      if(aOn&&t>=25&&pa>0){T+=na*Ts;md+=na*ms;pa-=ms*DT}
+      if(gOn&&pg<=0){gOn=false;m-=ng*SO.i;ev('sepG')}
+      if(aOn&&pa<=0){aOn=false;m-=na*SO.i;ev('sepA')}
+      if(p1<=0){m-=PS1.i;ev('ps1');ph=2}
+    }else if(ph===2||ph===3){
+      const o=orbitOf(h,vx,vy),apo=o?o.apo:9e9;th=clamp(pitchAt(t)+KP*(apo-hT/AIM)/1000,40,125)*D;
+      const st=ph===2?PS2:PS3;md=st.p/st.b;T=md*G0*st.iv*EFF;
+      if(ph===2){p2-=md*DT;burn='PS2';pfrac=p2/PS2.p;if(p2<=0){m-=PS2.i;ev('ps2');ph=3}}
+      else{p3-=md*DT;burn='PS3';pfrac=p3/PS3.p;if(p3<=0){ev('ps3out');ph=4}}
+    }else if(ph===4){
+      th=Math.atan2(vx,vy);pfrac=1;
+      if(vy/g<=70){m-=PS3.i;ev('ps4');ph=5}
+    }else if(ph===5){
+      md=PS4.p/PS4.b;T=md*G0*PS4.iv*EFF;burn='PS4';
+      const aN=g-cen+(0-vy)/20;th=Math.PI/2-Math.asin(clamp(aN/(T/m),-.35,.8));p4-=md*DT;pfrac=p4/PS4.p;
+      if(vx>=Math.sqrt(MU/(R+h))&&Math.abs(vy)<15){ph=6;ev('cutoff');}
+      else if(p4<=0){ph=6;ev('depleted');}
+    }
+    if(fair&&h>150e3){fair=false;m-=FAIR;ev('fair')}
+    if(i%SAMPLE===0)S.push([t,x,h,v,th,ph,gOn?1:0,aOn?1:0,fair?1:0,burn,clamp(pfrac,0,1),m,T/m/G0]);
+    if(ph===6)break;
+    const dr=v>0?q*CDA/m/v:0;
+    vx+=(T/m*Math.sin(th)-dr*vx)*DT;vy+=(T/m*Math.cos(th)-g+cen-dr*vy)*DT;
+    if(h<=0&&vy<0)vy=0;
+    x+=vx*DT;h+=vy*DT;m-=md*DT;t+=DT;
+  }
+  const o=orbitOf(h,vx,vy);
+  const ok=!!o&&o.per>=Math.max(200e3,.85*hT);
+  res={ok,o,margin:Math.max(0,p4),vEnd:Math.hypot(vx,vy),short:Math.max(0,Math.sqrt(MU/(R+h))-vx),
+       twr:(PS1.p/PS1.b*G0*PS1.isl+ng*SO.p/SO.b*G0*SO.isl)/((PS1.p+PS1.i+(ng+na)*(SO.p+SO.i)+PS2.p+PS2.i+PS3.p+PS3.i+PS4.p+PS4.i+FAIR+pay)*G0),tQ,qmax};
+  // coast a little after cutoff for the satellite separation shot
+  const tc=t;for(let k=1;k<=60;k++){const tt=tc+k;S.push([tt,x+vx*k,h+vy*k,Math.hypot(vx,vy),Math.atan2(vx,vy),7,0,0,0,'',0,m,0])}
+  if(ok)EV.push({t:tc+50,k:'sat',h,v:Math.hypot(vx,vy)});
+  return {S,EV,res,tEnd:tc+60,ng,na};
+}
+function maxPayload(v,alt){let lo=0,hi=4000;for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(simulate({v,alt,pay:mid}).res.ok)lo=mid;else hi=mid}return lo}
+
+/* ---------- events text ---------- */
+function eventText(F,cfg){
+  const r=F.res,orb=r.o,list=[
+   {t:-10,n:'Final countdown',d:'The vehicle stands at Satish Dhawan Space Centre, Sriharikota, on the Andhra Pradesh coast. The automatic launch sequence has taken over; the umbilical tower holds the last connections.'},
+   {t:0,n:'Liftoff',d:F.ng?`The solid first stage (PS1, about 139 tonnes of HTPB solid propellant) and ${F.ng} strap-on motors ignite together. The stack, about 44 m tall, clears the tower and turns south over the Bay of Bengal toward a polar orbit.`:'The solid first stage (PS1, about 139 tonnes of HTPB solid propellant) ignites alone. In the core-alone version the first stage has to lift the full stack by itself.'}];
+  if(F.na)list.push({t:25,n:'Air-lit strap-ons ignite',d:'The last two strap-on motors light in flight. Lighting them late keeps the acceleration and air loads lower early on and adds thrust when the vehicle is lighter.'});
+  list.push({t:r.tQ,n:'Max-Q',d:'Maximum dynamic pressure: speed and air density combine into the highest aerodynamic load of the climb.'});
+  const T=k=>{const e=F.EV.find(e=>e.k===k);return e?e.t:null};
+  if(T('sepG')!=null)list.push({t:T('sepG'),n:'Strap-ons separate',d:`The ${F.ng} ground-lit strap-ons have burned out and fall away into the sea.`});
+  if(T('sepA')!=null)list.push({t:T('sepA'),n:'Air-lit strap-ons separate',d:'The second pair of strap-ons burns out and separates.'});
+  list.push({t:T('ps1'),n:'First stage separation · Vikas ignition',d:'PS1 is spent and drops away. The second stage lights its single Vikas engine, an Indian-built liquid engine burning UDMH fuel with nitrogen tetroxide.'});
+  list.push({t:T('fair'),n:'Heat shield separation',d:'Above about 150 km the air is thin enough to drop the payload fairing. Its two halves fall away and the satellite sees space for the first time.'});
+  list.push({t:T('ps2'),n:'Second stage separation · PS3 ignition',d:'The Vikas stage separates and the solid third stage ignites, pushing the vehicle toward orbital speed.'});
+  list.push({t:T('ps3out'),n:'PS3 burnout · coast',d:'The third stage has burned out. The vehicle coasts upward, still attached to the empty PS3, toward the high point of its path.'});
+  list.push({t:T('ps4'),n:'PS3 separation · PS4 ignition',d:'The spent third stage separates and the fourth stage lights its two small liquid engines (MMH fuel, MON oxidiser). PS4 burns for several minutes, adding speed slowly to shape a circular orbit.'});
+  if(r.ok)list.push({t:T('cutoff'),n:'PS4 cutoff · orbit',d:`Orbital speed reached. The vehicle is in a ${nf0.format(orb.per/1000)} × ${nf0.format(orb.apo/1000)} km orbit with ${nf0.format(r.margin)} kg of PS4 propellant to spare.`},
+                    {t:T('cutoff')+50,n:'Satellite separation',d:`The ${nf0.format(cfg.pay)} kg satellite is released into its sun-synchronous orbit. On real missions, PS4 is often reused afterwards as a platform for experiments.`});
+  else{const te=T('cutoff')??T('depleted');
+    list.push({t:te,n:orb&&orb.per>150e3?'Lower orbit than planned':'Short of orbit',
+      d:orb&&orb.per>150e3?`PS4 ran dry. The satellite is in a ${nf0.format(orb.per/1000)} × ${nf0.format(orb.apo/1000)} km orbit, below the ${cfg.alt} km target.`
+        :`PS4 ran dry about ${nf0.format(r.short*3.6)} km/h short of orbital speed. The upper stage and satellite will fall back and burn up. Try a lighter satellite, a lower orbit or more strap-ons.`});}
+  return list.filter(e=>e.t!=null).sort((a,b)=>a.t-b.t);
+}
+
+/* ---------- supply chain ---------- */
+const INDIA=[
+ {id:'all',h:'Whole vehicle',w:'Assembly and integration',items:[
+  ['HAL-led consortium with L&T: contracted by NSIL in 2022 to build five complete PSLV-XLs (NSIL press release); the first had not flown as of November 2026','https://www.nsilindia.co.in/sites/default/files/Press%20Release-%20Contract%20signed%20for%20production%20of%2005%20nos%20PSLV-XL.pdf'],
+  ['Ananth Technologies (Hyderabad): integrates PSLV sub-assemblies and avionics; supplied 29 subsystems for PSLV-C60 (press report)','https://www.siasat.com/hyderabad-based-atl-supplied-key-components-to-isro-pslv-2655094']]},
+ {id:'PS1',h:'PS1 and strap-ons',w:'Solid motors: S139 core and S12 strap-ons, HTPB propellant',items:[
+  ['ISRO: motor specifications','https://www.isro.gov.in/PSLV_CON.html']]},
+ {id:'PS2',h:'PS2 · Vikas',w:'Liquid stage: one Vikas engine (UDMH + N2O4), 799 kN',items:[
+  ['Godrej Aerospace: has made Vikas engines for PSLV\u2019s second stage since 1989 (company page)','https://www.godrejenterprises.com/aerospace'],
+  ['MTAR Technologies (Hyderabad): supplies Vikas engine hardware and other liquid-engine parts (press report)','https://bizzbuzz.news/national/mtar-tech-lauds-chandrayaan-3-success-1242594']]},
+ {id:'PS3',h:'PS3',w:'Solid upper stage: S7 motor, 7.6 t HTPB',items:[
+  ['ISRO: ground test of a modified PS3 after the 2025 and 2026 failures','https://www.isro.gov.in/Ground_test_of_third_stage_of_PSLV_PS3.html']]},
+ {id:'PS4',h:'PS4',w:'Two liquid engines (MMH + MON), 7.3 kN each',items:[
+  ['ISRO: PS4 specifications','https://www.isro.gov.in/PSLV_CON.html']]},
+ {id:'av',h:'Avionics',w:'Guidance, telemetry, onboard computers',items:[
+  ['Ananth Technologies: avionics packages and integration (press report)','https://www.siasat.com/hyderabad-based-atl-supplied-key-components-to-isro-pslv-2655094']]}];
+function buildIndia(){const el=$('india');el.innerHTML='';INDIA.forEach(b=>{const d=document.createElement('div');d.className='blk';d.id='in-'+b.id;
+  d.innerHTML=`<h3>${b.h}</h3><p class="what">${b.w}</p><ul>${b.items.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul>`;el.appendChild(d)})}
+
+/* ---------- state ---------- */
+const CFG={v:'XL',pay:1750,alt:600};
+let F,EVL,speed=20,playing=true,MET=-10,last=0,maxPay=0;
+function build(){F=simulate(CFG);EVL=eventText(F,CFG);$('scrub').max=F.tEnd;MET=-10;debris=[];renderSeq();updateFC()}
+function sampleAt(t){const S=F.S;if(t<=0)return S[0];const i=t/(DT*SAMPLE);const a=Math.floor(i),b=Math.min(S.length-1,a+1);if(a>=S.length-1)return S[S.length-1];
+  const k=i-a,A=S[a],B=S[b];return A.map((v,j)=>typeof v==='number'&&j<5?lerp(v,B[j],k):v)}
+
+/* ---------- UI: setup ---------- */
+function updOut(){$('oPay').textContent=nf0.format(+$('iPay').value)+' kg';$('oAlt').textContent=$('iAlt').value+' km'}
+function updateFC(){
+  const r=F.res,mp=maxPay;
+  const verdict=r.ok?`<b>Reaches orbit</b>: ${nf0.format(r.o.per/1000)} × ${nf0.format(r.o.apo/1000)} km with ${nf0.format(r.margin)} kg of PS4 propellant spare.`
+    :`<b class="bad">${r.o&&r.o.per>150e3?'Lower orbit than planned':'Does not reach orbit'}</b>.`;
+  $('fc').innerHTML=`${verdict} Liftoff thrust-to-weight ${r.twr.toFixed(2)}. This version can carry about <b>${nf0.format(Math.floor(mp/25)*25)} kg</b> to ${CFG.alt} km in this model (published PSLV-XL figure: about 1,750 kg to a 600 km sun-synchronous orbit).`;
+}
+function apply(){CFG.v=$('iVar').value;CFG.pay=+$('iPay').value;CFG.alt=+$('iAlt').value;maxPay=maxPayload(CFG.v,CFG.alt);build();playing=true;$('play').textContent='Pause'}
+['iPay','iAlt'].forEach(id=>$(id).addEventListener('input',updOut));
+$('apply').addEventListener('click',apply);
+$('play').addEventListener('click',()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'});
+$('restart').addEventListener('click',()=>{MET=-10;debris=[];playing=true;$('play').textContent='Pause'});
+$('speeds').addEventListener('click',e=>{const b=e.target.closest('[data-speed]');if(!b)return;speed=+b.dataset.speed;
+  $('speeds').querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))});
+$('scrub').addEventListener('input',e=>{MET=+e.target.value;debris=[]});
+
+function fmtT(m){const neg=m<0,a=Math.abs(neg?Math.ceil(m):Math.floor(m)),mm=Math.floor(a/60),ss=a%60;return 'T'+(neg?'−':'+')+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
+function renderSeq(){const ol=$('seq');ol.innerHTML='';EVL.forEach((e,i)=>{const li=document.createElement('li');
+  li.innerHTML=`<button type="button"><span class="tm">${fmtT(e.t)}</span><span>${e.n}</span></button>`;
+  li.querySelector('button').addEventListener('click',()=>{MET=e.t-.5;debris=[]});ol.appendChild(li)})}
+let lastCur=-1;
+function updSeq(){let cur=-1;EVL.forEach((e,i)=>{if(MET>=e.t-.01)cur=i});
+  [...$('seq').children].forEach((li,i)=>{li.classList.toggle('done',i<=cur);li.classList.toggle('cur',i===cur)});
+  if(cur!==lastCur){lastCur=cur;const e=EVL[Math.max(0,cur)];$('nowT').textContent=fmtT(e.t);$('nowN').textContent=e.n;$('nowD').textContent=e.d;
+    if(cur>0){$('banner').textContent=e.n.split(' · ')[0];$('banner').style.opacity=1;clearTimeout(updSeq.tm);updSeq.tm=setTimeout(()=>$('banner').style.opacity=0,1800)}}}
+
+/* ---------- drawing ---------- */
+const cv=$('view'),cx=cv.getContext('2d'),tc=$('traj'),tx=tc.getContext('2d');let W=0,H=0,TW=0,TH=0;
+function resize(){const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  TW=tc.clientWidth;TH=tc.clientHeight;tc.width=TW*dpr;tc.height=TH*dpr;tx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const STARS=[];for(let i=0;i<220;i++)STARS.push([rnd(),rnd(),.3+rnd()*.7]);
+let debris=[];
+const world=(x,h)=>{const p=x/R;return[(R+h)*Math.sin(p),(R+h)*Math.cos(p)-R]};
+
+function drawRocket(c,s,st,met){
+  // local metres, nose up (negative y). base at y=0.
+  const g=st[6],a=st[7],fair=st[8],ph=st[5],burn=st[9];
+  const showPS1=ph<=1, showPS2=ph<=2, showPS3=ph<=4;
+  let base=0;const body=(w,hgt,col)=>{c.fillStyle=col;c.fillRect(-w/2,base-hgt,w,hgt);base-=hgt};
+  const flame=(y,w,len,kind)=>{if(len<=0)return;const L=len*(1+.08*Math.sin(met*40));c.save();c.globalCompositeOperation='lighter';
+    const gr=c.createLinearGradient(0,y,0,y+L);
+    const cols={solid:['rgba(255,250,225,.95)','rgba(255,190,90,.75)','rgba(255,120,40,0)'],vikas:['rgba(255,225,190,.9)','rgba(255,120,60,.6)','rgba(220,60,40,0)'],ps4:['rgba(220,230,255,.8)','rgba(150,170,255,.35)','rgba(120,140,255,0)']}[kind];
+    gr.addColorStop(0,cols[0]);gr.addColorStop(.35,cols[1]);gr.addColorStop(1,cols[2]);c.fillStyle=gr;
+    c.beginPath();c.moveTo(-w/2,y);c.quadraticCurveTo(-w*1.3,y+L*.4,0,y+L);c.quadraticCurveTo(w*1.3,y+L*.4,w/2,y);c.fill();c.restore()};
+  c.save();c.scale(s,s);
+  const vac=Math.min(1,(st[2]||0)/60000);
+  if(showPS1){
+    if(burn==='PS1'&&met>=0)flame(0,2.4,16+vac*14,'solid');
+    // strap-ons
+    const so=(dx,on,lit)=>{if(!on)return;c.fillStyle='#d9dde2';c.fillRect(dx-.5,-13.5,1,13.5);c.fillStyle='#b5482b';c.beginPath();c.moveTo(dx-.5,-13.5);c.lineTo(dx,-15.5);c.lineTo(dx+.5,-13.5);c.fill();
+      c.fillStyle='#3a3f46';c.fillRect(dx-.55,-1,1.1,1);if(lit){c.save();c.translate(dx,0);flame(0,.9,10+vac*8,'solid');c.restore()}};
+    const gl=g&&met>=0, al=a&&met>=25;
+    if(VARN>=2){so(-2.0,g,gl);so(2.0,g,gl)}
+    if(VARN>=4){so(-2.9,g,gl);so(2.9,g,gl)}
+    if(VARN>=6){so(-3.8,a,al);so(3.8,a,al)}
+    body(2.8,20,'#eef0f2');c.fillStyle='#c9ccd1';c.fillRect(-1.4,-20,2.8,1.2);
+  }
+  if(showPS2){if(burn==='PS2')flame(base,1.4,12+vac*16,'vikas');body(2.8,12.8,'#e9ebee');c.fillStyle='#ff9933';c.fillRect(-1.4,base+4,2.8,.6);c.fillStyle='#138808';c.fillRect(-1.4,base+5.2,2.8,.6)}
+  if(showPS3){if(burn==='PS3')flame(base,1.1,8+vac*10,'solid');c.fillStyle='#6a6f78';c.beginPath();c.moveTo(-1.4,base);c.lineTo(-1,base-1);c.lineTo(1,base-1);c.lineTo(1.4,base);c.fill();base-=1;body(2,3.6,'#2b2f35')}
+  if(burn==='PS4')flame(base,.6,6+vac*6,'ps4');
+  body(2.8,2.6,'#d8dbe0');// PS4 + equipment bay
+  if(fair){c.fillStyle='#f4f5f7';c.beginPath();c.moveTo(-1.6,base);c.lineTo(-1.6,base-5.5);c.quadraticCurveTo(-1.6,base-8.6,0,base-9);c.quadraticCurveTo(1.6,base-8.6,1.6,base-5.5);c.lineTo(1.6,base);c.fill();}
+  else{c.fillStyle='#c7a94a';c.fillRect(-1,base-2.6,2,2.6);c.fillStyle='#2d4e9e';c.fillRect(-2.2,base-2,1.2,1.4);c.fillRect(1,base-2,1.2,1.4)}
+  c.restore();
+}
+let VARN=6;
+function draw(){
+  const st=sampleAt(Math.max(0,MET)),t=MET,h=Math.max(0,st[2]),x=st[1];
+  VARN=F.ng+F.na;
+  // sky
+  const k=clamp(h/80000,0,1);const sky=cx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,`rgb(${lerp(10,2,k)|0},${lerp(18,3,k)|0},${lerp(40,8,k)|0})`);sky.addColorStop(1,`rgb(${lerp(28,3,k)|0},${lerp(42,5,k)|0},${lerp(78,12,k)|0})`);
+  cx.fillStyle=sky;cx.fillRect(0,0,W,H);
+  STARS.forEach(s=>{cx.fillStyle=`rgba(255,255,255,${s[2]*(.35+.65*k)})`;cx.fillRect(s[0]*W,s[1]*H*.9,1.2,1.2)});
+  // camera
+  // near the pad keep the ground in frame; high up, lift the vehicle and zoom out so Earth's limb shows below
+  const span=120+h*lerp(1.5,2.6,clamp(h/60000,0,1)), sc=H/span, cxp=W*.5,
+        cyp=H*(h<400?lerp(.80,.58,h/400):lerp(.58,.33,clamp((h-400)/60000,0,1)));
+  const [wx,wy]=world(x,h), phi=x/R;
+  cx.save();cx.translate(cxp,cyp);cx.rotate(-phi);cx.scale(sc,-sc);cx.translate(-wx,-wy);
+  // earth + sea + land
+  cx.save();cx.beginPath();cx.arc(0,-R,R,0,TAU);cx.fillStyle=h>30000?'#0e2a4a':'#0b2340';cx.fill();
+  if(h<30000){cx.fillStyle='#14231a';cx.fillRect(-60000,-400,60025,400);cx.fillStyle='#1d3326';cx.fillRect(-60000,-6,60025,6)}
+  cx.restore();
+  if(h<4000){ // pad and tower
+    cx.save();cx.fillStyle='#1d2530';cx.fillRect(-14,0,28,3);cx.fillStyle='#3a4554';cx.fillRect(-12,3,4,58);
+    cx.strokeStyle='#56657a';cx.lineWidth=.35;for(let y=6;y<60;y+=4){cx.beginPath();cx.moveTo(-12,y);cx.lineTo(-8,y+4);cx.stroke()}
+    cx.fillStyle='#c33';cx.fillRect(-11,61,2,1);cx.restore()}
+  // smoke trail
+  if(t>0){cx.save();cx.lineCap='round';
+    for(let tt=Math.max(0,t-60);tt<t;tt+=.5){const s=sampleAt(tt);if(s[2]>45000||!/PS1|PS3/.test(s[9])&&s[5]>1)continue;
+      const [a1,b1]=world(s[1],s[2]),age=t-tt;cx.strokeStyle=`rgba(225,228,232,${.08*(1-age/60)})`;cx.lineWidth=Math.max(6,(4+age*1.8))/(1+s[2]/20000);
+      cx.beginPath();cx.moveTo(a1,b1);cx.lineTo(a1+.1,b1+.1);cx.stroke()}cx.restore()}
+  cx.restore();
+  // debris
+  debris=debris.filter(d=>t-d.t0<30&&t>=d.t0);
+  debris.forEach(d=>{const age=t-d.t0;cx.save();cx.translate(cxp+d.dx*age*6,cyp+age*age*1.4+20);cx.rotate(d.rot*age);cx.fillStyle=d.col;cx.globalAlpha=1-age/30;
+    const s=Math.max(sc,H*.2/44);cx.fillRect(-d.w*s/2,-d.l*s,d.w*s,d.l*s);cx.restore()});
+  // vehicle: never smaller than about a fifth of the frame, whatever is left of the stack
+  const stackLen=st[5]<=1?44:st[5]<=3?24:st[5]===4?12:10;
+  cx.save();cx.translate(cxp,cyp);cx.rotate(st[4]);drawRocket(cx,Math.max(sc,H*.2/stackLen),st,t);cx.restore();
+  // telemetry
+  const v=st[3]*3.6;$('tAlt').textContent=h<10000?nf1.format(h/1000):nf0.format(h/1000);$('tVel').textContent=nf0.format(t<0?0:v);
+  $('tDr').textContent=nf0.format(x/1000);$('tAcc').textContent=t<0?'1.0':nf1.format(st[12]||0);$('tMass').textContent=nf1.format(st[11]/1000);
+  const stg=st[9]||({4:'Coast',6:'Orbit',7:'Orbit'}[st[5]]||'PS1');$('tStage').textContent=stg;$('tProp').style.width=(st[10]*100||0)+'%';$('tPropPct').textContent=Math.round(st[10]*100||0)+'%';
+  $('clock').textContent=fmtT(t);$('phase').textContent=t<0?'Countdown':st[5]>=6?(F.res.ok?'In orbit':'Off nominal'):stg==='Coast'?'Coast':stg+' burn';
+  document.querySelectorAll('.blk').forEach(b=>b.classList.remove('on'));
+  const on=t<0?'all':st[9]==='PS1'?'PS1':st[9]||(st[5]===4?'PS3':st[5]>=6?'PS4':'all');const el=$('in-'+on);if(el)el.classList.add('on');
+  $('scrub').value=t;
+  drawTraj(t);
+}
+let prevPh=1;
+function spawnDebris(t){const st=sampleAt(Math.max(0,t)),ph=st[5];
+  F.EV.forEach(e=>{if(e.t<=t&&e.t>t-1.2&&!debris.some(d=>d.k===e.k)){
+    const add=(w,l,col,dx,rot)=>debris.push({k:e.k,t0:e.t,w,l,col,dx,rot});
+    if(e.k==='sepG'){add(1,13.5,'#d9dde2',-1.5,-.08);add(1,13.5,'#d9dde2',1.5,.08)}
+    if(e.k==='sepA'){add(1,13.5,'#d9dde2',-1.8,-.1);add(1,13.5,'#d9dde2',1.8,.1)}
+    if(e.k==='ps1')add(2.8,20,'#eef0f2',0,.02);
+    if(e.k==='fair'){add(1.6,9,'#f4f5f7',-2.5,-.2);add(1.6,9,'#f4f5f7',2.5,.2)}
+    if(e.k==='ps2')add(2.8,12.8,'#e9ebee',0,-.03);
+    if(e.k==='ps4')add(2,3.6,'#2b2f35',0,.05);
+  }})}
+function drawTraj(t){
+  tx.clearRect(0,0,TW,TH);const S=F.S,maxX=S[S.length-1][1]/1000,maxH=Math.max(...S.map(s=>s[2]))/1000*1.1,
+    px=x=>14+x/maxX*(TW-28),py=h=>TH-14-h/maxH*(TH-28);
+  tx.strokeStyle='#1f2a38';tx.lineWidth=1;[0,.5,1].forEach(f=>{tx.beginPath();tx.moveTo(14,py(f*maxH));tx.lineTo(TW-14,py(f*maxH));tx.stroke()});
+  tx.fillStyle='#8a97a8';tx.font='11px IBM Plex Sans, sans-serif';tx.fillText(nf0.format(maxH/1.1)+' km',16,py(maxH/1.1)-4);tx.fillText(nf0.format(maxX)+' km downrange',TW-120,TH-2);
+  tx.strokeStyle='#ff9933';tx.lineWidth=2;tx.beginPath();S.forEach((s,i)=>{const X=px(s[1]/1000),Y=py(s[2]/1000);i?tx.lineTo(X,Y):tx.moveTo(X,Y)});tx.stroke();
+  const st=sampleAt(Math.max(0,t));tx.fillStyle='#fff';tx.beginPath();tx.arc(px(st[1]/1000),py(st[2]/1000),4,0,TAU);tx.fill();
+}
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){MET+=dt*speed;if(MET>F.tEnd){MET=F.tEnd;playing=false;$('play').textContent='Play'}}
+  spawnDebris(MET);draw();updSeq();requestAnimationFrame(frame)}
+
+buildIndia();updOut();resize();maxPay=maxPayload(CFG.v,CFG.alt);build();requestAnimationFrame(t=>{last=t;frame(t)});
+window.__pslv={simulate,maxPayload,get F(){return F},get EVL(){return EVL}};
+K.test('PSLV-XL carries 1,750 kg to 600 km',()=>{K.assert(simulate({v:'XL',alt:600,pay:1750}).res.ok)});
+K.test('core-alone PSLV cannot carry 1,750 kg to 600 km',()=>{K.assert(!simulate({v:'CA',alt:600,pay:1750}).res.ok)});
+K.test('XL max payload to 600 km is within 1,500-2,100 kg',()=>{const m=maxPayload('XL',600);K.assert(m>1500&&m<2100,'max '+m)});
+K.test('more strap-ons carry more',()=>{const a=['CA','DL','QL','XL'].map(v=>maxPayload(v,600));K.assert(a[0]<a[1]&&a[1]<a[2]&&a[2]<a[3],a.join(','))});
+K.test('event sequence is in time order and ends with separation',()=>{const e=EVL.map(x=>x.t);K.assert(e.every((t,i)=>!i||t>=e[i-1]));K.assert(/Satellite separation/.test(EVL[EVL.length-1].n),EVL[EVL.length-1].n)});
+K.test('apply and relaunch with QL works',()=>{$('iVar').value='QL';$('apply').click();K.assert(F.ng===4&&F.na===0)});
+K.test('scrubbing to 600 s draws without error',()=>{MET=600;draw();K.assert(+$('tAlt').textContent.replace(/,/g,'')>100,$('tAlt').textContent)});
+K.ready();
+})();
+
+</script>
+</body>
+</html>

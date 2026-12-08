@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aditya-L1: parking near the Sun · Kakshya</title>
+<meta name="description" content="Why India's solar observatory Aditya-L1 sits 1.5 million km from Earth: find the Lagrange point L1 yourself by balancing the pulls of the Sun and Earth.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message||e));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});addEventListener('unhandledrejection',function(e){__errs.push('promise: '+String(e.reason));document.documentElement.setAttribute('data-errors',__errs.join(' | '))});</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+#line{height:220px}
+.forces{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft);margin-top:12px}
+.forces .bar{height:12px;background:#18212d;border-radius:3px;position:relative;overflow:hidden}
+.forces .bar i{position:absolute;top:0;bottom:0;left:50%}
+.forces b{font-family:var(--display);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;min-width:72px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ff9933"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#7b98ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="28.3" cy="10.6" r="2.2" fill="#e7edf3"/></svg>Kakshya<small>space lessons from India</small></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#lessons">Lessons</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="lesson-head">
+    <div class="eyebrow"><span class="tri"></span>Lesson 8 · Lagrange points</div>
+    <h1>Aditya-L1: parking near the Sun</h1>
+    <p class="lede">To watch the Sun all day, every day, you need a spot in space where Earth never gets in the way and your spacecraft keeps pace with Earth as it goes round the Sun. There is exactly such a place on the line between them.</p>
+  </div>
+
+  <section class="card prose">
+    <h2>India's solar observatory</h2>
+    <p><strong>Aditya-L1</strong> is India's first space observatory for studying the Sun. It was launched on 2 September 2023 on PSLV-C57 from Sriharikota<sup class="ref"><a href="#s1">1</a></sup>. On 6 January 2024, 126 days after launch, it fired its engine to settle into a looping "halo" orbit around L1, about 1.5 million km from Earth<sup class="ref"><a href="#s2">2</a>,<a href="#s3">3</a></sup>.</p>
+    <p>From there it can watch the Sun all the time, never hidden by Earth or the Moon<sup class="ref"><a href="#s2">2</a></sup>. It weighed about 1,475 kg at launch<sup class="ref"><a href="#s4">4</a></sup> and carries seven instruments<sup class="ref"><a href="#s2">2</a></sup>. Four look at the Sun itself: VELC, a coronagraph that blocks the bright disc to see the faint outer atmosphere (the corona); SUIT, an ultraviolet telescope; and SoLEXS and HEL1OS, which measure X-rays. The other three, ASPEX, PAPA and a set of magnetometers, measure the particles and magnetic field of the solar wind as it streams past the spacecraft<sup class="ref"><a href="#s2">2</a></sup>.</p>
+  </section>
+
+  <section class="card prose">
+    <h2>Why a spacecraft can "park" there</h2>
+    <p>Anything closer to the Sun than Earth should orbit faster than Earth: Mercury and Venus do. But a spacecraft placed between the Sun and Earth also feels Earth pulling it back, away from the Sun. That weakens the Sun's pull just enough that, at one special distance, the spacecraft takes exactly one year to go round the Sun, the same as Earth. It stays lined up between them.</p>
+    <p>That spot is the first <strong>Lagrange point, L1</strong>, named after the mathematician Joseph-Louis Lagrange<sup class="ref"><a href="#p1">a</a></sup>. For the Sun and Earth it is about 1.5 million km from Earth, roughly four times as far as the Moon<sup class="ref"><a href="#p1">a</a></sup>. Find it yourself:</p>
+  </section>
+
+  <section class="card" aria-labelledby="play">
+    <h2 id="play">Try it: find the balance point</h2>
+    <p class="model-tag">Simplified model: Earth on a circular orbit; the spacecraft is held on the straight Sun–Earth line and carried round the Sun once a year with Earth; the Moon and the sideways (Coriolis) push are left out.</p>
+    <label class="ctl"><span class="lab">Distance from Earth towards the Sun <output for="x"></output></span>
+      <input type="range" id="x" min="0.30" max="3.00" step="0.01" value="0.80"></label>
+    <div class="canvas-box" style="margin-top:8px"><canvas id="line" aria-label="The Sun, the spacecraft and Earth on one line, with the forces on the spacecraft"></canvas></div>
+    <div class="forces" aria-label="Accelerations on the spacecraft, in micrometres per second squared">
+      <span>Sun pulls it in</span><div class="bar"><i id="fSun" style="background:#ffd166"></i></div><b id="vSun">0</b>
+      <span>Earth pulls it back</span><div class="bar"><i id="fEarth" style="background:#3b7bd0"></i></div><b id="vEarth">0</b>
+      <span>Needed to circle in 1 year</span><div class="bar"><i id="fNeed" style="background:#8f9cad"></i></div><b id="vNeed">0</b>
+      <span><strong>Left over</strong></span><div class="bar"><i id="fNet" style="background:#ff9933"></i></div><b id="vNet">0</b>
+    </div>
+    <p style="font-size:12.5px;color:var(--dim);margin:6px 0 0">Bars to the left point towards the Sun, to the right towards Earth. Values in mm/s² (thousandths of a metre per second, per second): tiny, but over days they add up.</p>
+    <div class="row" style="margin:12px 0"><button type="button" class="primary" id="drop">Let go for 60 days</button><button type="button" id="snap">Show me L1</button></div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+  </section>
+
+  <section class="card try">
+    <h2>Try this</h2>
+    <ul>
+      <li>Start close to Earth and let go. Which way does the spacecraft drift? Now start far from Earth.</li>
+      <li>Find the distance where "left over" is zero. How does it compare with the Moon's distance of about 384,000 km?<sup class="ref"><a href="#p2">b</a></sup></li>
+      <li>Press "Show me L1", then move the slider just one step and let go. Why do real spacecraft at L1 need to fire small thrusters every so often?</li>
+      <li>There are five Lagrange points for the Sun and Earth. The James Webb Space Telescope sits at L2, on the far side of Earth. Why would a telescope looking at faint stars want the Sun, Earth and Moon all behind it?<sup class="ref"><a href="#p1">a</a></sup></li>
+    </ul>
+  </section>
+
+  <section class="card sources" aria-labelledby="src">
+    <h2 id="src">Sources</h2>
+    <ol>
+      <li id="s1">ISRO, PSLV-C57/Aditya-L1 press release (launched 2 September 2023 at 11:50 IST). <a href="https://www.isro.gov.in/PSLVC57_AdityaL1_PressRelease.html">www.isro.gov.in</a></li>
+      <li id="s2">ISRO, "Aditya-L1" (halo orbit insertion 6 January 2024; about 1.5 million km from Earth; Sun seen without occultations or eclipses; seven payloads, four remote sensing and three in situ). <a href="https://www.isro.gov.in/Aditya_L1.html">www.isro.gov.in</a></li>
+      <li id="s3">"Aditya-L1", Wikipedia (inserted into its halo orbit 126 days after launch). <a href="https://en.wikipedia.org/wiki/Aditya-L1">en.wikipedia.org</a></li>
+      <li id="s4">Space.com, "Aditya-L1: India's first mission to study the sun" (launch mass about 1,475 kg; other sources round it to 1.5 tonnes). <a href="https://www.space.com/aditya-l1-india-sun-observatory-mission">www.space.com</a></li>
+    </ol>
+    <p class="kicker" style="margin-top:12px">Physics</p>
+    <ol type="a">
+      <li id="p1">NASA, "What is a Lagrange point?" <a href="https://science.nasa.gov/resource/what-is-a-lagrange-point/">science.nasa.gov</a></li>
+      <li id="p2">NASA, "Moon Fact Sheet" (mean Earth–Moon distance about 384,400 km) and "Earth Fact Sheet" (GM, orbit 149.6 million km, 365.256 days). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">moonfact</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">earthfact</a></li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Lessons"><a href="mars.html"><span>Previous</span>← Mangalyaan: the road to Mars</a><a class="next" href="cryogenic.html"><span>Next</span>LVM3 and the cryogenic engine →</a></nav>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="indep"><strong>Independent educational project.</strong> Kakshya is not affiliated with, endorsed by, or connected to ISRO, the Department of Space, IN-SPACe or any government body or company named here. Mission names are used only to describe real events, with sources on each page.</p>
+  <p>Simulations are simplified models for learning, not engineering tools. No login, no cookies, no analytics, no ads.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+/* Along the Sun-Earth line, x = distance from Earth towards the Sun (m).
+   Acceleration towards the Sun: Sun's gravity - Earth's gravity - what a 1-year circle needs. */
+const GMS=1.32712e20, GME=3.986e14, D=149.6e9, YEAR=365.256*86400, W=2*Math.PI/YEAR;
+const acc=x=>({sun:GMS/(D-x)**2, earth:GME/(x*x), need:W*W*(D-x)});
+const net=x=>{const a=acc(x);return a.sun-a.earth-a.need};   // >0 drifts to the Sun, <0 back to Earth
+function findL1(){let lo=0.5e9,hi=3e9;for(let i=0;i<80;i++){const m=(lo+hi)/2;net(m)>0?hi=m:lo=m}return (lo+hi)/2}
+const L1=findL1();
+let started=false, drift=null, raf=0;
+const gx=K.slider('x',v=>K.fmt2.format(v)+' million km',()=>{if(started){drift=null;cancelAnimationFrame(raf);show(gx()*1e9)}});
+const mm=v=>K.fmt2.format(v*1000);
+function bar(id,val,scale){const el=K.$(id),w=Math.min(50,Math.abs(val)/scale*50);el.style.width=w+'%';el.style.left=val>0?(50-w)+'%':'50%'}
+function show(x){
+  const a=acc(x),n=net(x),scale=Math.max(a.sun,1e-9);
+  bar('fSun',a.sun,scale);bar('fEarth',-a.earth,scale);bar('fNeed',-a.need,scale);bar('fNet',n,Math.max(Math.abs(n),scale*0.02)*1.0);
+  K.$('vSun').textContent=mm(a.sun);K.$('vEarth').textContent=mm(a.earth);K.$('vNeed').textContent=mm(a.need);K.$('vNet').textContent=(n>0?'← ':'→ ')+mm(Math.abs(n));
+  const v=K.$('verdict');
+  if(Math.abs(x-L1)<0.012e9){v.className='verdict ok';v.textContent=`Balanced! At about ${K.fmt2.format(L1/1e9)} million km the pulls cancel and the spacecraft keeps pace with Earth. This is L1.`}
+  else if(n>0){v.className='verdict mid';v.textContent='Too far from Earth: the Sun wins, and the spacecraft slowly falls towards the Sun.'}
+  else{v.className='verdict mid';v.textContent='Too close to Earth: Earth wins, and the spacecraft drifts back towards Earth.'}
+  draw(x);
+}
+const cv=K.$('line');
+function draw(x,trail){
+  const {ctx,w,h}=K.fitCanvas(cv);ctx.fillStyle='#04060b';ctx.fillRect(0,0,w,h);
+  const ex=w-40, xMax=3.3e9, sx=m=>ex-m/xMax*(ex-70), cy=h*.52;
+  // Sun off the left edge (it is 100 times further away than this view shows)
+  const g=ctx.createRadialGradient(-h*.9,cy,10,-h*.9,cy,h*1.25);g.addColorStop(0,'#fff3c4');g.addColorStop(.6,'#ffb04a');g.addColorStop(1,'rgba(255,120,40,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,w*.35,h);
+  ctx.fillStyle='#c3ccd6';ctx.font='12px system-ui,sans-serif';ctx.fillText('← Sun, 150 million km away',10,18);
+  ctx.strokeStyle='#2c3a4d';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(40,cy);ctx.lineTo(ex,cy);ctx.stroke();ctx.setLineDash([]);
+  // Earth, Moon's orbit distance, L1 tick
+  ctx.fillStyle='#3b7bd0';ctx.beginPath();ctx.arc(ex,cy,9,0,7);ctx.fill();ctx.fillStyle='#c3ccd6';ctx.fillText('Earth',ex-16,cy+26);
+  const mxp=sx(384400e3);ctx.strokeStyle='#55575c';ctx.beginPath();ctx.moveTo(mxp,cy-10);ctx.lineTo(mxp,cy+10);ctx.stroke();ctx.fillStyle='#8f9cad';ctx.fillText('Moon\'s distance',mxp-44,cy+28);
+  const lx=sx(L1);ctx.strokeStyle='rgba(95,214,160,.6)';ctx.beginPath();ctx.moveTo(lx,cy-22);ctx.lineTo(lx,cy+22);ctx.stroke();ctx.fillStyle='#5fd6a0';ctx.fillText('L1',lx-7,cy-28);
+  // scale
+  [1,2,3].forEach(k=>{const p=sx(k*1e9);ctx.fillStyle='#55575c';ctx.fillRect(p,h-16,1,6);ctx.fillStyle='#8f9cad';ctx.fillText(k+'M km',p-14,h-2)});
+  if(trail){ctx.strokeStyle='rgba(255,153,51,.5)';ctx.beginPath();ctx.moveTo(sx(trail[0]),cy);ctx.lineTo(sx(x),cy);ctx.stroke()}
+  ctx.fillStyle='#ff9933';ctx.beginPath();ctx.arc(sx(x),cy,6,0,7);ctx.fill();ctx.fillStyle='#e7edf3';ctx.fillText('spacecraft',sx(x)-28,cy-14);
+}
+/* 1-D drift along the line for a given number of days (velocity starts at zero relative to the line) */
+function driftFrom(x0,days){let x=x0,v=0;const dt=600,n=days*86400/dt;
+  for(let i=0;i<n;i++){v+=net(x)*dt;   // net>0 pushes towards the Sun, i.e. larger x
+   x+=v*dt;if(x<20e6||x>3.3e9)break}return x}
+function letGo(){cancelAnimationFrame(raf);const x0=gx()*1e9;let d=0,last=performance.now();
+  const loop=now=>{d=Math.min(60,d+(now-last)/1000*12);last=now;const x=driftFrom(x0,d);draw(x,[x0]);
+    K.$('verdict').className='verdict';K.$('verdict').textContent=`Day ${Math.round(d)}: moved ${K.fmt0.format(Math.abs(x-x0)/1000)} km ${x>x0?'towards the Sun':'towards Earth'}.`;
+    if(d<60)raf=requestAnimationFrame(loop)};
+  if(K.reducedMotion){const x=driftFrom(x0,60);draw(x,[x0]);K.$('verdict').textContent=`After 60 days: moved ${K.fmt0.format(Math.abs(x-x0)/1000)} km ${x>x0?'towards the Sun':'towards Earth'}.`}
+  else raf=requestAnimationFrame(loop)}
+K.$('drop').addEventListener('click',letGo);
+K.$('snap').addEventListener('click',()=>{K.$('x').value=(L1/1e9).toFixed(2);K.$('x').dispatchEvent(new Event('input'))});
+addEventListener('resize',()=>show(gx()*1e9));
+
+K.test('L1 is about 1.5 million km from Earth',()=>{K.assert(Math.abs(L1/1e9-1.49)<0.03,L1/1e9)});
+K.test('close to Earth, Earth wins',()=>{K.assert(net(0.5e9)<0)});
+K.test('far from Earth, the Sun wins',()=>{K.assert(net(2.5e9)>0)});
+K.test('L1 is unstable: a small nudge grows',()=>{const x0=L1+5e6,x=driftFrom(x0,60);K.assert(x-x0>5e6,(x-x0)/1e3+' km')});
+K.test('Show me L1 gives the balanced message',()=>{K.$('snap').click();K.assert(K.$('verdict').classList.contains('ok'),K.$('verdict').textContent)});
+K.test('let go runs',()=>{K.$('x').value='0.6';K.$('x').dispatchEvent(new Event('input'));letGo();cancelAnimationFrame(raf)});
+
+started=true;show(gx()*1e9);K.ready();
+})();
+</script>
+</body>
+</html>
