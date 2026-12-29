@@ -39,6 +39,28 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
 details summary{cursor:pointer;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--met)}
 footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+/* Story mode: a short guided story, the figure drawn stroke by stroke */
+.storybar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;text-align:left;font:600 14px/1.25 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:linear-gradient(90deg,#1c1709,#0e1420);border:1px solid #57461b;border-radius:20px;padding:7px 14px;min-height:42px;cursor:pointer}
+.chip:hover{border-color:var(--gold)}.chip b{color:var(--ink);font-weight:700}.chip .tw{font-size:16px;line-height:1}
+.chip span{min-width:0;overflow-wrap:anywhere}
+.story{margin-top:12px;border:1px solid #3d3420;border-radius:8px;padding:14px;background:linear-gradient(180deg,#121826,#0b1017 70%)}
+.story:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.sthead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.story h3{font:700 26px/1.02 var(--display);text-transform:uppercase;margin:0;overflow-wrap:anywhere}.story h3 small{display:block;font:500 15px var(--body);color:var(--gold);text-transform:none;margin-top:3px}
+.sttext{font-size:16.5px;line-height:1.6;color:var(--ink);min-height:7.2em;margin:12px 0 10px;max-width:62ch}
+.stdots{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 8px}
+.stdots button{width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.stdots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#2a3646;transition:background .3s,box-shadow .3s}
+.stdots button.done::before{background:#7d6a35}.stdots button[aria-current=step]::before{background:var(--gold);box-shadow:0 0 9px var(--gold)}
+.story .pick .btn{min-height:40px;padding:6px 12px}.story select{flex:1 1 160px}
+.stsrc{font-size:12.5px;color:var(--dim);margin:10px 0 0}.stsrc b{color:#c3ccd6;font-weight:600}
+.storying .nost{display:none!important}#skyCard{scroll-margin-top:64px}
+.stl{stroke-dasharray:1;stroke-dashoffset:1;animation:stdraw .55s ease-out forwards}
+@keyframes stdraw{to{stroke-dashoffset:0}}
+.sth{animation:stpulse 2.6s ease-in-out infinite}@keyframes stpulse{50%{opacity:.3}}
+.stfade{animation:stfade .9s ease-out both}@keyframes stfade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.stl{animation:none;stroke-dashoffset:0}.sth,.stfade{animation:none}.stdots button::before{transition:none}}
 </style>
 
 <style>
@@ -94,35 +116,58 @@ addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
   <div class="eyebrow">Golapada · Connect the Stars</div>
   <h1>Connect the stars</h1>
   <p>A constellation is a picture people drew by joining stars. Here is the real sky, with each star where it really is and as bright as it really looks. Tap one star, then another, to draw a line. Try to find the usual figure, or make up your own.</p>
+  <div class="storybar" id="storybar" hidden>
+    <button type="button" class="chip" id="nightChip"><span class="tw" aria-hidden="true">✦</span><span id="nightTxt">Story of the night</span></button>
+    <button type="button" class="btn" id="stModeBtn">Story mode</button>
+  </div>
 </header>
 
 <div class="two">
-  <section class="card" aria-labelledby="draw-h">
+  <section class="card" aria-labelledby="draw-h" id="skyCard">
     <h2 id="draw-h" class="sr" style="position:absolute;left:-9999px">The sky</h2>
-    <div class="mode" role="group" aria-label="What to do">
+    <div class="mode nost" role="group" aria-label="What to do">
       <button class="btn" type="button" id="mFind" aria-pressed="true">Find the figure</button>
       <button class="btn" type="button" id="mOwn" aria-pressed="false">Make my own</button>
     </div>
-    <div class="pick" style="margin-bottom:10px">
+    <div class="pick nost" style="margin-bottom:10px">
       <label for="con" style="position:absolute;left:-9999px">Constellation</label>
       <select id="con"></select>
       <button class="btn" type="button" id="rnd">Surprise me</button>
     </div>
     <div class="skybox"><svg id="sky" viewBox="0 0 400 400" role="img" aria-label="Stars of the chosen part of the sky"></svg></div>
-    <div class="pick" style="margin-top:10px">
+    <div class="pick nost" style="margin-top:10px">
       <button class="btn" type="button" id="undo">Undo</button>
       <button class="btn" type="button" id="clear">Clear</button>
       <button class="btn" type="button" id="hint">Hint</button>
       <button class="btn" type="button" id="check">Show the usual figure</button>
     </div>
-    <div class="legend"><span><i style="background:var(--mine)"></i>your lines</span><span><i style="background:var(--ok)"></i>also in the usual figure</span><span><i style="background:var(--gold)"></i>the usual figure</span></div>
-    <p class="result" id="result" role="status" style="margin-top:10px"></p>
+    <div class="legend nost"><span><i style="background:var(--mine)"></i>your lines</span><span><i style="background:var(--ok)"></i>also in the usual figure</span><span><i style="background:var(--gold)"></i>the usual figure</span></div>
+    <p class="result nost" id="result" role="status" style="margin-top:10px"></p>
+    <section class="story" id="story" hidden tabindex="0" aria-labelledby="stH" aria-describedby="stKeys">
+      <div class="sthead"><h3 id="stH"></h3><button class="btn" type="button" id="stClose" aria-label="Close the story">Close</button></div>
+      <p class="sttext" id="stText" aria-live="polite"></p>
+      <div class="stdots" id="stDots" role="group" aria-label="Parts of the story"></div>
+      <div class="pick">
+        <button class="btn" type="button" id="stBack" aria-label="Back one part">‹ Back</button>
+        <button class="btn" type="button" id="stPlay">Play</button>
+        <button class="btn" type="button" id="stNext" aria-label="Next part">Next ›</button>
+        <button class="btn" type="button" id="stRead" aria-pressed="false" hidden>Read aloud</button>
+      </div>
+      <p class="sub" id="stVoice" hidden style="margin:6px 0 0">Your browser's own voice reads it, on this phone.</p>
+      <div class="pick" style="margin-top:10px">
+        <label for="stPick" style="position:absolute;left:-9999px">Choose a story</label><select id="stPick"></select>
+        <label for="stCity" style="position:absolute;left:-9999px">Seen from</label><select id="stCity"></select>
+      </div>
+      <p class="stsrc" id="stSrc"></p>
+      <p class="sub" id="stKeys" style="margin:6px 0 0">Old myths are told here as stories, not as fact. Keys: ← and → move through the story, Esc closes it.</p>
+    </section>
   </section>
 
   <section class="card" aria-labelledby="about-h">
     <h2 id="about-h">This part of the sky</h2>
     <p class="name" id="cname"></p>
     <div class="kv" id="facts"></div>
+    <button class="btn" type="button" id="tell" hidden style="margin-top:12px">✦ Tell its story</button>
     <div id="ownBox" hidden>
       <h2 style="margin-top:16px;font-size:22px">Your own constellation</h2>
       <p class="sub">Join any stars you like, give the picture a name, and keep it. It is saved on this phone only.</p>
@@ -145,6 +190,7 @@ addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
 <style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="tonight.html" style="--k:#9db8ff"><b>Tonight&#x27;s Sky</b><span>What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.</span></a><a href="indian-astronomy-vedas.html#indian-astronomy" style="--k:#e8c46a"><b>Indian Astronomy Through Time</b><span>3,000 years on one map: Lagadha&#x27;s calendar, Aryabhata, Brahmagupta&#x27;s zero, the Kerala school, Jai Singh&#x27;s stone sundials, Kodaikanal and today&#x27;s missions, with how close the old numbers came.</span></a><a href="meteor-showers.html" style="--k:#9ee7ff"><b>Meteor Showers</b><span>The next showers from your city, hour by hour with the Moon, and each shower&#x27;s date worked out from its parent comet&#x27;s orbit.</span></a></div></section>
 <footer class="card">
   <b>Sources and credits.</b> Star positions, brightness and colour: the Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren, 1991; public domain), every star to magnitude 5.0, about what a suburban sky shows. Constellation figures and names in English and Hindi: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> by Olaf Frohn (BSD 3-Clause licence). Star names: the IAU list, as used on the Tonight page. Positions are for the year 2000; the stars have moved less than a hair's width since.
+  <br><b>Story mode.</b> Twenty star stories, retold in our own plain words. Greek and Roman tales after Ian Ridpath's <i>Star Tales</i> (ianridpath.com); Indian names and nakshatras as on the <a href="tonight.html">Tonight</a> and <a href="indian-astronomy-vedas.html#indian-astronomy">Indian astronomy</a> pages, with the older texts named at the end of each story; the Emu in the Sky after the work of Ray Norris and Duane Hamacher. Myths are told as stories, not as fact, and nothing here is astrology. "Find it tonight" is worked out on this phone from the star positions and the Sun (NOAA Solar Calculator equations). Read aloud uses a voice already on this phone; if there is none, the button stays hidden.
   <br><b>Kept on your phone only:</b> the constellations you make. This page sends nothing anywhere; "Up tonight" uses the city saved in My Space, on this phone. See <a href="about.html">About</a>.
 </footer>
 </div>
@@ -175,16 +221,16 @@ function start(d){SKY=d;V=d.s.map(s=>vec(s[0],s[1]));CON=d.c.slice().sort((a,b)=
   $('con').innerHTML=`<optgroup label="Famous">${fam.map(id=>CON.find(c=>c.id===id)).filter(Boolean).map(opt).join('')}</optgroup><optgroup label="All 88, A to Z">${CON.map(opt).join('')}</optgroup>`;
   const want=(new URLSearchParams(location.search).get('c')||'').slice(0,3);
   $('con').value=CON.some(c=>c.id===want)?want:'Ori';
-  upTonight();checks();renderMine();choose($('con').value)}
+  upTonight();checks();renderMine();choose($('con').value);loadStories()}
 
-function choose(id){cur=CON.find(c=>c.id===id)||CON[0];$('con').value=cur.id;lines=[];sel=null;reveal=false;hint=false;layout();draw();info();result()}
+function choose(id){if(ST&&ST.s.id!==id)closeStory();cur=CON.find(c=>c.id===id)||CON[0];$('con').value=cur.id;lines=[];sel=null;reveal=false;hint=false;layout();draw();info();result()}
 function layout(){const ids=[...new Set(cur.l.flat())];let c=unit(ids.reduce((a,i)=>a.map((x,k)=>x+V[i][k]),[0,0,0]));
   proj=frame(c);let ext=0.08;for(const i of ids){const p=proj(V[i]);if(p)ext=Math.max(ext,Math.abs(p[0]),Math.abs(p[1]))}
   scale=150/ext;const lim=Math.atan(ext*1.45)/D,cl=Math.cos(Math.min(lim,80)*D);shown=[];
   V.forEach((v,i)=>{if(dot(v,c)<cl)return;const p=proj(v);if(!p)return;const x=MID+p[0]*scale,y=MID-p[1]*scale;if(x<6||x>W-6||y<6||y>W-6)return;shown.push({i,x,y,m:SKY.s[i][2],bv:SKY.s[i][3]})})}
 const pos=i=>shown.find(s=>s.i===i);
 const col=bv=>bv==null?'#f4f6ff':bv<0?'#cfe0ff':bv<0.5?'#f4f6ff':bv<1?'#fff1d2':'#ffcf9c';
-function draw(){const real=figEdges(cur),mine=new Set(lines.map(([a,b])=>edgeKey(a,b))),ids=new Set(cur.l.flat());let s='';
+function draw(){if(ST&&ST.b.length){drawStory();return}const real=figEdges(cur),mine=new Set(lines.map(([a,b])=>edgeKey(a,b))),ids=new Set(cur.l.flat());let s='';
   if(reveal)for(const k of real){const [a,b]=k.split('-').map(Number),p=pos(a),q=pos(b);if(p&&q)s+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#e8c46a" stroke-width="2" stroke-dasharray="5 4" opacity=".85"/>`}
   for(const [a,b] of lines){const p=pos(a),q=pos(b);if(!p||!q)continue;const ok=mode==='find'&&reveal&&real.has(edgeKey(a,b));s+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${ok?'#5fd6a0':'#74c7ff'}" stroke-width="2.6" stroke-linecap="round"/>`}
   for(const t of shown){const r=Math.max(1.1,5.4-1.05*t.m);s+=`<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${r.toFixed(2)}" fill="${col(t.bv)}"/>`;
@@ -194,7 +240,7 @@ function draw(){const real=figEdges(cur),mine=new Set(lines.map(([a,b])=>edgeKey
   s+=`<text x="10" y="18" font-size="12" fill="#8a97a8">N ↑</text><text x="${W-30}" y="${W-10}" font-size="12" fill="#8a97a8">W →</text>`;
   $('sky').innerHTML=s;$('sky').setAttribute('aria-label',`${shown.length} stars around ${cur.n}; ${lines.length} line${lines.length===1?'':'s'} drawn`)}
 
-function tap(ev){if(!cur)return;const svg=$('sky'),b=svg.getBoundingClientRect(),x=(ev.clientX-b.left)*W/b.width,y=(ev.clientY-b.top)*W/b.height,tol=22*W/b.width;
+function tap(ev){if(!cur||ST)return;const svg=$('sky'),b=svg.getBoundingClientRect(),x=(ev.clientX-b.left)*W/b.width,y=(ev.clientY-b.top)*W/b.height,tol=22*W/b.width;
   let best=null,bd=1e9;for(const t of shown){const d=Math.hypot(t.x-x,t.y-y)-Math.max(0,3-t.m)*2;if(d<bd){bd=d;best=t}}
   if(!best||Math.hypot(best.x-x,best.y-y)>tol){sel=null;draw();return}
   if(sel==null){sel=best.i}else if(sel===best.i){sel=null}else{const k=edgeKey(sel,best.i);if(!lines.some(([a,b])=>edgeKey(a,b)===k))lines.push([sel,best.i]);sel=best.i}
@@ -210,7 +256,8 @@ function info(){const f=cur,[ra,dec]=f.p,pl=getJ('golapada-place'),bri=[...new S
   let vis='';if(pl&&typeof pl.lat==='number'){const top=90-Math.abs(pl.lat-dec);vis=top<=0?`Never rises from ${esc(pl.n)}.`:top<15?`Only ${Math.round(top)}° above the horizon at best from ${esc(pl.n)}: low and hard to see.`:`Climbs to ${Math.round(top)}° above the horizon from ${esc(pl.n)}.`}
   else vis=dec>60?'Seen best from the northern half of the world.':dec<-50?'Seen best from the southern half of the world; from north India it stays low or never rises.':'Seen from most of the world.';
   const real=figEdges(f);
-  $('facts').innerHTML=`<span>Best in the evening</span><b>${bestMonth(ra)}, around 9 pm</b><span>From your place</span><b>${vis}</b><span>Brightest figure star</span><b>${SKY.n[bri]||'magnitude '+SKY.s[bri][2].toFixed(1)}</b><span>Usual figure</span><b>${[...new Set(f.l.flat())].length} stars, ${real.size} lines</b>`}
+  $('facts').innerHTML=`<span>Best in the evening</span><b>${bestMonth(ra)}, around 9 pm</b><span>From your place</span><b>${vis}</b><span>Brightest figure star</span><b>${SKY.n[bri]||'magnitude '+SKY.s[bri][2].toFixed(1)}</b><span>Usual figure</span><b>${[...new Set(f.l.flat())].length} stars, ${real.size} lines</b>`;
+  $('tell').hidden=!storyOf(f.id)}
 function upTonight(){const pl=getJ('golapada-place');if(!pl||typeof pl.lat!=='number'){$('upTxt').innerHTML='Save your city in <a href="me.html">My Space</a> to see which constellations are high in your sky at 9 pm tonight.';return}
   // 9 pm tonight in the saved place's time zone
   const now=new Date(),tz=pl.tz||'UTC',p=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).reduce((a,x)=>(a[x.type]=x.value,a),{});
@@ -228,7 +275,7 @@ $('mine').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('save').addEventListener('click',()=>{const name=$('ownName').value.trim();if(!lines.length){$('result').textContent='Draw at least one line first.';return}if(!name){$('result').textContent='Give your constellation a name first.';$('ownName').focus();return}
   const L=getJ('gp-my-stars')||[],i=L.findIndex(m=>m.name===name),rec={name,c:cur.id,e:lines};if(i>=0)L[i]=rec;else L.push(rec);put('gp-my-stars',L.slice(-30));renderMine();$('result').textContent=`Saved "${name}" on this phone.`});
 
-function setMode(m){mode=m;$('mFind').setAttribute('aria-pressed',m==='find');$('mOwn').setAttribute('aria-pressed',m==='own');$('ownBox').hidden=m!=='own';
+function setMode(m){if(ST)closeStory();mode=m;$('mFind').setAttribute('aria-pressed',m==='find');$('mOwn').setAttribute('aria-pressed',m==='own');$('ownBox').hidden=m!=='own';
   $('check').hidden=$('hint').hidden=m==='own';lines=[];sel=null;reveal=false;hint=false;draw();result()}
 $('mFind').onclick=()=>setMode('find');$('mOwn').onclick=()=>setMode('own');
 $('con').addEventListener('change',()=>choose($('con').value));
@@ -238,6 +285,199 @@ $('clear').onclick=()=>{lines=[];sel=null;reveal=false;draw();result()};
 $('hint').onclick=()=>{hint=!hint;draw()};
 $('check').onclick=()=>{reveal=!reveal;$('check').textContent=reveal?'Hide the usual figure':'Show the usual figure';draw();result()};
 $('sky').addEventListener('pointerup',tap);
+
+// ---------- Story mode: a short guided story for twenty well-known figures ----------
+// Stories live in data/stories.json (retold in our own words). The first beat's {fig} and the last beat,
+// "Find it tonight", are worked out here from sky.json, the place and the Sun. Nothing is sent anywhere.
+const STORY_INLINE={"about":"Story mode for stars.html. Short star stories retold in Golapada's own plain words (nothing copied). Star numbers are rows of data/sky.json 's'; 'h' stars must lie on the figure's lines, 'x' stars are nearby extras (the Pleiades, Alcor). {fig} in a first beat is filled in by the page from sky.json. The last beat, 'Find it tonight', is worked out by the page. Myths are told as stories, not as fact; no astrology.","stories":[{"id":"Ori","title":"The Hunter","nm":{"398":"Betelgeuse","332":"Rigel","348":"Bellatrix","362":"Meissa","374":"Alnitak","366":"Alnilam","357":"Mintaka","384":"Saiph"},"beats":[{"t":"Orion: {fig}. Find the belt first: three stars in a short, straight row.","h":[374,366,357]},{"t":"Above the belt sits Betelgeuse, his red shoulder, a huge old star near the end of its life. Below it shines Rigel, his blue-white knee, younger and much hotter. Look at the two side by side and you can see the difference in colour.","h":[398,332]},{"t":"As the old Greek story goes, Orion was a giant hunter who boasted he could kill any beast on Earth. A scorpion was sent to sting him. Both were set in the sky, but on opposite sides, so Orion sets just as the Scorpion rises.","h":[348,398,332,384]},{"t":"Indian sky-watchers know two nakshatras here: Mrigashira, the deer's head, at the little group by Meissa, and Ardra, the red star Betelgeuse. In an old Vedic tale this is a deer, and the three belt stars are the arrow shot at it by the hunter Sirius.","h":[362,398,374,366,357]}],"src":"Ian Ridpath, Star Tales (Orion); the nakshatra list on Golapada's Tonight page; Aitareya Brahmana 3.33 (the deer and the arrow), as read in B. G. Tilak, The Orion (1893)."},{"id":"UMa","title":"The Great Bear","nm":{"768":"Dubhe","765":"Merak","821":"Phecda","835":"Megrez","890":"Alioth","920":"Mizar","940":"Alkaid","923":"Alcor"},"beats":[{"t":"Ursa Major, the Great Bear: {fig}. Seven bright stars inside it make the Big Dipper, a ladle with a bent handle.","h":[768,765,821,835,890,920,940]},{"t":"The two stars at the end of the bowl, Merak and Dubhe, are the Pointers. Follow the line from Merak through Dubhe about five times as far again, and you reach Polaris, the Pole Star.","h":[765,768]},{"t":"As the old Greek story goes, the huntress Callisto was turned into a bear, and Zeus lifted her into the sky by the tail. That is why this bear has such a long tail: the handle of the Dipper.","h":[890,920,940]},{"t":"In India the seven stars are the Saptarishi, the seven sages. The middle star of the handle is the sage Vasishtha (Mizar), and the faint star right beside it is his wife Arundhati (Alcor). At Hindu weddings the couple is shown this faithful pair.","h":[920],"x":[923]}],"src":"Ian Ridpath, Star Tales (Ursa Major); the Saptarishi on Golapada's Tonight page; the Arundhati custom of Hindu weddings, set down in the old Grihya Sutras (household rule books)."},{"id":"UMi","title":"The Little Bear","nm":{"68":"Polaris","1020":"Kochab","1057":"Pherkad"},"beats":[{"t":"Ursa Minor, the Little Bear: {fig}. Its stars make a small, faint dipper whose handle ends at Polaris.","h":[68]},{"t":"Polaris sits less than a degree from the north pole of the sky. As the Earth spins, every other star circles round it while Polaris hardly moves. How high it stands above your horizon is about your latitude.","h":[68]},{"t":"Kochab and Pherkad, at the end of the bowl, are called the Guardians of the Pole. Through the night they wheel round Polaris like the hand of a slow clock.","h":[1020,1057]},{"t":"In India the Pole Star is Dhruva. As the Puranas tell it, the boy prince Dhruva prayed so steadily that Vishnu gave him a place that never moves: the still centre of the turning sky.","h":[68]}],"src":"Ian Ridpath, Star Tales (Ursa Minor); the Vishnu Purana and Bhagavata Purana (the story of Dhruva), with Dhruva as on Golapada's Tonight page."},{"id":"Cas","title":"The Queen","nm":{"25":"Schedar","2":"Caph","41":"Gamma Cas","65":"Ruchbah","87":"Segin"},"beats":[{"t":"Cassiopeia, the Queen: {fig}. Five stars make a W, or an M, depending on the hour. Look for it on the far side of Polaris from the Big Dipper.","h":[2,25,41,65,87]},{"t":"As the old Greek story goes, Queen Cassiopeia boasted that she was more beautiful than the sea nymphs. As a punishment she was set on her throne in the sky, circling the pole, so for half of each night she hangs upside down.","h":[25]},{"t":"Modern Hindi star maps call her Sharmishtha, after a princess in the Mahabharata. It is a modern name, chosen to echo the Greek family: Devayani (Andromeda) and Yayati (Perseus) are her neighbours there too.","h":[25,41]},{"t":"In 1572 the Danish astronomer Tycho Brahe saw a brand-new star blaze up just beyond the W, near Caph. It was an exploding star, a supernova, and it helped show that the heavens do change.","h":[2,41]}],"src":"Ian Ridpath, Star Tales (Cassiopeia); Hindi names from d3-celestial (Olaf Frohn); Tycho Brahe, De Nova Stella (1573)."},{"id":"And","title":"The Princess","nm":{"1":"Alpheratz","51":"Mirach","106":"Almach"},"beats":[{"t":"Andromeda: {fig}. Her stars run in a long line from one corner of the Great Square of Pegasus: Alpheratz, then Mirach, then Almach.","h":[1,51,106]},{"t":"As the old Greek story goes, Princess Andromeda was chained to a rock by the sea as an offering to a sea monster, to pay for her mother Cassiopeia's boasting. The hero Perseus flew by just in time and set her free.","h":[1]},{"t":"From Mirach, hop up past two fainter stars. Just beside the second, on a dark night, is a faint, long smudge: the Andromeda Galaxy, about 2.5 million light-years away, the most distant thing most people can see with no telescope.","h":[51,43,37]},{"t":"Modern Hindi maps call her Devayani, after the Mahabharata princess who married King Yayati. The name was picked to echo Andromeda and Perseus, side by side in the sky.","h":[51,106]}],"src":"Ian Ridpath, Star Tales (Andromeda); Hindi names from d3-celestial (Olaf Frohn); NASA (distance to the Andromeda Galaxy)."},{"id":"Per","title":"The Hero","nm":{"188":"Mirfak","172":"Algol"},"beats":[{"t":"Perseus: {fig}. Its brightest star, Mirfak, sits in a curving arc of stars between Cassiopeia and the Pleiades.","h":[188]},{"t":"As the old Greek story goes, Perseus cut off the head of Medusa, whose look turned people to stone. On his way home he rescued Andromeda. In the sky he holds Medusa's head in one hand.","h":[188,172]},{"t":"Algol, the Demon Star, marks Medusa's eye. Every 2 days and about 21 hours it fades for a few hours, because a dimmer partner star passes in front of it. You can watch it dim from one night to the next.","h":[172]},{"t":"Every August the Perseid meteors seem to fly out of this part of the sky. They are grains of dust left behind by Comet Swift–Tuttle, burning up high in our air.","h":[188,145]},{"t":"Modern Hindi maps call the figure Yayati, the king of the Mahabharata, beside Devayani (Andromeda) and Sharmishtha (Cassiopeia).","h":[188]}],"src":"Ian Ridpath, Star Tales (Perseus); AAVSO (Algol's period); NASA (the Perseids and Comet Swift–Tuttle); Hindi names from d3-celestial (Olaf Frohn)."},{"id":"Tau","title":"The Bull","nm":{"279":"Aldebaran","349":"Elnath","219":"Pleiades"},"beats":[{"t":"Taurus, the Bull: {fig}. A V of stars makes the bull's face, with orange Aldebaran as its glowing eye, and two long horns reach out toward Elnath.","h":[279,349]},{"t":"As the old Greek story goes, Zeus turned himself into a beautiful white bull to carry Princess Europa away across the sea. Only the front half of the bull shows, as if it were wading out of the water.","h":[279,349]},{"t":"On the bull's shoulder sits a tiny, misty cluster: the Pleiades, the Seven Sisters; most eyes count six. In India they are Krittika, the six mothers who nursed the young god Kartikeya, which is how he got his name.","x":[219,222,211,215]},{"t":"Aldebaran is the nakshatra Rohini, 'the red one'. In an old Vedic story the Moon loved Rohini most of all his 27 wives, the nakshatras, and lingered with her. Every month the Moon still passes close by.","h":[279]}],"src":"Ian Ridpath, Star Tales (Taurus; the Pleiades); the nakshatra list on Golapada's Tonight page; the Mahabharata (Krittika and Kartikeya); Taittiriya Samhita 2.3.5 (the Moon and Rohini)."},{"id":"Gem","title":"The Twins","nm":{"518":"Castor","536":"Pollux","442":"Alhena"},"beats":[{"t":"Gemini, the Twins: {fig}. Two bright stars side by side, Castor and Pollux, are the twins' heads; their bodies run down toward Orion.","h":[518,536]},{"t":"As the old Greek story goes, Castor and Pollux were twin brothers. When Castor was killed, Pollux, who could not die, begged to share his life with him, so the two stay together, half their time in the sky.","h":[518,536,442]},{"t":"Look closely: Pollux glows a little orange and Castor is white. Castor is really six stars bound together, though to the eye it is one point of light.","h":[518]},{"t":"In India the twin stars are Punarvasu, 'good again', the seventh nakshatra. The Hindi name of the figure, Mithuna, means a pair.","h":[518,536]}],"src":"Ian Ridpath, Star Tales (Gemini); the nakshatra list on Golapada's Tonight page; Hindi names from d3-celestial (Olaf Frohn)."},{"id":"Leo","title":"The Lion","nm":{"703":"Regulus","814":"Denebola","712":"Algieba","777":"Zosma"},"beats":[{"t":"Leo, the Lion: {fig}. A backward question mark, the Sickle, makes his head and mane, with Regulus at the bottom as his heart.","h":[703,700,712,707,691,685]},{"t":"As the old Greek story goes, this is the lion of Nemea, whose skin no weapon could pierce. Heracles beat it with his bare hands, the first of his twelve labours.","h":[703,712]},{"t":"Denebola, at the back, is the lion's tail. Every November the Leonid meteors seem to come out of the Sickle; in some years they have fallen like rain.","h":[814]},{"t":"In India Regulus is Magha, 'the mighty', and the lion's back and tail are Purva and Uttara Phalguni, at Zosma and Denebola. The Hindi name for Leo, Simha, also means lion.","h":[703,777,814]}],"src":"Ian Ridpath, Star Tales (Leo); the nakshatra list on Golapada's Tonight page; NASA (the Leonids)."},{"id":"Sco","title":"The Scorpion","nm":{"1151":"Antares","1218":"Shaula","1103":"Dschubba","1115":"Acrab","1222":"Sargas"},"beats":[{"t":"Scorpius, the Scorpion: {fig}. A long hook of stars curls down to the sting, Shaula, and red Antares glows in the middle as its heart.","h":[1151,1218]},{"t":"As the old Greek story goes, this is the scorpion that killed Orion. The two were put at opposite ends of the sky, so when the Scorpion rises in the east, Orion slips away in the west.","h":[1218,1222]},{"t":"Antares means 'rival of Mars', for its red colour. It is a supergiant so big that, put where the Sun is, it would swallow the orbit of Mars.","h":[1151]},{"t":"In India this is Vrishchika, the scorpion. Its head is the nakshatra Anuradha; red Antares is Jyeshtha, 'the eldest'; and the curled tail is Mula, 'the root'.","h":[1103,1100,1115,1151,1218]}],"src":"Ian Ridpath, Star Tales (Scorpius); the nakshatra list on Golapada's Tonight page; NASA (the size of Antares)."},{"id":"Sgr","title":"The Archer","nm":{"1284":"Kaus Australis","1279":"Kaus Media","1290":"Kaus Borealis","1263":"Alnasl","1338":"Ascella","1320":"Nunki"},"beats":[{"t":"Sagittarius, the Archer: {fig}. Most people find the Teapot first: a handful of stars with a lid, a handle and a spout.","h":[1284,1279,1290,1263,1338,1320]},{"t":"As the old Greek story goes, the Archer is a centaur, half man and half horse, with his bow drawn and his arrow aimed at the heart of the Scorpion next door.","h":[1263,1279]},{"t":"The steam rising from the spout is the Milky Way at its thickest. Just beyond the spout lies the centre of our galaxy, about 26,000 light-years away, hidden behind dust.","h":[1263]},{"t":"In India this is Dhanu, the bow. The Teapot holds two nakshatras, Purva Ashadha and Uttara Ashadha, 'the earlier and the later unconquered'; Uttara Ashadha is marked by Nunki.","h":[1279,1284,1320]}],"src":"Ian Ridpath, Star Tales (Sagittarius); the nakshatra list on Golapada's Tonight page; NASA (distance to the centre of the Milky Way)."},{"id":"Cyg","title":"The Swan","nm":{"1453":"Deneb","1369":"Albireo","1433":"Sadr"},"beats":[{"t":"Cygnus, the Swan: {fig}. Its stars make a big cross lying along the Milky Way, so it is also called the Northern Cross. Deneb is the swan's tail and Albireo its beak.","h":[1453,1369]},{"t":"As the old Greek story goes, Zeus took the shape of a swan, and here the bird flies down the river of the Milky Way with its long neck stretched out. Modern Hindi maps call it Hamsa, the same bird.","h":[1433,1369]},{"t":"Deneb looks only fairly bright, but it is one of the most powerful stars you can see with the eye alone: tens of thousands of times as bright as the Sun, shining from well over a thousand light-years away.","h":[1453]},{"t":"Albireo, the beak, is a lovely sight in a small telescope: one star gold, the other blue. Deneb, Vega and Altair together make the Summer Triangle.","h":[1369,1453]}],"src":"Ian Ridpath, Star Tales (Cygnus); Hindi names from d3-celestial (Olaf Frohn)."},{"id":"Lyr","title":"The Lyre","nm":{"1302":"Vega","1316":"Sheliak","1333":"Sulafat"},"beats":[{"t":"Lyra, the Lyre: {fig}. A small box of faint stars hangs beside Vega, one of the brightest stars in the sky.","h":[1302]},{"t":"As the old Greek story goes, this is the lyre of Orpheus, whose music could charm rocks and trees. After he died, it was placed among the stars.","h":[1316,1333]},{"t":"In India Vega is Abhijit, 'the victorious'. The oldest lists had 28 nakshatras with Abhijit among them; later lists count 27 and leave it out, since Vega lies far north of the Moon's path.","h":[1302]},{"t":"In China and Japan, Vega is the Weaver Girl and Altair is the Cowherd, two lovers kept apart by the river of the Milky Way. The story lets them meet once a year, on the seventh night of the seventh month: the Qixi and Tanabata festivals.","h":[1302]},{"t":"The Earth's axis slowly wobbles, like a spinning top. About 12,000 years from now it points near Vega, and Vega takes a turn as the Pole Star.","h":[1302]}],"src":"Ian Ridpath, Star Tales (Lyra; the Weaver and the Cowherd); the nakshatra list on Golapada's Tonight page; Surya Siddhanta, tr. E. Burgess (1860), ch. 8 (Abhijit); Golapada's precession page."},{"id":"Aql","title":"The Eagle","nm":{"1390":"Altair","1385":"Tarazed","1400":"Alshain"},"beats":[{"t":"Aquila, the Eagle: {fig}. Bright Altair sits between two fainter stars, Tarazed and Alshain, in a short, straight row.","h":[1385,1390,1400]},{"t":"As the old Greek story goes, this eagle carried the thunderbolts of Zeus, and once swept the shepherd boy Ganymede up to serve the gods.","h":[1390]},{"t":"In India Altair is Shravana, 'hearing', together with its two neighbours. Some later writers link the three stars in a row with the three strides of Vishnu.","h":[1385,1390,1400]},{"t":"In the Chinese and Japanese story, Altair is the Cowherd, across the Milky Way from Vega, the Weaver Girl. Altair also spins very fast, once every nine hours or so; the Sun takes almost a month.","h":[1390]}],"src":"Ian Ridpath, Star Tales (Aquila; the Weaver and the Cowherd); the nakshatra list on Golapada's Tonight page."},{"id":"CMa","title":"The Great Dog","nm":{"455":"Sirius","475":"Adhara","482":"Wezen","432":"Mirzam"},"beats":[{"t":"Canis Major, the Great Dog: {fig}. That star, Sirius, is the brightest of the whole night sky.","h":[455]},{"t":"As the old Greek story goes, this is one of Orion's hunting dogs, following at his heels. To find it, follow Orion's belt down and to the left.","h":[455,432]},{"t":"Sirius looks so bright mostly because it is close: about 8.6 light-years away. It has a tiny white dwarf partner, Sirius B, far too faint to see without a big telescope.","h":[455]},{"t":"In India Sirius is Lubdhaka or Mrigavyadha, 'the deer hunter'. In the old Vedic tale the hunter aims his arrow at the deer in Orion, and the Hindi name of the figure, Brihad Lubdhaka, means the great hunter.","h":[455]},{"t":"In ancient Egypt, the first sight of Sirius before dawn each summer came just before the Nile flood, and it helped set their calendar.","h":[455,475,482]}],"src":"Ian Ridpath, Star Tales (Canis Major); Aitareya Brahmana 3.33, as read in B. G. Tilak, The Orion (1893); Hindi names from d3-celestial (Olaf Frohn); NASA (Sirius B)."},{"id":"Cru","title":"The Southern Cross","nm":{"850":"Acrux","881":"Mimosa","858":"Gacrux","834":"Imai"},"beats":[{"t":"Crux, the Southern Cross: {fig}. It is the smallest of all 88 constellations, but its four bright stars make it easy to know. Acrux looks like one star but is a close double; the star map lists its two parts separately.","h":[850,881,858,834]},{"t":"The long arm points south. Follow it from Gacrux through Acrux about four and a half times as far again, and you reach the south pole of the sky, where no bright star marks the spot.","h":[858,850]},{"t":"Beside the Cross lies a dark patch in the Milky Way, the Coalsack, a cloud of dust. Many Aboriginal Australian peoples see it as the head of the Emu in the Sky, whose long neck and body are the dark lanes stretching along the Milky Way.","h":[881,850]},{"t":"The Cross flies on the flags of Australia, New Zealand, Brazil, Papua New Guinea and Samoa. Modern Hindi maps call it Trishanku, after the king in the Ramayana who was left hanging in a sky of his own.","h":[850,881,858,834]}],"src":"Ian Ridpath, Star Tales (Crux); R. P. Norris and D. W. Hamacher, Australian Aboriginal astronomy (the Emu in the Sky); the Ramayana, Bala Kanda (Trishanku); Hindi names from d3-celestial (Olaf Frohn). Acrux combined magnitude about 0.8 (Yale Bright Star Catalogue, both components).","bri":850,"briMag":0.8},{"id":"Cen","title":"The Centaur","nm":{"997":"Rigil Kentaurus","957":"Hadar","960":"Menkent"},"beats":[{"t":"Centaurus, the Centaur: {fig}. Its two brightest stars, Rigil Kentaurus (Alpha Centauri) and Hadar, are the Pointers to the Southern Cross.","h":[997,957]},{"t":"As the old Greek story goes, this is Chiron, the wisest of the centaurs, who taught heroes such as Jason and Achilles. Struck by a poisoned arrow that could not kill him, he gave up his life and was placed among the stars.","h":[960]},{"t":"Alpha Centauri is the nearest star system to the Sun, about 4.4 light-years away. Its faint third member, Proxima Centauri, is the closest single star of all, and it has at least one planet.","h":[997]},{"t":"Inside the Centaur, Omega Centauri looks like a fuzzy star to the eye. It is a ball of millions of stars, the biggest cluster of its kind around our galaxy.","h":[950,934]}],"src":"Ian Ridpath, Star Tales (Centaurus); ESO (Proxima Centauri and its planet); NASA (Omega Centauri)."},{"id":"Peg","title":"The Winged Horse","nm":{"1604":"Markab","1602":"Scheat","5":"Algenib","1":"Alpheratz","1515":"Enif"},"beats":[{"t":"Pegasus, the Winged Horse: {fig}. Four stars make the Great Square, the horse's body: Markab, Scheat, Algenib, and Alpheratz, which it shares with Andromeda.","h":[1604,1602,5,1]},{"t":"As the old Greek story goes, Pegasus sprang up when Perseus cut off Medusa's head. Later the hero Bellerophon rode him into battle against the monster Chimera.","h":[1515]},{"t":"Only the front half of the horse is shown, and from northern lands he flies upside down. Enif, a little orange star, is his nose.","h":[1515]},{"t":"In India the Great Square holds two nakshatras: Purva Bhadrapada at Markab and Scheat, and Uttara Bhadrapada at Algenib and Alpheratz, 'the earlier and the later blessed feet'.","h":[1604,1602,5,1]},{"t":"In 1995 a faint star in Pegasus, 51 Pegasi, became the first Sun-like star found to have a planet: a giant world racing round it every four days.","h":[1586,1583]}],"src":"Ian Ridpath, Star Tales (Pegasus); the nakshatra list on Golapada's Tonight page; Mayor and Queloz, Nature 378 (1995) (51 Pegasi b)."},{"id":"Dra","title":"The Dragon","nm":{"1251":"Eltanin","1219":"Rastaban","961":"Thuban"},"beats":[{"t":"Draco, the Dragon: {fig}. Its long body winds between the two Bears, and four stars make its head, led by Eltanin and Rastaban.","h":[1251,1219,1246,1224]},{"t":"As the old Greek story goes, this is Ladon, the dragon that guarded a tree of golden apples. Heracles killed it to take the apples, and the dragon was set in the sky.","h":[1251,1219]},{"t":"About 4,700 years ago, when the pyramids of Egypt were built, Thuban in the Dragon's tail was the Pole Star. The Earth's axis slowly wobbles, so the Pole Star changes over thousands of years.","h":[961]},{"t":"Each October the faint Draconid meteors seem to come from the Dragon's head. They are dust from Comet Giacobini–Zinner.","h":[1251,1219]}],"src":"Ian Ridpath, Star Tales (Draco); Golapada's precession page (Thuban); NASA (the Draconids)."},{"id":"CrB","title":"The Northern Crown","nm":{"1068":"Alphecca"},"beats":[{"t":"Corona Borealis, the Northern Crown: {fig}. Seven stars make a small half circle, with Alphecca, 'the bright one of the dish', as its jewel.","h":[1068]},{"t":"As the old Greek story goes, this is the crown the god Dionysus gave Princess Ariadne at their wedding. He threw it into the sky, and its jewels became stars.","h":[1068,1059,1079]},{"t":"Inside the crown lies T Coronae Borealis, a star usually far too faint to see. It blazed up to plain view in 1866 and again in 1946, and astronomers have been waiting for it to do so again. If it has flared lately, you will find it in the news.","h":[1101,1087]},{"t":"To find the Crown, look between bright orange Arcturus and blue-white Vega for a little cup of stars.","h":[1063,1110]}],"src":"Ian Ridpath, Star Tales (Corona Borealis); AAVSO (T Coronae Borealis)."}]};
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+/* ---- tools/lib/sun.js: where the Sun is (one shared copy) ----
+   The NOAA Solar Calculator equations (NOAA Global Monitoring Laboratory, after Jean Meeus,
+   "Astronomical Algorithms", 2nd ed. 1998): https://gml.noaa.gov/grad/solcalc/calcdetails.html
+   Accuracy: about 0.01° in the Sun's position and a few seconds in the equation of time between
+   1800 and 2100; sunrise/sunset to about a minute (NOAA: between latitudes ±72°). Time is UT (ΔT ignored).
+   sunAltAt is geometric (no refraction); sunRiseSet uses NOAA's 90.833° zenith (refraction + the Sun's radius).
+   Used by: eratosthenes.html, sky-colour.html, precession.html.
+   Gives: sunLam(jd) apparent ecliptic longitude (°) · sunAt(ms) {dec (°), eot (minutes)} ·
+   noonOf(y,m,d,lon) local solar noon (ms, UTC) · sunAltAt(ms,lat,lon) geometric altitude (°) ·
+   sunRiseSet(y,m,d,lat,lon,sgn) sunrise (sgn=+1) or sunset (-1) in ms, null if none.
+   Longitudes east positive. Self-contained: needs nothing from the page. */
+function sunNoaa(T){const R=Math.PI/180,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T);
+  const C=Math.sin(M*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*R)*(0.019993-0.000101*T)+Math.sin(3*M*R)*0.000289,om=125.04-1934.136*T;
+  return {L0,M,om,lam:L0+C-0.00569-0.00478*Math.sin(om*R)}}
+function sunLam(jd){return sunNoaa((jd-2451545)/36525).lam}
+function sunAt(ms){const R=Math.PI/180,T=(ms/864e5+2440587.5-2451545)/36525,{L0,M,om,lam}=sunNoaa(T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60,eps=eps0+0.00256*Math.cos(om*R),dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,y=Math.tan(eps*R/2)**2;
+  const eot=4*(y*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*y*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R))/R;return {dec,eot}}
+function noonOf(y,m,d,lon){let t=Date.UTC(y,m-1,d,12)-lon/15*36e5;for(let i=0;i<3;i++){const s=sunAt(t);t=Date.UTC(y,m-1,d)+(720-4*lon-s.eot)*6e4}return t}
+function sunAltAt(ms,lat,lon){const R=Math.PI/180,s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,ha=(utcMin+s.eot+4*lon)/4-180;
+  return Math.asin(Math.sin(lat*R)*Math.sin(s.dec*R)+Math.cos(lat*R)*Math.cos(s.dec*R)*Math.cos(ha*R))/R}
+function sunRiseSet(y,m,d,lat,lon,sgn){const R=Math.PI/180;let t=noonOf(y,m,d,lon);
+  for(let i=0;i<4;i++){const s=sunAt(t),c=(Math.cos(90.833*R)-Math.sin(lat*R)*Math.sin(s.dec*R))/(Math.cos(lat*R)*Math.cos(s.dec*R));if(Math.abs(c)>1)return null;
+    const H=Math.acos(c)/R;t=Date.UTC(y,m-1,d)+(720-4*(lon+sgn*H)-s.eot)*6e4}return t}
+const SPL=gpStartPlace(CITIES,gpSavedPlace());if(SPL.row)CITIES.push(SPL.row);
+const OWNP=SPL.row?CITIES.length-1:-1;let placeIx=OWNP>=0?OWNP:SPL.i>=0?SPL.i:0;
+const ASTRO=/\b(your fate|fated|luck|lucky|unlucky|fortune|fortunes|destiny|horoscope|you will|auspicious time|bad omen)\b/i;
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+let STO=null,ST=null,READ=false,VOICE=null,UTT=null;
+const storyOf=id=>STO?STO.stories.find(s=>s.id===id)||null:null;
+const figOf=id=>SKY.c.find(x=>x.id===id);
+// time in a place: the offset of time zone tz at moment ms, local wall time -> UTC ms, and back
+function tzOff(ms,tz){const p=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).reduce((a,x)=>(a[x.type]=x.value,a),{});
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function localMs(ymd,h,mi,tz){const [y,m,d]=ymd.split('-').map(Number),g=Date.UTC(y,m-1,d,h,mi);let t=g-tzOff(g,tz);return g-tzOff(t,tz)}
+const ymdIn=(ms,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
+const hmIn=(ms,tz)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(new Date(ms)).replace(/\s?AM$/i,' am').replace(/\s?PM$/i,' pm');
+function azOf(ra,dec,ms,lat,lon){const g=((280.46061837+360.98564736629*(jd(ms)-2451545))%360+360)%360,H=(g+lon-ra)*D;
+  const x=-Math.cos(dec*D)*Math.sin(H),y=Math.sin(dec*D)*Math.cos(lat*D)-Math.cos(dec*D)*Math.cos(H)*Math.sin(lat*D);return (Math.atan2(x,y)/D+360)%360}
+const DIRS=['north','north-east','east','south-east','south','south-west','west','north-west'],dirOf=a=>DIRS[Math.round(a/45)%8];
+const where=(alt,az)=>alt>75?`${Math.round(alt)}° up, almost overhead`:`${Math.round(alt)}° up in the ${dirOf(az)}`;
+const placeTz=c=>gpOkTZ(c[3])?c[3]:'UTC';
+// one night from a place: from 5 pm to 7 am, every 10 minutes; "dark" = the Sun 12° or more below the horizon
+function nightOf(f,c,ymd){const [ra,dec]=f.p,lat=c[1],lon=c[2],tz=placeTz(c),t0=localMs(ymd,17,0,tz),t9=localMs(ymd,21,0,tz);let best=null,d0=0,d1=0;
+  for(let t=t0;t<=t0+14*36e5;t+=6e5){if(sunAltAt(t,lat,lon)>-12)continue;if(!d0)d0=t;d1=t;const a=altOf(ra,dec,t,lat,lon);if(!best||a>best.alt)best={t,alt:a,az:azOf(ra,dec,t,lat,lon)}}
+  if(best)best.edge=best.t===d0?'dusk':best.t===d1?'dawn':'';
+  return {top:90-Math.abs(lat-dec),circ:lat*dec>0&&Math.abs(dec)>90-Math.abs(lat),best,at9:{t:t9,alt:altOf(ra,dec,t9,lat,lon),az:azOf(ra,dec,t9,lat,lon)},tz}}
+function tonightText(f,c,ymd){const R=nightOf(f,c,ymd),nm=f.n,from=c[0],mon=bestMonth(f.p[0]);
+  if(R.top<=0)return `Find it tonight: from ${from}, ${nm} never rises. It stays below the ${f.p[1]<0?'southern':'northern'} horizon all year; you would have to travel ${f.p[1]<0?'south':'north'} to see it. Pick another place below to see where it is up.`;
+  if(!R.best||R.best.alt<8)return `Find it tonight: from ${from}, ${nm} is below the horizon, or too low to see, through tonight's dark hours. It is at its best in the evening sky in ${mon}${R.top<15?', and even then it stays low':''}.`;
+  const when=R.best.edge==='dusk'?`highest just as the sky gets dark, at about ${hmIn(R.best.t,R.tz)}, and lower after that`:R.best.edge==='dawn'?`highest just before dawn, at about ${hmIn(R.best.t,R.tz)}`:`highest in the dark at about ${hmIn(R.best.t,R.tz)}`;
+  let s=`Find it tonight: from ${from}, ${nm} is ${when}; then it is ${where(R.best.alt,R.best.az)}.`;
+  if(Math.abs(R.best.t-R.at9.t)>=45*6e4)s+=R.at9.alt>5?` At 9 pm it stands ${where(R.at9.alt,R.at9.az)}.`:R.best.t<R.at9.t?` By 9 pm it is already too low to see.`:` At 9 pm it has not yet risen far enough to see.`;
+  if(R.circ)s+=' From here it never sets.';return s+` Its best evening month is ${mon}. Go outside, let your eyes get used to the dark for ten minutes, and look.`}
+function beatsOf(s,c,ymd){const f=figOf(s.id),ids=[...new Set(f.l.flat())],real=figEdges(f),bri=s.bri??ids.slice().sort((a,b)=>SKY.s[a][2]-SKY.s[b][2])[0];  // s.bri/s.briMag: a story may name the true brightest when the catalogue splits a double star
+  const fig=`${ids.length} stars joined by ${real.size} line${real.size===1?'':'s'}, the brightest being ${s.nm[bri]||SKY.n[bri]||'a star'} (magnitude ${(s.briMag??SKY.s[bri][2]).toFixed(1)})`;
+  const B=s.beats.map(b=>({t:b.t.replace('{fig}',fig),h:b.h||[],x:b.x||[]}));B.push({t:tonightText(f,c,ymd),h:[bri],x:[],last:true});return B}
+// Story of the night: one storied figure high (over 20°) at 9 pm from the place; the same date always gives the same pick
+function nightPick(ymd,c){const t9=localMs(ymd,21,0,placeTz(c));
+  const L=STO.stories.map(s=>({s,f:figOf(s.id)})).filter(o=>o.f).map(o=>({...o,a:altOf(o.f.p[0],o.f.p[1],t9,c[1],c[2])}));
+  let up=L.filter(o=>o.a>20);if(!up.length)up=L.filter(o=>o.a>0);if(!up.length)up=L.slice().sort((a,b)=>b.a-a.a).slice(0,1);
+  const [y,m,d]=ymd.split('-').map(Number),n=Math.round(Date.UTC(y,m-1,d)/864e5);return up[((n%up.length)+up.length)%up.length]}
+const todayIn=c=>ymdIn(Date.now(),placeTz(c));
+function renderChip(){const c=CITIES[placeIx],p=nightPick(todayIn(c),c);$('nightChip').dataset.id=p.s.id;
+  $('nightTxt').innerHTML=`Story of the night: <b>${esc(p.f.n)}</b>, ${p.a>0?`up at 9 pm from ${esc(c[0])}`:`best seen another month from ${esc(c[0])}`}`;
+  $('nightChip').setAttribute('aria-label',`Story of the night: ${p.f.n}. Play its story.`)}
+// the sky during a story: the figure drawn line by line, the stars of this part of the story ringed and named
+function drawStory(){const f=cur,B=ST.b[ST.i],hs=new Set(B.h),xs=new Set(B.x),fs=new Set(f.l.flat()),rm=reduced();
+  const segs=[],seen=new Set();for(const p of f.l)for(let i=1;i<p.length;i++){const k=edgeKey(p[i-1],p[i]);if(p[i]!==p[i-1]&&!seen.has(k)){seen.add(k);segs.push([p[i-1],p[i]])}}
+  const ln=(p,q,st,cls,dl)=>`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" pathLength="1" stroke="${st}" stroke-linecap="round" ${cls}${dl!=null&&!rm?` style="animation-delay:${dl.toFixed(2)}s"`:''}/>`;
+  let s='<defs><filter id="stglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>';
+  for(const t of shown){const r=Math.max(1.1,5.4-1.05*t.m);s+=`<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${r.toFixed(2)}" fill="${col(t.bv)}" opacity="${fs.has(t.i)||xs.has(t.i)?1:.5}"/>`}
+  const first=ST.i===0,dl=Math.min(.22,2.8/Math.max(1,segs.length));let k=0,g='',lines='';
+  for(const [a,b] of segs){const p=pos(a),q=pos(b);if(!p||!q)continue;
+    if(first){g+=ln(p,q,'#e8c46a','class="stl" stroke-width="5" opacity=".35"',k*dl);lines+=ln(p,q,'#e8c46a','class="stl" stroke-width="2.2"',k*dl);k++}
+    else lines+=ln(p,q,'#e8c46a','stroke-width="1.8" opacity=".55"',null)}
+  if(!first){let j=0;for(const [a,b] of segs){if(!hs.has(a)&&!hs.has(b))continue;const p=pos(a),q=pos(b);if(!p||!q)continue;
+    g+=ln(p,q,'#ffe3a0','class="stl" stroke-width="6" opacity=".4"',j*.16);lines+=ln(p,q,'#ffe9b8','class="stl" stroke-width="2.6"',j*.16);j++}}
+  s+=`<g filter="url(#stglow)">${g}</g>${lines}`;
+  const label=(t,txt,color,dy=-9)=>{const right=t.x>W-96;return `<text class="stfade" x="${(right?t.x-12:t.x+12).toFixed(1)}" y="${(t.y+dy).toFixed(1)}" font-size="13" fill="${color}" text-anchor="${right?'end':'start'}">${esc(txt)}</text>`};
+  const after=first&&!rm?(k*dl+.3).toFixed(2):'0';
+  const named=new Set([...hs].sort((a,b)=>SKY.s[a][2]-SKY.s[b][2]).slice(0,4));  // at most four names, the brightest, so labels do not pile up
+  for(const i of hs){const t=pos(i);if(!t)continue;const r=Math.max(1.1,5.4-1.05*t.m);
+    s+=`<g class="stfade" style="animation-delay:${after}s"><circle class="sth" cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${(r+7).toFixed(1)}" fill="none" stroke="#ffd98a" stroke-width="1.6"/>${named.has(i)&&(ST.s.nm[i]||SKY.n[i])?label(t,ST.s.nm[i]||SKY.n[i],'#ffe3a0'):''}</g>`}
+  let xl=false;for(const i of xs){const t=pos(i);if(!t)continue;s+=`<circle class="sth stfade" cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="9" fill="none" stroke="#9ee7ff" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+    if(!xl&&ST.s.nm[i]){s+=label(t,ST.s.nm[i],'#9ee7ff',22);xl=true}}
+  s+=`<text x="10" y="18" font-size="12" fill="#8a97a8">N ↑</text><text x="${W-30}" y="${W-10}" font-size="12" fill="#8a97a8">W →</text>`;
+  s+=`<text x="${W-10}" y="18" font-size="12" fill="#e8c46a" text-anchor="end">${ST.i+1} / ${ST.b.length}</text>`;
+  $('sky').innerHTML=s;$('sky').setAttribute('aria-label',`${f.n}, part ${ST.i+1} of ${ST.b.length} of its story; ${[...hs,...xs].map(i=>ST.s.nm[i]||SKY.n[i]).filter(Boolean).join(', ')||'the whole figure'} marked`)}
+function openStory(id,play){const s=storyOf(id);if(!s)return;if(ST){clearTimeout(ST.timer);hush()}if(mode!=='find')setMode('find');
+  const c=CITIES[placeIx];ST={s,i:0,play:false,timer:0,b:beatsOf(s,c,todayIn(c))};choose(id);
+  const f=cur;$('stH').innerHTML=`${esc(f.n)} · ${esc(s.title)}${f.hi?`<small lang="hi">${esc(f.hi)}</small>`:''}`;
+  $('stSrc').innerHTML=`<b>Sources:</b> ${esc(s.src)}`;$('stPick').value=s.id;
+  $('skyCard').classList.add('storying');$('story').hidden=false;
+  try{history.replaceState(null,'','#story-'+s.id)}catch(e){}
+  go(0);$('skyCard').scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'});$('story').focus({preventScroll:true});if(play)setPlay(true)}
+function closeStory(){if(!ST)return;clearTimeout(ST.timer);hush();ST=null;$('skyCard').classList.remove('storying');$('story').hidden=true;
+  try{if(/^#story-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}draw();result()}
+function go(i){if(!ST)return;clearTimeout(ST.timer);ST.i=Math.max(0,Math.min(ST.b.length-1,i));const B=ST.b[ST.i];
+  $('stText').textContent=B.t;
+  $('stDots').innerHTML=ST.b.map((b,j)=>`<button type="button" data-j="${j}" class="${j<ST.i?'done':''}" aria-label="Part ${j+1} of ${ST.b.length}${b.last?': find it tonight':''}"${j===ST.i?' aria-current="step"':''}></button>`).join('');
+  $('stBack').disabled=ST.i===0;$('stNext').disabled=ST.i===ST.b.length-1;
+  draw();if(READ)say(B.t);schedule()}
+function schedule(){if(!ST||!ST.play)return;clearTimeout(ST.timer);const B=ST.b[ST.i],ms=Math.max(5200,B.t.length*62)+(ST.i===0?2600:0);
+  ST.timer=setTimeout(auto,READ&&VOICE?ms*2.5:ms)}  // while reading aloud the voice moves on; this is only a fallback
+function auto(){if(!ST||!ST.play)return;if(ST.i>=ST.b.length-1){setPlay(false);return}go(ST.i+1)}
+function setPlay(p){if(!ST)return;if(p&&ST.i>=ST.b.length-1){ST.play=true;go(0)}ST.play=p;$('stPlay').textContent=p?'Pause':'Play';$('stPlay').setAttribute('aria-label',p?'Pause the story':'Play the story');
+  if(p)schedule();else clearTimeout(ST.timer)}
+// read aloud only with a voice already on this device (localService), so no text leaves the phone
+function pickVoice(){try{const V=speechSynthesis.getVoices().filter(v=>v.localService&&/^en/i.test(v.lang));VOICE=V.find(v=>/en[-_]IN/i.test(v.lang))||V.find(v=>v.default)||V[0]||null}catch(e){VOICE=null}
+  $('stRead').hidden=$('stVoice').hidden=!VOICE}
+function hush(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}UTT=null}
+function say(t){if(!VOICE)return;hush();const u=new SpeechSynthesisUtterance(t);u.voice=VOICE;u.lang=VOICE.lang;u.rate=.95;UTT=u;
+  u.onend=()=>{if(ST&&ST.play&&UTT===u){clearTimeout(ST.timer);ST.timer=setTimeout(auto,900)}};try{speechSynthesis.speak(u)}catch(e){}}
+function initStories(d){if(!d||!Array.isArray(d.stories))return;STO=d;
+  const list=STO.stories.map(s=>figOf(s.id)).filter(Boolean).sort((a,b)=>a.n.localeCompare(b.n));
+  $('stPick').innerHTML=list.map(f=>`<option value="${f.id}">${esc(f.n)} · ${esc(storyOf(f.id).title)}</option>`).join('');
+  $('stCity').innerHTML=CITIES.map((c,i)=>`<option value="${i}">Seen from ${i===OWNP?'your saved place, ':''}${esc(c[0])}</option>`).join('');$('stCity').value=String(placeIx);
+  renderChip();$('storybar').hidden=false;info();storyChecks();
+  if(window.speechSynthesis&&window.SpeechSynthesisUtterance){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+  const m=/^#story-([A-Za-z]{3})$/.exec(location.hash);if(m&&storyOf(m[1]))openStory(m[1],false)}
+function loadStories(){if(STORY_INLINE)initStories(STORY_INLINE);else fetch('data/stories.json').then(r=>r.ok?r.json():null).then(initStories).catch(()=>{})}
+$('tell').onclick=()=>openStory(cur.id,true);
+$('nightChip').onclick=()=>openStory($('nightChip').dataset.id,true);
+$('stModeBtn').onclick=()=>openStory(storyOf(cur.id)?cur.id:$('nightChip').dataset.id,true);
+$('stClose').onclick=()=>{closeStory();$('tell').focus()};
+$('stBack').onclick=()=>go(ST.i-1);$('stNext').onclick=()=>go(ST.i+1);
+$('stPlay').onclick=()=>setPlay(!ST.play);
+$('stRead').onclick=()=>{READ=!READ;$('stRead').setAttribute('aria-pressed',READ);if(READ&&ST)say(ST.b[ST.i].t);else hush();if(ST&&ST.play)schedule()};
+$('stDots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.j)});
+$('stPick').addEventListener('change',()=>openStory($('stPick').value,false));
+$('stCity').addEventListener('change',()=>{placeIx=+$('stCity').value;renderChip();if(ST){const c=CITIES[placeIx],i=ST.i;ST.b=beatsOf(ST.s,c,todayIn(c));go(i)}});
+$('story').addEventListener('keydown',e=>{if(!ST||e.target.tagName==='SELECT')return;
+  if(e.key==='ArrowRight'){e.preventDefault();go(ST.i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(ST.i-1)}else if(e.key==='Escape'){e.preventDefault();closeStory();$('tell').focus()}});
+window.addEventListener('hashchange',()=>{const m=/^#story-([A-Za-z]{3})$/.exec(location.hash);if(m&&storyOf(m[1])&&(!ST||ST.s.id!==m[1]))openStory(m[1],false)});
+
+// checks on fixed inputs: Riverside, 29 December 2026
+function storyChecks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  const S=STO.stories,missing=S.filter(s=>!figOf(s.id)).map(s=>s.id);
+  c('Story mode: every storied figure is in the catalogue','16 to 20 stories, none missing',`${S.length} stories${missing.length?'; missing: '+missing.join(', '):', none missing'}`,!missing.length&&S.length>=16&&S.length<=20);
+  const badH=[],keep=cur;for(const s of S){const f=figOf(s.id);if(!f)continue;const fs=new Set(f.l.flat());cur=f;layout();
+    s.beats.forEach((b,j)=>{for(const i of b.h||[])if(!SKY.s[i]||!fs.has(i))badH.push(`${s.id} part ${j+1}: ${i}`);
+      for(const i of b.x||[])if(!SKY.s[i]||!pos(i))badH.push(`${s.id} part ${j+1}: extra ${i} not in view`)})}
+  cur=keep;layout();
+  c('Every marked star exists and lies on its figure\'s lines (extras such as the Pleiades and Alcor: inside the drawn view)','all',badH.length?badH.slice(0,4).join('; '):'all',!badH.length);
+  const RV=['Riverside',33.95,-117.40,'America/Los_Angeles'],DAY='2026-12-29';
+  const short=S.filter(s=>figOf(s.id)&&(beatsOf(s,RV,DAY).length<4||!String(s.src||'').trim()||!s.beats[0].t.includes('{fig}')));
+  c('Every story has at least 4 parts, a Sources line, and a first part worked out from the catalogue','all',short.length?short.map(s=>s.id).join(', '):`all ${S.length}`,!short.length);
+  const p1=nightPick(DAY,RV),p2=nightPick(DAY,RV),a=altOf(p1.f.p[0],p1.f.p[1],localMs(DAY,21,0,RV[3]),RV[1],RV[2]);
+  c('Story of the night, Riverside, 29 Dec 2026: a figure above the horizon at 9 pm','above 0°',`${p1.f.n}, ${a.toFixed(1)}° up`,a>0);
+  c('Same date, same place: same story of the night','same twice',`${p1.s.id}, ${p2.s.id}`,p1.s.id===p2.s.id);
+  const t9=localMs(DAY,21,0,RV[3]);c('9 pm in Riverside on 29 Dec 2026 is 05:00 UT on the 30th (Pacific Standard Time)','2026-12-30T05:00Z',new Date(t9).toISOString().slice(0,16)+'Z',t9===Date.UTC(2026,11,30,5,0));
+  const cru=tonightText(figOf('Cru'),RV,DAY),ori=nightOf(figOf('Ori'),RV,DAY);
+  c('Find it tonight: the Southern Cross from Riverside (34° N)','never rises',cru.includes('never rises')?'never rises':cru.slice(0,60),cru.includes('never rises'));
+  c('Find it tonight: Orion from Riverside, 29 Dec 2026, is highest in the dark around midnight in the south','about 11 pm–1 am, south, 45–75° up',`${hmIn(ori.best.t,ori.tz)}, ${dirOf(ori.best.az)}, ${ori.best.alt.toFixed(0)}°`,dirOf(ori.best.az)==='south'&&ori.best.alt>45&&ori.best.alt<75&&Math.abs((ori.best.t-Date.UTC(2026,11,30,8,0))/36e5)<1.6);
+  const astro=[];for(const s of S)for(const b of s.beats)if(ASTRO.test(b.t))astro.push(s.id+': '+b.t.match(ASTRO)[0]);
+  c('No fortune-telling in any story (no "your fate", "luck", "destiny", "you will" …)','none',astro.length?astro.join('; '):'none',!astro.length);
+  const myth=S.filter(s=>s.beats.some(b=>/\b(Zeus|gods?|goddess|nymphs?|monster|turned into|prayed)\b/.test(b.t))&&!s.beats.some(b=>/as the old (greek )?story goes|in the old|old vedic|as the puranas tell|in an old|the story lets|the chinese and japanese story/i.test(b.t)));
+  c('Myths are told as stories ("as the old story goes"), never as fact','every story with gods or monsters says so',myth.length?'no story label: '+myth.map(s=>s.id).join(', '):'all labelled',!myth.length);
+  $('starchk').querySelector('tbody').insertAdjacentHTML('beforeend',rows.join(''))}
 
 // ---------- checks that need no network ----------
 function checks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);

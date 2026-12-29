@@ -1,0 +1,874 @@
+{
+ "about": "Story mode for stars.html. Short star stories retold in Golapada's own plain words (nothing copied). Star numbers are rows of data/sky.json 's'; 'h' stars must lie on the figure's lines, 'x' stars are nearby extras (the Pleiades, Alcor). {fig} in a first beat is filled in by the page from sky.json. The last beat, 'Find it tonight', is worked out by the page. Myths are told as stories, not as fact; no astrology.",
+ "stories": [
+  {
+   "id": "Ori",
+   "title": "The Hunter",
+   "nm": {
+    "398": "Betelgeuse",
+    "332": "Rigel",
+    "348": "Bellatrix",
+    "362": "Meissa",
+    "374": "Alnitak",
+    "366": "Alnilam",
+    "357": "Mintaka",
+    "384": "Saiph"
+   },
+   "beats": [
+    {
+     "t": "Orion: {fig}. Find the belt first: three stars in a short, straight row.",
+     "h": [
+      374,
+      366,
+      357
+     ]
+    },
+    {
+     "t": "Above the belt sits Betelgeuse, his red shoulder, a huge old star near the end of its life. Below it shines Rigel, his blue-white knee, younger and much hotter. Look at the two side by side and you can see the difference in colour.",
+     "h": [
+      398,
+      332
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, Orion was a giant hunter who boasted he could kill any beast on Earth. A scorpion was sent to sting him. Both were set in the sky, but on opposite sides, so Orion sets just as the Scorpion rises.",
+     "h": [
+      348,
+      398,
+      332,
+      384
+     ]
+    },
+    {
+     "t": "Indian sky-watchers know two nakshatras here: Mrigashira, the deer's head, at the little group by Meissa, and Ardra, the red star Betelgeuse. In an old Vedic tale this is a deer, and the three belt stars are the arrow shot at it by the hunter Sirius.",
+     "h": [
+      362,
+      398,
+      374,
+      366,
+      357
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Orion); the nakshatra list on Golapada's Tonight page; Aitareya Brahmana 3.33 (the deer and the arrow), as read in B. G. Tilak, The Orion (1893)."
+  },
+  {
+   "id": "UMa",
+   "title": "The Great Bear",
+   "nm": {
+    "768": "Dubhe",
+    "765": "Merak",
+    "821": "Phecda",
+    "835": "Megrez",
+    "890": "Alioth",
+    "920": "Mizar",
+    "940": "Alkaid",
+    "923": "Alcor"
+   },
+   "beats": [
+    {
+     "t": "Ursa Major, the Great Bear: {fig}. Seven bright stars inside it make the Big Dipper, a ladle with a bent handle.",
+     "h": [
+      768,
+      765,
+      821,
+      835,
+      890,
+      920,
+      940
+     ]
+    },
+    {
+     "t": "The two stars at the end of the bowl, Merak and Dubhe, are the Pointers. Follow the line from Merak through Dubhe about five times as far again, and you reach Polaris, the Pole Star.",
+     "h": [
+      765,
+      768
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, the huntress Callisto was turned into a bear, and Zeus lifted her into the sky by the tail. That is why this bear has such a long tail: the handle of the Dipper.",
+     "h": [
+      890,
+      920,
+      940
+     ]
+    },
+    {
+     "t": "In India the seven stars are the Saptarishi, the seven sages. The middle star of the handle is the sage Vasishtha (Mizar), and the faint star right beside it is his wife Arundhati (Alcor). At Hindu weddings the couple is shown this faithful pair.",
+     "h": [
+      920
+     ],
+     "x": [
+      923
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Ursa Major); the Saptarishi on Golapada's Tonight page; the Arundhati custom of Hindu weddings, set down in the old Grihya Sutras (household rule books)."
+  },
+  {
+   "id": "UMi",
+   "title": "The Little Bear",
+   "nm": {
+    "68": "Polaris",
+    "1020": "Kochab",
+    "1057": "Pherkad"
+   },
+   "beats": [
+    {
+     "t": "Ursa Minor, the Little Bear: {fig}. Its stars make a small, faint dipper whose handle ends at Polaris.",
+     "h": [
+      68
+     ]
+    },
+    {
+     "t": "Polaris sits less than a degree from the north pole of the sky. As the Earth spins, every other star circles round it while Polaris hardly moves. How high it stands above your horizon is about your latitude.",
+     "h": [
+      68
+     ]
+    },
+    {
+     "t": "Kochab and Pherkad, at the end of the bowl, are called the Guardians of the Pole. Through the night they wheel round Polaris like the hand of a slow clock.",
+     "h": [
+      1020,
+      1057
+     ]
+    },
+    {
+     "t": "In India the Pole Star is Dhruva. As the Puranas tell it, the boy prince Dhruva prayed so steadily that Vishnu gave him a place that never moves: the still centre of the turning sky.",
+     "h": [
+      68
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Ursa Minor); the Vishnu Purana and Bhagavata Purana (the story of Dhruva), with Dhruva as on Golapada's Tonight page."
+  },
+  {
+   "id": "Cas",
+   "title": "The Queen",
+   "nm": {
+    "25": "Schedar",
+    "2": "Caph",
+    "41": "Gamma Cas",
+    "65": "Ruchbah",
+    "87": "Segin"
+   },
+   "beats": [
+    {
+     "t": "Cassiopeia, the Queen: {fig}. Five stars make a W, or an M, depending on the hour. Look for it on the far side of Polaris from the Big Dipper.",
+     "h": [
+      2,
+      25,
+      41,
+      65,
+      87
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, Queen Cassiopeia boasted that she was more beautiful than the sea nymphs. As a punishment she was set on her throne in the sky, circling the pole, so for half of each night she hangs upside down.",
+     "h": [
+      25
+     ]
+    },
+    {
+     "t": "Modern Hindi star maps call her Sharmishtha, after a princess in the Mahabharata. It is a modern name, chosen to echo the Greek family: Devayani (Andromeda) and Yayati (Perseus) are her neighbours there too.",
+     "h": [
+      25,
+      41
+     ]
+    },
+    {
+     "t": "In 1572 the Danish astronomer Tycho Brahe saw a brand-new star blaze up just beyond the W, near Caph. It was an exploding star, a supernova, and it helped show that the heavens do change.",
+     "h": [
+      2,
+      41
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Cassiopeia); Hindi names from d3-celestial (Olaf Frohn); Tycho Brahe, De Nova Stella (1573)."
+  },
+  {
+   "id": "And",
+   "title": "The Princess",
+   "nm": {
+    "1": "Alpheratz",
+    "51": "Mirach",
+    "106": "Almach"
+   },
+   "beats": [
+    {
+     "t": "Andromeda: {fig}. Her stars run in a long line from one corner of the Great Square of Pegasus: Alpheratz, then Mirach, then Almach.",
+     "h": [
+      1,
+      51,
+      106
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, Princess Andromeda was chained to a rock by the sea as an offering to a sea monster, to pay for her mother Cassiopeia's boasting. The hero Perseus flew by just in time and set her free.",
+     "h": [
+      1
+     ]
+    },
+    {
+     "t": "From Mirach, hop up past two fainter stars. Just beside the second, on a dark night, is a faint, long smudge: the Andromeda Galaxy, about 2.5 million light-years away, the most distant thing most people can see with no telescope.",
+     "h": [
+      51,
+      43,
+      37
+     ]
+    },
+    {
+     "t": "Modern Hindi maps call her Devayani, after the Mahabharata princess who married King Yayati. The name was picked to echo Andromeda and Perseus, side by side in the sky.",
+     "h": [
+      51,
+      106
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Andromeda); Hindi names from d3-celestial (Olaf Frohn); NASA (distance to the Andromeda Galaxy)."
+  },
+  {
+   "id": "Per",
+   "title": "The Hero",
+   "nm": {
+    "188": "Mirfak",
+    "172": "Algol"
+   },
+   "beats": [
+    {
+     "t": "Perseus: {fig}. Its brightest star, Mirfak, sits in a curving arc of stars between Cassiopeia and the Pleiades.",
+     "h": [
+      188
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, Perseus cut off the head of Medusa, whose look turned people to stone. On his way home he rescued Andromeda. In the sky he holds Medusa's head in one hand.",
+     "h": [
+      188,
+      172
+     ]
+    },
+    {
+     "t": "Algol, the Demon Star, marks Medusa's eye. Every 2 days and about 21 hours it fades for a few hours, because a dimmer partner star passes in front of it. You can watch it dim from one night to the next.",
+     "h": [
+      172
+     ]
+    },
+    {
+     "t": "Every August the Perseid meteors seem to fly out of this part of the sky. They are grains of dust left behind by Comet Swift–Tuttle, burning up high in our air.",
+     "h": [
+      188,
+      145
+     ]
+    },
+    {
+     "t": "Modern Hindi maps call the figure Yayati, the king of the Mahabharata, beside Devayani (Andromeda) and Sharmishtha (Cassiopeia).",
+     "h": [
+      188
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Perseus); AAVSO (Algol's period); NASA (the Perseids and Comet Swift–Tuttle); Hindi names from d3-celestial (Olaf Frohn)."
+  },
+  {
+   "id": "Tau",
+   "title": "The Bull",
+   "nm": {
+    "279": "Aldebaran",
+    "349": "Elnath",
+    "219": "Pleiades"
+   },
+   "beats": [
+    {
+     "t": "Taurus, the Bull: {fig}. A V of stars makes the bull's face, with orange Aldebaran as its glowing eye, and two long horns reach out toward Elnath.",
+     "h": [
+      279,
+      349
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, Zeus turned himself into a beautiful white bull to carry Princess Europa away across the sea. Only the front half of the bull shows, as if it were wading out of the water.",
+     "h": [
+      279,
+      349
+     ]
+    },
+    {
+     "t": "On the bull's shoulder sits a tiny, misty cluster: the Pleiades, the Seven Sisters; most eyes count six. In India they are Krittika, the six mothers who nursed the young god Kartikeya, which is how he got his name.",
+     "x": [
+      219,
+      222,
+      211,
+      215
+     ]
+    },
+    {
+     "t": "Aldebaran is the nakshatra Rohini, 'the red one'. In an old Vedic story the Moon loved Rohini most of all his 27 wives, the nakshatras, and lingered with her. Every month the Moon still passes close by.",
+     "h": [
+      279
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Taurus; the Pleiades); the nakshatra list on Golapada's Tonight page; the Mahabharata (Krittika and Kartikeya); Taittiriya Samhita 2.3.5 (the Moon and Rohini)."
+  },
+  {
+   "id": "Gem",
+   "title": "The Twins",
+   "nm": {
+    "518": "Castor",
+    "536": "Pollux",
+    "442": "Alhena"
+   },
+   "beats": [
+    {
+     "t": "Gemini, the Twins: {fig}. Two bright stars side by side, Castor and Pollux, are the twins' heads; their bodies run down toward Orion.",
+     "h": [
+      518,
+      536
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, Castor and Pollux were twin brothers. When Castor was killed, Pollux, who could not die, begged to share his life with him, so the two stay together, half their time in the sky.",
+     "h": [
+      518,
+      536,
+      442
+     ]
+    },
+    {
+     "t": "Look closely: Pollux glows a little orange and Castor is white. Castor is really six stars bound together, though to the eye it is one point of light.",
+     "h": [
+      518
+     ]
+    },
+    {
+     "t": "In India the twin stars are Punarvasu, 'good again', the seventh nakshatra. The Hindi name of the figure, Mithuna, means a pair.",
+     "h": [
+      518,
+      536
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Gemini); the nakshatra list on Golapada's Tonight page; Hindi names from d3-celestial (Olaf Frohn)."
+  },
+  {
+   "id": "Leo",
+   "title": "The Lion",
+   "nm": {
+    "703": "Regulus",
+    "814": "Denebola",
+    "712": "Algieba",
+    "777": "Zosma"
+   },
+   "beats": [
+    {
+     "t": "Leo, the Lion: {fig}. A backward question mark, the Sickle, makes his head and mane, with Regulus at the bottom as his heart.",
+     "h": [
+      703,
+      700,
+      712,
+      707,
+      691,
+      685
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, this is the lion of Nemea, whose skin no weapon could pierce. Heracles beat it with his bare hands, the first of his twelve labours.",
+     "h": [
+      703,
+      712
+     ]
+    },
+    {
+     "t": "Denebola, at the back, is the lion's tail. Every November the Leonid meteors seem to come out of the Sickle; in some years they have fallen like rain.",
+     "h": [
+      814
+     ]
+    },
+    {
+     "t": "In India Regulus is Magha, 'the mighty', and the lion's back and tail are Purva and Uttara Phalguni, at Zosma and Denebola. The Hindi name for Leo, Simha, also means lion.",
+     "h": [
+      703,
+      777,
+      814
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Leo); the nakshatra list on Golapada's Tonight page; NASA (the Leonids)."
+  },
+  {
+   "id": "Sco",
+   "title": "The Scorpion",
+   "nm": {
+    "1151": "Antares",
+    "1218": "Shaula",
+    "1103": "Dschubba",
+    "1115": "Acrab",
+    "1222": "Sargas"
+   },
+   "beats": [
+    {
+     "t": "Scorpius, the Scorpion: {fig}. A long hook of stars curls down to the sting, Shaula, and red Antares glows in the middle as its heart.",
+     "h": [
+      1151,
+      1218
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, this is the scorpion that killed Orion. The two were put at opposite ends of the sky, so when the Scorpion rises in the east, Orion slips away in the west.",
+     "h": [
+      1218,
+      1222
+     ]
+    },
+    {
+     "t": "Antares means 'rival of Mars', for its red colour. It is a supergiant so big that, put where the Sun is, it would swallow the orbit of Mars.",
+     "h": [
+      1151
+     ]
+    },
+    {
+     "t": "In India this is Vrishchika, the scorpion. Its head is the nakshatra Anuradha; red Antares is Jyeshtha, 'the eldest'; and the curled tail is Mula, 'the root'.",
+     "h": [
+      1103,
+      1100,
+      1115,
+      1151,
+      1218
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Scorpius); the nakshatra list on Golapada's Tonight page; NASA (the size of Antares)."
+  },
+  {
+   "id": "Sgr",
+   "title": "The Archer",
+   "nm": {
+    "1284": "Kaus Australis",
+    "1279": "Kaus Media",
+    "1290": "Kaus Borealis",
+    "1263": "Alnasl",
+    "1338": "Ascella",
+    "1320": "Nunki"
+   },
+   "beats": [
+    {
+     "t": "Sagittarius, the Archer: {fig}. Most people find the Teapot first: a handful of stars with a lid, a handle and a spout.",
+     "h": [
+      1284,
+      1279,
+      1290,
+      1263,
+      1338,
+      1320
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, the Archer is a centaur, half man and half horse, with his bow drawn and his arrow aimed at the heart of the Scorpion next door.",
+     "h": [
+      1263,
+      1279
+     ]
+    },
+    {
+     "t": "The steam rising from the spout is the Milky Way at its thickest. Just beyond the spout lies the centre of our galaxy, about 26,000 light-years away, hidden behind dust.",
+     "h": [
+      1263
+     ]
+    },
+    {
+     "t": "In India this is Dhanu, the bow. The Teapot holds two nakshatras, Purva Ashadha and Uttara Ashadha, 'the earlier and the later unconquered'; Uttara Ashadha is marked by Nunki.",
+     "h": [
+      1279,
+      1284,
+      1320
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Sagittarius); the nakshatra list on Golapada's Tonight page; NASA (distance to the centre of the Milky Way)."
+  },
+  {
+   "id": "Cyg",
+   "title": "The Swan",
+   "nm": {
+    "1453": "Deneb",
+    "1369": "Albireo",
+    "1433": "Sadr"
+   },
+   "beats": [
+    {
+     "t": "Cygnus, the Swan: {fig}. Its stars make a big cross lying along the Milky Way, so it is also called the Northern Cross. Deneb is the swan's tail and Albireo its beak.",
+     "h": [
+      1453,
+      1369
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, Zeus took the shape of a swan, and here the bird flies down the river of the Milky Way with its long neck stretched out. Modern Hindi maps call it Hamsa, the same bird.",
+     "h": [
+      1433,
+      1369
+     ]
+    },
+    {
+     "t": "Deneb looks only fairly bright, but it is one of the most powerful stars you can see with the eye alone: tens of thousands of times as bright as the Sun, shining from well over a thousand light-years away.",
+     "h": [
+      1453
+     ]
+    },
+    {
+     "t": "Albireo, the beak, is a lovely sight in a small telescope: one star gold, the other blue. Deneb, Vega and Altair together make the Summer Triangle.",
+     "h": [
+      1369,
+      1453
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Cygnus); Hindi names from d3-celestial (Olaf Frohn)."
+  },
+  {
+   "id": "Lyr",
+   "title": "The Lyre",
+   "nm": {
+    "1302": "Vega",
+    "1316": "Sheliak",
+    "1333": "Sulafat"
+   },
+   "beats": [
+    {
+     "t": "Lyra, the Lyre: {fig}. A small box of faint stars hangs beside Vega, one of the brightest stars in the sky.",
+     "h": [
+      1302
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, this is the lyre of Orpheus, whose music could charm rocks and trees. After he died, it was placed among the stars.",
+     "h": [
+      1316,
+      1333
+     ]
+    },
+    {
+     "t": "In India Vega is Abhijit, 'the victorious'. The oldest lists had 28 nakshatras with Abhijit among them; later lists count 27 and leave it out, since Vega lies far north of the Moon's path.",
+     "h": [
+      1302
+     ]
+    },
+    {
+     "t": "In China and Japan, Vega is the Weaver Girl and Altair is the Cowherd, two lovers kept apart by the river of the Milky Way. The story lets them meet once a year, on the seventh night of the seventh month: the Qixi and Tanabata festivals.",
+     "h": [
+      1302
+     ]
+    },
+    {
+     "t": "The Earth's axis slowly wobbles, like a spinning top. About 12,000 years from now it points near Vega, and Vega takes a turn as the Pole Star.",
+     "h": [
+      1302
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Lyra; the Weaver and the Cowherd); the nakshatra list on Golapada's Tonight page; Surya Siddhanta, tr. E. Burgess (1860), ch. 8 (Abhijit); Golapada's precession page."
+  },
+  {
+   "id": "Aql",
+   "title": "The Eagle",
+   "nm": {
+    "1390": "Altair",
+    "1385": "Tarazed",
+    "1400": "Alshain"
+   },
+   "beats": [
+    {
+     "t": "Aquila, the Eagle: {fig}. Bright Altair sits between two fainter stars, Tarazed and Alshain, in a short, straight row.",
+     "h": [
+      1385,
+      1390,
+      1400
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, this eagle carried the thunderbolts of Zeus, and once swept the shepherd boy Ganymede up to serve the gods.",
+     "h": [
+      1390
+     ]
+    },
+    {
+     "t": "In India Altair is Shravana, 'hearing', together with its two neighbours. Some later writers link the three stars in a row with the three strides of Vishnu.",
+     "h": [
+      1385,
+      1390,
+      1400
+     ]
+    },
+    {
+     "t": "In the Chinese and Japanese story, Altair is the Cowherd, across the Milky Way from Vega, the Weaver Girl. Altair also spins very fast, once every nine hours or so; the Sun takes almost a month.",
+     "h": [
+      1390
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Aquila; the Weaver and the Cowherd); the nakshatra list on Golapada's Tonight page."
+  },
+  {
+   "id": "CMa",
+   "title": "The Great Dog",
+   "nm": {
+    "455": "Sirius",
+    "475": "Adhara",
+    "482": "Wezen",
+    "432": "Mirzam"
+   },
+   "beats": [
+    {
+     "t": "Canis Major, the Great Dog: {fig}. That star, Sirius, is the brightest of the whole night sky.",
+     "h": [
+      455
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, this is one of Orion's hunting dogs, following at his heels. To find it, follow Orion's belt down and to the left.",
+     "h": [
+      455,
+      432
+     ]
+    },
+    {
+     "t": "Sirius looks so bright mostly because it is close: about 8.6 light-years away. It has a tiny white dwarf partner, Sirius B, far too faint to see without a big telescope.",
+     "h": [
+      455
+     ]
+    },
+    {
+     "t": "In India Sirius is Lubdhaka or Mrigavyadha, 'the deer hunter'. In the old Vedic tale the hunter aims his arrow at the deer in Orion, and the Hindi name of the figure, Brihad Lubdhaka, means the great hunter.",
+     "h": [
+      455
+     ]
+    },
+    {
+     "t": "In ancient Egypt, the first sight of Sirius before dawn each summer came just before the Nile flood, and it helped set their calendar.",
+     "h": [
+      455,
+      475,
+      482
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Canis Major); Aitareya Brahmana 3.33, as read in B. G. Tilak, The Orion (1893); Hindi names from d3-celestial (Olaf Frohn); NASA (Sirius B)."
+  },
+  {
+   "id": "Cru",
+   "title": "The Southern Cross",
+   "nm": {
+    "850": "Acrux",
+    "881": "Mimosa",
+    "858": "Gacrux",
+    "834": "Imai"
+   },
+   "beats": [
+    {
+     "t": "Crux, the Southern Cross: {fig}. It is the smallest of all 88 constellations, but its four bright stars make it easy to know. Acrux looks like one star but is a close double; the star map lists its two parts separately.",
+     "h": [
+      850,
+      881,
+      858,
+      834
+     ]
+    },
+    {
+     "t": "The long arm points south. Follow it from Gacrux through Acrux about four and a half times as far again, and you reach the south pole of the sky, where no bright star marks the spot.",
+     "h": [
+      858,
+      850
+     ]
+    },
+    {
+     "t": "Beside the Cross lies a dark patch in the Milky Way, the Coalsack, a cloud of dust. Many Aboriginal Australian peoples see it as the head of the Emu in the Sky, whose long neck and body are the dark lanes stretching along the Milky Way.",
+     "h": [
+      881,
+      850
+     ]
+    },
+    {
+     "t": "The Cross flies on the flags of Australia, New Zealand, Brazil, Papua New Guinea and Samoa. Modern Hindi maps call it Trishanku, after the king in the Ramayana who was left hanging in a sky of his own.",
+     "h": [
+      850,
+      881,
+      858,
+      834
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Crux); R. P. Norris and D. W. Hamacher, Australian Aboriginal astronomy (the Emu in the Sky); the Ramayana, Bala Kanda (Trishanku); Hindi names from d3-celestial (Olaf Frohn). Acrux combined magnitude about 0.8 (Yale Bright Star Catalogue, both components).",
+   "bri": 850,
+   "briMag": 0.8
+  },
+  {
+   "id": "Cen",
+   "title": "The Centaur",
+   "nm": {
+    "997": "Rigil Kentaurus",
+    "957": "Hadar",
+    "960": "Menkent"
+   },
+   "beats": [
+    {
+     "t": "Centaurus, the Centaur: {fig}. Its two brightest stars, Rigil Kentaurus (Alpha Centauri) and Hadar, are the Pointers to the Southern Cross.",
+     "h": [
+      997,
+      957
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, this is Chiron, the wisest of the centaurs, who taught heroes such as Jason and Achilles. Struck by a poisoned arrow that could not kill him, he gave up his life and was placed among the stars.",
+     "h": [
+      960
+     ]
+    },
+    {
+     "t": "Alpha Centauri is the nearest star system to the Sun, about 4.4 light-years away. Its faint third member, Proxima Centauri, is the closest single star of all, and it has at least one planet.",
+     "h": [
+      997
+     ]
+    },
+    {
+     "t": "Inside the Centaur, Omega Centauri looks like a fuzzy star to the eye. It is a ball of millions of stars, the biggest cluster of its kind around our galaxy.",
+     "h": [
+      950,
+      934
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Centaurus); ESO (Proxima Centauri and its planet); NASA (Omega Centauri)."
+  },
+  {
+   "id": "Peg",
+   "title": "The Winged Horse",
+   "nm": {
+    "1604": "Markab",
+    "1602": "Scheat",
+    "5": "Algenib",
+    "1": "Alpheratz",
+    "1515": "Enif"
+   },
+   "beats": [
+    {
+     "t": "Pegasus, the Winged Horse: {fig}. Four stars make the Great Square, the horse's body: Markab, Scheat, Algenib, and Alpheratz, which it shares with Andromeda.",
+     "h": [
+      1604,
+      1602,
+      5,
+      1
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, Pegasus sprang up when Perseus cut off Medusa's head. Later the hero Bellerophon rode him into battle against the monster Chimera.",
+     "h": [
+      1515
+     ]
+    },
+    {
+     "t": "Only the front half of the horse is shown, and from northern lands he flies upside down. Enif, a little orange star, is his nose.",
+     "h": [
+      1515
+     ]
+    },
+    {
+     "t": "In India the Great Square holds two nakshatras: Purva Bhadrapada at Markab and Scheat, and Uttara Bhadrapada at Algenib and Alpheratz, 'the earlier and the later blessed feet'.",
+     "h": [
+      1604,
+      1602,
+      5,
+      1
+     ]
+    },
+    {
+     "t": "In 1995 a faint star in Pegasus, 51 Pegasi, became the first Sun-like star found to have a planet: a giant world racing round it every four days.",
+     "h": [
+      1586,
+      1583
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Pegasus); the nakshatra list on Golapada's Tonight page; Mayor and Queloz, Nature 378 (1995) (51 Pegasi b)."
+  },
+  {
+   "id": "Dra",
+   "title": "The Dragon",
+   "nm": {
+    "1251": "Eltanin",
+    "1219": "Rastaban",
+    "961": "Thuban"
+   },
+   "beats": [
+    {
+     "t": "Draco, the Dragon: {fig}. Its long body winds between the two Bears, and four stars make its head, led by Eltanin and Rastaban.",
+     "h": [
+      1251,
+      1219,
+      1246,
+      1224
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, this is Ladon, the dragon that guarded a tree of golden apples. Heracles killed it to take the apples, and the dragon was set in the sky.",
+     "h": [
+      1251,
+      1219
+     ]
+    },
+    {
+     "t": "About 4,700 years ago, when the pyramids of Egypt were built, Thuban in the Dragon's tail was the Pole Star. The Earth's axis slowly wobbles, so the Pole Star changes over thousands of years.",
+     "h": [
+      961
+     ]
+    },
+    {
+     "t": "Each October the faint Draconid meteors seem to come from the Dragon's head. They are dust from Comet Giacobini–Zinner.",
+     "h": [
+      1251,
+      1219
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Draco); Golapada's precession page (Thuban); NASA (the Draconids)."
+  },
+  {
+   "id": "CrB",
+   "title": "The Northern Crown",
+   "nm": {
+    "1068": "Alphecca"
+   },
+   "beats": [
+    {
+     "t": "Corona Borealis, the Northern Crown: {fig}. Seven stars make a small half circle, with Alphecca, 'the bright one of the dish', as its jewel.",
+     "h": [
+      1068
+     ]
+    },
+    {
+     "t": "As the old Greek story goes, this is the crown the god Dionysus gave Princess Ariadne at their wedding. He threw it into the sky, and its jewels became stars.",
+     "h": [
+      1068,
+      1059,
+      1079
+     ]
+    },
+    {
+     "t": "Inside the crown lies T Coronae Borealis, a star usually far too faint to see. It blazed up to plain view in 1866 and again in 1946, and astronomers have been waiting for it to do so again. If it has flared lately, you will find it in the news.",
+     "h": [
+      1101,
+      1087
+     ]
+    },
+    {
+     "t": "To find the Crown, look between bright orange Arcturus and blue-white Vega for a little cup of stars.",
+     "h": [
+      1063,
+      1110
+     ]
+    }
+   ],
+   "src": "Ian Ridpath, Star Tales (Corona Borealis); AAVSO (T Coronae Borealis)."
+  }
+ ]
+}
