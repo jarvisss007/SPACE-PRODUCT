@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/light-mail.html">
+<meta name="description" content="Send a message at the speed of light and watch it pass the Moon, the Sun, Mars, Voyager 1 and the stars, with live countdowns. Your letters stay on your phone; come back to see how far they have…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="Light Mail · Golapada">
+<meta property="og:description" content="Send a message at the speed of light and watch it pass the Moon, the Sun, Mars, Voyager 1 and the stars, with live countdowns. Your letters stay on your phone; come back to see how far they have…">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/light-mail.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Light Mail", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/light-mail.html", "description": "Send a message at the speed of light and watch it pass the Moon, the Sun, Mars, Voyager 1 and the stars, with live countdowns. Your letters stay on your phone; come back to see how far they have…", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Light Mail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: write a short letter and send it at the speed of light. A log-scale track shows the light leaving Earth past
+   the Moon, the Sun, the planets, Voyager 1 and the stars, with live countdowns; letters stay on this phone so you can
+   come back and see how far their light has gone. Then the birthday stars: stars whose light set off the year you were
+   born, and where to see them tonight. Everything is worked out on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--beam:#ffe9a8;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 4px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input,textarea{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button.sm{min-height:38px;padding:5px 11px;font-size:13.5px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#track{display:block;width:100%;height:210px;background:radial-gradient(120% 140% at 0% 60%,#0d1a33,#02030a 70%);border-radius:6px}
+.cap{font-size:13px;color:var(--dim);margin:6px 0 0}
+.now{font:700 clamp(26px,5.5vw,40px)/1.05 var(--display);font-variant-numeric:tabular-nums;margin:6px 0 2px;overflow-wrap:anywhere}
+.now small{display:block;font:500 14px var(--body);color:var(--dim);margin-top:4px}
+ol.stops{list-style:none;margin:10px 0 0;padding:0}
+ol.stops li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+ol.stops b{font-weight:600}ol.stops .cd{text-align:right;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+ol.stops li.past .cd{color:var(--ok)}ol.stops .w{grid-column:1/-1;font-size:13px;color:#aeb9c6}
+ol.stops .src{grid-column:1/-1;font-size:12px;color:var(--dim)}
+.letters{list-style:none;margin:8px 0 0;padding:0}
+.letters li{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0 0 8px;background:var(--panel2)}
+.letters li.on{border-color:var(--gold)}
+.letters q{display:block;font-size:16px;color:var(--ink);overflow-wrap:anywhere;margin:0 0 4px}
+.letters .far{font:700 18px/1.2 var(--display);color:var(--beam);font-variant-numeric:tabular-nums}
+.letters .meta{font-size:12.5px;color:var(--dim)}
+.bstars{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.bstars li{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:10px 12px;min-width:0}
+.bstars li.near{border-top-color:#57618a}
+.bstars .nm{font:700 22px/1.05 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.bstars .nm small{display:block;font:500 13px var(--body);color:var(--gold);text-transform:none;margin-top:2px}
+.bstars p{font-size:13.5px;margin:6px 0 0}
+.up{color:var(--ok)}.down{color:var(--dim)}
+.hero{font-size:16.5px;color:var(--ink);background:linear-gradient(90deg,#1c1709,#0e1420);border:1px solid #57461b;border-radius:8px;padding:12px 14px;margin:10px 0 0}
+.hero b{color:var(--beam)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" class="on" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">Light Mail</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html" aria-current="page">Light Mail</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Light Mail</div>
+  <h1>Light Mail</h1>
+  <p>Messages at the speed of light. Write a few words and send them off as a pulse of light. It passes the Moon in about a second, the Sun in about eight minutes, and Voyager 1, the farthest spacecraft, in about a day. Then come the stars: years, centuries. Your letters stay on this phone, so you can come back and see where their light has got to.</p>
+</header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Light is the fastest thing there is, but space is so big that even light takes time to get anywhere. Write a short message and watch how long its light would take to reach the Moon, the planets, Voyager 1 and the stars.</p><p class="gs-try"><b>Try this first:</b> Type a message and press <b>Send it at the speed of light</b>. Come back tomorrow, or next month, to see how far it has gone.</p><ul><li>Light from your message reaches the Moon in just over one second, and the Sun in about eight minutes.</li><li>The nearest star is so far that the light needs more than four years to get there.</li><li>When you look at a star, you see light that left it long ago. For some stars, that light set off the year you were born.</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+
+<main style="display:contents">
+<section class="card" aria-labelledby="send-h">
+  <h2 id="send-h">Send a message</h2>
+  <div class="two">
+    <div>
+      <label class="f" for="msg">Your message (up to 140 letters; it never leaves this phone)</label>
+      <textarea id="msg" maxlength="140" autocomplete="off" placeholder="Hello from Earth"></textarea>
+      <p class="sub" id="msgN" style="margin:4px 0 8px">0 of 140</p>
+      <div class="row"><button type="button" class="go" id="send">Send it at the speed of light</button></div>
+      <p class="sub" id="sendTxt" role="status" style="margin-top:8px"></p>
+      <label class="f" for="city" style="margin-top:10px">Your place (for the planets and the stars in your sky)<select id="city"></select></label>
+      <p class="sub" id="placeTxt" hidden style="margin:4px 0 0"></p>
+    </div>
+    <div>
+      <canvas id="track" role="img" aria-label="The light track"></canvas>
+      <p class="cap" id="trackCap">Each step along the track is ten times longer than the one before: seconds, minutes, hours, a day, a year, a century.</p>
+      <div class="row" style="margin-top:8px"><button type="button" class="sm" id="ff">Fast-forward the whole trip</button></div>
+      <p class="now" id="nowTxt" aria-live="off"></p>
+      <p class="sr" id="say" aria-live="polite"></p>
+    </div>
+  </div>
+  <h3 style="margin-top:14px">Along the way</h3>
+  <p class="sub" id="stopsHead"></p>
+  <ol class="stops" id="stops"></ol>
+</section>
+
+<section class="card" aria-labelledby="let-h">
+  <h2 id="let-h">Sent letters</h2>
+  <p class="sub">Kept on this phone only, up to 50. Each line shows how far that letter's light has gone right now.</p>
+  <ul class="letters" id="letters"></ul>
+</section>
+
+<section class="card" aria-labelledby="bd-h">
+  <h2 id="bd-h">Your birthday star</h2>
+  <p>Starlight is old news. The light reaching your eyes tonight from a star 30 light-years away set off 30 years ago. So for every age there are stars whose light now arriving left them the year you were born.</p>
+  <div class="row" style="align-items:end">
+    <label class="f" for="bd" style="flex:1 1 200px">Your birth date (stays on this phone)<input type="date" id="bd" min="1900-01-01"></label>
+    <button type="button" class="go" id="bdGo">Find my birthday stars</button>
+  </div>
+  <p class="sub" id="bdFrom" hidden style="margin-top:6px"></p>
+  <div id="bdOut" aria-live="polite"></div>
+</section>
+</main>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="lightchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows marked with a fixed date run the page's own maths on fixed inputs; the rest test today's numbers against the range they must fall in. None need the network.</p>
+</details>
+
+<details class="gx card"><summary>For experts: How far to trust it</summary>
+  <p class="note">Star distances come from parallax: how much a star seems to shift as Earth goes round the Sun. Distance in parsecs is 1000 ÷ parallax in milliarcseconds, and one parsec is 3.2616 light-years. Each star's range here uses the catalogue's own ±1σ parallax error, so near stars are known to a fraction of a per cent and distant ones only roughly: Betelgeuse, Antares and Deneb are uncertain by 13–17 %, and for them a simple 1/parallax range is lopsided as well. Treat any birthday match as "about the year you were born", not the day.</p>
+  <p class="note">The Moon is taken at its average distance (its light time changes by about a tenth of a second over a month). The Sun and planets are placed with JPL's approximate elements for the moment you press Send, and the small motion of a planet during the light's trip (a few thousand km) is ignored. Voyager 1 is worked out exactly as on <a href="voyager-now.html">Voyager Now</a>, which runs about 0.14 AU behind the real spacecraft. A star's light time is its distance in light-years, counted in years of 365.25 days. Stars are where they are listed for 1991; none has moved far enough since to change where to look.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="voyager-now.html" style="--k:#e8c46a"><b>Voyager Now</b><span>Where both Voyagers are as you read this, how long a message takes to reach them, and their fading power.</span></a><a href="stars.html" style="--k:#74c7ff"><b>Connect the Stars</b><span>Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.</span></a><a href="tonight.html" style="--k:#9db8ff"><b>Tonight&#x27;s Sky</b><span>What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.</span></a></div></section>
+<footer class="card">
+  <b>Sources and data.</b> Star distances and positions: the Hipparcos new reduction, F. van Leeuwen, "Validation of the new Hipparcos reduction", <i>Astronomy &amp; Astrophysics</i> 474, 653 (2007), catalogue I/311 at the CDS VizieR service (Strasbourg; free to use with acknowledgement); parallaxes with their ±1σ errors, 122 naked-eye stars picked for this page. Star brightness: the Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren, 1991; public domain), as on <a href="stars.html">Connect the Stars</a>. Proxima Centauri: Gaia Data Release 3 (Gaia Collaboration, Vallenari et al. 2023, ESA/Gaia/DPAC), parallax 768.07 ± 0.05 milliarcseconds, 4.2465 light-years. The Moon: NASA's Moon fact sheet (average 384,400 km; 363,300 km at perigee to 405,500 km at apogee). The Sun and planets: E. M. Standish and J. G. Williams (JPL), <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>. Voyager 1: the <a href="voyager-now.html">Voyager Now</a> method, after NASA/JPL via Wikipedia (121 AU on 25 August 2012, 17.043 km/s, toward right ascension 17.163 h, declination +12.44°). Sun height for "dark enough": the NOAA Solar Calculator equations. Speed of light 299,792.458 km/s (exact, by the SI definition); light-year 9,460,730,472,580.8 km (IAU). Golapada runs no model of its own: every figure above is one of these, or simple arithmetic on them.
+  <br><b>Kept on your phone only:</b> your letters (their words and the moment you sent them) and, if you type it here, your birth date, all in one place in this browser's storage. Nothing is sent anywhere. The page reads, and never changes, the place and birth date saved in <a href="me.html">My Space</a>. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the maths: pure functions, no page needed (the checks table and tests run these) ----
+const LM=(()=>{
+'use strict';
+/* ---- tools/lib/planets.js: where the planets are (one shared copy) ----
+   Source: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets":
+   Keplerian elements and rates of Table 2a (valid 3000 BC to AD 3000), plus the extra mean-anomaly
+   terms b, c, s, f of Table 2b for Jupiter to Neptune. https://ssd.jpl.nasa.gov/planets/approx_pos.html
+   EL[name] = [[a AU, e, I°, L°, long. perihelion°, node°], [the same per Julian century], (b, c, s, f)].
+   Accuracy: JPL's own error table for this span is on that page (worst for the outer planets); for the
+   bright planets the error is far below a degree, and each page's checks table compares results with
+   published positions. Kepler's equation is solved with 20 Newton steps.
+   Gives: EL · helio(name,jd) heliocentric ecliptic x,y,z (AU, J2000 ecliptic) · eclToEq(v) ecliptic to
+   equatorial (mean obliquity 23.4393°) · radec(v) {ra, dec (radians), r} · MAGF[name](r,d,phase°)
+   apparent magnitude (Mercury to Saturn) · planet(name,jd) geocentric {ra, dec, r, mag}.
+   jd = Julian Date (TT; UT is close enough here). Self-contained: needs nothing from the page.
+   Used by: tonight.html, tonight.hi.html, kundli.html, kundli.hi.html, jupiter-moons.html, bhaskara.html,
+   clues-in-old-books.html, solar-system-lab.html, solar-system-lab.hi.html; build_site.py and
+   tools/make_index.py also paste it into me.html, aaj.html and the home page's Today strip. */
+const EL={mercury:[[0.38709843,0.20563661,7.00559432,252.25166724,77.45771895,48.33961819],[0,0.00002123,-0.00590158,149472.67486623,0.15940013,-0.12214182]],
+ venus:[[0.72332102,0.00676399,3.39777545,181.97970850,131.76755713,76.67261496],[-0.00000026,-0.00005107,0.00043494,58517.81560260,0.05679648,-0.27274174]],
+ earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]],
+ uranus:[[19.18797948,0.04685740,0.77298127,314.20276625,172.43404441,73.96250215],[-0.00020455,-0.00001550,-0.00180155,428.49512595,0.09266985,0.05739699],[0.00058331,-0.97731848,0.17689245,7.67025000]],
+ neptune:[[30.06952752,0.00895439,1.77005520,304.22289287,46.68158724,131.78635853],[0.00006447,0.00000818,0.00022400,218.46515314,0.01009938,-0.00606302],[-0.00041348,0.68346318,-0.10162547,7.67025000]]};
+function helio(name,jd){const R=Math.PI/180,[b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*R)+x[2]*Math.sin(x[3]*T*R);M=(((M+180)%360)+360)%360-180;
+  const es=e/R;let E=M+es*Math.sin(M*R);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*R)))/(1-e*Math.cos(E*R));const w=wb-O,xp=a*(Math.cos(E*R)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*R),cw=Math.cos(w*R),sw=Math.sin(w*R),cO=Math.cos(O*R),sO=Math.sin(O*R),cI=Math.cos(I*R),sI=Math.sin(I*R);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
+const eclToEq=([x,y,z])=>{const ob=23.4393*(Math.PI/180);return [x,y*Math.cos(ob)-z*Math.sin(ob),y*Math.sin(ob)+z*Math.cos(ob)]};
+const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+const MAGF={mercury:(r,d,a)=>-0.6+5*Math.log10(r*d)+0.0498*a-0.000488*a*a+0.000003*a*a*a,venus:(r,d,a)=>-4.47+5*Math.log10(r*d)+0.0103*a+0.000057*a*a,mars:(r,d,a)=>-1.6+5*Math.log10(r*d)+0.016*a,jupiter:(r,d,a)=>-9.4+5*Math.log10(r*d)+0.005*a,saturn:(r,d,a)=>-8.9+5*Math.log10(r*d)};
+function planet(name,jd){const p=helio(name,jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],r=Math.hypot(...p),d=Math.hypot(...g),re=Math.hypot(...e),pa=Math.acos(Math.max(-1,Math.min(1,(r*r+d*d-re*re)/(2*r*d))))/(Math.PI/180);return {...radec(eclToEq(g)),mag:MAGF[name](r,d,pa)}}
+/* ---- tools/lib/sun.js: where the Sun is (one shared copy) ----
+   The NOAA Solar Calculator equations (NOAA Global Monitoring Laboratory, after Jean Meeus,
+   "Astronomical Algorithms", 2nd ed. 1998): https://gml.noaa.gov/grad/solcalc/calcdetails.html
+   Accuracy: about 0.01° in the Sun's position and a few seconds in the equation of time between
+   1800 and 2100; sunrise/sunset to about a minute (NOAA: between latitudes ±72°). Time is UT (ΔT ignored).
+   sunAltAt is geometric (no refraction); sunRiseSet uses NOAA's 90.833° zenith (refraction + the Sun's radius).
+   Used by: eratosthenes.html, sky-colour.html, precession.html.
+   Gives: sunLam(jd) apparent ecliptic longitude (°) · sunAt(ms) {dec (°), eot (minutes)} ·
+   noonOf(y,m,d,lon) local solar noon (ms, UTC) · sunAltAt(ms,lat,lon) geometric altitude (°) ·
+   sunRiseSet(y,m,d,lat,lon,sgn) sunrise (sgn=+1) or sunset (-1) in ms, null if none.
+   Longitudes east positive. Self-contained: needs nothing from the page. */
+function sunNoaa(T){const R=Math.PI/180,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T);
+  const C=Math.sin(M*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*R)*(0.019993-0.000101*T)+Math.sin(3*M*R)*0.000289,om=125.04-1934.136*T;
+  return {L0,M,om,lam:L0+C-0.00569-0.00478*Math.sin(om*R)}}
+function sunLam(jd){return sunNoaa((jd-2451545)/36525).lam}
+function sunAt(ms){const R=Math.PI/180,T=(ms/864e5+2440587.5-2451545)/36525,{L0,M,om,lam}=sunNoaa(T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60,eps=eps0+0.00256*Math.cos(om*R),dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,y=Math.tan(eps*R/2)**2;
+  const eot=4*(y*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*y*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R))/R;return {dec,eot}}
+function noonOf(y,m,d,lon){let t=Date.UTC(y,m-1,d,12)-lon/15*36e5;for(let i=0;i<3;i++){const s=sunAt(t);t=Date.UTC(y,m-1,d)+(720-4*lon-s.eot)*6e4}return t}
+function sunAltAt(ms,lat,lon){const R=Math.PI/180,s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,ha=(utcMin+s.eot+4*lon)/4-180;
+  return Math.asin(Math.sin(lat*R)*Math.sin(s.dec*R)+Math.cos(lat*R)*Math.cos(s.dec*R)*Math.cos(ha*R))/R}
+function sunRiseSet(y,m,d,lat,lon,sgn){const R=Math.PI/180;let t=noonOf(y,m,d,lon);
+  for(let i=0;i<4;i++){const s=sunAt(t),c=(Math.cos(90.833*R)-Math.sin(lat*R)*Math.sin(s.dec*R))/(Math.cos(lat*R)*Math.cos(s.dec*R));if(Math.abs(c)>1)return null;
+    const H=Math.acos(c)/R;t=Date.UTC(y,m-1,d)+(720-4*(lon+sgn*H)-s.eot)*6e4}return t}
+const D=Math.PI/180,C=299792.458,AU=1.495978707e8,JY=365.25*86400,LYKM=9460730472580.8,PCLY=3.261563777;
+const jdOf=ms=>ms/864e5+2440587.5;
+// Hipparcos new reduction (van Leeuwen 2007, VizieR I/311): [name, constellation, HIP, RA°, Dec°, V mag (Yale BSC), parallax mas, ±1σ mas]
+const RAW=[["Rigil Kentaurus (Alpha Cen A)","Cen",71683,219.92,-60.835,-0.01,754.81,4.11],["Sirius","CMa",32349,101.289,-16.713,-1.46,379.21,1.58],["Epsilon Eridani","Eri",16537,53.235,-9.458,3.73,310.94,0.16],["Procyon","CMi",37279,114.827,5.228,0.38,284.56,1.26],["Epsilon Indi","Ind",108870,330.823,-56.78,4.69,276.06,0.28],["Tau Ceti","Cet",8102,26.021,-15.94,3.5,273.96,0.17],["Keid (Omicron² Eri)","Eri",19849,63.823,-7.645,4.43,200.62,0.23],["Altair","Aql",97649,297.695,8.867,0.77,194.95,0.57],["Alsafi (Sigma Dra)","Dra",96100,293.086,69.665,4.68,173.77,0.18],["Achird (Eta Cas)","Cas",3821,12.271,57.817,3.44,167.98,0.48],["82 Eridani","Eri",15510,49.972,-43.072,4.27,165.47,0.19],["Delta Pavonis","Pav",99240,302.174,-66.179,3.56,163.71,0.17],["Beta Hydri","Hyi",2021,6.413,-77.255,2.8,134.07,0.11],["Vega","Lyr",91262,279.234,38.783,0.03,130.23,0.36],["Fomalhaut","PsA",113368,344.412,-29.622,1.16,129.81,0.47],["Chi Draconis","Dra",89937,275.26,72.734,3.57,124.11,0.87],["Tabit (Pi³ Orionis)","Ori",22449,72.459,6.961,3.19,123.94,0.17],["Mu Herculis","Her",86974,266.615,27.722,3.42,120.33,0.16],["Chara","CVn",61317,188.438,41.357,4.26,118.49,0.2],["Zeta Tucanae","Tuc",1599,5.008,-64.878,4.23,116.46,0.16],["Chi¹ Orionis","Ori",27913,88.596,20.276,4.41,115.43,0.27],["Gamma Leporis","Lep",27072,86.117,-22.447,3.6,112.02,0.18],["Delta Eridani","Eri",17378,55.812,-9.765,3.54,110.61,0.22],["Beta Comae","Com",64394,197.971,27.876,4.26,109.54,0.17],["Kappa¹ Ceti","Cet",15457,49.84,3.37,4.83,109.41,0.27],["Gamma Pavonis","Pav",105858,321.61,-65.368,4.22,107.97,0.19],["Pollux","Gem",37826,116.331,28.026,1.14,96.54,0.27],["Iota Persei","Per",14632,47.262,49.614,4.05,94.87,0.23],["Zeta Herculis","Her",81693,250.323,31.602,2.81,93.32,0.47],["Zavijava","Vir",57757,177.672,1.765,3.61,91.5,0.22],["Denebola","Leo",57632,177.266,14.572,2.14,90.91,0.52],["Theta Persei","Per",12777,41.049,49.229,4.12,89.87,0.22],["Gamma Serpentis","Ser",78072,239.112,15.665,3.85,88.86,0.18],["Arcturus","Boo",69673,213.918,19.187,-0.04,88.83,0.54],["Muphrid","Boo",67927,208.671,18.399,2.68,87.75,1.24],["Porrima","Vir",61941,190.417,-1.45,3.65,85.58,0.6],["Iota Pegasi","Peg",109176,331.752,25.345,3.76,85.28,0.63],["Deneb Algedi","Cap",107556,326.76,-16.127,2.87,84.27,0.19],["Beta Trianguli Australis","TrA",77952,238.787,-63.43,2.85,80.79,0.16],["Lambda Aurigae","Aur",24813,79.784,40.101,4.71,79.17,0.28],["Capella","Aur",24608,79.172,45.999,0.08,76.2,0.46],["Theta Ursae Majoris","UMa",46853,143.218,51.679,3.17,74.19,0.14],["Upsilon Andromedae","And",7513,24.2,41.406,4.09,74.12,0.19],["Alshain","Aql",98036,298.828,6.408,3.71,73.0,0.2],["Iota Piscium","Psc",116771,354.987,5.627,4.13,72.92,0.15],["Errai","Cep",116727,354.837,77.632,3.21,70.91,0.4],["Dalim (Alpha Fornacis)","For",14879,48.018,-28.989,3.87,70.24,0.45],["Talitha","UMa",44127,134.803,48.042,3.14,68.92,0.16],["Eta Leporis","Lep",28103,89.101,-14.168,3.71,67.21,0.25],["Rasalhague","Oph",86032,263.733,12.561,2.08,67.13,1.06],["Alderamin","Cep",105199,319.644,62.585,2.44,66.5,0.11],["Delta Aquilae","Aql",95501,291.374,3.115,3.36,64.41,1.0],["Castor","Gem",36850,113.65,31.889,2.88,64.12,3.75],["Caph","Cas",746,2.292,59.15,2.27,59.58,0.38],["Zosma","Leo",54872,168.527,20.524,2.56,55.82,0.25],["Sheratan","Ari",8903,28.66,20.808,2.64,55.6,0.58],["Menkent","Cen",68933,211.672,-36.369,2.06,55.45,0.2],["Wasat","Gem",35550,110.031,21.982,3.53,53.94,0.66],["Beta Pictoris","Pic",27321,86.821,-51.067,3.85,51.44,0.12],["Larawag","Sco",82396,252.543,-34.293,2.29,51.19,0.22],["Hamal","Ari",9884,31.793,23.463,2.0,49.56,0.25],["Aldebaran","Tau",21421,68.98,16.51,0.85,48.94,0.77],["Zeta Leporis","Lep",27288,86.739,-14.822,3.55,46.28,0.16],["Aljanah","Cyg",102488,311.552,33.969,2.46,44.86,0.12],["Unukalhai","Ser",77070,236.067,6.426,2.65,44.1,0.19],["Heze","Vir",66249,203.674,-0.596,3.37,44.03,0.19],["Alphecca","CrB",76267,233.672,26.715,2.23,43.46,0.28],["Zubenelgenubi","Lib",72622,222.72,-16.042,2.75,43.03,0.19],["Regulus","Leo",49669,152.094,11.967,1.35,41.13,0.35],["Merak","UMa",53910,165.46,56.382,2.37,40.9,0.16],["Megrez","UMa",59774,183.856,57.033,3.31,40.51,0.15],["Delta Velorum","Vel",42913,131.176,-54.709,1.96,40.49,0.39],["Menkalinan","Aur",28360,89.882,44.947,1.9,40.21,0.23],["Cebalrai","Oph",86742,265.868,4.567,2.77,39.85,0.17],["Alioth","UMa",62956,193.507,55.96,1.77,39.51,0.2],["Phecda","UMa",58001,178.457,53.695,2.44,39.21,0.4],["Ankaa","Phe",2081,6.57,-42.305,2.39,38.5,0.73],["Mizar","UMa",65378,200.981,54.925,2.27,38.01,1.71],["Algorab","Crv",60965,187.467,-16.515,2.95,37.55,0.16],["Sabik","Oph",84012,257.594,-15.725,2.43,36.91,0.8],["Gacrux","Cru",61084,187.791,-57.113,1.63,36.83,0.18],["Algol","Per",14576,47.042,40.956,2.12,36.27,1.4],["Diphda","Cet",3419,10.897,-17.987,2.04,33.86,0.16],["Alpheratz","And",677,2.097,29.091,2.06,33.62,0.35],["Ruchbah","Cas",6686,21.453,60.235,2.68,32.81,0.14],["Alnair","Gru",109268,332.058,-46.961,1.74,32.29,0.21],["Alkaid","UMa",67301,206.886,49.313,1.86,31.38,0.24],["Alhena","Gem",31681,99.428,16.399,1.93,29.84,2.23],["Vindemiatrix","Vir",63608,195.545,10.959,2.83,29.76,0.14],["Miaplacidus","Car",45238,138.301,-69.717,1.68,28.82,0.11],["Dubhe","UMa",54061,165.933,61.751,1.79,26.54,0.48],["Kochab","UMi",72607,222.677,74.155,2.08,24.91,0.12],["Markab","Peg",113963,346.19,15.205,2.49,24.46,0.19],["Elnath","Tau",25428,81.573,28.608,1.65,24.36,0.34],["Achernar","Eri",7588,24.428,-57.237,0.46,23.39,0.57],["Kaus Australis","Sgr",90185,276.043,-34.384,1.85,22.76,0.24],["Eltanin","Dra",87833,269.152,51.489,2.23,21.14,0.1],["Peacock","Pav",100751,306.412,-56.735,1.94,18.24,0.52],["Alphard","Hya",46390,141.897,-8.659,1.98,18.09,0.18],["Scheat","Peg",113881,345.943,28.082,2.42,16.64,0.15],["Mirach","And",5447,17.432,35.621,2.06,16.52,0.56],["Nunki","Sgr",92855,283.816,-26.297,2.02,14.32,0.29],["Schedar","Cas",3179,10.127,56.537,2.23,14.29,0.15],["Spica","Vir",65474,201.298,-11.161,0.98,13.06,0.7],["Bellatrix","Ori",25336,81.283,6.35,1.64,12.92,0.52],["Mimosa","Cru",62434,191.93,-59.689,1.25,11.71,0.98],["Canopus","Car",30438,95.988,-52.696,-0.72,10.55,0.56],["Acrux","Cru",60718,186.65,-63.099,1.33,10.13,0.5],["Atria","TrA",82273,252.166,-69.028,1.92,8.35,0.15],["Hadar","Cen",68702,210.956,-60.373,0.61,8.32,0.5],["Adhara","CMa",33579,104.656,-28.972,1.5,8.05,0.14],["Polaris","UMi",11767,37.946,89.264,2.02,7.54,0.11],["Albireo","Cyg",95947,292.68,27.96,3.08,7.51,0.33],["Mirzam","CMa",30324,95.675,-17.956,1.98,6.62,0.22],["Betelgeuse","Ori",27989,88.793,7.407,0.5,6.55,0.83],["Mirfak","Per",15863,51.081,49.861,1.79,6.44,0.17],["Antares","Sco",80763,247.352,-26.432,0.96,5.89,1.0],["Shaula","Sco",85927,263.402,-37.104,1.63,5.71,0.75],["Avior","Car",41037,125.629,-59.51,1.86,5.39,0.42],["Enif","Peg",107315,326.046,9.875,2.39,4.73,0.17],["Rigel","Ori",24436,78.634,-8.202,0.12,3.78,0.34],["Deneb","Cyg",102098,310.358,45.28,1.25,2.31,0.32]];
+const STARS=RAW.map(([n,con,hip,ra,dec,v,p,e])=>({n,con,hip,ra,dec,v,p,e,d:1000/p*PCLY,lo:1000/(p+e)*PCLY,hi:1000/(p-e)*PCLY,rel:e/p}));
+const CON={And:'Andromeda',Aql:'Aquila',Ari:'Aries',Aur:'Auriga',Boo:'Boötes',CMa:'Canis Major',CMi:'Canis Minor',CVn:'Canes Venatici',Cap:'Capricornus',Car:'Carina',Cas:'Cassiopeia',Cen:'Centaurus',Cep:'Cepheus',Cet:'Cetus',Com:'Coma Berenices',Cru:'the Southern Cross',Crv:'Corvus',CrB:'Corona Borealis',Cyg:'Cygnus',For:'Fornax',Pic:'Pictor',Psc:'Pisces',Dra:'Draco',Eri:'Eridanus',Gem:'Gemini',Gru:'Grus',Her:'Hercules',Hya:'Hydra',Hyi:'Hydrus',Ind:'Indus',Leo:'Leo',Lep:'Lepus',Lib:'Libra',Lyr:'Lyra',Oph:'Ophiuchus',Ori:'Orion',Pav:'Pavo',Peg:'Pegasus',Per:'Perseus',Phe:'Phoenix',PsA:'Piscis Austrinus',Sco:'Scorpius',Ser:'Serpens',Sgr:'Sagittarius',Tau:'Taurus',TrA:'Triangulum Australe',Tuc:'Tucana',UMa:'the Great Bear',UMi:'the Little Bear',Vel:'Vela',Vir:'Virgo'};
+const PROX={n:'Proxima Centauri',d:1000/768.0665*PCLY,lo:1000/(768.0665+0.0499)*PCLY,hi:1000/(768.0665-0.0499)*PCLY};
+// Voyager 1, exactly as voyager-now.html: a straight-line coast from 121 AU on 25 Aug 2012 at 17.043 km/s, toward RA 17.163 h, Dec +12.44°
+const V1={t0:Date.UTC(2012,7,25),r0:121,v:17.043},EPS=23.4393*D,vra=17.163*15*D,vde=12.44*D,veq=[Math.cos(vde)*Math.cos(vra),Math.cos(vde)*Math.sin(vra),Math.sin(vde)];
+const U1=[veq[0],veq[1]*Math.cos(EPS)+veq[2]*Math.sin(EPS),-veq[1]*Math.sin(EPS)+veq[2]*Math.cos(EPS)];
+const v1Sun=ms=>V1.r0+V1.v*(ms-V1.t0)/1000/AU;
+const v1Earth=ms=>{const r=v1Sun(ms),e=helio('earth',jdOf(ms));return Math.hypot(r*U1[0]-e[0],r*U1[1]-e[1],r*U1[2]-e[2])};
+const hipStar=h=>STARS.find(s=>s.hip===h);
+const TRACKSTARS=[71683,32349,37279,97649,91262,69673,24608,21421,49669,65474,11767,24436,102098];
+// the stops along the way, for light sent at t0 (ms): s = light time in seconds, lo/hi its range
+function stops(t0){const jd=jdOf(t0),sunAU=Math.hypot(...helio('earth',jd)),L=[];
+  L.push({k:'moon',n:'The Moon',short:'Moon',s:384400/C,lo:363300/C,hi:405500/C,src:'Average distance 384,400 km (NASA); it swings between 363,300 and 405,500 km.'});
+  L.push({k:'sun',n:'The Sun',short:'Sun',s:sunAU*AU/C,src:`Earth–Sun distance that moment: ${sunAU.toFixed(4)} AU (JPL approximate elements).`});
+  for(const [p,nm] of [['mars','Mars'],['jupiter','Jupiter'],['saturn','Saturn']]){const r=planet(p,jd).r;L.push({k:p,n:nm,short:nm,s:r*AU/C,au:r,src:`${nm} was ${r.toFixed(3)} AU from Earth that moment (JPL approximate elements).`})}
+  const v=v1Earth(t0);L.push({k:'v1',n:'Voyager 1',short:'Voyager 1',s:v*AU/C,au:v,src:`${v.toFixed(2)} AU from Earth that moment, worked out as on Voyager Now (straight-line coast from NASA's 2012 figures).`});
+  L.push({k:'prox',n:'Proxima Centauri, the nearest star',short:'Proxima',s:PROX.d*JY,lo:PROX.lo*JY,hi:PROX.hi*JY,star:true,ly:'4.2465',src:'4.2465 light-years (Gaia DR3 parallax 768.07 ± 0.05 milliarcseconds).'});
+  for(const h of TRACKSTARS){const s=hipStar(h);L.push({k:'h'+h,n:s.n,short:s.n.replace(/ \(.*\)/,'').replace('Rigil Kentaurus','Alpha Cen'),s:s.d*JY,lo:s.lo*JY,hi:s.hi*JY,star:true,mag:s.v,ly:fmtLy(s),
+    src:`${fmtLy(s)} light-years (Hipparcos parallax ${s.p.toFixed(2)} ± ${s.e.toFixed(2)} milliarcseconds, ±${(s.rel*100).toFixed(s.rel<0.01?1:0)} %).`})}
+  return L.sort((a,b)=>a.s-b.s)}
+// a star's distance as a range with honest rounding
+function fmtLy(s){const sig=v=>v<10?v.toFixed(2):v<100?v.toFixed(1):String(Math.round(v));
+  if(s.rel<0.004)return sig(s.d);const a=s.lo<100?s.lo.toFixed(s.lo<10?2:1):String(Math.round(s.lo)),b=s.hi<100?s.hi.toFixed(s.hi<10?2:1):String(Math.round(s.hi));return a===b?a:a+'–'+b}
+// birthday stars: the stars whose distance in light-years is closest to your age in years (sorted, nearest first)
+function bdaySearch(age,n){return STARS.map(s=>({s,off:s.d-age,match:age>=s.lo-0.5&&age<=s.hi+0.5})).sort((a,b)=>Math.abs(a.off)-Math.abs(b.off)).slice(0,n||6)}
+// where a star is: altitude and azimuth (degrees) at ms for lat, lon (simple sidereal time; plenty for "where to look")
+function altAz(ra,dec,ms,lat,lon){const g=((280.46061837+360.98564736629*(jdOf(ms)-2451545))%360+360)%360,H=(g+lon-ra)*D;
+  const alt=Math.asin(Math.sin(lat*D)*Math.sin(dec*D)+Math.cos(lat*D)*Math.cos(dec*D)*Math.cos(H))/D,x=-Math.cos(dec*D)*Math.sin(H),y=Math.sin(dec*D)*Math.cos(lat*D)-Math.cos(dec*D)*Math.cos(H)*Math.sin(lat*D);
+  return {alt,az:(Math.atan2(x,y)/D+360)%360}}
+// the best moment to see a star during one night: from t0 for 24 h, only while the Sun is 12° or more below the horizon
+function bestNight(st,t0,lat,lon){let best=null;for(let t=t0;t<t0+864e5;t+=6e5){if(sunAltAt(t,lat,lon)>-12)continue;const p=altAz(st.ra,st.dec,t,lat,lon);if(!best||p.alt>best.alt)best={...p,t}}return best}
+const dir=az=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(az/45)%8];
+return {C,AU,JY,LYKM,PCLY,STARS,PROX,CON,stops,bdaySearch,altAz,bestNight,dir,fmtLy,v1Earth,v1Sun,planet,helio,sunAltAt,hipStar};
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),{C,AU,JY,STARS}=LM;
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+const place=()=>CITIES[+$('city').value]||CITIES[0];
+
+// ---- storage: one key, on this phone only ----
+const KEY='gp-lightmail',MAXL=50,YMD=/^\d{4}-\d{2}-\d{2}$/;
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===1)return {v:1,letters:(Array.isArray(o.letters)?o.letters:[]).filter(l=>l&&isFinite(l.t)&&typeof l.m==='string').map(l=>({t:+l.t,m:l.m.slice(0,140)})).slice(-MAXL),bday:YMD.test(o.bday||'')?o.bday:''}}catch(e){}return {v:1,letters:[],bday:''}}
+function save(o){try{if(!o.letters.length&&!o.bday){localStorage.removeItem(KEY);return}const w={v:1,letters:o.letters.slice(-MAXL)};if(o.bday)w.bday=o.bday;localStorage.setItem(KEY,JSON.stringify(w))}catch(e){}}
+let DB=load();
+const keep=(L,l)=>L.concat([l]).slice(-MAXL);  // newest last; past 50, the oldest goes
+
+// ---- formatting ----
+const inS=n=>n.replace(/^The /,'the ');
+const nf=(x,d)=>x.toLocaleString('en-GB',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});
+function dur(s){s=Math.max(0,s);if(s<10)return s.toFixed(1)+' s';if(s<60)return Math.floor(s)+' s';
+  if(s<3600){const m=Math.floor(s/60);return `${m} min ${String(Math.floor(s%60)).padStart(2,'0')} s`}
+  if(s<3*86400){const h=Math.floor(s/3600);return `${h} h ${String(Math.floor(s%3600/60)).padStart(2,'0')} min`}
+  const d=s/86400;if(d<730)return `${Math.round(d)} days`;const y=s/JY;return y<100?`${y.toFixed(1)} years`:`${nf(Math.round(y))} years`}
+const fullT=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const dayT=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const yr=ms=>new Date(ms).getFullYear();
+// when light that left at t0 reaches a stop (or a reply gets back, k = 2): exact time for the solar system, the year (or a range) for stars
+function at(t0,st,k){if(!st.star)return (st.s*k<86400?fullT:dayT)(t0+st.s*k*1000);const a=yr(t0+(st.lo||st.s)*k*1000),b=yr(t0+(st.hi||st.s)*k*1000);return a===b?`in ${a}`:`in ${a}–${b}`}
+function far(sec){const km=sec*C;if(sec<86400*2){return km<1e9?`${nf(km/1e6,1)} million km`:`${nf(km/1e9,2)} billion km (${nf(km/AU,1)} AU)`}
+  const ld=sec/86400;return sec<JY?`${ld<10?ld.toFixed(2):nf(ld,1)} light-days · ${nf(km/1e9,0)} billion km`:`${(sec/JY).toFixed(3)} light-years · ${nf(km/1e12,0)} trillion km`}
+
+// ---- the track ----
+const cv=$('track'),L0=-0.6,L1=11;let SCALE=1,W=300,H=250;
+function size(){const r=Math.min(2,devicePixelRatio||1);W=cv.clientWidth||300;H=cv.clientHeight||250;cv.width=Math.round(W*r);cv.height=Math.round(H*r);cv.getContext('2d').setTransform(r,0,0,r,0,0)}
+const PADL=22,PADR=14,TY=()=>H-64;
+const xOf=sec=>PADL+(Math.log10(Math.max(sec,Math.pow(10,L0)))-L0)/(L1-L0)*(W-PADL-PADR);
+const TICKS=[[1,'1 s'],[60,'1 min'],[3600,'1 h'],[86400,'1 day'],[JY,'1 yr'],[10*JY,'10 yr'],[100*JY,'100 yr'],[1000*JY,'1,000 yr']];
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+let CUR=null,STOPS=LM.stops(Date.now()),FF=null,RINGS=0,lastPast=-1;
+function draw(pos){const g=cv.getContext('2d'),y=TY();g.clearRect(0,0,W,H);
+  g.font='600 11px "Saira Condensed","Arial Narrow",sans-serif';g.textBaseline='alphabetic';
+  // the stars behind (fixed pattern, not real positions)
+  for(let i=0;i<70;i++){const sx=(i*137.508)%W,sy=4+((i*53.7+11)%97)/97*(H-12);g.fillStyle=`rgba(220,230,255,${.25+(i%5)*.1})`;g.fillRect(sx,sy,i%7?1:1.6,i%7?1:1.6)}
+  // ticks
+  g.strokeStyle='#1f2a38';g.fillStyle='#8a97a8';g.textAlign='center';
+  let tx=-99;for(const [s,l] of TICKS){const x=xOf(s),hw=g.measureText(l).width/2+4,cx=Math.min(W-hw,Math.max(hw,x));g.beginPath();g.moveTo(x,y+6);g.lineTo(x,y+12);g.stroke();if(cx-hw<tx)continue;g.fillText(l,cx,y+26);tx=cx+hw}
+  g.textAlign='left';
+  // the track line
+  g.strokeStyle='#2c3a4d';g.lineWidth=2;g.beginPath();g.moveTo(PADL,y);g.lineTo(W-PADR,y);g.stroke();g.lineWidth=1;
+  // the beam
+  const px=pos==null?PADL:xOf(pos);
+  if(pos!=null){const gr=g.createLinearGradient(PADL,0,px,0);gr.addColorStop(0,'rgba(255,233,168,.15)');gr.addColorStop(1,'rgba(255,233,168,.95)');g.strokeStyle=gr;g.lineWidth=3;g.beginPath();g.moveTo(PADL,y);g.lineTo(px,y);g.stroke();g.lineWidth=1}
+  // stops, labels rotated, crowded ones skipped
+  let lastX=-99;for(const st of STOPS){const x=xOf(st.s),past=pos!=null&&pos>=st.s;
+    g.fillStyle=past?'#ffe9a8':st.star?'#9db8ff':'#c3ccd6';g.beginPath();g.arc(x,y,past?3.6:2.6,0,7);g.fill();
+    if(x-lastX<12)continue;lastX=x;g.save();g.translate(x+3,y-8);g.rotate(-Math.PI/3);g.fillStyle=past?'#ffe9a8':'#a9b4c2';g.fillText(st.short,0,0);g.restore()}
+  // Earth
+  g.fillStyle='#4aa3ff';g.beginPath();g.arc(PADL-8,y,6,0,7);g.fill();g.fillStyle='#8fd18f';g.fillRect(PADL-10,y-2,3,3);
+  if(RINGS>0){for(let k=0;k<3;k++){const r=((1-RINGS)+k/3)%1*40;g.strokeStyle=`rgba(255,233,168,${(1-r/40)*.7})`;g.beginPath();g.arc(PADL-8,y,6+r,0,7);g.stroke()}}
+  // the pulse
+  if(pos!=null){const rg=g.createRadialGradient(px,y,0,px,y,16);rg.addColorStop(0,'rgba(255,250,230,1)');rg.addColorStop(.3,'rgba(255,233,168,.75)');rg.addColorStop(1,'rgba(255,233,168,0)');g.fillStyle=rg;g.beginPath();g.arc(px,y,16,0,7);g.fill()}
+  // the message itself, riding on the light
+  if(CUR&&pos!=null){g.font='500 12px "IBM Plex Sans",system-ui,sans-serif';g.fillStyle='#e7edf3';const t='“'+(CUR.m.length>28?CUR.m.slice(0,27)+'…':CUR.m)+'”',tw=g.measureText(t).width;g.fillText(t,Math.max(4,Math.min(W-tw-4,px-tw/2)),y+50)}}
+function elapsed(){return CUR?Math.max(0,(Date.now()-CUR.t)/1000):null}
+function describe(e){if(e==null)return 'The light track. Nothing sent yet: write a message and press Send.';const i=STOPS.filter(s=>s.s<=e).length,nx=STOPS[i];
+  return `The light track. Your letter's light has travelled ${dur(e)}${i?`, past ${inS(STOPS[i-1].n)}`:''}${nx?`; next: ${inS(nx.n)}, in ${dur(nx.s-e)}`:''}.`}
+function frame(){const e=elapsed();if(FF){const k=(performance.now()-FF.t)/FF.len;if(k>=1){FF=null;$('trackCap').textContent='Back to now. Each step along the track is ten times longer than the one before.'}else{draw(Math.pow(10,L0+(L1-L0)*k));RINGS=0;requestAnimationFrame(frame);return}}
+  if(RINGS>0)RINGS=Math.max(0,RINGS-0.012);draw(e);if(RINGS>0||(e!=null&&e<20))requestAnimationFrame(frame)}
+$('ff').onclick=()=>{if(reduced()){draw(Math.pow(10,L1));$('trackCap').textContent='The whole trip, shown at its end: every stop lit. (Motion is reduced on this phone.)';setTimeout(()=>draw(elapsed()),2500);return}
+  FF={t:performance.now(),len:9000};$('trackCap').textContent='Fast-forward: the whole trip in nine seconds. At this speed, each second covers ten times more than the last.';requestAnimationFrame(frame)};
+
+// ---- the stops list and the big readout ----
+function renderStops(){const e=elapsed(),t0=CUR?CUR.t:Date.now();
+  $('stopsHead').textContent=CUR?`For your letter sent ${fullT(CUR.t)}. Times in this phone's time zone.`:'If you sent a message right now. Times in this phone’s time zone.';
+  $('stops').innerHTML=STOPS.map(st=>{const past=e!=null&&e>=st.s,left=st.s-(e||0);
+    const cd=e==null?dur(st.s):past?'passed ✓':'in '+dur(left);
+    return `<li class="${past?'past':''}"><b>${gpEsc(st.n)}</b><span class="cd">${cd}</span><span class="w">Light time ${st.star?`${st.ly} years`:dur(st.s)} · ${past?'arrived':'arrives'} ${at(t0,st,1)} · a reply would be back ${at(t0,st,2)}</span><span class="src">${gpEsc(st.src)}</span></li>`}).join('');
+  $('nowTxt').innerHTML=e==null?'Ready when you are.<small>Your light would pass the Moon 1.3 seconds after you press Send.</small>':`${far(e)}<small>from Earth right now, ${dur(e)} after sending${(()=>{const i=STOPS.filter(s=>s.s<=e).length;return i?` · now past ${gpEsc(STOPS[i-1].short)}`:''})()}</small>`;
+  cv.setAttribute('aria-label',describe(e));
+  if(e!=null){const i=STOPS.filter(s=>s.s<=e).length;if(lastPast>=0&&i>lastPast)$('say').textContent=`Your light just passed ${inS(STOPS[i-1].n)}.`;lastPast=i}}
+
+// ---- sent letters ----
+function renderLetters(){const L=DB.letters;if(!L.length){$('letters').innerHTML='<li class="sub">No letters yet. The first one you send appears here, and stays on this phone.</li>';return}
+  $('letters').innerHTML=L.map((l,i)=>({l,i})).reverse().map(({l,i})=>`<li data-i="${i}" class="${CUR&&CUR.t===l.t?'on':''}"><q>${gpEsc(l.m)}</q><div class="far" data-far="${i}"></div><div class="meta" data-meta="${i}"></div>
+    <div class="row" style="margin-top:6px"><button type="button" class="sm" data-w="${i}" aria-label="Watch letter ${i+1} on the track">Watch</button><button type="button" class="sm" data-x="${i}" aria-label="Delete letter ${i+1}">Delete</button></div></li>`).join('');tickLetters()}
+function tickLetters(){const now=Date.now();DB.letters.forEach((l,i)=>{const f=document.querySelector(`[data-far="${i}"]`),m=document.querySelector(`[data-meta="${i}"]`);if(!f)return;
+  const e=(now-l.t)/1000,S=LM.stops(l.t),k=S.filter(s=>s.s<=e).length,nx=S[k];
+  f.textContent=far(e);m.textContent=`Sent ${dayT(l.t)}. ${k?`Now past ${S[k-1].short}`:'Still on its way to the Moon'}${nx?`; next ${nx.short}, ${nx.star?`arriving ${at(l.t,nx,1)}`:'in '+dur(nx.s-e)}.`:'.'}`})}
+$('letters').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.x!=null){const i=+b.dataset.x,l=DB.letters[i];if(!l)return;DB.letters.splice(i,1);save(DB);if(CUR&&CUR.t===l.t)watch(DB.letters[DB.letters.length-1]||null);renderLetters();$('sendTxt').textContent='Letter deleted from this phone.';return}
+  const l=DB.letters[+b.dataset.w];if(l){watch(l);$('track').scrollIntoView({block:'center',behavior:reduced()?'auto':'smooth'})}});
+function watch(l){CUR=l;STOPS=LM.stops(l?l.t:Date.now());lastPast=-1;renderStops();renderLetters();requestAnimationFrame(frame)}
+
+// ---- sending ----
+$('msg').addEventListener('input',()=>{$('msgN').textContent=`${$('msg').value.length} of 140`});
+$('send').onclick=()=>{const m=$('msg').value.trim();if(!m){$('sendTxt').textContent='Write a few words first.';$('msg').focus();return}
+  const l={t:Date.now(),m:m.slice(0,140)};DB.letters=keep(DB.letters,l);save(DB);
+  $('msg').value='';$('msgN').textContent='0 of 140';RINGS=reduced()?0:1;watch(l);
+  $('sendTxt').textContent=`Sent ${fullT(l.t)}. Its light reaches the Moon at ${fullT(l.t+STOPS[0].s*1000)}.`};
+
+// ---- birthday stars ----
+function tzOff(ms,tz){const p=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).reduce((a,x)=>(a[x.type]=x.value,a),{});
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function localMs(ymd,h,mi,tz){const [y,m,d]=ymd.split('-').map(Number),g=Date.UTC(y,m-1,d,h,mi);const t=g-tzOff(g,tz);return g-tzOff(t,tz)}
+const ymdIn=(ms,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
+const hmIn=(ms,tz)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(new Date(ms)).replace(/\s?AM$/i,' am').replace(/\s?PM$/i,' pm');
+const longD=ymd=>{const [y,m,d]=ymd.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
+// the night that starts on the evening of ymd at the place: from local noon
+const noonOf=(ymd,tz)=>localMs(ymd,12,0,tz);
+function tonightYmd(tz){const now=Date.now(),y=ymdIn(now,tz);return now<noonOf(y,tz)?ymdIn(now-864e5,tz):y}
+function seeIt(s,ymd,pl){const tz=pl[3]||'UTC',b=LM.bestNight(s,noonOf(ymd,tz),pl[1],pl[2]);
+  if(!b||b.alt<10){const top=90-Math.abs(pl[1]-s.dec);return {up:false,txt:top<=0?`Never rises from ${gpEsc(pl[0])}.`:`Not up in a dark sky from ${gpEsc(pl[0])} that night${top<15?' (it never climbs high there)':': its part of the sky is up in daylight'}.`}}
+  const f=Math.max(1,Math.round(b.alt/10));return {up:true,b,txt:`Best around <b>${hmIn(b.t,tz)}</b>, ${Math.round(b.alt)}° up in the <b>${LM.dir(b.az)}</b> (about ${f} fist${f===1?'':'s'} above the horizon at arm's length).`}}
+// when the light now arriving from star s set off: months if the range is short, else years
+function when2(s,now){const a=now-s.hi*JY*1000,b=now-s.lo*JY*1000,f=ms=>new Date(ms).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+  if(b-a<2*JY*1000)return f(a)===f(b)?`in ${f(a)}`:`between ${f(a)} and ${f(b)}`;return `between ${yr(a)} and ${yr(b)}`}
+function birthday(ymd){const out=$('bdOut'),now=Date.now(),[y,m,d]=ymd.split('-').map(Number),born=new Date(y,m-1,d).getTime();
+  if(!isFinite(born)||born>now){out.innerHTML='<p class="hero">That date is in the future. Pick the day you were born.</p>';return}
+  const age=(now-born)/1000/JY,pl=place(),tn=tonightYmd(pl[3]||'UTC');
+  if(age<LM.PROX.d-0.3){out.innerHTML=`<p class="hero">You are ${age.toFixed(1)} years old. Even the nearest star, Proxima Centauri, is ${LM.PROX.d.toFixed(2)} light-years away, so no star's light that set off when you were born has reached Earth yet. Light that left Proxima on your birthday arrives in <b>${yr(born+LM.PROX.d*JY*1000)}</b>.</p>`;return}
+  const R=LM.bdaySearch(age,6),cards=R.map(({s,off,match})=>{const v=seeIt(s,tn,pl);
+    return `<li class="${match?'':'near'}"><div class="nm">${gpEsc(s.n)}<small>in ${gpEsc(LM.CON[s.con]||s.con)} · magnitude ${Math.abs(s.v)<0.05?'0.0':s.v.toFixed(1)}</small></div>
+      <p>${LM.fmtLy(s)} light-years away (±${(s.rel*100).toFixed(s.rel<0.01?1:0)} %, Hipparcos). ${match?'<b class="up">A match:</b> the light you see from it tonight set off '+when2(s,now)+'.':`Light from it set off ${when2(s,now)}: about ${Math.abs(off).toFixed(1)} years ${off>0?'before':'after'} you were born.`}</p>
+      <p class="${v.up?'up':'down'}">Tonight: ${v.txt}</p></li>`}).join('');
+  const best=R[0],upN=R.filter(r=>seeIt(r.s,tn,pl).up).length;
+  // next birthday: the star whose light arriving that night left it when you were born, and is up then
+  const ty=new Date().getFullYear();let nb=new Date(ty,m-1,d);if(nb.getTime()<new Date().setHours(0,0,0,0))nb=new Date(ty+1,m-1,d);
+  const nbY=`${nb.getFullYear()}-${String(nb.getMonth()+1).padStart(2,'0')}-${String(nb.getDate()).padStart(2,'0')}`,ageN=(nb.getTime()-born)/1000/JY;
+  const nbPick=LM.bdaySearch(ageN,12).map(r=>({...r,v:seeIt(r.s,nbY,pl)})).find(r=>r.v.up);
+  out.innerHTML=`<p class="hero">You are <b>${age.toFixed(2)} years</b> old, so light that set off when you were born has now travelled ${age.toFixed(2)} light-years. The light you see tonight from <b>${gpEsc(best.s.n)}</b> set off ${best.match?'about the year you were born':'close to the year you were born'}: ${when2(best.s,now)}. ${upN?`${upN} of the ${R.length} stars below ${upN===1?'is':'are'} up in a dark sky from ${gpEsc(pl[0])} tonight.`:`None of them is up in a dark sky from ${gpEsc(pl[0])} tonight; try another month.`}</p>
+    <ul class="bstars">${cards}</ul>
+    ${nbPick?`<p class="hero">On your next birthday, <b>${longD(nbY)}</b>, you turn ${Math.round(ageN)}. That night, light arriving from <b>${gpEsc(nbPick.s.n)}</b> (${LM.fmtLy(nbPick.s)} light-years) set off around the time you were born, and it is in the sky from ${gpEsc(pl[0])}: ${nbPick.v.txt}</p>`:`<p class="hero">On your next birthday, ${longD(nbY)}, none of the stars that match your age is up in a dark sky from ${gpEsc(pl[0])}.</p>`}
+    <p class="sub">"Up" means at least 10° above the horizon while the Sun is 12° or more below it. Times are local time in ${gpEsc(pl[0])}.</p>`}
+(()=>{const mine=DB.bday,my=(()=>{try{return localStorage.getItem('golapada-bday')}catch(e){return null}})(),v=mine||(YMD.test(my||'')?my:'');
+  $('bd').max=new Date().toISOString().slice(0,10);if(v){$('bd').value=v;$('bdFrom').hidden=false;$('bdFrom').innerHTML=mine?'Your birth date, as you typed it here (kept on this phone).':'Filled in from <a href="me.html">My Space</a>, on this phone. Changing it here does not change it there.'}})();
+$('bdGo').onclick=()=>{const v=$('bd').value;if(!YMD.test(v)){$('bdOut').innerHTML='<p class="hero">Pick your birth date first.</p>';$('bd').focus();return}
+  let my=null;try{my=localStorage.getItem('golapada-bday')}catch(e){}DB.bday=v===my?'':v;save(DB);birthday(v)};
+$('city').addEventListener('change',()=>{if(YMD.test($('bd').value)&&$('bdOut').innerHTML)birthday($('bd').value)});
+
+// ---- checks ----
+function checks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`),now=Date.now(),S=LM.stops(now),g=k=>S.find(s=>s.k===k);
+  c('Moon: light time at its average distance','1.2–1.4 s',g('moon').s.toFixed(3)+' s',g('moon').s>1.2&&g('moon').s<1.4);
+  c('Sun: light time today','8.1–8.4 min (Earth is 0.983–1.017 AU from the Sun)',(g('sun').s/60).toFixed(2)+' min',g('sun').s/60>8.1&&g('sun').s/60<8.4);
+  c('Mars from Earth today','0.37–2.7 AU (closest and farthest possible)',g('mars').au.toFixed(3)+' AU',g('mars').au>0.37&&g('mars').au<2.7);
+  c('Jupiter from Earth today','3.9–6.5 AU',g('jupiter').au.toFixed(3)+' AU',g('jupiter').au>3.9&&g('jupiter').au<6.5);
+  const vn=LM.v1Earth(Date.UTC(2026,10,15));c('Voyager 1 from Earth, mid-November 2026, by the Voyager Now method','173.02 AU (NASA, November 2026), within 0.5',vn.toFixed(2)+' AU',Math.abs(vn-173.02)<0.5);
+  c('Voyager 1 one-way light time today','22–27 h (it passed one light-day in November 2026)',dur(g('v1').s),g('v1').s>22*3600&&g('v1').s<27*3600);
+  c('Proxima Centauri, from its Gaia DR3 parallax','4.2–4.3 light-years',LM.PROX.d.toFixed(4)+' ly',LM.PROX.d>4.2&&LM.PROX.d<4.3);
+  const si=LM.hipStar(32349);c('Sirius from its Hipparcos parallax (379.21 mas)','8.60 light-years (8.5–8.7)',si.d.toFixed(3)+' ly',si.d>8.5&&si.d<8.7);
+  c('One light-year in AU (IAU light-year ÷ IAU astronomical unit)','63,241',nf(LM.LYKM/AU),Math.round(LM.LYKM/AU)===63241);
+  c('Stops along the way are in order of distance','each farther than the last',S.map(s=>s.short).slice(0,7).join(' → ')+' …',S.every((s,i)=>!i||s.s>=S[i-1].s));
+  const cat=STARS.every(s=>s.p>0&&s.e>0&&s.lo<s.d&&s.d<s.hi&&Math.abs(s.dec)<=90);c('Star table: 122 stars, every one with a parallax, an error and a range around its distance','122, all with ranges',`${STARS.length}, ${cat?'all with ranges':'a row is broken'}`,STARS.length===122&&cat);
+  const age=(Date.UTC(2026,11,30)-Date.UTC(2000,0,1))/1000/JY,R=LM.bdaySearch(age,6),sorted=R.every((r,i)=>!i||Math.abs(r.off)>=Math.abs(R[i-1].off));
+  c('Birthday stars for someone born 1 January 2000, seen 30 December 2026 (age 26.99)','nearest first; Mu Herculis (27.1 ly) on top',`${R.map(r=>r.s.n+' '+r.s.d.toFixed(1)).slice(0,3).join(', ')}…`,sorted&&R[0].s.hip===86974);
+  let vm=-90;for(let t=Date.UTC(2026,6,15);t<Date.UTC(2026,6,16);t+=6e4)vm=Math.max(vm,LM.altAz(279.234,38.783,t,33.95,-117.4).alt);
+  c('Vega at its highest from Riverside (90° − |33.95° − 38.78°|)','85.2°',vm.toFixed(1)+'°',Math.abs(vm-85.17)<0.1);
+  const t9=localMs('2026-12-29',21,0,'America/Los_Angeles');c('9 pm in Riverside on 29 Dec 2026 is 05:00 UT on the 30th','2026-12-30T05:00Z',new Date(t9).toISOString().slice(0,16)+'Z',t9===Date.UTC(2026,11,30,5,0));
+  let rt='';try{const was=localStorage.getItem(KEY);localStorage.setItem(KEY,JSON.stringify({v:1,letters:[{t:1,m:'test ✓'}]}));const back=load();was==null?localStorage.removeItem(KEY):localStorage.setItem(KEY,was);rt=back.letters.length===1&&back.letters[0].m==='test ✓'&&localStorage.getItem(KEY)===was?'ok':'mismatch'}catch(e){rt='storage blocked'}
+  c('Letters survive a save and reload (one key, gp-lightmail; your own letters put back after)','saved, read back, restored',rt==='ok'?'saved, read back, restored':rt==='storage blocked'?'this browser blocks storage (letters last until you close the page)':rt,rt!=='mismatch');
+  const k51=keep(Array.from({length:50},(_,i)=>({t:i,m:'x'})),{t:50,m:'new'});c('A 51st letter pushes out the oldest','50 kept, oldest gone, newest last',`${k51.length} kept, first sent at ${k51[0].t}, last "${k51[49].m}"`,k51.length===50&&k51[0].t===1&&k51[49].m==='new');
+  const sw=document.documentElement.scrollWidth-document.documentElement.clientWidth;c('No sideways scrolling at this screen width','0 px',sw+' px',sw<=1);
+  $('lightchk').querySelector('tbody').innerHTML=rows.join('')}
+
+// ---- start ----
+size();new ResizeObserver(()=>{size();draw(FF?null:elapsed())}).observe(cv);
+if(DB.letters.length)watch(DB.letters[DB.letters.length-1]);else{renderStops();renderLetters();draw(null)}
+if(YMD.test($('bd').value))birthday($('bd').value);
+setInterval(()=>{if(!CUR)STOPS=LM.stops(Date.now());renderStops();tickLetters();if(!FF&&!(RINGS>0))draw(elapsed())},1000);
+requestAnimationFrame(()=>requestAnimationFrame(checks));addEventListener('resize',()=>{clearTimeout(checks.t);checks.t=setTimeout(checks,300)});
+window.__lm={LM,load,save,birthday,stops:()=>STOPS};
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=light-mail.html&amp;title=Mistake%20on%20light-mail.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

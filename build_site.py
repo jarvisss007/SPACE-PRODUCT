@@ -24,8 +24,12 @@ PAGES = [
     ("born.html", "Astrology", None),
     ("tonight.html", "Tonight", "3aUGRPdpk6vgQBkzKSAZWb"),
     ("stars.html", "Connect the stars", None),
+    ("my-sky.html", "My constellation", None),
     ("postcard.html", "Postcard", None),
+    ("sky-music.html", "Sky music", None),
     ("riddle.html", "Riddle", None),
+    ("moon-diary.html", "Moon Diary", None),
+    ("light-mail.html", "Light Mail", None),
     ("earth-from-above.html", "Earth", "DgLUJmgCAWUQ5pQsEG9Afj"),
     ("satellite-watch.html", "Live satellites", "HRrym68cV7YcEbuycixy2p"),
     ("space-weather.html", "Space weather", "JPono7cjiSTiPThfrCKzXm"),
@@ -46,6 +50,7 @@ PAGES = [
     ("mars-landing-lab.html", "Landing", "7DJKbEScJuDeNiYbadxjZ9"),
     ("mars-campaign.html", "Mars", "T7vLYNDGc7GY4DEWtM2hwF"),
     ("solar-system-lab.html", "Planets", "D6UzQQEY6ngBZNt9xur2q2"),
+    ("orbit-art.html", "Orbit Art", None),
     ("gravity-assist-lab.html", "Flybys", "PrNazFz9h9iZwcTgoZufjY"),
     ("ion-engine-lab.html", "Ion engines", "3fbbRqFRksvudZPdzmVq4w"),
     ("touch-the-sun.html", "Sun", "PnkK14ys8Py76PPtzFJqjn"),
@@ -111,8 +116,8 @@ TOUCH_CSS = ("<style>input[type=range]{min-height:32px}"
 NAV_GROUPS = [
     ("Today", [("me.html", "My Space"), ("weather-outdoors.html", "Weather and outdoors"), ("weekly.html", "This week"),
                ("facts.html", "Space in numbers"), ("passport.html", "Sky Passport"), ("riddle.html", "Sky Riddle"),
-               ("postcard.html", "Sky Postcard")]),
-    ("Night sky", [("tonight.html", "Tonight's sky"), ("stars.html", "Connect the stars"),
+               ("postcard.html", "Sky Postcard"), ("moon-diary.html", "Moon Diary"), ("sky-music.html", "Sky Music"), ("light-mail.html", "Light Mail")]),
+    ("Night sky", [("tonight.html", "Tonight's sky"), ("stars.html", "Connect the stars"), ("my-sky.html", "Draw your own constellation"),
                    ("satellite-watch.html", "Live satellites"), ("meteor-showers.html", "Meteor showers"),
                    ("eclipse-lab.html", "Eclipses"), ("comets.html", "Comets"), ("telescope-lab.html", "Telescopes")]),
     ("Live Earth", [("earth-from-above.html", "Earth from above"), ("live-earth.html", "Quakes, fires, rivers, sea"),
@@ -124,7 +129,7 @@ NAV_GROUPS = [
                  ("reentry-lab.html", "Re-entry"), ("iss-life.html", "Life on the ISS"), ("space-debris-lab.html", "Space debris"),
                  ("planetary-defense-lab.html", "Planetary defense"), ("ion-engine-lab.html", "Ion engines"),
                  ("gravity-assist-lab.html", "Gravity assists"), ("mars.html", "Mars"), ("one-sky-lab.html", "One Sky")]),
-    ("Planets", [("solar-system-lab.html", "Solar system"), ("touch-the-sun.html", "Touch the Sun"),
+    ("Planets", [("solar-system-lab.html", "Solar system"), ("orbit-art.html", "Orbit Art"), ("touch-the-sun.html", "Touch the Sun"),
                  ("voyager-now.html", "Voyager now"), ("milky-way-atlas.html", "Milky Way atlas"),
                  ("exoplanet-explorer.html", "Exoplanets"), ("black-holes.html", "Black holes"),
                  ("spacecraft-archive.html", "Every mission")]),
@@ -336,6 +341,11 @@ LANG_SWITCH = ('<p style="max-width:1200px;margin:10px auto 0;padding:0 max(16px
 RELATED = {
     "riddle.html": ["tonight.html", "passport.html", "stars.html"],
     "postcard.html": ["tonight.html", "stars.html", "passport.html"],
+    "moon-diary.html": ["tonight.html", "postcard.html", "passport.html"],
+    "sky-music.html": ["postcard.html", "stars.html", "tonight.html"],
+    "my-sky.html": ["stars.html", "postcard.html", "tonight.html"],
+    "orbit-art.html": ["solar-system-lab.html", "aryabhata-lab.html", "postcard.html"],
+    "light-mail.html": ["voyager-now.html", "stars.html", "tonight.html"],
     "tonight.html": ["stars.html", "satellite-watch.html", "meteor-showers.html"],
     "stars.html": ["tonight.html", "indian-astronomy.html", "meteor-showers.html"],
     "earth-from-above.html": ["satellite-watch.html", "space-weather.html", "iss-life.html"],
@@ -751,6 +761,9 @@ def build() -> None:
                    .replace("/*golapada-moon*/", moon_js, 1).replace("/*golapada-planets*/", _pl, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1)
                    .replace("/*golapada-road*/", (HERE / "tools" / "road_rules.js").read_text(encoding="utf-8"), 1))
+        if fname == "moon-diary.html":  # Moon Diary: the Kundli Lab's Moon and the panchang engine (new Moons, tithi, sunrise)
+            src = (src.replace("/*golapada-moon*/", moon_js, 1)
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
         if fname == "weather.html":  # Weather and Climate: the same city list as My Space, and the panchang engine for sunrise
             _m = (HERE / "me.html").read_text(encoding="utf-8")
             _c0 = _m.index("CITY=[") + 5

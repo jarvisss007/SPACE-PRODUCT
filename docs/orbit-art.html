@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/orbit-art.html">
+<meta name="description" content="Pick two planets and join them with a line every few days as they really move: Earth and Venus draw a five-petal rose, Jupiter and Saturn a slow triangle. Watch Mars loop in our sky, start from…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="Orbit Art: patterns the planets draw · Golapada">
+<meta property="og:description" content="Pick two planets and join them with a line every few days as they really move: Earth and Venus draw a five-petal rose, Jupiter and Saturn a slow triangle. Watch Mars loop in our sky, start from…">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/orbit-art.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Orbit Art: patterns the planets draw", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/orbit-art.html", "description": "Pick two planets and join them with a line every few days as they really move: Earth and Venus draw a five-petal rose, Jupiter and Saturn a slow triangle. Watch Mars loop in our sky, start from…", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orbit Art: patterns the planets draw</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: generative art from real orbits. Controls on the left, the artwork on the right (stacked on a phone, art
+   first), then the live facts, how it works, and the checks. Everything is worked out on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+@media (max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}.studio .artbox{order:-1}}
+.ctl{display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+label.f output{color:var(--ink);font-size:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--gold)}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gold);margin:0;flex:none}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#c3ccd6;min-height:44px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:12.5px;color:var(--dim);padding:0;margin-bottom:6px}
+.pals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pals label{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#c3ccd6;text-align:center}
+.pals input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.pals i{display:block;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--line)}
+.pals input:checked+i{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.pals input:focus-visible+i{outline:2px solid var(--met);outline-offset:3px}
+.p-gold{background:radial-gradient(circle,transparent 0 22%,#ffd979 23% 26%,transparent 27% 40%,#e8a04a 41% 44%,transparent 45%),radial-gradient(#0b1430,#03050c)}
+.p-aurora{background:radial-gradient(circle,transparent 0 22%,#43dccb 23% 26%,transparent 27% 40%,#c58cff 41% 44%,transparent 45%),radial-gradient(#06201f,#020809)}
+.p-ember{background:radial-gradient(circle,transparent 0 22%,#ffb347 23% 26%,transparent 27% 40%,#ff5f7a 41% 44%,transparent 45%),radial-gradient(#22101a,#07030a)}
+.p-moon{background:radial-gradient(circle,transparent 0 22%,#ffffff 23% 26%,transparent 27% 40%,#9ee7ff 41% 44%,transparent 45%),radial-gradient(#0d1420,#04060b)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.daily{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:linear-gradient(90deg,#1a1a2e,#0e1620);border:1px solid #2c3a4d;border-left:5px solid var(--gold);border-radius:8px;padding:12px 14px}
+.daily .k{font:700 13px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.daily .t{flex:1 1 200px;min-width:0;color:#e7edf3;font-size:15px}
+.artbox{display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}
+#art{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:1;border-radius:6px;box-shadow:0 18px 50px #000a,0 0 0 1px #1f2a38;background:#04060b}
+#artTxt{font-size:14.5px;color:#d6dde5;max-width:600px;margin:0;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.facts div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.facts dt{font:600 12.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.facts dd{margin:2px 0 0;font:700 22px/1.15 var(--display);color:#f6ecd4;overflow-wrap:anywhere}
+.facts dd small{display:block;font:400 13px/1.4 var(--body);color:#aeb9c6;margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" class="on" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">Orbit Art</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="orbit-art.html" aria-current="page">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Planets · Orbit Art</div>
+  <h1>Orbit Art</h1>
+  <p>Patterns the planets draw. Pick two planets and let them go round the Sun at their true speeds. Every few days a straight line joins them. Over the years the lines build a flower: Earth and Venus make a five-petal rose, Jupiter and Saturn a slow triangle. Every pattern here comes from the real orbits.</p>
+</header>
+
+<!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Two planets race round the Sun, the inner one faster. Join them with a line every few days and the lines make a pattern. The pattern's shape tells you how the two speeds fit together.</p><p class="gs-try"><b>Try this first:</b> Press <b>Today's pattern</b>, watch it grow, then pick Earth and Venus with 8 years. Count the petals: there are five.</p><ul><li>Earth goes round the Sun 8 times while Venus goes round almost exactly 13 times. That near fit, 13 to 8, is what makes the rose close up neatly.</li><li>Switch to <b>Dance seen from Earth</b> to see why Mars seems to loop backwards in our sky for a few weeks every two years or so.</li><li>Save any pattern as a picture. A new pattern is chosen for every day.</li></ul></section>
+<!-- golapada-simple:end -->
+
+<div class="daily" role="group" aria-label="Today's pattern">
+  <span class="k">Today's pattern</span><span class="t" id="dailyTxt">Working it out…</span>
+  <button type="button" class="go" id="bDaily">Today's pattern</button>
+</div>
+
+<section class="studio" aria-label="Make orbit art">
+  <div class="card ctl">
+    <h2>Make your pattern</h2>
+    <div class="pair">
+      <label class="f">Planet A<select id="pa"></select></label>
+      <label class="f">Planet B<select id="pb"></select></label>
+    </div>
+    <label class="f">Mode<select id="mode"><option value="lines">Lines between the two planets</option><option value="dance">Dance: B as seen from A</option></select></label>
+    <label class="f">Years: <output id="yOut" for="yrs"></output><input type="range" id="yrs" min="1" max="100" step="0.5" value="8"></label>
+    <label class="f" id="spLab">Line every: <output id="sOut" for="spc"></output><input type="range" id="spc" min="1" max="60" step="1" value="4"></label>
+    <label class="f">Drawing speed: <output id="vOut" for="spd"></output><input type="range" id="spd" min="1" max="9" step="1" value="5"></label>
+    <label class="f">Start date<input type="date" id="start" min="1800-01-01" max="2200-12-31"></label>
+    <fieldset><legend>Palette</legend>
+      <div class="pals">
+        <label><input type="radio" name="pal" value="gold" checked><i class="p-gold"></i>Gold leaf</label>
+        <label><input type="radio" name="pal" value="aurora"><i class="p-aurora"></i>Aurora</label>
+        <label><input type="radio" name="pal" value="ember"><i class="p-ember"></i>Ember</label>
+        <label><input type="radio" name="pal" value="moon"><i class="p-moon"></i>Moonlight</label>
+      </div>
+    </fieldset>
+    <div class="btns"><button type="button" class="go" id="bPlay">Pause</button><button type="button" id="bAgain">Draw again</button></div>
+    <details class="card" style="padding:10px 12px;background:var(--panel2)"><summary style="cursor:pointer;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;min-height:32px">Start from my birthday</summary>
+      <div class="ctl" style="margin-top:10px">
+        <label class="f">My birthday<input type="date" id="bday" min="1800-01-01" max="2200-12-31"></label>
+        <div class="btns"><button type="button" id="bBday">Draw from my birthday</button></div>
+        <label class="chk"><input type="checkbox" id="keepB">Remember my birthday on this phone</label>
+        <p class="sub" style="margin:0">Your birthday stays on this phone. It is never sent anywhere, and it is only saved if you tick the box.</p>
+      </div>
+    </details>
+    <div class="pair">
+      <label class="f">Picture shape<select id="shape"><option value="sq">Square, 1080 × 1080</option><option value="pt">Portrait, 1080 × 1350</option></select></label>
+      <div class="btns" style="align-self:end"><button type="button" class="go" id="bSave">Save as art</button><button type="button" id="bShare" hidden>Share</button></div>
+    </div>
+    <p class="sub" id="msg" role="status" style="margin:0"></p>
+  </div>
+  <div class="artbox">
+    <canvas id="art" width="1080" height="1080" role="img" aria-label="Orbit art, being drawn"></canvas>
+    <p id="artTxt"></p>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="facts-h">
+  <h2 id="facts-h">What the pattern found</h2>
+  <dl class="facts" id="facts"></dl>
+  <p class="note" id="accTxt"></p>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+  <h2 id="how-h">Why the patterns appear</h2>
+  <p>Each planet goes round the Sun in its own time: Venus in 224.7 days, Earth in 365.26, Mars in 687. The <b>synodic period</b> is how long the faster one takes to lap the slower one and line up again with the Sun. If a whole number of laps of one fits almost exactly into a whole number of laps of the other, the lines come back to where they began and the pattern closes into a flower. The number of petals is the number of times the two line up in that cycle: for Venus, 13 − 8 = 5.</p>
+  <p>Jupiter and Saturn line up every 19.86 years, each time about 117° further round, so three meetings make a lopsided triangle that slowly turns. That slow dance of the "great conjunctions" was tracked by astronomers in India, Persia and Europe for centuries.</p>
+  <p><b>Dance seen from Earth.</b> Put Earth at the centre and Mars traces loops, because Earth overtakes it on the inside track and Mars seems to back up for a while. With a still Earth at the centre, Aryabhata (and Ptolemy before him) had to add a small circle riding on a bigger circle, the <i>śīghra</i> epicycle, to copy these loops; a Sun-centred view needs none.</p>
+</section>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="orbitchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Most rows run the page's own maths on fixed inputs, so the answers do not change from day to day. The last rows look at this page as it is drawn on your screen. They need no network.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="solar-system-lab.html" style="--k:#74c7ff"><b>Solar System Lab</b><span>Every planet and big moon with NASA&#x27;s numbers, an orrery from 499 CE to 2100, and landing trials on each world.</span></a><a href="aryabhata-lab.html" style="--k:#e8c46a"><b>Aryabhata Lab</b><span>Aryabhata&#x27;s spinning Earth, value of π and table of sines, implemented from his verses and put to work on space problems.</span></a><a href="postcard.html" style="--k:#e8c46a"><b>Sky Postcard</b><span>Tonight&#x27;s real sky over your town as a keepsake poster: stars, planets and the Moon at its true phase. Four styles, add your own line, save the picture. A new card every night.</span></a></div></section>
+<footer class="card">
+  <b>Sources and data.</b> Orbits: E. M. Standish and J. G. Williams (JPL), <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>, Keplerian elements of Table 2a with the extra terms of Table 2b for Jupiter to Neptune, valid from 3000 BC to AD 3000. The same maths runs in <a href="tonight.html">Tonight's Sky</a> and the <a href="solar-system-lab.html">Solar System Lab</a>. The drawings are flat views from above the plane of Earth's orbit; the small tilts of the other orbits are left out. Everything is calculated live, in your browser.
+  <br><b>Kept on your phone only:</b> one setting box, <code>gp-orbitart</code>, holding your drawing speed and picture shape, and your birthday only if you tick "Remember my birthday". Nothing is sent anywhere. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the maths: pure functions, no page needed (the checks table and tests run these) ----
+const OA=(()=>{
+'use strict';
+const D=Math.PI/180;
+const jdOf=ms=>ms/86400000+2440587.5;
+// ---- planets: JPL Table 2a (EL, helio, eclToEq, radec, MAGF, planet from tools/lib/planets.js) ----
+/* ---- tools/lib/planets.js: where the planets are (one shared copy) ----
+   Source: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets":
+   Keplerian elements and rates of Table 2a (valid 3000 BC to AD 3000), plus the extra mean-anomaly
+   terms b, c, s, f of Table 2b for Jupiter to Neptune. https://ssd.jpl.nasa.gov/planets/approx_pos.html
+   EL[name] = [[a AU, e, I°, L°, long. perihelion°, node°], [the same per Julian century], (b, c, s, f)].
+   Accuracy: JPL's own error table for this span is on that page (worst for the outer planets); for the
+   bright planets the error is far below a degree, and each page's checks table compares results with
+   published positions. Kepler's equation is solved with 20 Newton steps.
+   Gives: EL · helio(name,jd) heliocentric ecliptic x,y,z (AU, J2000 ecliptic) · eclToEq(v) ecliptic to
+   equatorial (mean obliquity 23.4393°) · radec(v) {ra, dec (radians), r} · MAGF[name](r,d,phase°)
+   apparent magnitude (Mercury to Saturn) · planet(name,jd) geocentric {ra, dec, r, mag}.
+   jd = Julian Date (TT; UT is close enough here). Self-contained: needs nothing from the page.
+   Used by: tonight.html, tonight.hi.html, kundli.html, kundli.hi.html, jupiter-moons.html, bhaskara.html,
+   clues-in-old-books.html, solar-system-lab.html, solar-system-lab.hi.html; build_site.py and
+   tools/make_index.py also paste it into me.html, aaj.html and the home page's Today strip. */
+const EL={mercury:[[0.38709843,0.20563661,7.00559432,252.25166724,77.45771895,48.33961819],[0,0.00002123,-0.00590158,149472.67486623,0.15940013,-0.12214182]],
+ venus:[[0.72332102,0.00676399,3.39777545,181.97970850,131.76755713,76.67261496],[-0.00000026,-0.00005107,0.00043494,58517.81560260,0.05679648,-0.27274174]],
+ earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]],
+ uranus:[[19.18797948,0.04685740,0.77298127,314.20276625,172.43404441,73.96250215],[-0.00020455,-0.00001550,-0.00180155,428.49512595,0.09266985,0.05739699],[0.00058331,-0.97731848,0.17689245,7.67025000]],
+ neptune:[[30.06952752,0.00895439,1.77005520,304.22289287,46.68158724,131.78635853],[0.00006447,0.00000818,0.00022400,218.46515314,0.01009938,-0.00606302],[-0.00041348,0.68346318,-0.10162547,7.67025000]]};
+function helio(name,jd){const R=Math.PI/180,[b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*R)+x[2]*Math.sin(x[3]*T*R);M=(((M+180)%360)+360)%360-180;
+  const es=e/R;let E=M+es*Math.sin(M*R);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*R)))/(1-e*Math.cos(E*R));const w=wb-O,xp=a*(Math.cos(E*R)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*R),cw=Math.cos(w*R),sw=Math.sin(w*R),cO=Math.cos(O*R),sO=Math.sin(O*R),cI=Math.cos(I*R),sI=Math.sin(I*R);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
+const eclToEq=([x,y,z])=>{const ob=23.4393*(Math.PI/180);return [x,y*Math.cos(ob)-z*Math.sin(ob),y*Math.sin(ob)+z*Math.cos(ob)]};
+const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+const MAGF={mercury:(r,d,a)=>-0.6+5*Math.log10(r*d)+0.0498*a-0.000488*a*a+0.000003*a*a*a,venus:(r,d,a)=>-4.47+5*Math.log10(r*d)+0.0103*a+0.000057*a*a,mars:(r,d,a)=>-1.6+5*Math.log10(r*d)+0.016*a,jupiter:(r,d,a)=>-9.4+5*Math.log10(r*d)+0.005*a,saturn:(r,d,a)=>-8.9+5*Math.log10(r*d)};
+function planet(name,jd){const p=helio(name,jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],r=Math.hypot(...p),d=Math.hypot(...g),re=Math.hypot(...e),pa=Math.acos(Math.max(-1,Math.min(1,(r*r+d*d-re*re)/(2*r*d))))/(Math.PI/180);return {...radec(eclToEq(g)),mag:MAGF[name](r,d,pa)}}
+const PL=['mercury','venus','earth','mars','jupiter','saturn','uranus','neptune'];
+const PN={mercury:'Mercury',venus:'Venus',earth:'Earth',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn',uranus:'Uranus',neptune:'Neptune'};
+// sidereal period in days, straight from JPL's mean-longitude rate (degrees per Julian century)
+const period=p=>360/EL[p][1][3]*36525;
+const synodic=(a,b)=>1/Math.abs(1/period(a)-1/period(b));
+const inner=(a,b)=>period(a)<=period(b)?a:b,outer=(a,b)=>period(a)<=period(b)?b:a;
+// the near-fit of the two speeds: continued-fraction convergents h/k of P_outer/P_inner, i.e. h orbits of the inner
+// planet in about the time of k orbits of the outer one. The best one that fits inside the span drawn is reported.
+function convergents(r,n=8){const out=[];let h0=1,h1=Math.floor(r),k0=0,k1=1,x=r;out.push([h1,k1]);
+  for(let i=0;i<n;i++){const f=x-Math.floor(x);if(f<1e-9)break;x=1/f;const a=Math.floor(x),h=a*h1+h0,k=a*k1+k0;h0=h1;h1=h;k0=k1;k1=k;out.push([h,k])}return out}
+function resonance(a,b,days){const pi=period(inner(a,b)),po=period(outer(a,b)),cs=convergents(po/pi);let best=null;
+  for(const [h,k] of cs){if(k*po<=days*1.04)best={h,k,err:Math.abs(h*pi-k*po)/(k*po),cycle:k*po};else break}
+  return best?{...best,inner:inner(a,b),outer:outer(a,b),petals:best.h-best.k}:{h:0,k:0,inner:inner(a,b),outer:outer(a,b),none:true,ni:days/pi,no:days/po}}
+const lineCount=(years,step)=>Math.floor(years*365.25/step+1e-9)+1;
+// positions for a drawing: n samples, step days apart, from jd0. Flat x,y in AU (seen from the north of the ecliptic).
+function sample(a,b,jd0,years,step){const n=lineCount(years,step),A=new Float64Array(2*n),B=new Float64Array(2*n);
+  for(let i=0;i<n;i++){const jd=jd0+i*step,pa=helio(a,jd),pb=helio(b,jd);A[2*i]=pa[0];A[2*i+1]=pa[1];B[2*i]=pb[0];B[2*i+1]=pb[1]}return {n,A,B,step,jd0}}
+// ecliptic longitude of B as seen from A, and the number of backward loops (direct -> backward turns) in a sample
+const lonFrom=(s,i)=>Math.atan2(s.B[2*i+1]-s.A[2*i+1],s.B[2*i]-s.A[2*i]);
+function loops(s){let c=0,prev=0;for(let i=1;i<s.n;i++){let d=lonFrom(s,i)-lonFrom(s,i-1);d=(d+3*Math.PI)%(2*Math.PI)-Math.PI;const sg=d<0?-1:1;if(prev===1&&sg===-1)c++;if(sg)prev=sg}return c}
+// how many times the two planets lined up with the Sun (heliocentric longitudes equal) in a sample
+function meetings(s){let c=0;for(let i=1;i<s.n;i++){const f=j=>Math.atan2(s.A[2*j+1],s.A[2*j])-Math.atan2(s.B[2*j+1],s.B[2*j]),w=x=>(x+3*Math.PI)%(2*Math.PI)-Math.PI,d0=w(f(i-1)),d1=w(f(i));if(d0*d1<0&&Math.abs(d0-d1)<Math.PI)c++}return c}
+function helioLonDeg(p,jd){const v=helio(p,jd);return ((Math.atan2(v[1],v[0])/D)%360+360)%360}
+// angle between two bodies in Earth's sky (degrees)
+function sep(p,q,jd){const a=planet(p,jd),b=planet(q,jd);const c=Math.sin(a.dec)*Math.sin(b.dec)+Math.cos(a.dec)*Math.cos(b.dec)*Math.cos(a.ra-b.ra);return Math.acos(Math.min(1,c))/D}
+// inferior conjunction (inner planet passes between Sun and Earth) nearest a guess date, by bisection on longitude difference
+function conjNear(p,q,jdGuess){const f=jd=>{let d=helioLonDeg(p,jd)-helioLonDeg(q,jd);return ((d+540)%360)-180};let a=jdGuess-60,b=jdGuess+60;
+  if(f(a)*f(b)>0)return null;for(let i=0;i<50;i++){const m=(a+b)/2;if(f(a)*f(m)<=0)b=m;else a=m}return (a+b)/2}
+
+// ---- named patterns: the daily pattern picks one of these, plus a palette ----
+const PRESETS=[['earth','venus','lines',8,3],['earth','mars','lines',15,3],['mercury','venus','lines',5.5,1],['mercury','earth','lines',6,1],
+  ['venus','mars','lines',32,5],['mars','jupiter','lines',36,6],['earth','jupiter','lines',12,2],['jupiter','saturn','lines',60,12],
+  ['earth','saturn','lines',29.5,4],['saturn','uranus','lines',85,25],['venus','jupiter','lines',12,2],['earth','mars','dance',16,1],
+  ['earth','venus','dance',8,1],['earth','jupiter','dance',12,1],['earth','mercury','dance',3,1],['earth','saturn','dance',30,1]];
+const PALS=['gold','aurora','ember','moon'];
+const rnd=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+const dayKeyOf=str=>{const [y,m,d]=str.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/86400000)};
+function daily(str){const r=rnd(dayKeyOf(str)*2654435761);r();const p=PRESETS[Math.floor(r()*PRESETS.length)],pal=PALS[Math.floor(r()*PALS.length)];
+  return {a:p[0],b:p[1],mode:p[2],years:p[3],step:p[4],pal}}
+
+// ---- words: the title and a plain description of the pattern (also the canvas's text alternative) ----
+const fmtYears=y=>(y%1?y.toFixed(1):String(y))+(y===1?' year':' years');
+function title(a,b,mode){return mode==='dance'?`${PN[b]} as seen from ${PN[a]}`:`${PN[a]} and ${PN[b]}`}
+function describe(o){const res=resonance(o.a,o.b,o.years*365.25),si=PN[res.inner],so=PN[res.outer];
+  if(o.mode==='dance'){const L=o.loops;
+    return `The path of ${PN[o.b]} as seen from ${PN[o.a]} over ${fmtYears(o.years)}, from ${o.from} to ${o.to}. ${PN[o.a]} sits at the centre. `+
+      (L?`${PN[o.b]} seems to turn back on itself ${L} ${L===1?'time':'times'}, drawing a small loop each time it does.`:`In this span ${PN[o.b]} never seems to turn back.`)}
+  const sh=res.none?`The span is shorter than one orbit of ${so}, so the pattern is still an open fan of lines.`:
+    res.petals>=2?`${si} goes round ${res.h} times while ${so} goes round ${res.k} times, so the lines build a ${res.petals}-fold flower.`:
+    `${si} goes round ${res.h} times while ${so} goes round ${res.k} times, so the lines sweep round in a single loop.`;
+  return `${o.n} lines joining ${PN[o.a]} and ${PN[o.b]}, one every ${o.step} ${o.step===1?'day':'days'} for ${fmtYears(o.years)}, from ${o.from} to ${o.to}. ${sh}`}
+const fileName=(a,b,mode,day)=>`golapada-orbit-art-${a}-${b}${mode==='dance'?'-dance':''}-${day}.png`;
+
+// ---- checks on fixed inputs ----
+function checks(){const rows=[],ok=(c,e,v,pass)=>rows.push([c,e,v,!!pass]);
+  const pe=period('earth');ok("Earth's year from JPL's rate of mean longitude",'365.25 ± 0.1 days',pe.toFixed(3)+' days',Math.abs(pe-365.25)<0.1);
+  const sv=synodic('earth','venus');ok('Venus synodic period (Earth and Venus line up again)','583.9 ± 1 days',sv.toFixed(2)+' days',Math.abs(sv-583.9)<1);
+  const r8=resonance('earth','venus',8*365.25);ok('Earth and Venus over 8 years: the near-fit found','13 : 8, five petals',`${r8.h} : ${r8.k}, ${r8.petals} petals, ${(r8.err*100).toFixed(3)}% off`,r8.h===13&&r8.k===8&&r8.petals===5);
+  const j0=jdOf(Date.UTC(2027,0,1)),dv=Math.abs(((helioLonDeg('venus',j0+8*365.25)-helioLonDeg('venus',j0))+540)%360-180);
+  ok('After 8 years (from 1 Jan 2027) Venus is back near where it began','within 3°',dv.toFixed(2)+'°',dv<3);
+  const sj=synodic('jupiter','saturn')/365.25;ok('Jupiter–Saturn synodic period (great conjunctions)','19.86 ± 0.05 years',sj.toFixed(3)+' years',Math.abs(sj-19.86)<0.05);
+  const rj=resonance('jupiter','saturn',60*365.25);ok('Jupiter and Saturn over 60 years: the near-fit found','5 : 2, a triangle (3)',`${rj.h} : ${rj.k}, ${rj.petals}`,rj.h===5&&rj.k===2&&rj.petals===3);
+  const gc=sep('jupiter','saturn',jdOf(Date.UTC(2020,11,21,18)));ok('Great conjunction of 21 Dec 2020: Jupiter and Saturn in our sky','closer than 0.3°',gc.toFixed(3)+'°',gc<0.3);
+  const ic=conjNear('venus','earth',jdOf(Date.UTC(2026,9,24))),icd=ic==null?'none':new Date((ic-2440587.5)*86400000).toISOString().slice(0,10);
+  ok('Venus passes between Sun and Earth (inferior conjunction, 2026)','23–25 Oct 2026',icd,ic!=null&&Math.abs(ic-jdOf(Date.UTC(2026,9,24)))<1.6);
+  const sm=sample('earth','mars',jdOf(Date.UTC(2025,0,10)),12/365.25,1),dl=lonFrom(sm,sm.n-1)-lonFrom(sm,0);
+  ok('Mars backing up in our sky near its opposition (10–22 Jan 2025)','longitude decreasing',(dl/D).toFixed(2)+'° in 12 days',dl<0);
+  const s16=sample('earth','mars',jdOf(Date.UTC(2026,0,1)),16,1),L=loops(s16);ok('Mars seen from Earth, 1 Jan 2026 to 1 Jan 2042: backward loops counted','8 (one every 780 days, the first in Jan 2027)',String(L),L===8);
+  const nv=lineCount(8,4);ok('Earth–Venus, 8 years, a line every 4 days','731 lines',nv+' lines',nv===731);
+  const d1=daily('2026-12-30'),d2=daily('2026-12-30');ok('Daily pattern: the same date always gives the same pattern','same pair and palette',`${title(d1.a,d1.b,d1.mode)}, ${d1.pal}`,JSON.stringify(d1)===JSON.stringify(d2)&&PN[d1.a]&&PN[d1.b]&&d1.a!==d1.b);
+  ok('File name for Earth and Venus, 30 Dec 2026','golapada-orbit-art-earth-venus-2026-12-30.png',fileName('earth','venus','lines','2026-12-30'),fileName('earth','venus','lines','2026-12-30')==='golapada-orbit-art-earth-venus-2026-12-30.png');
+  return rows}
+return {D,jdOf,PL,PN,period,synodic,inner,outer,convergents,resonance,lineCount,sample,lonFrom,loops,meetings,helioLonDeg,sep,conjNear,PRESETS,PALS,rnd,dayKeyOf,daily,title,describe,fileName,checks,helio}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='gp-orbitart',getJ=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return {}}},put=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SANS='"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',DISP='"Saira Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif';
+const PAL={
+ gold:{name:'Gold leaf',bg:['#0b1430','#03050c'],c:['#ffd979','#e8a04a','#fff3cf'],text:'#f6ecd4',dim:'#cbb889',frame:'#d9b45a',orbit:'rgba(217,180,90,.22)'},
+ aurora:{name:'Aurora',bg:['#06201f','#020809'],c:['#43dccb','#7aa8ff','#c58cff'],text:'#e6fbf8',dim:'#9fd6cf',frame:'#43dccb',orbit:'rgba(67,220,203,.2)'},
+ ember:{name:'Ember',bg:['#22101a','#07030a'],c:['#ffb347','#ff5f7a','#ff9ad5'],text:'#ffeede',dim:'#e6a99a',frame:'#ff8a5c',orbit:'rgba(255,138,92,.2)'},
+ moon:{name:'Moonlight',bg:['#0d1420','#04060b'],c:['#cfe3ff','#9ee7ff','#ffffff'],text:'#eef4fb',dim:'#a9b8c9',frame:'#cfe3ff',orbit:'rgba(207,227,255,.18)'}};
+const DOT={mercury:'#d8c8b0',venus:'#fff6d6',earth:'#7cc4ff',mars:'#ff8a5c',jupiter:'#ffe0a8',saturn:'#f4d98e',uranus:'#9ee7e4',neptune:'#7aa8ff'};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(cs,f){const n=cs.length-1,i=Math.min(n-1,Math.floor(f*n)),t=f*n-i,a=hex(cs[i]),b=hex(cs[i+1]);return a.map((v,j)=>Math.round(v+(b[j]-v)*t))}
+
+// ---- controls ----
+const opt=OA.PL.map(p=>`<option value="${p}">${OA.PN[p]}</option>`).join('');$('pa').innerHTML=opt;$('pb').innerHTML=opt;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const TODAY=iso(new Date());$('start').value=TODAY;
+const ST=getJ();if(ST.speed>=1&&ST.speed<=9)$('spd').value=String(ST.speed);if(ST.shape==='pt')$('shape').value='pt';
+if(typeof ST.bday==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(ST.bday)){$('bday').value=ST.bday;$('keepB').checked=true}
+function savePrefs(){const v={v:1,speed:+$('spd').value,shape:$('shape').value};if($('keepB').checked&&/^\d{4}-\d{2}-\d{2}$/.test($('bday').value))v.bday=$('bday').value;put(v)}
+const fmtD=jd=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date((jd-2440587.5)*86400000));
+function state(){let a=$('pa').value,b=$('pb').value;const mode=$('mode').value;
+  const day=/^\d{4}-\d{2}-\d{2}$/.test($('start').value)&&$('start').value>='1800'&&$('start').value<'2201'?$('start').value:TODAY;
+  const years=+$('yrs').value,step=mode==='dance'?(years<=25?1:years<=60?2:3):+$('spc').value,pal=(document.querySelector('input[name=pal]:checked')||{}).value||'gold';
+  const [y,m,d]=day.split('-').map(Number),jd0=OA.jdOf(Date.UTC(y,m-1,d,12));return {a,b,mode,day,years,step,pal,jd0}}
+function labels(){const s=state();$('yOut').textContent=fmtYearsW(+$('yrs').value);$('yrs').setAttribute('aria-valuetext',$('yOut').textContent);
+  $('sOut').textContent=s.mode==='dance'?`every ${s.step===1?'day':s.step+' days'} (the dance is drawn as one smooth path)`:`${$('spc').value} ${$('spc').value==='1'?'day':'days'}`;$('spc').disabled=s.mode==='dance';$('spc').setAttribute('aria-valuetext',$('sOut').textContent);
+  $('vOut').textContent=RM?'instant (your phone asks for less motion)':['very slow','slow','gentle','easy','medium','brisk','fast','faster','fastest'][+$('spd').value-1];$('spd').setAttribute('aria-valuetext',$('vOut').textContent)}
+
+// ---- drawing ----
+const W=1080,cv=$('art'),g=cv.getContext('2d'),layer=document.createElement('canvas');layer.width=layer.height=W;const lg=layer.getContext('2d');
+let S=null,P=null,done=0,playing=false,raf=0,lastT=0,meta=null;
+function prep(){const s=state();if(s.a===s.b){const i=OA.PL.indexOf(s.a);$('pb').value=OA.PL[(i+1)%OA.PL.length];return prep()}
+  S=s;P=OA.sample(s.a,s.b,s.jd0,s.years,s.step);
+  // scale: the whole drawing fits in a circle of 44% of the picture
+  let m=0;for(let i=0;i<P.n;i++){if(s.mode==='dance')m=Math.max(m,Math.hypot(P.B[2*i]-P.A[2*i],P.B[2*i+1]-P.A[2*i+1]),Math.hypot(P.A[2*i],P.A[2*i+1]));else m=Math.max(m,Math.hypot(P.A[2*i],P.A[2*i+1]),Math.hypot(P.B[2*i],P.B[2*i+1]))}
+  P.k=0.44/(m||1);const res=OA.resonance(s.a,s.b,s.years*365.25);
+  meta={res,syn:OA.synodic(s.a,s.b),loops:s.mode==='dance'?OA.loops(P):0,meet:OA.meetings(P),from:fmtD(s.jd0),to:fmtD(s.jd0+(P.n-1)*P.step)};
+  meta.desc=OA.describe({...s,n:P.n,loops:meta.loops,from:meta.from,to:meta.to});done=0}
+// draw the art (lines i0..i1-1) into a square at (x0,y0) of side Z on context c
+function guides(c,x0,y0,Z){const T=PAL[S.pal],cx=x0+Z/2,cy=y0+Z/2,k=P.k*Z;c.save();c.lineWidth=Math.max(1,Z/900);c.strokeStyle=T.orbit;c.setLineDash([2*Z/1080,7*Z/1080]);
+  if(S.mode==='dance'){c.beginPath();for(let i=0;i<=200;i++){const jd=S.jd0+i*OA.period(S.a)/200,v=OA.helio(S.a,jd);const x=cx-v[0]*k,y=cy+v[1]*k;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+  else for(const p of [S.a,S.b]){c.beginPath();for(let i=0;i<=240;i++){const v=OA.helio(p,S.jd0+i*OA.period(p)/240);const x=cx+v[0]*k,y=cy-v[1]*k;i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();c.stroke()}
+  c.setLineDash([]);c.fillStyle=S.mode==='dance'?DOT[S.a]:'#ffd27a';c.shadowColor=c.fillStyle;c.shadowBlur=Z/60;c.beginPath();c.arc(cx,cy,Z/150,0,7);c.fill();c.restore()}
+function lines(c,x0,y0,Z,i0,i1){const T=PAL[S.pal],cx=x0+Z/2,cy=y0+Z/2,k=P.k*Z,n=P.n;c.save();c.globalCompositeOperation='lighter';c.lineCap='round';
+  if(S.mode==='dance'){c.lineWidth=Math.max(1,Z*2.1/1080);c.lineJoin='round';const a=Math.min(0.85,0.25+600/n);
+    for(let i=Math.max(1,i0);i<i1;i++){const rgb=mix(T.c,i/(n-1));c.strokeStyle=`rgba(${rgb},${a})`;c.beginPath();
+      c.moveTo(cx+(P.B[2*i-2]-P.A[2*i-2])*k,cy-(P.B[2*i-1]-P.A[2*i-1])*k);c.lineTo(cx+(P.B[2*i]-P.A[2*i])*k,cy-(P.B[2*i+1]-P.A[2*i+1])*k);c.stroke()}}
+  else{c.lineWidth=Math.max(0.8,Z*1.05/1080);const a=Math.max(0.05,Math.min(0.5,70/n+0.03));
+    for(let i=i0;i<i1;i++){const rgb=mix(T.c,n>1?i/(n-1):0);c.strokeStyle=`rgba(${rgb},${a})`;c.beginPath();c.moveTo(cx+P.A[2*i]*k,cy-P.A[2*i+1]*k);c.lineTo(cx+P.B[2*i]*k,cy-P.B[2*i+1]*k);c.stroke()}}
+  c.restore()}
+function background(c,w,h){const T=PAL[S.pal],gr=c.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.hypot(w,h)/2);gr.addColorStop(0,T.bg[0]);gr.addColorStop(1,T.bg[1]);c.fillStyle=gr;c.fillRect(0,0,w,h);
+  const r=OA.rnd(OA.dayKeyOf(S.day)+S.a.length*31+S.b.length);for(let i=0;i<260;i++){c.fillStyle=`rgba(255,255,255,${r()*.16})`;c.fillRect(r()*w,r()*h,1.3,1.3)}}
+function resetLayer(){lg.setTransform(1,0,0,1,0,0);background(lg,W,W);guides(lg,0,0,W)}
+// the live picture: the layer, then where the two planets are at this moment
+function show(){g.drawImage(layer,0,0);const i=Math.max(0,Math.min(P.n-1,done-1)),k=P.k*W,c=W/2,T=PAL[S.pal];
+  const pos=S.mode==='dance'?[[S.a,0,0],[S.b,P.B[2*i]-P.A[2*i],P.B[2*i+1]-P.A[2*i+1]]]:[[S.a,P.A[2*i],P.A[2*i+1]],[S.b,P.B[2*i],P.B[2*i+1]]];
+  g.save();if(S.mode!=='dance'&&done<P.n){g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2;g.beginPath();g.moveTo(c+pos[0][1]*k,c-pos[0][2]*k);g.lineTo(c+pos[1][1]*k,c-pos[1][2]*k);g.stroke()}
+  g.font=`700 26px ${DISP}`;if('letterSpacing' in g)g.letterSpacing='3px';
+  for(const [p,x,y] of pos){const X=c+x*k,Y=c-y*k;g.fillStyle=DOT[p];g.shadowColor=DOT[p];g.shadowBlur=18;g.beginPath();g.arc(X,Y,9,0,7);g.fill();g.shadowBlur=0;
+    g.lineWidth=5;g.strokeStyle='rgba(0,0,0,.65)';g.lineJoin='round';g.textAlign=X>c?'left':'right';const tx=X>c?X+16:X-16;g.strokeText(OA.PN[p].toUpperCase(),tx,Y+9);g.fillText(OA.PN[p].toUpperCase(),tx,Y+9)}
+  g.font=`500 24px ${SANS}`;if('letterSpacing' in g)g.letterSpacing='0px';g.textAlign='left';g.fillStyle=T.dim;g.fillText(fmtD(S.jd0+i*P.step),34,W-34);g.restore()}
+const DPS=s=>365.25*Math.pow(2,s-5);  // days of orbit drawn per second of animation
+function tick(t){raf=0;if(!playing)return;const dt=lastT?Math.min(0.1,(t-lastT)/1000):0;lastT=t;
+  const want=Math.min(P.n,done+Math.max(1,Math.round(dt*DPS(+$('spd').value)/P.step)));lines(lg,0,0,W,done,want);done=want;show();
+  if(done>=P.n){playing=false;$('bPlay').textContent='Play';finish()}else raf=requestAnimationFrame(tick)}
+function finish(){cv.setAttribute('aria-label','Orbit art. '+meta.desc);$('artTxt').textContent=meta.desc}
+function play(){if(done>=P.n){resetLayer();done=0}if(RM){lines(lg,0,0,W,done,P.n);done=P.n;show();$('bPlay').textContent='Play';finish();return}
+  playing=true;lastT=0;$('bPlay').textContent='Pause';if(!raf)raf=requestAnimationFrame(tick)}
+function pause(){playing=false;if(raf){cancelAnimationFrame(raf);raf=0}$('bPlay').textContent='Play';if(P)show()}
+function redraw(autoplay=true){pause();prep();labels();resetLayer();facts();cv.setAttribute('aria-label','Orbit art, being drawn. '+meta.desc);$('artTxt').textContent=meta.desc;
+  if(autoplay)play();else{lines(lg,0,0,W,0,P.n);done=P.n;show();finish()}}
+
+// ---- the facts panel ----
+function facts(){const r=meta.res,f=[],sy=meta.syn;
+  f.push(['Synodic period',sy>730?(sy/365.25).toFixed(2)+' years':sy.toFixed(1)+' days',`how often ${OA.PN[S.a]} and ${OA.PN[S.b]} line up with the Sun`]);
+  if(S.mode==='dance')f.push(['Backward loops',String(meta.loops),`times ${OA.PN[S.b]} seems to turn back, seen from ${OA.PN[S.a]}`]);
+  else f.push(['Lines',P.n.toLocaleString('en-IN'),`one every ${S.step} ${S.step===1?'day':'days'}`]);
+  if(r.none)f.push(['Near-fit found','not yet',`${r.ni.toFixed(1)} orbits of ${OA.PN[r.inner]}, ${r.no.toFixed(2)} of ${OA.PN[r.outer]} so far`]);
+  else f.push(['Near-fit found',`${r.h} : ${r.k}`,`${OA.PN[r.inner]} ${r.h} orbits, ${OA.PN[r.outer]} ${r.k} in ${(r.cycle/365.25).toFixed(1)} years; off by ${(r.err*100).toFixed(2)}%`]);
+  f.push(S.mode==='dance'?['Lined up with the Sun',String(meta.meet),'times in this span']:['Symmetry',r.none?'open':r.petals>=2?`${r.petals}-fold`:'one loop',r.none?'draw more years to close it':`${r.h} − ${r.k} = ${r.petals} meetings per cycle`]);
+  f.push(['Span',`${meta.from} – ${meta.to}`,OA.title(S.a,S.b,S.mode)]);
+  $('facts').innerHTML=f.map(([k,v,s])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}<small>${esc(s)}</small></dd></div>`).join('');
+  const outerP=[S.a,S.b].some(p=>p==='uranus'||p==='neptune');
+  $('accTxt').textContent=`Orbits from JPL's approximate planetary elements (valid 3000 BC to AD 3000). Across this ${S.years}-year span the positions are good to ${outerP?'about a degree for Uranus and Neptune, and far less for the others':'well under a degree'}: on this picture, less than the width of a few lines. Dates are worked out at noon, Universal Time.`}
+
+// ---- the keepsake picture: square or portrait, with title, the two planets and the dates ----
+function keepsake(shape){const H=shape==='pt'?1350:1080,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),T=PAL[S.pal];
+  background(x,W,H);x.strokeStyle=T.frame;x.globalAlpha=.85;x.lineWidth=3;x.strokeRect(30,30,W-60,H-60);x.lineWidth=1;x.strokeRect(42,42,W-84,H-84);x.globalAlpha=1;
+  const ls=px=>{if('letterSpacing' in x)x.letterSpacing=px+'px'};
+  const Z=shape==='pt'?880:690,ax=(W-Z)/2,ay=shape==='pt'?205:178;guides(x,ax,ay,Z);lines(x,ax,ay,Z,0,P.n);
+  x.textAlign='center';x.fillStyle=T.dim;x.font=`600 21px ${DISP}`;ls(7);x.fillText('ORBIT ART FROM GOLAPADA',W/2,shape==='pt'?100:92);ls(0);
+  const t=OA.title(S.a,S.b,S.mode);let px=shape==='pt'?72:60;x.font=`700 ${px}px ${DISP}`;while(x.measureText(t).width>W-200&&px>30){px-=2;x.font=`700 ${px}px ${DISP}`}x.fillStyle=T.text;x.fillText(t,W/2,shape==='pt'?168:146);
+  const r=meta.res,y0=ay+Z+(shape==='pt'?62:48);x.font=`400 24px ${SANS}`;x.fillStyle=T.text;x.fillText(`${meta.from} – ${meta.to} · ${fmtYearsW(S.years)}`,W/2,y0);
+  const bits=S.mode==='dance'?[`${meta.loops} backward ${meta.loops===1?'loop':'loops'}`,`lined up ${meta.meet} times`]:[`${P.n.toLocaleString('en-IN')} lines, every ${S.step} d`,r.none?'an open fan':`${r.h} : ${r.k}`,r.none?'':r.petals>=2?`${r.petals}-fold`:'one loop'];
+  bits.push(`synodic ${meta.syn>730?(meta.syn/365.25).toFixed(2)+' y':meta.syn.toFixed(1)+' d'}`);
+  x.font=`600 22px ${DISP}`;ls(3);x.fillStyle=T.frame;x.fillText(bits.filter(Boolean).join('   ·   ').toUpperCase(),W/2,y0+40,W-140);ls(0);
+  x.font=`400 15px ${SANS}`;x.fillStyle=T.dim;x.globalAlpha=.85;x.fillText('golapada · orbits: JPL approximate positions of the planets (Standish & Williams)',W/2,H-60);x.globalAlpha=1;return c}
+const fmtYearsW=y=>(y%1?y.toFixed(1):y)+(y===1?' year':' years');
+
+// ---- events ----
+for(const id of ['pa','pb','mode','start'])$(id).addEventListener('change',()=>redraw());
+for(const id of ['yrs','spc'])$(id).addEventListener('change',()=>redraw());
+for(const id of ['yrs','spc'])$(id).addEventListener('input',labels);
+$('spd').addEventListener('input',()=>{labels();savePrefs()});$('shape').addEventListener('change',savePrefs);
+document.querySelectorAll('input[name=pal]').forEach(e=>e.addEventListener('change',()=>redraw()));
+$('bPlay').addEventListener('click',()=>playing?pause():play());
+$('bAgain').addEventListener('click',()=>{pause();resetLayer();done=0;play()});
+$('bBday').addEventListener('click',()=>{const b=$('bday').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(b)||b<'1800'||b>'2201'){$('msg').textContent='Pick a birthday first (any date from 1800 to 2200).';return}
+  $('start').value=b;savePrefs();redraw();$('msg').textContent=`Drawing from ${fmtD(state().jd0)}. Your birthday stays on this phone.`});
+$('keepB').addEventListener('change',()=>{savePrefs();$('msg').textContent=$('keepB').checked?'Your birthday is now remembered on this phone only.':'Your birthday is no longer remembered.'});
+$('bday').addEventListener('change',()=>{if($('keepB').checked)savePrefs()});
+function applyDaily(){const d=OA.daily(TODAY);$('pa').value=d.a;$('pb').value=d.b;$('mode').value=d.mode;$('yrs').value=String(d.years);if(d.mode!=='dance')$('spc').value=String(d.step);
+  const pr=document.querySelector(`input[name=pal][value=${d.pal}]`);if(pr)pr.checked=true;$('start').value=TODAY;redraw()}
+$('bDaily').addEventListener('click',()=>{applyDaily();$('msg').textContent='Today\'s pattern. Come back tomorrow for a new one.'});
+const blob=c=>new Promise(res=>c.toBlob(res,'image/png'));
+$('bSave').addEventListener('click',async()=>{const b=await blob(keepsake($('shape').value));if(!b){$('msg').textContent='This browser could not make the picture.';return}
+  const fn=OA.fileName(S.a,S.b,S.mode,S.day),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('msg').textContent=`Saved ${fn}.`});
+try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}))$('bShare').hidden=false}catch(e){}
+$('bShare').addEventListener('click',async()=>{const b=await blob(keepsake($('shape').value));if(!b)return;const f=new File([b],OA.fileName(S.a,S.b,S.mode,S.day),{type:'image/png'});
+  try{await navigator.share({files:[f],title:'Orbit art',text:meta.desc})}catch(e){if(e&&e.name!=='AbortError')$('msg').textContent='Sharing did not work here; use Save as art instead.'}});
+
+// ---- start: today's pattern ----
+const d0=OA.daily(TODAY);$('dailyTxt').textContent=`${OA.title(d0.a,d0.b,d0.mode)}, ${fmtYearsW(d0.years)}, in ${PAL[d0.pal].name}.`;
+const fontsIn=(document.fonts?Promise.all([`700 60px "Saira Condensed"`,`600 21px "Saira Condensed"`,`400 24px "IBM Plex Sans"`].map(f=>document.fonts.load(f).catch(()=>null))):Promise.resolve()).catch(()=>null);
+applyDaily();fontsIn.then(()=>{if(!playing)show()});
+
+// ---- checks table (the last rows look at the page itself, once it is laid out) ----
+function runChecks(){const tb=document.querySelector('#orbitchk tbody');let rows;try{rows=OA.checks()}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+  rows.push(['Live picture size','1080 × 1080',`${cv.width} × ${cv.height}`,cv.width===1080&&cv.height===1080]);
+  try{const a=keepsake('sq'),b=keepsake('pt');rows.push(['Saved pictures: square and portrait','1080 × 1080 and 1080 × 1350',`${a.width} × ${a.height} and ${b.width} × ${b.height}`,a.width===1080&&a.height===1080&&b.width===1080&&b.height===1350])}catch(e){rows.push(['Saved pictures','made without errors',String(e),false])}
+  const de=document.documentElement,ov=de.scrollWidth-de.clientWidth;rows.push(['No sideways scroll on this screen','page no wider than the screen',ov>1?`${ov}px too wide`:'fits',ov<=1]);
+  tb.innerHTML=rows.map(([c,e,v,p])=>`<tr><td>${esc(c)}</td><td>${esc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${esc(v)}</td></tr>`).join('')}
+if(document.readyState==='complete')requestAnimationFrame(runChecks);else addEventListener('load',()=>requestAnimationFrame(runChecks));
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=orbit-art.html&amp;title=Mistake%20on%20orbit-art.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

@@ -1,0 +1,626 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Draw Your Own Constellation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a patch of the real sky you can drag and zoom; tap star to star to draw your own figure. Name it, see when it
+   rises over your place, read what its stars are, keep it as a portrait card (1080 x 1350) and in a small gallery on
+   this phone. Everything is worked out on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--warn:#ffb347;--bad:#ff6b5e;--mine:#74c7ff;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.03em}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:420px){.pair.st{grid-template-columns:minmax(0,1fr)}}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--gold);margin:0;flex:none}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;color:#c3ccd6;min-height:44px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:12.5px;color:var(--dim);padding:0;margin-bottom:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;min-width:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button[disabled]{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.skybox{position:relative;width:100%;max-width:600px;margin:0 auto}
+canvas#sky{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:8px;background:radial-gradient(circle at 50% 45%,#0b1530,#03060f 75%);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;padding:0;font-size:22px;line-height:1;background:rgba(18,26,37,.88)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.result{font-size:15.5px;color:var(--ink);min-height:1.5em;margin:10px 0 0}
+.hints{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;text-align:left;font:600 14px/1.25 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:linear-gradient(90deg,#1c1709,#0e1420);border:1px solid #57461b;border-radius:22px;padding:7px 14px;min-height:44px;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.icons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.icons label{position:relative;display:grid;place-items:center;min-height:46px;border:2px solid var(--line);border-radius:6px;background:var(--panel2);cursor:pointer;font-size:24px;line-height:1}
+.icons input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.icons label:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.icons label:has(input:focus-visible){outline:2px solid var(--met);outline-offset:2px}
+.kv{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:5px 12px;font-size:14px}.kv span{color:var(--dim)}.kv b{font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+ol.lines{margin:6px 0 0;padding-left:22px;font-size:14px}ol.lines li{padding:3px 0;border-bottom:1px solid var(--line)}
+ol.lines li span{min-width:0;overflow-wrap:anywhere}ol.lines .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cardbox{display:flex;flex-direction:column;gap:10px;align-items:center}
+#post{display:block;width:100%;max-width:460px;height:auto;aspect-ratio:1080/1350;border-radius:4px;box-shadow:0 18px 50px #000a,0 0 0 1px #1f2a38;background:#060a14}
+.gal{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.gal li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:6px;padding:8px;background:#0e141d;min-width:0}
+.gal canvas{width:88px;height:88px;border-radius:6px;background:#060a14}
+.gal b{display:block;font:700 18px/1.1 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.gal p{font-size:13px;margin:2px 0 6px;overflow-wrap:anywhere}
+.gal .btns{gap:6px}.gal button{padding:6px 10px;font-size:13.5px}
+.tonight{font-size:15px}.tonight .big{font:600 19px/1.3 var(--body);color:var(--ink);margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Night sky · My Sky</div>
+  <h1>Draw your own constellation</h1>
+  <p>Every culture drew its own pictures in the stars. Greek sky-watchers saw a hunter where Indian ones saw Mriga, the deer; Aboriginal Australians saw an emu in the dark lanes of the Milky Way. Now it is your turn. These are the real stars, where they really are and as bright as they really look. Join them into anything you like, give it a name and a story, and find out when it rises over your home.</p>
+</header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Every people on Earth joined the stars into pictures of their own. Here you draw yours on the real sky: pick stars, join them, give your picture a name and a story.</p><p class="gs-try"><b>Try this first:</b> Tap one star, then another, to draw a line. Keep going until it looks like something. Then name it and press <b>Save as card</b>.</p><ul><li>The stars are real and in their real places, so your figure is really up there. The page tells you when it rises over your town and which way to look.</li><li>Tap a line to rub it out. Drag to move around the sky, pinch or use the + and − buttons to zoom.</li><li>Your figures are kept only on this phone. Nothing is sent anywhere.</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+<section class="studio" aria-label="Draw your figure">
+  <div class="card">
+    <h2 id="draw-h">The sky</h2>
+    <label class="f">Go to a part of the sky<select id="jump"></select></label>
+    <div class="skybox" style="margin-top:10px">
+      <canvas id="sky" width="600" height="600" tabindex="0" role="img" aria-label="Sky map, loading the stars" aria-describedby="skyHelp"></canvas>
+      <div class="zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button></div>
+    </div>
+    <p class="sub" id="skyHelp" style="margin:6px 0 0">North is up and east is on the left, as the sky looks when you face it. Drag to move, pinch or use + and − to zoom. With a keyboard: arrow keys move, + and − zoom. You can also join stars with the two lists below, without the map.</p>
+    <div class="tools">
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="clear">Clear</button>
+      <label class="chk"><input type="checkbox" id="offOn">Show the official figures faintly</label>
+    </div>
+    <p class="result" id="msg" role="status"></p>
+    <h3>Stuck? Three ideas</h3>
+    <div class="hints">
+      <button type="button" class="chip" data-h="kite"><span aria-hidden="true">🪁</span>A kite</button>
+      <button type="button" class="chip" data-h="cup"><span aria-hidden="true">☕</span>A chai cup</button>
+      <button type="button" class="chip" data-h="init"><span aria-hidden="true">🔤</span>Your initials</button>
+    </div>
+    <p class="sub" id="hintTxt" aria-live="polite" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="card ctl">
+    <h2>Your figure</h2>
+    <label class="f">Its name (up to 40 letters)<input type="text" id="fname" maxlength="40" autocomplete="off" placeholder="The Kite of Ranebennur"></label>
+    <fieldset><legend>Its sign</legend>
+      <div class="icons" id="icons"></div>
+    </fieldset>
+    <label class="f">Its story, in one line (up to 100 letters)<input type="text" id="fstory" maxlength="100" autocomplete="off" placeholder="Flown by my grandfather every Sankranti"></label>
+    <div class="btns">
+      <button type="button" class="go" id="bGal">Save to my gallery</button>
+      <button type="button" id="bNew">Start a new one</button>
+    </div>
+    <h3 id="list-h">Its lines</h3>
+    <p class="sub" id="starTxt" style="margin:0"></p>
+    <ol class="lines" id="lineList" aria-labelledby="list-h"></ol>
+    <h3>Join two stars without the map</h3>
+    <div class="pair st">
+      <label class="f">From star<select id="fromS"></select></label>
+      <label class="f">To star<select id="toS"></select></label>
+    </div>
+    <div class="btns"><button type="button" id="bJoin">Join them</button></div>
+    <p class="sub" style="margin:0">The lists hold the brighter stars now on the map, brightest first.</p>
+  </div>
+</section>
+
+<section class="studio">
+  <div class="card ctl" aria-labelledby="tn-h">
+    <h2 id="tn-h">Where is it tonight?</h2>
+    <div class="pair st">
+      <label class="f">Your place<select id="city"></select></label>
+      <label class="f">Night of<input type="date" id="day"></label>
+    </div>
+    <p class="sub" id="placeTxt" hidden style="margin:-6px 0 0"></p>
+    <div class="tonight" id="tonight"><p class="sub">Draw at least one line to see when your figure rises.</p></div>
+    <h2 style="margin-top:10px">What your stars are</h2>
+    <div class="kv" id="facts"><span>Stars</span><b>none yet</b></div>
+    <p class="note">How far away each star is, and so how old its light is, is not in this page's star list (it holds position, brightness and colour only), so this page does not guess it. Your figure's stars are really at very different distances: it is a picture only from where we stand.</p>
+  </div>
+  <div class="card cardbox" aria-labelledby="card-h">
+    <h2 id="card-h" style="align-self:flex-start">Your card</h2>
+    <canvas id="post" width="1080" height="1350" role="img" aria-label="Your constellation card, being drawn"></canvas>
+    <div class="btns"><button type="button" class="go" id="bCard">Save as card</button><button type="button" id="bShare" hidden>Share</button></div>
+    <p class="sub" id="cardMsg" role="status" style="margin:0"></p>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="gal-h">
+  <h2 id="gal-h">My constellations</h2>
+  <p class="sub" id="galTxt">Up to 20 figures, kept only on this phone.</p>
+  <ul class="gal" id="gal"></ul>
+  <div class="btns" style="margin-top:10px"><button type="button" id="bForget">Forget all my figures</button></div>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+  <h2 id="how-h">Why your figure is as real as Orion</h2>
+  <p>Astronomers fix only the <b>borders</b> of the 88 official constellations (agreed by the International Astronomical Union in 1930). The stick figures inside them are a habit, and they differ from book to book. The same stars that make the Greek hunter Orion were Mriga, a deer, in old Indian texts, and the three stars of his belt were an arrow. Your picture joins real stars too, so anyone can go out and find it.</p>
+  <p>The stars of a figure only look close together. One may be ten times farther than its neighbour. Seen from another star, every constellation, yours included, would fall apart into a different pattern.</p>
+</section>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="myskychk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows run the page's own maths on fixed inputs (no network). The last rows look at this page as it is now.</p>
+</details>
+
+<footer class="card">
+  <b>Sources and data.</b> <span id="skyAbout">Stars: Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren, 1991; public domain): every star to magnitude 5.0 and a few fainter figure stars. Official figures and names: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> by Olaf Frohn (BSD 3-Clause).</span> Star positions are for the year 2000; stars drift far too slowly for that to show here. Sunset and sunrise: the NOAA Solar Calculator equations (after Meeus). Rising and setting: the standard hour-angle formula with 0.57° for the air's bending of light. Times are good to a minute or two; hills and buildings make real rising later.
+  <br><b>Kept on your phone only:</b> your figures (up to 20) and the one you are drawing, in this browser's storage under one name, <code>gp-mysky</code>. Nothing is sent anywhere. The page reads the place saved in <a href="me.html">My Space</a>, if any, and never changes it. "Forget all my figures" wipes them. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the maths: pure functions, no page needed (the checks table and tests run these) ----
+const MS=(()=>{
+'use strict';
+/*golapada-lib:sun*/
+const D=Math.PI/180,SID=360.98564736629,H0=-0.5667;
+const norm=a=>((a%360)+360)%360,w180=a=>{a=norm(a);return a>=180?a-360:a};
+const jdOf=ms=>ms/864e5+2440587.5;
+const gmst=ms=>norm(280.46061837+SID*(jdOf(ms)-2451545));
+const vec=(ra,dec)=>[Math.cos(dec*D)*Math.cos(ra*D),Math.cos(dec*D)*Math.sin(ra*D),Math.sin(dec*D)];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const unit=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)};
+const radec=v=>{v=unit(v);return [norm(Math.atan2(v[1],v[0])/D),Math.asin(Math.max(-1,Math.min(1,v[2])))/D]};
+const sep=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b))))/D;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+// A flat map of the sky around a centre c (stereographic): north up, east on the LEFT, as you see it looking up.
+function frame(c){c=unit(c);let e=cross([0,0,1],c);if(Math.hypot(...e)<1e-6)e=[0,1,0];e=unit(e);return {c,e,n:cross(c,e)}}
+function proj(fr,v){const z=dot(v,fr.c);if(z<=-0.2)return null;const k=2/(1+z);return [-k*dot(v,fr.e),k*dot(v,fr.n)]}
+function unproj(fr,x,y){const r=Math.hypot(x,y);if(r<1e-12)return fr.c.slice();const a=2*Math.atan(r/2),s=Math.sin(a),c=Math.cos(a);
+  return unit(fr.c.map((v,i)=>c*v+s*(-x/r*fr.e[i]+y/r*fr.n[i])))}
+// keep the centre off the exact poles, where "north is up" has no meaning
+function safeC(v){v=unit(v);const L=0.9995;if(Math.abs(v[2])>L){const h=Math.hypot(v[0],v[1])||1,k=Math.sqrt(1-L*L)/h;v=[v[0]*k||Math.sqrt(1-L*L),v[1]*k,Math.sign(v[2])*L]}return v}
+// how many map units (stereographic) an angle from the centre takes
+const rho=deg=>2*Math.tan(Math.min(deg,170)*D/2);
+
+// ---- tapping: the star under a finger, or the line ----
+const edgeKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;let t=l2?((px-ax)*dx+(py-ay)*dy)/l2:0;t=clamp(t,0,1);return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
+// stars: [{i,x,y,m}], lines: [{k,a:[x,y],b:[x,y]}] in screen pixels. A star right under the finger (6 px, more for bright
+// stars) wins; then a line (not near its ends, where a tap means the end star);
+// then the nearest star within the generous reach (brighter stars reach a little further).
+function pickAt(px,py,stars,lines,o){o=Object.assign({core:6,tol:30,line:12},o||{});let best=null,bd=1e9,bt=1e9,hit=null;
+  for(const s of stars){const d=Math.hypot(s.x-px,s.y-py);if(d>o.tol)continue;const b=Math.max(0,3-s.m)*2.5,sc=d-b;if(sc<bd){bd=sc;best=s;bt=d}
+    if(d<=o.core+b*0.8&&(!hit||d<hit.d))hit={s,d}}
+  if(hit)return {type:'star',i:hit.s.i,d:hit.d};
+  let bl=null,ld=1e9;for(const l of lines||[]){if(Math.hypot(px-l.a[0],py-l.a[1])<18||Math.hypot(px-l.b[0],py-l.b[1])<18)continue;const d=segDist(px,py,l.a[0],l.a[1],l.b[0],l.b[1]);if(d<ld){ld=d;bl=l}}
+  if(bl&&ld<=o.line)return {type:'line',k:bl.k,d:ld};
+  if(best)return {type:'star',i:best.i,d:bt};
+  return null}
+
+// ---- the sky over a place ----
+function altaz(ra,dec,ms,lat,lon){const H=(gmst(ms)+lon-ra)*D,la=lat*D,de=dec*D,alt=Math.asin(Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos(H));
+  const az=Math.atan2(-Math.sin(H)*Math.cos(de),Math.cos(la)*Math.sin(de)-Math.sin(la)*Math.cos(de)*Math.cos(H));return {alt:alt/D,az:norm(az/D)}}
+// rising, highest point and setting nearest to the moment tMid. kind: 'normal', 'always' (never sets) or 'never' (never rises)
+function riseSet(ra,dec,lat,lon,tMid){lat=clamp(lat,-89.9,89.9);const transit=tMid+w180(ra-norm(gmst(tMid)+lon))/SID*864e5;
+  const altMax=90-Math.abs(lat-dec),azMax=Math.abs(lat-dec)<0.05?null:(dec<lat?180:0),la=lat*D,de=dec*D;
+  const ch=(Math.sin(H0*D)-Math.sin(la)*Math.sin(de))/(Math.cos(la)*Math.cos(de)),o={transit,altMax,azMax};
+  if(ch>1)return {kind:'never',...o};if(ch<-1)return {kind:'always',...o};
+  const dt=Math.acos(ch)/D/SID*864e5,azRise=Math.acos(clamp((Math.sin(de)-Math.sin(la)*Math.sin(H0*D))/(Math.cos(la)*Math.cos(H0*D)),-1,1))/D;
+  return {kind:'normal',...o,rise:transit-dt,set:transit+dt,azRise,azSet:360-azRise}}
+const DIR16=['north','north-north-east','north-east','east-north-east','east','east-south-east','south-east','south-south-east','south','south-south-west','south-west','west-south-west','west','west-north-west','north-west','north-north-west'];
+const dir16=az=>DIR16[Math.round(norm(az)/22.5)%16];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+// the month when a point of sky is highest at about 9 pm: the Sun is then about 135 degrees of right ascension behind it
+const bestMonth=ra=>{const sunRa=norm(ra-135);return MON[(Math.round(sunRa/30.4)+2)%12]};
+
+// time zones: a wall-clock time in a place's zone -> the real moment (ms)  (same as postcard.html)
+function tzOff(tz,ms){const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)))p[x.type]=x.value;
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function wall(y,mo,d,h,mi,tz){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(tz,g);t=g-tzOff(tz,t);return t}
+// the night that starts on a given date: sunset that evening to sunrise next morning (fixed 6 pm-6 am where the Sun does not set or rise)
+function nightOf(dateStr,lat,lon,tz){const [y,m,d]=dateStr.split('-').map(Number);
+  let set=sunRiseSet(y,m,d,lat,lon,-1),rise=sunRiseSet(y,m,d+1,lat,lon,1),polar=false;
+  if(set==null||rise==null||rise<=set){set=wall(y,m,d,18,0,tz);rise=wall(y,m,d+1,6,0,tz);polar=true}
+  return {set,rise,mid:(set+rise)/2,nine:wall(y,m,d,21,0,tz),polar}}
+// tonight for a figure: its centre's rising, top and setting; the best moment in the dark; when all its stars are up together
+function tonight(stars,lat,lon,night){if(!stars.length)return null;const cv=unit(stars.reduce((a,s)=>a.map((x,k)=>x+vec(s[0],s[1])[k]),[0,0,0])),[ra,dec]=radec(cv);
+  const rs=riseSet(ra,dec,lat,lon,night.mid);let best=null,from=null,to=null,run=null;
+  for(let t=night.set;t<=night.rise+1;t+=300000){const h=altaz(ra,dec,t,lat,lon);if(!best||h.alt>best.alt)best={t,...h};
+    const all=stars.every(s=>altaz(s[0],s[1],t,lat,lon).alt>0);
+    if(all){if(run==null)run=t;if(from==null||t-run>to-from){from=run;to=t}}else run=null}
+  return {ra,dec,rs,best,together:from!=null?{from,to,whole:from<=night.set+1&&to>=night.rise-300000}:null,month:bestMonth(ra)}}
+
+// ---- what your stars are ----
+function conMap(sky){const m=new Array(sky.s.length).fill(null);for(const c of sky.c)for(const p of c.l)for(const i of p)if(m[i]==null)m[i]=c.id;return m}
+function facts(ids,sky,cmap,V){if(!ids.length)return null;const S=ids.map(i=>({i,m:sky.s[i][2],bv:sky.s[i][3]}));
+  const by=(f)=>S.slice().sort(f)[0],bright=by((a,b)=>a.m-b.m),faint=by((a,b)=>b.m-a.m);
+  const col=S.filter(s=>s.bv!=null&&isFinite(s.bv)),blue=col.length?col.slice().sort((a,b)=>a.bv-b.bv)[0]:null,red=col.length?col.slice().sort((a,b)=>b.bv-a.bv)[0]:null;
+  let span=0;for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++)span=Math.max(span,sep(V[ids[a]],V[ids[b]]));
+  const from={},near={};let loose=0;const figIdx=[];for(let i=0;i<cmap.length;i++)if(cmap[i])figIdx.push(i);
+  for(const i of ids){if(cmap[i]){from[cmap[i]]=(from[cmap[i]]||0)+1;continue}loose++;let bi=-1,bd=-2;for(const j of figIdx){const d=dot(V[i],V[j]);if(d>bd){bd=d;bi=j}}
+    if(bi>=0&&Math.acos(Math.min(1,bd))/D<20)near[cmap[bi]]=(near[cmap[bi]]||0)+1}
+  return {n:ids.length,bright,faint,blue,red,span,from,near,loose}}
+
+// ---- your figures, on this phone: one key, {v:1,figs:[...],draft} ----
+const KEY='gp-mysky',CAP=20;
+const str=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,n);
+const fin=x=>typeof x==='number'&&isFinite(x);
+function cleanFig(f){if(!f||typeof f!=='object')return null;
+  const l=(Array.isArray(f.l)?f.l:[]).filter(e=>Array.isArray(e)&&e.length===2&&e.every(x=>Number.isInteger(x)&&x>=0&&x<1e5)&&e[0]!==e[1]).slice(0,80).map(e=>[e[0],e[1]]);
+  const p=(Array.isArray(f.p)?f.p:[]).filter(q=>Array.isArray(q)&&q.length===3&&q.every(fin)).slice(0,160).map(q=>[q[0],+q[1].toFixed(3),+q[2].toFixed(3)]);
+  const c=Array.isArray(f.c)&&f.c.length===2&&f.c.every(fin)?[+norm(f.c[0]).toFixed(3),+clamp(f.c[1],-90,90).toFixed(3)]:null;
+  return {id:str(f.id,24),n:str(f.n,40),i:str(f.i,8),st:str(f.st,100),l,p,c,z:fin(f.z)?+clamp(f.z,0.35,12).toFixed(3):1.6,t:fin(f.t)?Math.round(f.t):0}}
+function decode(raw){let o=null;try{o=JSON.parse(raw)}catch(e){o=null}
+  if(!o||typeof o!=='object'||o.v!==1)return {v:1,figs:[],draft:null};
+  const figs=(Array.isArray(o.figs)?o.figs:[]).map(cleanFig).filter(f=>f&&f.l.length&&f.id).slice(-CAP);
+  return {v:1,figs,draft:cleanFig(o.draft)}}
+const encode=st=>JSON.stringify({v:1,figs:(st.figs||[]).map(cleanFig).filter(f=>f&&f.l.length&&f.id).slice(-CAP),draft:st.draft?cleanFig(st.draft):null});
+// a stored figure names its stars by number and by position; if the star list is ever rebuilt in another order,
+// the positions find the same stars again
+function relink(fig,sky,V){const map={};for(const [i,ra,dec] of fig.p){const s=sky.s[i];if(s&&Math.abs(s[0]-ra)<0.02&&Math.abs(s[1]-dec)<0.02){map[i]=i;continue}
+    const v=vec(ra,dec);let bi=-1,bd=-2;for(let j=0;j<V.length;j++){const d=dot(v,V[j]);if(d>bd){bd=d;bi=j}}if(bi>=0&&Math.acos(Math.min(1,bd))/D<0.3)map[i]=bi}
+  const out=[],seen=new Set();for(const [a,b] of fig.l){const A=fig.p.length?map[a]:a,B=fig.p.length?map[b]:b;if(A==null||B==null||A===B||!sky.s[A]||!sky.s[B])continue;const k=edgeKey(A,B);if(!seen.has(k)){seen.add(k);out.push([A,B])}}return out}
+const slug=s=>(str(s,40).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'my-constellation').slice(0,40);
+const fileName=name=>`golapada-my-sky-${slug(name)}.png`;
+
+// ---- checks on fixed inputs ----
+const BETEL=[88.7929,7.4071],RIGEL=[78.6345,-8.2016],POLARIS=[37.955,89.264],ACRUX=[186.6496,-63.0991],DELHI=[28.61,77.21,'Asia/Kolkata'],LONDON=[51.51,-0.13,'Europe/London'];
+function checks(sky){const rows=[],ok=(c,e,v,p)=>rows.push([c,e,v,!!p]);
+  const fr=frame(vec(...BETEL)),z=proj(fr,vec(...BETEL)),east=proj(fr,vec(BETEL[0]+5,BETEL[1])),north=proj(fr,vec(BETEL[0],BETEL[1]+5));
+  ok('Map: the centre star lands in the middle; east is left, north is up','(0, 0); east x < 0; north y > 0',`(${z[0].toFixed(3)}, ${z[1].toFixed(3)}); east x ${east[0].toFixed(3)}; north y ${north[1].toFixed(3)}`,Math.hypot(...z)<1e-9&&east[0]<0&&north[1]>0);
+  const v=vec(RIGEL[0],RIGEL[1]),p=proj(fr,v),back=unproj(fr,p[0],p[1]),err=sep(v,back)*3600;
+  ok('Map: a point taken to the map and back lands where it started (Rigel)','under 0.001″',err.toExponential(1)+'″',err<1e-3);
+  const s=sep(vec(...BETEL),vec(...RIGEL));
+  ok('Angle on the sky: Betelgeuse to Rigel','18.6° ± 0.2°',s.toFixed(2)+'°',Math.abs(s-18.6)<0.2);
+  const T=[{i:1,x:100,y:100,m:4},{i:2,x:130,y:100,m:0.5},{i:3,x:300,y:300,m:3}],L=[{k:'1-3',a:[100,100],b:[300,300]}];
+  const h1=pickAt(110,104,T,[]),h2=pickAt(200,203,T,L),h3=pickAt(113,100,T,[]),h4=pickAt(400,60,T,L),h5=pickAt(138,73,T,L);
+  ok('Tap: 11 px from a star (no line near) picks that star','star 1',h1?h1.type+' '+(h1.i||h1.k):'nothing',h1&&h1.type==='star'&&h1.i===1);
+  ok('Tap: halfway along a line, far from stars, picks the line (to rub it out)','line 1-3',h2?h2.type+' '+(h2.k||h2.i):'nothing',h2&&h2.type==='line'&&h2.k==='1-3');
+  ok('Tap: between a faint star 13 px away and a bright one 17 px away, the bright one wins','star 2 (magnitude 0.5)',h3?h3.type+' '+(h3.i||h3.k):'nothing',h3&&h3.type==='star'&&h3.i===2);
+  const h6=pickAt(108,112,T,L);
+  ok('Tap: near the end of a line, the end star is picked, not the line','star 1',h6?h6.type+' '+(h6.i||h6.k):'nothing',h6&&h6.type==='star'&&h6.i===1);
+  ok('Tap: empty sky picks nothing','nothing',h4?h4.type:'nothing',!h4);
+  ok('Tap: a generous reach for fingers (28 px from the nearest star)','star 2',h5?h5.type+' '+(h5.i||h5.k):'nothing',h5&&h5.type==='star'&&h5.i===2);
+  const n=nightOf('2026-12-30',DELHI[0],DELHI[1],DELHI[2]),r=riseSet(BETEL[0],BETEL[1],DELHI[0],DELHI[1],n.mid);
+  const hm=t=>{const x=new Date(t+tzOff(DELHI[2],t));return x.getUTCHours()+':'+String(x.getUTCMinutes()).padStart(2,'0')};
+  ok('Betelgeuse from Delhi, night of 30 Dec 2026: rises, is highest, sets, in that order, 12 h 36 m ± 10 m apart','rise < top < set',`${hm(r.rise)} < ${hm(r.transit)} < ${hm(r.set)}, ${Math.round((r.set-r.rise)/6e4)} min`,r.kind==='normal'&&r.rise<r.transit&&r.transit<r.set&&Math.abs((r.set-r.rise)/6e4-756)<10);
+  const aR=altaz(BETEL[0],BETEL[1],r.rise,DELHI[0],DELHI[1]),aT=altaz(BETEL[0],BETEL[1],r.transit,DELHI[0],DELHI[1]),aT1=altaz(BETEL[0],BETEL[1],r.transit+18e5,DELHI[0],DELHI[1]),aS=altaz(BETEL[0],BETEL[1],r.set,DELHI[0],DELHI[1]);
+  ok('…checked against the sky itself: at rising and setting it sits on the horizon, in the east then the west','−0.57° ± 0.1°; east then west',`${aR.alt.toFixed(2)}° ${dir16(aR.az)}, ${aS.alt.toFixed(2)}° ${dir16(aS.az)}`,Math.abs(aR.alt-H0)<0.1&&Math.abs(aS.alt-H0)<0.1&&aR.az>0&&aR.az<180&&aS.az>180);
+  ok('…and at its highest it stands 90° − |latitude − declination| up, due south','68.8° south, lower 30 min later',`${aT.alt.toFixed(2)}° ${dir16(aT.az)}, then ${aT1.alt.toFixed(2)}°`,Math.abs(aT.alt-r.altMax)<0.05&&Math.abs(aT.az-180)<1&&aT1.alt<aT.alt);
+  ok('…and it is highest near midnight at the end of December (Delhi)','between 11:30 pm and 1:00 am',hm(r.transit),(()=>{const x=new Date(r.transit+tzOff(DELHI[2],r.transit)),mm=x.getUTCHours()*60+x.getUTCMinutes();return mm>=1410||mm<=60})());
+  const pol=riseSet(POLARIS[0],POLARIS[1],DELHI[0],DELHI[1],n.mid),acr=riseSet(ACRUX[0],ACRUX[1],LONDON[0],LONDON[1],n.mid);
+  ok('Polaris never sets from Delhi; Acrux (Southern Cross) never rises from London','never sets; never rises',`${pol.kind==='always'?'never sets':pol.kind}; ${acr.kind==='never'?'never rises':acr.kind}`,pol.kind==='always'&&acr.kind==='never');
+  ok('Night of 30 Dec 2026, Delhi: sunset about 5:35 pm, sunrise about 7:14 am','5:25–5:45 pm; 7:05–7:25 am',`${hm(n.set)}; ${hm(n.rise)}`,(()=>{const a=new Date(n.set+tzOff(DELHI[2],n.set)),b=new Date(n.rise+tzOff(DELHI[2],n.rise)),ma=a.getUTCHours()*60+a.getUTCMinutes(),mb=b.getUTCHours()*60+b.getUTCMinutes();return ma>=1045&&ma<=1065&&mb>=425&&mb<=445})());
+  const f={id:'t1',n:'The Kite',i:'🪁',st:'Test story',l:[[1,2],[2,3]],p:[[1,10,20],[2,11,21],[3,12,22]],c:[83,0],z:2,t:1767225600000},
+    rt=decode(encode({figs:[f],draft:f})),same=JSON.stringify(rt.figs[0])===JSON.stringify(cleanFig(f))&&rt.draft&&rt.draft.n==='The Kite';
+  ok('Storage: a figure written and read back is unchanged','same figure',same?'same figure':'changed',same);
+  const many=decode(encode({figs:Array.from({length:25},(_,k)=>({...f,id:'x'+k}))})),junk=decode('{"v":1,"figs":[{"l":"<script>"}],"draft":7}'),bad=decode('not json');
+  ok('Storage: at most 20 figures are kept; broken or strange data is dropped, not trusted','20; 0; 0',`${many.figs.length}; ${junk.figs.length}; ${bad.figs.length}`,many.figs.length===20&&many.figs[19].id==='x24'&&!junk.figs.length&&!junk.draft&&!bad.figs.length);
+  ok('Card file name','golapada-my-sky-the-kite.png',fileName('The Kite!'),fileName('The Kite!')==='golapada-my-sky-the-kite.png');
+  if(sky){const nameIdx=nm=>+(Object.entries(sky.n).find(([,v])=>v===nm)||[-1])[0],bi=nameIdx('Betelgeuse'),ri=nameIdx('Rigel'),V=sky.s.map(s=>vec(s[0],s[1])),cm=conMap(sky),F=bi>=0&&ri>=0?facts([bi,ri],sky,cm,V):null;
+    ok('Facts: a figure from Betelgeuse to Rigel','2 stars, brightest Rigel, both from Orion',F?`${F.n} stars, brightest ${sky.n[F.bright.i]||'?'}, from ${Object.keys(F.from).join(', ')||'none'}`:'stars not found',F&&F.n===2&&sky.n[F.bright.i]==='Rigel'&&F.from.Ori===2&&Math.abs(F.span-18.6)<0.3)}
+  return rows}
+return {D,H0,gmst,norm,vec,radec,dot,unit,sep,frame,proj,unproj,safeC,rho,edgeKey,pickAt,altaz,riseSet,dir16,bestMonth,tzOff,wall,nightOf,tonight,conMap,facts,KEY,CAP,cleanFig,decode,encode,relink,fileName,clamp,checks}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=MS.D;
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Ranebennur',14.62,75.62,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/*golapada-lib:place*/
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST0=gpStartPlace(CITIES,gpSavedPlace());if(ST0.row)CITIES.push(ST0.row);
+const OWN=ST0.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST0.i>=0?ST0.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST0.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST0.from);$('placeTxt').hidden=false}
+const td=new Date();
+// before noon, "tonight" is the night that is just ending
+{const t=new Date(td.getTime()-(td.getHours()<12?864e5:0));$('day').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+function place(){const c=CITIES[+$('city').value]||CITIES[0],tz=gpOkTZ(c[3])?c[3]:'UTC',day=/^\d{4}-\d{2}-\d{2}$/.test($('day').value)?$('day').value:td.toISOString().slice(0,10);
+  return {name:String(c[0]).replace(/\s*\(.*\)$/,''),lat:+c[1],lon:+c[2],tz,day}}
+const fmtT=(t,tz)=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(t).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
+const fmtD=(t,tz)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:tz}).format(t);
+const latlon=(a,b)=>`${Math.abs(a).toFixed(2)}° ${a>=0?'N':'S'} · ${Math.abs(b).toFixed(2)}° ${b>=0?'E':'W'}`;
+
+const ICONS=[['🪁','Kite'],['☕','Cup of chai'],['🐘','Elephant'],['🦚','Peacock'],['🐟','Fish'],['🌸','Flower'],['🐱','Cat'],['🛺','Auto rickshaw'],['🏏','Cricket bat'],['❤️','Heart'],['🚀','Rocket'],['✨','Sparkles']];
+$('icons').innerHTML=ICONS.map(([e,n],k)=>`<label><input type="radio" name="icon" value="${e}"${k===0?' checked':''}><span aria-hidden="true">${e}</span><span class="sr">${n}</span></label>`).join('');
+const icon=()=>(document.querySelector('input[name=icon]:checked')||{}).value||'✨';
+const setIcon=e=>{const r=[...document.querySelectorAll('input[name=icon]')].find(x=>x.value===e)||document.querySelector('input[name=icon]');r.checked=true};
+
+// ---- state ----
+let SKY=null,V=[],CM=[],CON={},skyState='wait';
+const S={c:MS.vec(83,5),zoom:1.6,lines:[],sel:null,off:false,id:''};
+let HIST=[];
+const load=()=>{let raw=null;try{raw=localStorage.getItem(MS.KEY)}catch(e){}return MS.decode(raw)};
+const store=st=>{try{localStorage.setItem(MS.KEY,MS.encode(st));return true}catch(e){return false}};
+let BOX=load();
+const ids=()=>[...new Set(S.lines.flat())];
+const nm=i=>SKY&&SKY.n[i]?SKY.n[i]:null;
+function where(i){if(CM[i])return `${CON[CM[i]]} star`;let bi=-1,bd=-2;for(let j=0;j<CM.length;j++)if(CM[j]){const d=MS.dot(V[i],V[j]);if(d>bd){bd=d;bi=j}}return bi>=0&&Math.acos(Math.min(1,bd))/D<20?`star near ${CON[CM[bi]]}`:'star'}
+const lbl=i=>nm(i)||`${where(i)}, magnitude ${SKY.s[i][2].toFixed(1)}`;
+const short=i=>nm(i)||`${where(i)} (mag ${SKY.s[i][2].toFixed(1)})`;
+
+// ---- the map ----
+const cv=$('sky'),g=cv.getContext('2d');let CW=0,DPR=1,VIS=[],POS=new Map();
+function fit(){const w=Math.round(cv.getBoundingClientRect().width)||340;DPR=Math.min(2.5,window.devicePixelRatio||1);if(w!==CW||cv.width!==Math.round(w*DPR)){CW=w;cv.width=Math.round(w*DPR);cv.height=Math.round(w*DPR)}}
+const sc=()=>CW/2*S.zoom;
+function scr(fr,v){const p=MS.proj(fr,v);if(!p)return null;const s=sc();return [CW/2+p[0]*s,CW/2-p[1]*s]}
+const rgbOf=bv=>bv==null||!isFinite(bv)?[244,246,255]:bv<0?[200,216,255]:bv<0.5?[240,244,255]:bv<1?[255,240,210]:[255,206,156];
+function drawMap(){fit();g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,CW,CW);
+  const bg=g.createRadialGradient(CW/2,CW*.45,0,CW/2,CW/2,CW*.75);bg.addColorStop(0,'#0b1530');bg.addColorStop(1,'#03060f');g.fillStyle=bg;g.fillRect(0,0,CW,CW);
+  if(!SKY){g.fillStyle='#8a97a8';g.font='15px "IBM Plex Sans",system-ui,sans-serif';g.textAlign='center';g.fillText(skyState==='fail'?'The star list could not load.':'Loading the stars…',CW/2,CW/2);return}
+  const fr=MS.frame(S.c),zf=Math.pow(S.zoom/1.6,0.3);VIS=[];POS=new Map();
+  for(let i=0;i<V.length;i++){if(MS.dot(V[i],fr.c)<0.05)continue;const p=scr(fr,V[i]);if(!p||p[0]<-12||p[1]<-12||p[0]>CW+12||p[1]>CW+12)continue;POS.set(i,p);VIS.push({i,x:p[0],y:p[1],m:SKY.s[i][2]})}
+  g.lineCap='round';g.lineJoin='round';
+  if(S.off){g.strokeStyle='rgba(158,231,255,.26)';g.lineWidth=1;g.setLineDash([4,4]);
+    for(const c of SKY.c)for(const p of c.l)for(let k=1;k<p.length;k++){const a=POS.get(p[k-1]),b=POS.get(p[k]);if(a&&b){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}}
+    g.setLineDash([]);g.fillStyle='rgba(158,231,255,.5)';g.font='600 12px "Saira Condensed","Arial Narrow",sans-serif';g.textAlign='center';
+    for(const c of SKY.c){if(c.r>2&&S.zoom<2.4)continue;const p=MS.dot(MS.vec(c.p[0],c.p[1]),fr.c)>0.2?scr(fr,MS.vec(c.p[0],c.p[1])):null;if(p&&p[0]>20&&p[0]<CW-20&&p[1]>14&&p[1]<CW-6)g.fillText(String(c.n).replace(/\s/g,' ').toUpperCase(),p[0],p[1])}}
+  // your lines, glowing
+  const seg=(a,b)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()};
+  g.strokeStyle='rgba(232,196,106,.35)';g.lineWidth=7;for(const [a,b] of S.lines){const p=POS.get(a),q=POS.get(b);if(p&&q)seg(p,q)}
+  g.strokeStyle='#ffd979';g.lineWidth=2.6;for(const [a,b] of S.lines){const p=POS.get(a),q=POS.get(b);if(p&&q)seg(p,q)}
+  const mine=new Set(ids());
+  for(const t of VIS.slice().sort((a,b)=>b.m-a.m)){const r=Math.max(0.8,(5.6-t.m)*0.95*zf),c=rgbOf(SKY.s[t.i][3]),a=Math.min(1,0.4+(5.4-t.m)*0.17);
+    if(t.m<1.6){const gr=g.createRadialGradient(t.x,t.y,0,t.x,t.y,r*3.4);gr.addColorStop(0,`rgba(${c},${.35*a})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.beginPath();g.arc(t.x,t.y,r*3.4,0,7);g.fill()}
+    g.fillStyle=`rgba(${c},${a})`;g.beginPath();g.arc(t.x,t.y,r,0,7);g.fill();
+    if(mine.has(t.i)){g.strokeStyle='rgba(255,217,121,.9)';g.lineWidth=1.4;g.beginPath();g.arc(t.x,t.y,r+3.5,0,7);g.stroke()}}
+  if(S.sel!=null){const p=POS.get(S.sel);if(p){g.strokeStyle='#9ee7ff';g.lineWidth=2.2;g.beginPath();g.arc(p[0],p[1],12,0,7);g.stroke()}}
+  g.font='italic 12px "IBM Plex Sans",system-ui,sans-serif';g.textAlign='left';g.fillStyle='rgba(157,184,255,.95)';
+  for(const [i,n] of Object.entries(SKY.n)){const p=POS.get(+i);if(p&&p[0]<CW-60)g.fillText(n,p[0]+7,p[1]-6)}
+  g.fillStyle='#8a97a8';g.font='600 13px "Saira Condensed","Arial Narrow",sans-serif';g.textAlign='left';g.fillText('N ↑',10,20);g.textAlign='left';g.fillText('← E',10,CW-10);
+  const [ra,dec]=MS.radec(S.c),half=2*Math.atan(1/(2*S.zoom))/D;
+  cv.setAttribute('aria-label',`Sky map centred near ${nearCon()} (right ascension ${(ra/15).toFixed(1)} h, declination ${dec.toFixed(0)}°), about ${Math.round(half*2)}° across, ${VIS.length} stars shown. Your figure: ${S.lines.length} line${S.lines.length===1?'':'s'}${S.sel!=null?`; ${short(S.sel)} is picked`:''}. The list "Its lines" below gives every line in words.`)}
+function nearCon(){if(!SKY)return 'the sky';let best=null,bd=-2;for(const c of SKY.c){const d=MS.dot(MS.vec(c.p[0],c.p[1]),S.c);if(d>bd){bd=d;best=c}}return best?best.n:'the sky'}
+let raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawMap()})};
+
+// ---- touch, mouse and keys ----
+const PTR=new Map();let drag=null,pinch=null;
+const at=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+function panPx(c0,dx,dy){const s=sc();return MS.safeC(MS.unproj(MS.frame(c0),-dx/s,dy/s))}
+function zoomAbout(z,x,y){const s0=sc(),fr=MS.frame(S.c),v=MS.unproj(fr,(x-CW/2)/s0,-(y-CW/2)/s0);S.zoom=MS.clamp(z,0.45,10);
+  const p=scr(MS.frame(S.c),v);if(p)S.c=panPx(S.c,x-p[0],y-p[1]);redraw();viewMoved()}
+cv.addEventListener('pointerdown',e=>{cv.focus({preventScroll:true});try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=at(e);PTR.set(e.pointerId,p);
+  if(PTR.size===1)drag={x:p[0],y:p[1],c:S.c,moved:false};
+  else if(PTR.size===2){const [a,b]=[...PTR.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:S.zoom};if(drag)drag.moved=true}});
+cv.addEventListener('pointermove',e=>{if(!PTR.has(e.pointerId))return;const p=at(e);PTR.set(e.pointerId,p);
+  if(pinch&&PTR.size>=2){const [a,b]=[...PTR.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;zoomAbout(pinch.z*d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);return}
+  if(drag){const dx=p[0]-drag.x,dy=p[1]-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>8)drag.moved=true;if(drag.moved){S.c=panPx(drag.c,dx,dy);redraw()}}});
+const end=e=>{if(!PTR.has(e.pointerId))return;const p=at(e);PTR.delete(e.pointerId);
+  if(PTR.size===0){if(drag&&!drag.moved&&e.type==='pointerup')tap(p[0],p[1]);else viewMoved();drag=null;pinch=null}
+  else if(PTR.size===1){pinch=null;const q=[...PTR.values()][0];drag={x:q[0],y:q[1],c:S.c,moved:true}}};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('wheel',e=>{e.preventDefault();const p=at(e);zoomAbout(S.zoom*Math.exp(-e.deltaY*0.0015),p[0],p[1])},{passive:false});
+cv.addEventListener('keydown',e=>{const k=e.key,st=CW*0.12;
+  if(k==='+'||k==='='){zoomAbout(S.zoom*1.25,CW/2,CW/2)}else if(k==='-'||k==='_'){zoomAbout(S.zoom/1.25,CW/2,CW/2)}
+  else if(k.startsWith('Arrow')){const d={ArrowLeft:[st,0],ArrowRight:[-st,0],ArrowUp:[0,st],ArrowDown:[0,-st]}[k];S.c=panPx(S.c,d[0],d[1]);redraw();viewMoved()}else return;e.preventDefault()});
+$('zIn').onclick=()=>zoomAbout(S.zoom*1.35,CW/2,CW/2);$('zOut').onclick=()=>zoomAbout(S.zoom/1.35,CW/2,CW/2);
+addEventListener('resize',()=>{redraw();overflowRow()});
+
+const say=t=>{$('msg').textContent=t};
+function tap(x,y){if(!SKY)return;const L=S.lines.map(([a,b])=>{const p=POS.get(a),q=POS.get(b);return p&&q?{k:MS.edgeKey(a,b),a:p,b:q}:null}).filter(Boolean);
+  const h=MS.pickAt(x,y,VIS,L,{core:6,tol:30,line:12});
+  if(!h){if(S.sel!=null){S.sel=null;say('Let go. Tap a star to start a new line.')}redraw();return}
+  if(h.type==='line'){const [a,b]=h.k.split('-').map(Number);delLine(a,b);return}
+  pickStar(h.i)}
+function pickStar(i){if(S.sel==null){S.sel=i;say(`Picked ${short(i)}. Now tap another star to join them.`)}
+  else if(S.sel===i){S.sel=null;say(`Let go of ${short(i)}.`)}
+  else addLine(S.sel,i,true);changed(false)}
+function addLine(a,b,chain){const k=MS.edgeKey(a,b);if(S.lines.some(([x,y])=>MS.edgeKey(x,y)===k)){say(`${short(a)} and ${short(b)} are already joined.`);if(chain)S.sel=b;return}
+  if(S.lines.length>=80){say('Your figure has 80 lines, the most it can hold.');return}
+  S.lines.push([a,b]);HIST.push({op:'add',e:[a,b]});if(chain)S.sel=b;say(`Joined ${short(a)} to ${short(b)}. ${S.lines.length} line${S.lines.length===1?'':'s'} so far.`)}
+function delLine(a,b){const k=MS.edgeKey(a,b),j=S.lines.findIndex(([x,y])=>MS.edgeKey(x,y)===k);if(j<0)return;const e=S.lines.splice(j,1)[0];HIST.push({op:'del',e,j});
+  if(S.sel!=null&&!ids().includes(S.sel))S.sel=null;say(`Rubbed out the line from ${short(e[0])} to ${short(e[1])}.`);changed(true)}
+$('undo').onclick=()=>{const h=HIST.pop();if(!h){say('Nothing to undo.');return}
+  if(h.op==='add'){const k=MS.edgeKey(...h.e),j=S.lines.findIndex(([x,y])=>MS.edgeKey(x,y)===k);if(j>=0)S.lines.splice(j,1);S.sel=h.e[0];say('Took back the last line.')}
+  else if(h.op==='del'){S.lines.splice(Math.min(h.j,S.lines.length),0,h.e);say('Put the line back.')}
+  else if(h.op==='clear'){S.lines=h.lines;say('Brought your lines back.')}changed(true)};
+$('clear').onclick=()=>{if(!S.lines.length){say('There is nothing to clear.');return}HIST.push({op:'clear',lines:S.lines.slice()});S.lines=[];S.sel=null;say('Cleared. Undo brings the lines back.');changed(true)};
+$('offOn').onchange=()=>{S.off=$('offOn').checked;redraw()};
+
+// ---- jump to a part of the sky ----
+function goTo(ra,dec,deg){S.c=MS.safeC(MS.vec(ra,dec));if(deg)S.zoom=MS.clamp(0.82/MS.rho(deg),0.45,10);redraw();viewMoved()}
+function goCon(id){const c=SKY&&SKY.c.find(x=>x.id===id);if(!c)return;const st=[...new Set(c.l.flat())],cv0=MS.unit(st.reduce((a,i)=>a.map((x,k)=>x+V[i][k]),[0,0,0]));
+  let ext=4;for(const i of st)ext=Math.max(ext,MS.sep(cv0,V[i]));const [ra,dec]=MS.radec(cv0);goTo(ra,dec,ext*1.25)}
+function overhead(){const P=place(),n=MS.nightOf(P.day,P.lat,P.lon,P.tz),lst=MS.norm(MS.gmst(n.nine)+P.lon);goTo(lst,MS.clamp(P.lat,-85,85),38)}
+$('jump').onchange=()=>{const v=$('jump').value;if(v==='~')overhead();else goCon(v)};
+const HINTS={kite:['Crv','A kite: four stars in a diamond, then a tail of two or three fainter stars hanging from the bottom one. Corvus, the Crow, is a ready-made diamond; here it is. Draw the diamond, then find a tail.'],
+  cup:['UMa','A chai cup: three or four stars for the cup, a curve of stars for the handle, and a wisp of steam on top. The bowl of the Big Dipper (in Ursa Major) is already a cup shape; here it is.'],
+  init:['Cas','Your initials: letters need many stars, so zoom out and look for long lines. Cassiopeia already makes a W (or an M); here it is. Try your own letters around it.']};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const [id,t]=HINTS[b.dataset.h];$('hintTxt').textContent=t;goCon(id);$('jump').value=id});
+
+// ---- join with the lists (no map needed) ----
+let lastOpts='';
+function fillLists(){if(!SKY)return;const pool=VIS.filter(t=>t.m<=4.6).sort((a,b)=>a.m-b.m).slice(0,50).map(t=>t.i);for(const i of ids())if(!pool.includes(i))pool.push(i);
+  const key=pool.join(',');if(key===lastOpts)return;lastOpts=key;
+  for(const id of ['fromS','toS']){const el=$(id),old=el.value;el.innerHTML=pool.map(i=>`<option value="${i}">${gpEsc(lbl(i))}</option>`).join('');if(pool.includes(+old))el.value=old;else if(id==='toS'&&pool.length>1)el.selectedIndex=1}}
+let vmT=0;function viewMoved(){clearTimeout(vmT);vmT=setTimeout(()=>{fillLists();saveDraft()},250)}
+$('bJoin').onclick=()=>{const a=+$('fromS').value,b=+$('toS').value;if(!isFinite(a)||!isFinite(b)){say('Pick two stars first.');return}if(a===b){say('Pick two different stars.');return}addLine(a,b,false);changed(true)};
+
+// ---- the words: lines, facts, tonight ----
+function renderList(){const I=ids();
+  $('starTxt').textContent=I.length?`${I.length} star${I.length===1?'':'s'}: ${I.map(short).join('; ')}.`:'No lines yet. Tap a star on the map, then another.';
+  $('lineList').innerHTML=S.lines.map(([a,b],k)=>`<li><div class="row"><span>${gpEsc(short(a))} to ${gpEsc(short(b))}</span><button type="button" data-k="${k}" aria-label="Remove line ${k+1}, ${gpEsc(short(a))} to ${gpEsc(short(b))}">Remove</button></div></li>`).join('')}
+$('lineList').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const l=S.lines[+b.dataset.k];if(l)delLine(l[0],l[1])});
+function famList(o){return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([id,n])=>`${CON[id]} (${n})`).join(', ')}
+function renderFacts(){const I=ids();if(!SKY||!I.length){$('facts').innerHTML='<span>Stars</span><b>none yet</b>';return}
+  const F=MS.facts(I,SKY,CM,V),row=(k,v)=>`<span>${k}</span><b>${v}</b>`,mag=x=>x.toFixed(1);let h='';
+  h+=row('Stars and lines',`${F.n} stars, ${S.lines.length} line${S.lines.length===1?'':'s'}`);
+  h+=row('Brightest',nm(F.bright.i)?`${gpEsc(nm(F.bright.i))}, magnitude ${mag(F.bright.m)}`:`a ${gpEsc(where(F.bright.i))}, magnitude ${mag(F.bright.m)} <span class="sub">(this star list gives names only to the 18 brightest stars)</span>`);
+  h+=row('Faintest',`magnitude ${mag(F.faint.m)}${F.faint.m>4?': you need a dark sky away from city lights':F.faint.m>3?': fine from a small town, hard in a big city':': easy even from a city'}`);
+  if(F.blue&&F.red&&F.red.bv-F.blue.bv>0.6)h+=row('Colours',`hottest, by its colour: ${gpEsc(short(F.blue.i))}; coolest and most orange: ${gpEsc(short(F.red.i))}`);
+  if(F.n>1)h+=row('Size on the sky',`${F.span.toFixed(1)}° from end to end: about ${Math.max(1,Math.round(F.span/10))} fist${Math.round(F.span/10)>1?'s':''} at arm's length`);
+  const fr=famList(F.from),nr=famList(F.near);
+  h+=row('Borrowed from',fr?fr:'no official stick figure')+(F.loose?row('Stars of your own',`${F.loose} star${F.loose===1?' is':'s are'} in no official stick figure${nr?`; nearest figures: ${nr}`:''}`):'');
+  $('facts').innerHTML=h}
+function figStars(){return ids().map(i=>[SKY.s[i][0],SKY.s[i][1]])}
+let TN=null;
+function renderTonight(){const I=ids(),P=place();if(!SKY||!I.length){TN=null;$('tonight').innerHTML='<p class="sub">Draw at least one line to see when your figure rises.</p>';return}
+  const n=MS.nightOf(P.day,P.lat,P.lon,P.tz),o=MS.tonight(figStars(),P.lat,P.lon,n),r=o.rs,t=x=>fmtT(x,P.tz),dark=x=>x>=n.set&&x<=n.rise,e=gpEsc,pn=e(P.name);
+  const kv=[];let big='';
+  if(r.kind==='never'){big=`From ${pn} your figure never rises: its stars stay below the ${o.dec<P.lat?'southern':'northern'} horizon all year. Someone further ${o.dec<P.lat?'south':'north'} can see it.`}
+  else{if(r.kind==='always')kv.push(['Rises','never sets: from here it circles the pole all night']);
+    else kv.push(['Rises',`${t(r.rise)}, in the ${MS.dir16(r.azRise)}${dark(r.rise)?'':' (in daylight)'}`]);
+    kv.push(['Highest',`${t(r.transit)}, ${Math.round(r.altMax)}° up${r.azMax==null?', straight overhead':` in the ${r.azMax===180?'south':'north'}`}${dark(r.transit)?'':' (in daylight)'}`]);
+    if(r.kind==='normal')kv.push(['Sets',`${t(r.set)}, in the ${MS.dir16(r.azSet)}${dark(r.set)?'':' (in daylight)'}`]);
+    const b=o.best;
+    if(b&&b.alt>=15)big=`Best tonight: look ${b.alt>70?'almost straight up':`${b.alt>45?'high':'up'} in the ${MS.dir16(b.az)}`} at ${t(b.t)}, when your figure's middle is ${Math.round(b.alt)}° above the horizon.`;
+    else if(b&&b.alt>0)big=`Tonight it stays low: at best ${Math.round(b.alt)}° up in the ${MS.dir16(b.az)} at ${t(b.t)}. It is best in the evening sky in ${o.month}.`;
+    else big=`It is up only in daylight on this date, so you cannot see it tonight. It is best in the evening sky in ${o.month}.`;
+    if(o.together)kv.push(['All its stars up',o.together.whole?'all night':`${t(o.together.from)} to ${t(o.together.to)}`]);
+    else if(I.length>1&&b&&b.alt>0)kv.push(['All its stars up','not all at once tonight']);}
+  TN={o,n,P,big};
+  $('tonight').innerHTML=`<p class="big">${big}</p>${kv.length?`<div class="kv">${kv.map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('')}</div>`:''}<p class="sub" style="margin:8px 0 0">${pn}, night of ${e(fmtD(n.mid,P.tz))}: the Sun sets ${t(n.set)} and rises ${t(n.rise)}${n.polar?' (the Sun does not set or rise here on this date; 6 pm to 6 am is used)':''}. Directions are from where you stand; hills and buildings make real rising later.</p>`}
+function changed(hist){redraw();renderList();renderFacts();renderTonight();fillLists();cardSoon();saveDraft()}
+$('city').addEventListener('change',()=>{$('placeTxt').hidden=true;renderTonight();cardSoon()});
+$('day').addEventListener('change',()=>{renderTonight();cardSoon()});
+for(const id of ['fname','fstory'])$(id).addEventListener('input',()=>{cardSoon();saveDraft()});
+$('icons').addEventListener('change',()=>{cardSoon();saveDraft()});
+
+// ---- the card: a portrait keepsake, 1080 x 1350 ----
+const SANS='"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',DISP='"Saira Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif',EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const BV=[[-0.4,[155,178,255]],[-0.1,[180,200,255]],[0.15,[220,228,255]],[0.4,[248,247,255]],[0.65,[255,244,226]],[0.9,[255,226,184]],[1.2,[255,206,142]],[1.5,[255,183,108]],[1.9,[255,150,84]]];
+function starRGB(bv){if(bv==null||!isFinite(bv))bv=0.6;if(bv<=BV[0][0])return BV[0][1].slice();for(let i=1;i<BV.length;i++)if(bv<=BV[i][0]){const [a,ca]=BV[i-1],[b,cb]=BV[i],f=(bv-a)/(b-a);return ca.map((v,j)=>Math.round(v+(cb[j]-v)*f))}return BV[BV.length-1][1].slice()}
+const rnd=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+function spark(c,x,y,s,col,under){c.save();if(under){c.fillStyle=under;c.beginPath();c.arc(x,y,s*.62,0,7);c.fill()}c.fillStyle=col;c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x,y,x+s,y);c.quadraticCurveTo(x,y,x,y+s);c.quadraticCurveTo(x,y,x-s,y);c.quadraticCurveTo(x,y,x,y-s);c.fill();c.restore()}
+function wrapTxt(c,text,maxW){const words=text.split(' '),out=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t}if(cur)out.push(cur);return out}
+function fitFont(c,text,weight,family,maxPx,maxW){let px=maxPx;do{c.font=`${weight} ${px}px ${family}`;if(c.measureText(text).width<=maxW)break;px-=2}while(px>24);return px}
+// draws the figure (lines over star numbers) into a circle; returns where each figure star landed
+function figureDisc(c,lines,CX,CY,R,opt){const I=[...new Set(lines.flat())],out={};if(!SKY)return out;
+  const cen=I.length?MS.unit(I.reduce((a,i)=>a.map((x,k)=>x+V[i][k]),[0,0,0])):S.c;let ext=3;for(const i of I)ext=Math.max(ext,MS.sep(cen,V[i]));
+  const fr=MS.frame(cen),s=R*0.74/MS.rho(ext),P=v=>{const p=MS.proj(fr,v);return p?[CX+p[0]*s,CY-p[1]*s]:null};
+  c.save();c.beginPath();c.arc(CX,CY,R,0,7);c.clip();
+  const dg=c.createRadialGradient(CX,CY,0,CX,CY,R);dg.addColorStop(0,'#0f2150');dg.addColorStop(1,'#050b1e');c.fillStyle=dg;c.fillRect(CX-R,CY-R,2*R,2*R);
+  const k=R/350,lim=Math.cos(Math.min(170,MS.sep(cen,MS.unproj(fr,R*1.05/s,0)))*D);
+  if(opt.faint){c.strokeStyle='rgba(217,180,90,.13)';c.lineWidth=1.2*k;for(const cn of SKY.c)for(const p of cn.l)for(let j=1;j<p.length;j++){if(MS.dot(V[p[j]],cen)<lim||MS.dot(V[p[j-1]],cen)<lim)continue;const a=P(V[p[j-1]]),b=P(V[p[j]]);if(a&&b){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}}}
+  for(let i=0;i<V.length;i++){if(MS.dot(V[i],cen)<lim)continue;const p=P(V[i]);if(!p)continue;const m=SKY.s[i][2],r=Math.max(1.1,(5.6-m)*1.25*k),col=starRGB(SKY.s[i][3]),a=Math.min(.9,0.42+(5.2-m)*0.14);
+    c.fillStyle=`rgba(${col},${a})`;c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill()}
+  c.lineCap='round';c.lineJoin='round';
+  const draw=(col,w,blur)=>{c.strokeStyle=col;c.lineWidth=w;c.shadowColor='#ffd979';c.shadowBlur=blur;for(const [a,b] of lines){const p=P(V[a]),q=P(V[b]);if(p&&q){c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}}};
+  draw('rgba(255,217,121,.35)',14*k,opt.glow?30*k:0);draw('rgba(255,217,121,.9)',4.2*k,opt.glow?14*k:0);c.shadowBlur=0;
+  for(const i of I){const p=P(V[i]);if(!p)continue;out[i]=p;const m=SKY.s[i][2],col=starRGB(SKY.s[i][3]),r=Math.max(3.2,(5.6-m)*1.9)*k;
+    const gr=c.createRadialGradient(p[0],p[1],0,p[0],p[1],r*4.5);gr.addColorStop(0,`rgba(${col},.75)`);gr.addColorStop(1,`rgba(${col},0)`);c.fillStyle=gr;c.beginPath();c.arc(p[0],p[1],r*4.5,0,7);c.fill();
+    c.fillStyle='#fffaf0';c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill()}
+  if(opt.names){c.font=`italic 400 ${Math.round(19*k)}px ${SANS}`;c.textAlign='left';c.fillStyle='rgba(233,217,168,.9)';for(const i of I){const n=SKY.n[i],p=out[i];if(n&&p)c.fillText(n,p[0]+12*k,p[1]-12*k)}}
+  c.restore();return out}
+function drawCard(c,F){const W=1080,H=1350,CX=540,CY=772,R=342,r=rnd((F.seed|0)+7);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
+  const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0c1838');bg.addColorStop(1,'#03060f');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  for(let i=0;i<520;i++){c.fillStyle=`rgba(246,236,212,${r()*.12})`;c.fillRect(r()*W,r()*H,1.2,1.2)}
+  const vg=c.createRadialGradient(CX,CY,R*.9,CX,CY,W*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=vg;c.fillRect(0,0,W,H);
+  c.strokeStyle='#d9b45a';c.globalAlpha=.85;c.lineWidth=3;c.strokeRect(30,30,W-60,H-60);c.lineWidth=1;c.strokeRect(42,42,W-84,H-84);c.globalAlpha=1;
+  for(const [x,y] of [[42,42],[W-42,42],[42,H-42],[W-42,H-42]])spark(c,x,y,13,'#d9b45a','#03060f');
+  const LS=px=>{if('letterSpacing' in c)c.letterSpacing=px+'px'};
+  c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#cbb889';c.font=`600 21px ${DISP}`;LS(7);c.fillText('A CONSTELLATION BY ME · GOLAPADA',CX,98);LS(0);
+  c.font=`92px ${EMO}`;c.fillText(F.icon||'✨',CX,204);
+  const title=F.name||'My constellation',px=fitFont(c,title.toUpperCase(),700,DISP,78,W-180);c.fillStyle='#f6ecd4';c.font=`700 ${px}px ${DISP}`;LS(2);c.fillText(title.toUpperCase(),CX,292);LS(0);
+  if(F.story){c.font=`italic 400 28px ${SANS}`;c.fillStyle='#e9dcb8';const L=wrapTxt(c,'“'+F.story+'”',W-240).slice(0,2);L.forEach((l,k)=>c.fillText(l,CX,340+k*36))}
+  const pos=figureDisc(c,F.lines,CX,CY,R,{glow:true,names:true,faint:true});
+  c.strokeStyle='rgba(217,180,90,.8)';c.lineWidth=2.4;c.beginPath();c.arc(CX,CY,R,0,7);c.stroke();c.lineWidth=1;c.globalAlpha=.6;c.beginPath();c.arc(CX,CY,R+12,0,7);c.stroke();c.globalAlpha=1;
+  c.fillStyle='#f6ecd4';c.font=`700 26px ${DISP}`;c.textBaseline='middle';c.fillText('N',CX,CY-R-32);c.fillText('E',CX-R-32,CY);c.textBaseline='alphabetic';
+  c.strokeStyle='#d9b45a';c.globalAlpha=.5;c.beginPath();c.moveTo(140,1150);c.lineTo(W-140,1150);c.stroke();c.globalAlpha=1;
+  c.font=`500 22px ${SANS}`;c.fillStyle='#f6ecd4';if(F.facts)c.fillText(F.facts,CX,1190,W-170);
+  c.fillStyle='#ffd979';c.font=`500 22px ${SANS}`;if(F.when)c.fillText(F.when,CX,1228,W-170);
+  c.fillStyle='#cbb889';c.font=`400 19px ${SANS}`;if(F.where)c.fillText(F.where,CX,1262,W-170);
+  c.font=`400 15px ${SANS}`;c.fillStyle='#cbb889';c.globalAlpha=.8;c.fillText('golapada · stars: Yale Bright Star Catalogue · figures: d3-celestial · drawn on my phone',CX,H-60);c.globalAlpha=1;
+  return pos}
+function cardData(){const I=ids(),P=place(),F=I.length&&SKY?MS.facts(I,SKY,CM,V):null;let facts='',when='';
+  if(F){const fr=Object.keys(F.from).map(id=>CON[id]);facts=`${F.n} STARS · ${S.lines.length} LINES · BRIGHTEST ${(nm(F.bright.i)||`MAG ${F.bright.m.toFixed(1)}`).toUpperCase()}${fr.length?` · FROM ${fr.slice(0,3).join(', ').toUpperCase()}${fr.length>3?' …':''}`:''}`}
+  if(TN){const r=TN.o.rs,t=x=>fmtT(x,P.tz);when=r.kind==='never'?`Below the horizon from ${P.name} all year`:`From ${P.name} on ${fmtD(TN.n.mid,P.tz)}: highest at ${t(r.transit)}, ${Math.round(r.altMax)}° up${r.azMax==null?'':` in the ${r.azMax===180?'south':'north'}`}`}
+  return {name:$('fname').value.trim(),icon:icon(),story:$('fstory').value.trim(),lines:S.lines,facts,when,where:`${P.name} · ${latlon(P.lat,P.lon)}`,seed:S.lines.length*31+($('fname').value.length*7)}}
+const post=$('post'),pg=post.getContext('2d');let cT=0;
+function drawPost(){const d=cardData();drawCard(pg,d);post.setAttribute('aria-label',`Your constellation card: ${d.icon} ${d.name||'My constellation'}${d.story?`, “${d.story}”`:''}. ${S.lines.length} glowing line${S.lines.length===1?'':'s'} over its patch of sky. ${d.facts.toLowerCase()}. ${d.when}.`)}
+function cardSoon(){clearTimeout(cT);cT=setTimeout(drawPost,120)}
+const blob=()=>new Promise(res=>post.toBlob(res,'image/png'));
+$('bCard').addEventListener('click',async()=>{if(!S.lines.length){$('cardMsg').textContent='Draw at least one line first.';return}drawPost();const b=await blob();if(!b){$('cardMsg').textContent='This browser could not make the picture.';return}
+  const fn=MS.fileName($('fname').value||'my constellation'),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  $('cardMsg').textContent=`Saved ${fn}. The picture is made on this phone and goes only where you send it.`});
+try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}))$('bShare').hidden=false}catch(e){}
+$('bShare').addEventListener('click',async()=>{if(!S.lines.length){$('cardMsg').textContent='Draw at least one line first.';return}drawPost();const b=await blob();if(!b)return;const f=new File([b],MS.fileName($('fname').value),{type:'image/png'});
+  try{await navigator.share({files:[f],title:$('fname').value||'My constellation'})}catch(e){if(e&&e.name!=='AbortError')$('cardMsg').textContent='Sharing did not work here; use Save as card instead.'}});
+
+// ---- the gallery and the draft, on this phone only ----
+function snapshot(){const I=ids(),[ra,dec]=MS.radec(S.c);return {id:S.id||'',n:$('fname').value,i:icon(),st:$('fstory').value,l:S.lines.map(e=>e.slice()),p:I.map(i=>[i,SKY.s[i][0],SKY.s[i][1]]),c:[ra,dec],z:S.zoom,t:Date.now()}}
+let dT=0;function saveDraft(){if(!SKY)return;clearTimeout(dT);dT=setTimeout(()=>{if(!S.lines.length&&!BOX.draft&&!$('fname').value)return;BOX.draft=snapshot();store(BOX)},400)}
+function open(f){S.id=f.id||'';S.lines=MS.relink(f,SKY,V);S.sel=null;HIST=[];$('fname').value=f.n;$('fstory').value=f.st;setIcon(f.i);
+  if(f.c){S.c=MS.safeC(MS.vec(f.c[0],f.c[1]));S.zoom=MS.clamp(f.z||1.6,0.45,10)}changed(true)}
+function renderGal(){const L=BOX.figs;$('galTxt').textContent=L.length?`${L.length} of ${MS.CAP} kept on this phone. Open one to change it or make its card.`:'None yet. Draw a figure, name it and press "Save to my gallery". Up to 20 are kept, on this phone only.';
+  $('bForget').hidden=!L.length&&!BOX.draft;
+  $('gal').innerHTML=L.slice().reverse().map(f=>`<li><canvas width="176" height="176" data-t="${gpEsc(f.id)}" aria-hidden="true"></canvas><div><b>${gpEsc(f.i)} ${gpEsc(f.n||'Untitled')}</b><p>${gpEsc(f.st||'')}</p><div class="btns"><button type="button" data-o="${gpEsc(f.id)}" aria-label="Open ${gpEsc(f.n||'Untitled')}">Open</button><button type="button" data-x="${gpEsc(f.id)}" aria-label="Delete ${gpEsc(f.n||'Untitled')}">Delete</button></div></div></li>`).join('');
+  if(SKY)$('gal').querySelectorAll('canvas[data-t]').forEach(c=>{const f=L.find(x=>x.id===c.dataset.t);if(!f)return;const x=c.getContext('2d');x.fillStyle='#060a14';x.fillRect(0,0,176,176);figureDisc(x,MS.relink(f,SKY,V),88,88,86,{glow:true,names:false,faint:false})})}
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o){const f=BOX.figs.find(x=>x.id===b.dataset.o);if(f){open(f);say(`Opened "${f.n||'Untitled'}".`);$('draw-h').scrollIntoView({behavior:'smooth',block:'start'})}return}
+  if(b.dataset.x){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure? Delete';b.setAttribute('aria-label','Press again to delete for good');return}
+    BOX.figs=BOX.figs.filter(x=>x.id!==b.dataset.x);if(S.id===b.dataset.x)S.id='';store(BOX);renderGal();$('galTxt').textContent+=' Deleted.'}});
+$('bGal').onclick=()=>{if(!SKY)return;if(!S.lines.length){say('Draw at least one line first.');return}
+  if(!$('fname').value.trim()){say('Give your figure a name first.');$('fname').focus();return}
+  const f=snapshot(),j=S.id?BOX.figs.findIndex(x=>x.id===S.id):-1;
+  if(j<0&&BOX.figs.length>=MS.CAP){say(`Your gallery already holds ${MS.CAP}. Delete one to make room.`);return}
+  if(j>=0)BOX.figs[j]={...f,id:S.id};else{f.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.id=f.id;BOX.figs.push(f)}
+  BOX.draft=snapshot();const ok=store(BOX);renderGal();say(ok?`Saved "${f.n.trim()}" on this phone.`:'This browser would not keep it (private mode or storage full).')};
+$('bNew').onclick=()=>{S.id='';S.lines=[];S.sel=null;HIST=[];$('fname').value='';$('fstory').value='';setIcon('🪁');say('A fresh sky. Tap a star to begin.');changed(true)};
+$('bForget').onclick=()=>{const b=$('bForget');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure? Forget them all';return}
+  b.dataset.sure='';b.textContent='Forget all my figures';BOX={v:1,figs:[],draft:null};try{localStorage.removeItem(MS.KEY)}catch(e){}S.id='';renderGal();say('All your figures are gone from this phone.')};
+
+// ---- checks table ----
+const tb=document.querySelector('#myskychk tbody');let LIVE=[];
+function showChecks(){let rows;try{rows=MS.checks(SKY)}catch(e){rows=[['Checks ran','no errors',String(e),false]]}rows=rows.concat(LIVE);
+  tb.innerHTML=rows.map(([c,e,v,p])=>`<tr><td>${gpEsc(c)}</td><td>${gpEsc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${gpEsc(v)}</td></tr>`).join('')}
+let ovT=0;function overflowRow(){clearTimeout(ovT);ovT=setTimeout(()=>{const d=document.documentElement,over=d.scrollWidth-d.clientWidth;
+  LIVE=LIVE.filter(r=>!r[0].startsWith('This page fits'));LIVE.push(['This page fits the screen: no sideways scrolling',`0 px wider than the ${d.clientWidth} px screen`,`${Math.max(0,over)} px`,over<=1]);showChecks()},300)}
+function liveChecks(){LIVE=[];
+  LIVE.push(['Star data loaded (Yale Bright Star Catalogue and d3-celestial figures)','1,000+ stars, 88 figures',SKY?`${SKY.s.length.toLocaleString('en')} stars, ${new Set(SKY.c.map(c=>c.id.replace(/\d+$/,''))).size} figures`:'not loaded',!!SKY&&SKY.s.length>1000&&SKY.c.length>=88]);
+  let raw=null,okRead=true;try{raw=localStorage.getItem(MS.KEY)}catch(e){okRead=false}
+  const st=MS.decode(raw),again=MS.decode(MS.encode(st));
+  LIVE.push(['Your saved figures read back cleanly (read only; nothing is written by this check)',`at most ${MS.CAP}, same after a round trip`,!okRead?'storage blocked here: figures cannot be kept':`${st.figs.length} figure${st.figs.length===1?'':'s'}${st.draft?' and a draft':''}, ${JSON.stringify(again)===JSON.stringify(st)?'same':'changed'}`,!okRead||(st.figs.length<=MS.CAP&&JSON.stringify(again)===JSON.stringify(st))]);
+  if(SKY){const bi=+(Object.entries(SKY.n).find(([,v])=>v==='Betelgeuse')||[-1])[0],ri=+(Object.entries(SKY.n).find(([,v])=>v==='Rigel')||[-1])[0];
+    const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');let px='',bright=false;
+    if(bi>=0&&ri>=0){const pos=drawCard(x,{name:'Test',icon:'✨',story:'',lines:[[bi,ri]],facts:'',when:'',where:'',seed:1}),p=pos[ri];if(p){const d=x.getImageData(Math.round(p[0]),Math.round(p[1]),1,1).data;bright=d[0]+d[1]+d[2]>600;px=`star pixel rgb(${d[0]},${d[1]},${d[2]})`}}
+    LIVE.push(['Card: a 1080 × 1350 portrait picture, with the figure\'s stars drawn bright','1080 × 1350, bright star',`${c.width} × ${c.height}, ${px||'no star drawn'}`,c.width===1080&&c.height===1350&&bright])}
+  const txt=(document.body.innerText||'').toLowerCase(),bad=['wi'+'ll bring','lu'+'ck(y|ily)?','desti'+'ny','you wi'+'ll find'].filter(w=>new RegExp('\\b'+w+'\\b').test(txt));
+  LIVE.push(['Plain-fact wording: nothing on the page promises anything about your future','none found',bad.length?bad.length+' found':'none found',!bad.length]);
+  overflowRow()}
+
+// ---- the star catalogue (same pattern as stars.html and postcard.html) ----
+const SKY_INLINE=/*golapada-data:sky*/null;
+function setSky(d){if(!(d&&Array.isArray(d.s)&&Array.isArray(d.c)&&d.n)){skyState='fail';redraw();liveChecks();return}
+  SKY=d;skyState='ok';V=d.s.map(s=>MS.vec(s[0],s[1]));CM=MS.conMap(d);CON={};for(const c of d.c)CON[c.id]=String(c.n).replace(/\s/g,' ');
+  if(d.about)$('skyAbout').textContent=d.about;
+  const L=d.c.slice().sort((a,b)=>a.n.localeCompare(b.n)),fam=['Ori','UMa','Cas','Sco','Cyg','Leo','Tau','Gem','Cru','Lyr','Crv','Sgr','CMa','Peg','Boo'];
+  const nmC=c=>`${String(c.n).replace(/\s/g,' ')}${c.en&&c.en!==c.n?` (${String(c.en).replace(/\s/g,' ')})`:''}`,opt=c=>`<option value="${c.id}">${gpEsc(nmC(c))}</option>`;
+  $('jump').innerHTML=`<option value="~">Overhead at 9 pm, from your place</option><optgroup label="Famous figures">${fam.map(id=>d.c.find(c=>c.id===id)).filter(Boolean).map(opt).join('')}</optgroup><optgroup label="All 88, A to Z">${L.map(opt).join('')}</optgroup>`;
+  const dr=BOX.draft;if(dr&&(dr.l.length||dr.n)){open(dr);say(dr.l.length?'Welcome back: here is the figure you were drawing.':'')}
+  else{$('jump').value='~';overhead();changed(true)}
+  renderGal();liveChecks()}
+showChecks();drawMap();
+const fontsIn=(document.fonts?Promise.all([`700 78px "Saira Condensed"`,`600 21px "Saira Condensed"`,`400 28px "IBM Plex Sans"`,`italic 400 28px "IBM Plex Sans"`].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>document.fonts.ready):Promise.resolve()).catch(()=>null);
+if(SKY_INLINE)setSky(SKY_INLINE);else fetch('data/sky.json').then(r=>r.ok?r.json():null).then(setSky).catch(()=>setSky(null));
+fontsIn.then(()=>{cardSoon();if(SKY)renderGal()});
+})();
+</script>

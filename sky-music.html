@@ -1,0 +1,469 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Sky Music</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: tonight's real sky over your place as a round chart; a glowing line sweeps across it and each star it
+   crosses plays a note (pitch from colour, loudness from brightness, left/right from where it stands). Chart first
+   on a phone, controls beside it on a wide screen, then the explanation and the checks. All sound is made on the
+   phone with the Web Audio API: no sound files. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.studio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+label.f output{color:var(--ink);font-size:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:420px){.pair{grid-template-columns:minmax(0,1fr)}}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
+input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--gold)}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:12.5px;color:var(--dim);padding:0;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;text-align:center;cursor:pointer;font:600 14px/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#c3ccd6;background:var(--panel2);border:2px solid var(--line);border-radius:4px}
+.seg label small{font:400 11.5px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--dim)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg label:has(input:checked){border-color:var(--gold);color:var(--gold)}
+.seg label:has(input:focus-visible){outline:2px solid var(--met);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold);font-size:18px;min-height:52px;padding:8px 22px}button:hover{border-color:var(--gold)}
+button.go[aria-pressed=true]{background:#2a2210;color:var(--gold)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.chartbox{display:flex;flex-direction:column;gap:10px;align-items:center}
+#sky{display:block;width:100%;max-width:560px;height:auto;aspect-ratio:1/1;border-radius:50%;background:#060a14;box-shadow:0 18px 50px #000a,0 0 0 1px #1f2a38;touch-action:manipulation}
+.now{width:100%;max-width:560px;min-height:4.6em;margin:0;font-size:15.5px;color:#e7edf3;background:#0e141d;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;padding:8px 12px}
+.now b{color:var(--gold);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--dim);max-width:560px;width:100%}.facts b{color:var(--ink);font-weight:600}
+.key{width:100%;max-width:560px;font-size:12.5px;color:var(--dim)}
+.key .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,#9bb2ff,#dce4ff,#fff4e2,#ffcf8e,#ff9654);margin:4px 0 2px}
+.key .ends{display:flex;justify-content:space-between;gap:8px}
+#recLink{font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+ul.map{margin:0 0 10px;padding-left:20px}ul.map li{margin:4px 0;color:#c3ccd6;max-width:76ch}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Look up · Sky Music</div>
+  <h1>Sky Music</h1>
+  <p>Hear tonight's sky. A line of light sweeps across the real sky over your place, and every star it crosses plays one note: blue-white stars high, orange stars low, bright stars loud, eastern stars in your left ear and western stars in your right. The planets ring like soft bells and the Moon hums underneath, louder the fuller it is. The sky is different every night, so the tune is too.</p>
+</header>
+
+<!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">The stars above your town tonight, turned into a little tune. Each star gets a note. Its colour picks the note and its brightness picks how loud.</p><p class="gs-try"><b>Try this first:</b> Press <b>Play</b> with headphones on, and keep the volume low. Then try <b>Constellation solo</b> and pick Orion or the Great Bear to hear just that figure.</p><ul><li>Stars make no sound. Sound cannot cross empty space. This is a way of listening to the sky's real colours and brightness, made up for fun.</li><li>Hot stars shine blue-white and get high notes. Cooler stars shine orange and get low notes.</li><li>Stars in the east play in your left ear, stars in the west in your right, just as you would see them lying on your back with your head to the north.</li></ul></section>
+<!-- golapada-simple:end -->
+
+<main class="studio" aria-label="Sky Music player">
+  <section class="chartbox" aria-labelledby="chart-h">
+    <h2 id="chart-h" style="align-self:flex-start">Tonight's sky, playing</h2>
+    <canvas id="sky" width="800" height="800" role="img" aria-label="All-sky chart, being drawn"></canvas>
+    <p class="now" id="now" aria-live="polite" aria-atomic="true">Press Play to hear the sky. Nothing sounds until you do.</p>
+    <div class="facts" id="facts"></div>
+    <div class="key" aria-hidden="true"><div class="bar"></div><div class="ends"><span>hot, blue-white: high note</span><span>cool, orange: low note</span></div></div>
+  </section>
+
+  <section class="card ctl" aria-labelledby="ctl-h">
+    <h2 id="ctl-h">Play it</h2>
+    <div class="btns">
+      <button type="button" class="go" id="bPlay" aria-pressed="false">▶ Play</button>
+      <button type="button" id="bRec" hidden>Record 20 s</button>
+    </div>
+    <p class="sub" id="audioMsg" role="status" style="margin:-4px 0 0"></p>
+    <a id="recLink" hidden></a>
+    <label class="f">Volume: <output id="volOut" for="vol"></output><input type="range" id="vol" min="0" max="100" step="1" value="35"></label>
+    <fieldset><legend>Sweep</legend>
+      <div class="seg">
+        <label><input type="radio" name="sweep" value="ew" checked>East to west<small>as the sky turns</small></label>
+        <label><input type="radio" name="sweep" value="clock">Round the horizon<small>like a clock hand</small></label>
+        <label><input type="radio" name="sweep" value="zen">From overhead<small>outward to the edge</small></label>
+      </div>
+    </fieldset>
+    <label class="f">Tempo: <output id="tempoOut" for="tempo"></output><input type="range" id="tempo" min="1" max="5" step="1" value="3"></label>
+    <label class="f">Scale (musical scales only)<select id="scale">
+      <option value="maj">Major pentatonic (C D E G A)</option>
+      <option value="min">Minor pentatonic (C E♭ F G B♭)</option>
+      <option value="bhupali">Raga Bhupali scale (Sa Re Ga Pa Dha)</option>
+      <option value="hindol">Raga Hindol scale (Sa Ga Ma♯ Dha Ni)</option>
+      <option value="malkauns">Raga Malkauns scale (Sa ga Ma dha ni)</option>
+    </select></label>
+    <label class="f">Constellation solo<select id="solo"><option value="">Off: the whole sky</option></select></label>
+    <div class="pair">
+      <label class="f">Your place<select id="city"></select></label>
+      <label class="f">When<select id="when"><option value="0">Now</option><option value="1">In 1 hour</option><option value="2">In 2 hours</option><option value="4">In 4 hours</option><option value="mid">Around midnight</option></select></label>
+    </div>
+    <p class="sub" id="placeTxt" hidden style="margin:-6px 0 0"></p>
+    <p class="sub" id="timeTxt" style="margin:-6px 0 0"></p>
+    <p class="note">Start low and turn it up slowly, especially with headphones. The sound is made on this phone; nothing is downloaded or sent.</p>
+  </section>
+</main>
+
+<section class="card" aria-labelledby="how-h">
+  <h2 id="how-h">How the sky becomes music</h2>
+  <p><b>This is an artistic mapping: stars make no sound.</b> Space is almost empty, so there is nothing to carry sound waves. What is real here is the sky itself: where each star stands over your place at the time you chose, how bright it is, and its colour. The page turns those three true numbers into sound, by rules we made up:</p>
+  <ul class="map">
+    <li><b>Colour sets the pitch.</b> A star's colour is measured as its B−V colour index (how much brighter it looks through a blue filter than a yellow one). Hot stars, around 10,000 °C and more, have B−V near 0 or below and look blue-white: they get high notes. Cool stars, around 3,500 °C, have B−V near 1.5 and look orange: they get low notes. The colour scale is cut into the notes of the scale you pick, across three octaves, so every star lands on a note that fits.</li>
+    <li><b>Brightness sets the loudness.</b> Astronomers count brightness backwards (magnitude: smaller is brighter). Sirius, at −1.5, plays loudest; stars of magnitude 4 are soft. Fainter stars are drawn but stay quiet, so the tune is not a blur.</li>
+    <li><b>Direction sets left and right.</b> East is on the left of the chart and in your left ear; west on the right. Due north and south play in the middle.</li>
+    <li><b>Planets</b> ring as a soft bell with its own note, and <b>the Moon</b> is a low hum on the scale's home note, louder the more of it is lit. When the Moon is below your horizon, the hum stops.</li>
+  </ul>
+  <p>The five scales are the notes only. The raga choices use the notes of Bhupali, Hindol and Malkauns, tuned in simple ratios on one home note (Sa); a real raga is much more than its notes, with its own phrases, ornaments and mood, which a sweep of stars cannot play. The two pentatonic scales use the piano's equal tuning.</p>
+  <p>The chart is the dome of the sky seen lying on your back with your head to the north: the centre is straight up, the edge is the horizon all round, and so east is on the left.</p>
+</section>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="musicchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody><tr><td>Checks ran</td><td>after the star map loads</td><td>waiting for the star map…</td></tr></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Most rows run the page's own maths on fixed inputs, so the answers do not change from day to day. The first row counts tonight's stars for the place and time you chose; the last rows look at this browser. None of them needs sound to have started.</p>
+</details>
+
+<footer class="card">
+  <b>Sources and data.</b> <span id="skyAbout">Stars: Yale Bright Star Catalogue 5th rev. ed. (public domain). Figures and names: d3-celestial by Olaf Frohn (BSD 3-Clause).</span> Each star's note comes from its B−V colour index in that catalogue. Star positions are for the year 2000; stars drift far too slowly for that to show here. Planets: E. M. Standish and J. G. Williams (JPL), <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>. Sun and Moon: the short series used in <a href="tonight.html">Tonight's Sky</a>. Sound: the browser's own Web Audio API; there are no sound files. Scales: the major and minor pentatonic in equal tuning; the notes of Raga Bhupali, Hindol and Malkauns in simple (just) ratios. The mapping from star to note is Golapada's own invention.
+  <br><b>Kept on your phone only:</b> your sweep, tempo, scale and volume (browser storage key <code>gp-skymusic</code>). A recording is made on this phone and goes only where you save it. The page reads the place saved in <a href="me.html">My Space</a>, if any, and never changes it. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the maths and the mapping: pure functions, no page needed (the checks table and tests run these) ----
+const SM=(()=>{
+'use strict';
+const D=Math.PI/180,EPS=23.4393*D;
+const norm=a=>((a%360)+360)%360;
+const jdOf=ms=>ms/86400000+2440587.5;
+// ---- planets: JPL Table 2a (EL, helio, eclToEq, radec, MAGF, planet from tools/lib/planets.js) ----
+/*golapada-lib:planets*/
+// ---- Sun, Moon and horizon: same as tonight.html and postcard.html ----
+function sun(jd){const n=jd-2451545,L=(280.460+0.9856474*n)*D,g=(357.528+0.9856003*n)*D,lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*D;return {...radec([Math.cos(lam),Math.cos(EPS)*Math.sin(lam),Math.sin(EPS)*Math.sin(lam)]),lam}}
+function moon(jd){const d=jd-2451545,Lp=218.316+13.176396*d,Mp=(134.963+13.064993*d)*D,F=(93.272+13.229350*d)*D,Dm=(297.850+12.190749*d)*D,Ms=(357.529+0.98560028*d)*D;
+  const lam=(Lp+6.289*Math.sin(Mp)+1.274*Math.sin(2*Dm-Mp)+0.658*Math.sin(2*Dm)+0.214*Math.sin(2*Mp)-0.186*Math.sin(Ms)-0.114*Math.sin(2*F)-0.059*Math.sin(2*Dm-2*Mp)-0.057*Math.sin(2*Dm-Ms-Mp)+0.053*Math.sin(2*Dm+Mp)+0.046*Math.sin(2*Dm-Ms)+0.041*Math.sin(Ms-Mp)-0.035*Math.sin(Dm)-0.031*Math.sin(Ms+Mp))*D,
+    bet=(5.128*Math.sin(F)+0.281*Math.sin(Mp+F)+0.278*Math.sin(Mp-F)+0.173*Math.sin(2*Dm-F))*D;
+  const v=[Math.cos(bet)*Math.cos(lam),Math.cos(bet)*Math.sin(lam),Math.sin(bet)];return {...radec(eclToEq(v)),lam,bet}}
+function moonPhase(jd){const m=moon(jd),s=sun(jd);const el=norm((m.lam-s.lam)/D);const k=(1-Math.cos(Math.acos(Math.cos(m.bet)*Math.cos(m.lam-s.lam))))/2;return {el,k}}
+function gmst(jd){return norm(280.46061837+360.98564736629*(jd-2451545))*D}
+function altazH(H,dec,lat){const la=lat*D,sa=Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H),alt=Math.asin(sa);
+  const az=Math.atan2(-Math.sin(H)*Math.cos(dec),Math.cos(la)*Math.sin(dec)-Math.sin(la)*Math.cos(dec)*Math.cos(H));return {alt:alt/D,az:norm(az/D)}}
+function hourAngle(o,jd,lon){const h=norm((gmst(jd)+lon*D-o.ra)/D);return h>180?h-360:h}   // degrees, -180..180, east negative
+function altaz(o,jd,lat,lon){return altazH(gmst(jd)+lon*D-o.ra,o.dec,lat)}
+const dir=a=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(norm(a)/45)%8];
+// The chart: stereographic view of the dome, looking up; zenith at the centre, horizon at radius R, north up, east LEFT.
+function proj(alt,az,cx,cy,R){const r=R*Math.tan((90-alt)/2*D);return [cx-r*Math.sin(az*D),cy-r*Math.cos(az*D)]}
+// Star colour from B-V (same table as postcard.html)
+const BV=[[-0.4,[155,178,255]],[-0.1,[180,200,255]],[0.15,[220,228,255]],[0.4,[248,247,255]],[0.65,[255,244,226]],[0.9,[255,226,184]],[1.2,[255,206,142]],[1.5,[255,183,108]],[1.9,[255,150,84]]];
+function starRGB(bv){if(bv==null||!isFinite(bv))bv=0.6;if(bv<=BV[0][0])return BV[0][1].slice();
+  for(let i=1;i<BV.length;i++)if(bv<=BV[i][0]){const [a,ca]=BV[i-1],[b,cb]=BV[i],f=(bv-a)/(b-a);return ca.map((v,j)=>Math.round(v+(cb[j]-v)*f))}
+  return BV[BV.length-1][1].slice()}
+function colourWord(bv){if(bv==null||!isFinite(bv))return 'of unknown colour';return bv<0?'blue-white':bv<0.3?'white':bv<0.6?'yellow-white':bv<0.85?'yellow':bv<1.35?'orange':'orange-red'}
+// time zones: a wall-clock time in a place's zone -> the real moment (ms)
+function tzOff(tz,ms){const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)))p[x.type]=x.value;
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function wall(y,mo,d,h,mi,tz){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(tz,g);t=g-tzOff(tz,t);return t}
+// "around midnight": tonight's local midnight (the one just past, if it is already morning there)
+function midnightOf(ms,tz){const l=new Date(ms+tzOff(tz,ms)),y=l.getUTCFullYear(),m=l.getUTCMonth()+1,d=l.getUTCDate();return l.getUTCHours()<12?wall(y,m,d,0,0,tz):wall(y,m,d+1,0,0,tz)}
+
+// ---- the music ----
+// Scales: ratios of one octave from the home note. Pentatonics in equal tuning; the raga scales in just ratios on Sa.
+const ET=s=>Math.pow(2,s/12);
+const SCALES={
+  maj:{n:'Major pentatonic',r:[0,2,4,7,9].map(ET),names:['C','D','E','G','A']},
+  min:{n:'Minor pentatonic',r:[0,3,5,7,10].map(ET),names:['C','E♭','F','G','B♭']},
+  bhupali:{n:'Raga Bhupali scale',r:[1,9/8,5/4,3/2,5/3],names:['Sa','Re','Ga','Pa','Dha']},
+  hindol:{n:'Raga Hindol scale',r:[1,5/4,45/32,5/3,15/8],names:['Sa','Ga','Ma♯','Dha','Ni']},
+  malkauns:{n:'Raga Malkauns scale',r:[1,6/5,4/3,8/5,9/5],names:['Sa','ga','Ma','dha','ni']}};
+const BASE=130.81;          // the home note at the bottom: C3 (Sa), in hertz
+const STEPS=16;             // three octaves of five notes, plus the top home note
+const BV_HOT=-0.3,BV_COOL=1.9;
+// 0 (coolest, reddest) .. 1 (hottest, bluest)
+function heat(bv){if(bv==null||!isFinite(bv))bv=0.6;return Math.min(1,Math.max(0,(BV_COOL-bv)/(BV_COOL-BV_HOT)))}
+function stepOf(bv){return Math.round(heat(bv)*(STEPS-1))}
+function freqOfStep(step,scale){const sc=SCALES[scale]||SCALES.maj,o=Math.floor(step/5),i=step%5;return BASE*Math.pow(2,o)*sc.r[i]}
+function noteOf(bv,scale){const st=stepOf(bv),sc=SCALES[scale]||SCALES.maj;return {step:st,f:freqOfStep(st,scale),name:sc.names[st%5],oct:Math.floor(st/5),reg:st<5?'low':st<10?'middle':'high'}}
+// loudness 0..1 from magnitude: Sirius (-1.46) is 1, magnitude 4 is quiet
+const MAG_TOP=-1.46,MAG_LIM=4.0;
+function loud(m){const x=Math.min(1,Math.max(0,(MAG_LIM+0.6-m)/(MAG_LIM+0.6-MAG_TOP)));return 0.08+0.92*x*x}
+// left/right from azimuth: east (90°) fully left, west (270°) fully right, as on the chart
+function panOf(az){return Math.max(-1,Math.min(1,-Math.sin(az*D)))}
+function panWord(p){return p<-0.33?'left':p>0.33?'right':'middle'}
+// Moon hum: loudness from the lit fraction (0 at new Moon); none when the Moon is down
+function droneGain(k,alt){return alt>0?0.14*Math.max(0,Math.min(1,k)):0}
+// planets ring a bell on a fixed step of the scale
+const PL=['mercury','venus','mars','jupiter','saturn'],PN={mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn'};
+const PSTEP={mercury:13,venus:15,mars:8,jupiter:10,saturn:6};
+
+// ---- the scene: what plays, for one moment and place ----
+function scene(t,lat,lon,sky){const jd=jdOf(t),o={t,jd,lat,lon};
+  o.sun=altaz(sun(jd),jd,lat,lon);
+  o.planets=PL.map(p=>{const q=planet(p,jd);return {p,n:PN[p],mag:q.mag,H:hourAngle(q,jd,lon),...altaz(q,jd,lat,lon)}});
+  const ph=moonPhase(jd);o.moon={...altaz(moon(jd),jd,lat,lon),k:ph.k,el:ph.el};
+  o.stars=null;o.play=[];
+  if(sky){o.stars=sky.s.map(s=>{const q={ra:s[0]*D,dec:s[1]*D};return {...altaz(q,jd,lat,lon),H:hourAngle(q,jd,lon)}});
+    sky.s.forEach((s,i)=>{const h=o.stars[i];if(h.alt>0&&s[2]<=MAG_LIM)o.play.push({k:'star',i,m:s[2],bv:s[3],alt:h.alt,az:h.az,H:h.H})})}
+  for(const p of o.planets)if(p.alt>0)o.play.push({k:'planet',p:p.p,n:p.n,m:p.mag,alt:p.alt,az:p.az,H:p.H});
+  return o}
+// the sweep: each item's place along it, 0..1, for the three styles
+function raw(it,style){return style==='clock'?it.az:style==='zen'?90-it.alt:it.H}
+function range(items,style){if(style==='clock')return [0,360];if(style==='zen')return [0,90];
+  let lo=Infinity,hi=-Infinity;for(const it of items){lo=Math.min(lo,it.H);hi=Math.max(hi,it.H)}if(!(hi>lo))return [-90,90];return [lo-2,hi+2]}
+const PAD=0.03;
+function keyOf(v,rg){return PAD+(1-2*PAD)*(v-rg[0])/(rg[1]-rg[0])}
+function rawAt(s,rg){return rg[0]+(s-PAD)/(1-2*PAD)*(rg[1]-rg[0])}
+// items crossed as the sweep moves from s0 to s1 (s1 may wrap past 1)
+function crossed(keys,s0,s1){const out=[];if(s1<s0)return out;for(let i=0;i<keys.length;i++){const k=keys[i];if((k>s0&&k<=s1)||(k+1>s0&&k+1<=s1))out.push(i)}return out}
+// sweep lengths in seconds for tempo 1..5
+const TEMPO=[0,80,56,40,28,18],TEMPO_W=['','very slow','slow','medium','quick','fast'];
+// one constellation's stars, in drawing order, without repeats
+function figStars(c){const seen=new Set(),out=[];for(const p of c.l)for(const i of p)if(!seen.has(i)){seen.add(i);out.push(i)}return out}
+
+// ---- checks on fixed inputs ----
+function checks(sky){const rows=[],ok=(c,e,v,pass)=>rows.push([c,e,v,!!pass]);
+  const grid=[];for(let b=-0.5;b<=2.31;b+=0.01)grid.push(b);
+  let mono=true,worst='';for(const sc of Object.keys(SCALES)){for(let i=1;i<grid.length;i++)if(noteOf(grid[i],sc).f>noteOf(grid[i-1],sc).f+1e-9){mono=false;worst=`${SCALES[sc].n} at B−V ${grid[i].toFixed(2)}`}}
+  ok('Pitch never rises as a star gets redder (B−V −0.5 to 2.3, every scale)','falls or stays the same',mono?`yes, ${grid.length} steps × ${Object.keys(SCALES).length} scales`:'rises at '+worst,mono);
+  const ri=noteOf(-0.03,'maj'),be=noteOf(1.85,'maj');
+  ok('Hot blue-white Rigel (B−V −0.03) plays higher than cool orange Betelgeuse (B−V 1.85)','Rigel higher',`Rigel ${ri.f.toFixed(1)} Hz, Betelgeuse ${be.f.toFixed(1)} Hz`,ri.f>be.f*2);
+  const scOk=Object.values(SCALES).every(s=>s.r.length===5&&s.r[0]===1&&s.r.every((x,i)=>i===0||x>s.r[i-1])&&s.r[4]<2);
+  ok('Every scale has five notes, rising, inside one octave','5 notes, 1 ≤ ratio < 2',Object.values(SCALES).map(s=>s.r.map(x=>x.toFixed(3)).join(' ')).join(' | '),scOk);
+  const fl=[freqOfStep(0,'maj'),freqOfStep(STEPS-1,'maj')];
+  ok('Notes stay in a pleasant range','about 130 Hz to 1050 Hz (C3 to C6)',`${fl[0].toFixed(1)} Hz to ${fl[1].toFixed(1)} Hz`,Math.abs(fl[0]-130.81)<0.1&&Math.abs(fl[1]-1046.5)<0.5);
+  let pmin=9,pmax=-9;for(let a=0;a<360;a+=0.5){const p=panOf(a);pmin=Math.min(pmin,p);pmax=Math.max(pmax,p)}
+  ok('Left/right stays inside the stereo range, every direction','−1 to +1',`${pmin.toFixed(3)} to ${pmax.toFixed(3)}`,pmin>=-1&&pmax<=1&&pmin<-0.99&&pmax>0.99);
+  ok('East plays on the left, west on the right (as on the chart)','east < 0 < west',`east ${panOf(90).toFixed(2)}, north ${panOf(0).toFixed(2)}, west ${panOf(270).toFixed(2)}`,panOf(90)<-0.99&&panOf(270)>0.99&&Math.abs(panOf(0))<1e-9);
+  const ls=[loud(-1.46),loud(0.5),loud(2),loud(4)];
+  ok('Brighter stars play louder; none above full','Sirius 1, then falling',ls.map(x=>x.toFixed(2)).join(', '),Math.abs(ls[0]-1)<1e-9&&ls[0]>ls[1]&&ls[1]>ls[2]&&ls[2]>ls[3]&&ls[3]>0);
+  const dg=[droneGain(1,30),droneGain(0.5,30),droneGain(0,30),droneGain(1,-5)];
+  ok('Moon hum follows the phase, and stops when the Moon is down','full > half > new = 0; down = 0',dg.map(x=>x.toFixed(3)).join(', '),dg[0]>dg[1]&&dg[1]>dg[2]&&dg[2]===0&&dg[3]===0);
+  const RV=[33.95,-117.40],tR=Date.UTC(2026,11,5,5,0),pol=altaz({ra:37.955*D,dec:89.264*D},jdOf(tR),RV[0],RV[1]);
+  ok('Polaris stands at your latitude (Riverside, 33.95° N, 9 pm on 4 Dec 2026)','33.95° ± 1°',pol.alt.toFixed(2)+'°',Math.abs(pol.alt-RV[0])<1);
+  const [ex]=proj(0,90,400,400,380),[nx,ny]=proj(0,0,400,400,380),z=proj(90,0,400,400,380);
+  ok('Chart: zenith at the centre, north at the top, east on the left','(400, 400); N up; E left',`zenith (${z[0].toFixed(1)}, ${z[1].toFixed(1)}), N y=${ny.toFixed(0)}, E x=${ex.toFixed(0)}`,Math.hypot(z[0]-400,z[1]-400)<1e-9&&ny<400&&ex<400);
+  if(sky){const sc=scene(tR,RV[0],RV[1],sky);let inside=true,n=0;for(const st of ['ew','clock','zen']){const rg=range(sc.play,st);for(const it of sc.play){const k=keyOf(raw(it,st),rg);n++;if(!(k>=0&&k<1))inside=false}}
+    ok('Every star\'s place on the sweep is inside it (Riverside, 9 pm, 4 Dec 2026, three sweeps)','0 ≤ place < 1',`${n} places, ${inside?'all inside':'some outside'}`,inside&&n>0);
+    const ori=sky.c.find(c=>c.id==='Ori'),fs=ori?figStars(ori):[];
+    ok('Constellation solo: Orion\'s figure gives its stars once each','about 15 to 25 stars, no repeats',ori?`${fs.length} stars, ${new Set(fs).size} different`:'Orion not in the map',fs.length>=12&&fs.length<=30&&new Set(fs).size===fs.length)}
+  const k=crossed([0.1,0.5,0.95],0.9,1.12);
+  ok('The sweep plays a star once as it wraps round','0.95 and 0.1 (via 1.1) crossed',k.join(', ')||'none',k.length===2&&k.includes(0)&&k.includes(2));
+  return rows}
+return {D,norm,jdOf,sun,moon,moonPhase,altaz,altazH,hourAngle,dir,proj,starRGB,colourWord,tzOff,wall,midnightOf,SCALES,STEPS,heat,stepOf,freqOfStep,noteOf,loud,panOf,panWord,droneGain,PSTEP,PN,scene,raw,range,keyOf,rawAt,crossed,TEMPO,TEMPO_W,figStars,checks,MAG_LIM}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=SM.D;
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/*golapada-lib:place*/
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+
+// ---- preferences: one key, gp-skymusic ----
+const KEY='gp-skymusic';
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(KEY)||'null');if(!p||typeof p!=='object')return;
+  if(['ew','clock','zen'].includes(p.sweep)){const r=document.querySelector(`input[name=sweep][value=${p.sweep}]`);if(r)r.checked=true}
+  if(p.tempo>=1&&p.tempo<=5)$('tempo').value=String(p.tempo|0);if(SM.SCALES[p.scale])$('scale').value=p.scale;if(p.vol>=0&&p.vol<=100)$('vol').value=String(p.vol|0)}catch(e){}}
+function savePrefs(){try{localStorage.setItem(KEY,JSON.stringify({sweep:sweepStyle(),tempo:+$('tempo').value,scale:$('scale').value,vol:+$('vol').value}))}catch(e){}}
+loadPrefs();
+const REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const sweepStyle=()=>(document.querySelector('input[name=sweep]:checked')||{}).value||'ew';
+
+// ---- the scene for the chosen place and time ----
+let SKY=null,skyState='wait',SC=null,S=null,KEYS=[],RG=[0,1],CONS_OF={},soloList=[];
+function state(){const c=CITIES[+$('city').value]||CITIES[0],tz=gpOkTZ(c[3])?c[3]:'UTC',w=$('when').value,now=Date.now();
+  const t=w==='mid'?SM.midnightOf(now,tz):now+(+w||0)*3600000;return {c,lat:+c[1],lon:+c[2],tz,t}}
+const fmtTime=(t,tz)=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(t).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
+const fmtDay=(t,tz)=>new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:tz}).format(t);
+function rebuild(){S=state();SC=SM.scene(S.t,S.lat,S.lon,SKY);
+  // brightness rank among the stars that play
+  const st=SC.play.filter(x=>x.k==='star').sort((a,b)=>a.m-b.m);st.forEach((x,r)=>x.rank=r+1);
+  for(const it of SC.play)it.pan=SM.panOf(it.az);
+  restyle();buildSolo();drawStatic();facts();
+  $('timeTxt').textContent=`The sky at ${fmtTime(S.t,S.tz)}, ${fmtDay(S.t,S.tz)}, ${S.c[0]} time.`+(SC.sun.alt>-6?' The Sun is barely down (or up) then, so the real sky is bright; the stars play anyway.':'');
+  cv.setAttribute('aria-label',`All-sky chart over ${S.c[0]} at ${fmtTime(S.t,S.tz)}: ${SC.play.filter(x=>x.k==='star').length} stars brighter than magnitude ${SM.MAG_LIM} above the horizon${SC.play.some(x=>x.k==='planet')?', with '+SC.play.filter(x=>x.k==='planet').map(x=>x.n).join(', '):''}; the Moon is ${SC.moon.alt>0?'up, '+Math.round(SC.moon.k*100)+'% lit':'below the horizon'}.`);
+  if(SKY)runChecks()}
+function restyle(){const style=sweepStyle();RG=SM.range(SC.play,style);KEYS=SC.play.map(it=>SM.keyOf(SM.raw(it,style),RG))}
+function facts(){const nS=SC.play.filter(x=>x.k==='star').length,pl=SC.play.filter(x=>x.k==='planet').map(x=>x.n);
+  $('facts').innerHTML=`<span>Stars singing <b>${SKY?nS:'…'}</b></span><span>Bells <b>${pl.length?gpEsc(pl.join(', ')):'none up'}</b></span><span>Moon hum <b>${SC.moon.alt>0?Math.round(SC.moon.k*100)+'% lit':'off, Moon down'}</b></span>`}
+function buildSolo(){const sel=$('solo'),keep=sel.value;soloList=[];
+  if(SKY){for(const c of SKY.c){const ids=SM.figStars(c),up=ids.filter(i=>SC.stars[i].alt>0);if(up.length>=3&&up.length>=ids.length*0.6)soloList.push({c,ids:up})}
+    soloList.sort((a,b)=>a.c.n.localeCompare(b.c.n))}
+  sel.innerHTML='<option value="">Off: the whole sky</option>'+soloList.map(x=>`<option value="${gpEsc(x.c.id)}">${gpEsc(String(x.c.n).replace(/\s/g,' '))}${x.c.en&&x.c.en!==x.c.n?' ('+gpEsc(x.c.en)+')':''}, ${x.ids.length} stars</option>`).join('');
+  sel.value=soloList.some(x=>x.c.id===keep)?keep:'';soloPos=0}
+
+// ---- drawing ----
+const W=800,CX=400,CY=400,R=372;
+const cv=$('sky'),g=cv.getContext('2d'),base=document.createElement('canvas');base.width=W;base.height=W;const bg=base.getContext('2d');
+const P=(a,z)=>SM.proj(a,z,CX,CY,R);
+const DISP='"Saira Condensed","Arial Narrow",Arial,sans-serif',SANS='"IBM Plex Sans",system-ui,Arial,sans-serif';
+function starR(m){return Math.max(0.9,(5.4-m)*1.25)}
+function drawStatic(){const c=bg;c.clearRect(0,0,W,W);
+  const dg=c.createRadialGradient(CX,CY,0,CX,CY,R);dg.addColorStop(0,'#0b1838');dg.addColorStop(1,'#050a18');c.fillStyle=dg;c.beginPath();c.arc(CX,CY,R,0,7);c.fill();
+  c.strokeStyle='rgba(158,231,255,.10)';c.lineWidth=1.2;c.setLineDash([2,7]);for(const a of [30,60]){c.beginPath();c.arc(CX,CY,R*Math.tan((90-a)/2*D),0,7);c.stroke()}c.setLineDash([]);
+  c.save();c.beginPath();c.arc(CX,CY,R,0,7);c.clip();
+  if(SKY&&SC.stars){c.strokeStyle='rgba(232,196,106,.22)';c.lineWidth=1.1;c.lineCap='round';
+    for(const k of SKY.c)for(const p of k.l){c.beginPath();let pen=false;for(const i of p){const h=SC.stars[i];if(h.alt<-1){pen=false;continue}const [x,y]=P(h.alt,h.az);if(pen)c.lineTo(x,y);else c.moveTo(x,y);pen=true}c.stroke()}
+    const idx=SKY.s.map((_,i)=>i).filter(i=>SKY.s[i][2]<=5&&SC.stars[i].alt>-0.5).sort((a,b)=>SKY.s[b][2]-SKY.s[a][2]);
+    for(const i of idx){const [,,m,bv]=SKY.s[i],h=SC.stars[i],[x,y]=P(h.alt,h.az),rgb=SM.starRGB(bv),a=Math.min(1,0.4+(5.2-m)*0.18),r=starR(m);
+      if(m<1.8){const gr=c.createRadialGradient(x,y,0,x,y,r*4);gr.addColorStop(0,`rgba(${rgb},${.45*a})`);gr.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=gr;c.beginPath();c.arc(x,y,r*4,0,7);c.fill()}
+      c.fillStyle=`rgba(${rgb},${a})`;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+    c.font=`italic 400 17px ${SANS}`;c.fillStyle='rgba(200,212,226,.8)';c.textAlign='left';
+    for(const [i,nm] of Object.entries(SKY.n)){const s=SKY.s[+i],h=SC.stars[+i];if(!h||h.alt<8||s[2]>1.3)continue;const [x,y]=P(h.alt,h.az);c.fillText(nm,x+9,y-7)}}
+  // planets and the Moon
+  c.font=`700 19px ${DISP}`;c.textAlign='left';
+  for(const p of SC.planets){if(p.alt<0)continue;const [x,y]=P(p.alt,p.az),r=Math.max(5,8-p.mag*0.9);c.fillStyle='#ffe3a8';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle='rgba(255,227,168,.6)';c.lineWidth=1.5;c.beginPath();c.arc(x,y,r+5,0,7);c.stroke();c.fillText(p.n.toUpperCase(),x+r+8,y+6)}
+  const m=SC.moon;if(m.alt>0){const [x,y]=P(m.alt,m.az);c.fillStyle='#16244a';c.beginPath();c.arc(x,y,18,0,7);c.fill();c.fillStyle=`rgba(251,244,222,${0.25+0.75*m.k})`;c.beginPath();c.arc(x,y,18,0,7);c.fill();c.fillStyle='#fbf4de';c.fillText(`MOON · ${Math.round(m.k*100)}%`,x+24,y+6)}
+  c.restore();
+  c.strokeStyle='rgba(158,231,255,.55)';c.lineWidth=2;c.beginPath();c.arc(CX,CY,R,0,7);c.stroke();
+  c.fillStyle='#e7edf3';c.textAlign='center';c.textBaseline='middle';c.font=`700 26px ${DISP}`;
+  for(const [l,a] of [['N',0],['E',90],['S',180],['W',270]]){const rr=R-20;c.fillText(l,CX-rr*Math.sin(a*D),CY-rr*Math.cos(a*D))}c.textBaseline='alphabetic'}
+
+const flash=new Map();   // play index -> time it sounded (s)
+let phase=0,playing=false,raf=0,lastT=0,soloPos=0,soloNext=0;
+function nowS(){return ctx?ctx.currentTime:performance.now()/1000}
+function sweepPath(c,s){const style=sweepStyle(),v=SM.rawAt(s,RG);c.beginPath();
+  if(style==='clock'){const [x,y]=P(0,v);c.moveTo(CX,CY);c.lineTo(x,y)}
+  else if(style==='zen'){const r=R*Math.tan(Math.max(0,Math.min(90,v))/2*D);c.arc(CX,CY,r,0,7)}
+  else{let pen=false;for(let dec=-89;dec<=89;dec+=2){const h=SM.altazH(v*D,dec*D,S.lat);if(h.alt<-3){pen=false;continue}const [x,y]=P(h.alt,h.az);if(pen)c.lineTo(x,y);else c.moveTo(x,y);pen=true}}}
+function frame(){raf=0;const t=nowS();
+  if(playing){let dt=Math.min(0.25,Math.max(0,t-lastT));lastT=t;
+    const solo=soloOn();
+    if(solo){if(t>=soloNext){const id=solo.ids[soloPos%solo.ids.length];const pi=SC.play.findIndex(x=>x.k==='star'&&x.i===id);if(pi>=0)sound(pi,t);else soundStar(id,t);soloPos++;soloNext=t+Math.min(1.1,Math.max(0.3,SM.TEMPO[+$('tempo').value]/40));if(soloPos%solo.ids.length===0)soloNext+=1.2}}
+    else{const s0=phase,s1=phase+dt/SM.TEMPO[+$('tempo').value];for(const i of SM.crossed(KEYS,s0,s1))sound(i,t);phase=s1%1}
+    raf=requestAnimationFrame(frame)}
+  g.clearRect(0,0,W,W);g.drawImage(base,0,0);
+  g.save();g.beginPath();g.arc(CX,CY,R,0,7);g.clip();
+  const solo=soloOn();
+  if(solo){g.strokeStyle='rgba(255,217,121,.85)';g.lineWidth=3;g.lineCap='round';for(const p of solo.c.l){g.beginPath();let pen=false;for(const i of p){const h=SC.stars[i];if(h.alt<0){pen=false;continue}const [x,y]=P(h.alt,h.az);if(pen)g.lineTo(x,y);else g.moveTo(x,y);pen=true}g.stroke()}}
+  else if(!REDUCE&&SC.play.length){g.lineCap='round';g.strokeStyle='rgba(158,231,255,.18)';g.lineWidth=16;sweepPath(g,phase);g.stroke();g.strokeStyle='rgba(200,245,255,.9)';g.lineWidth=2.5;sweepPath(g,phase);g.stroke()}
+  for(const [i,t0] of flash){const age=t-t0,it=SC.play[i]||null,lim=REDUCE?1.2:0.9;if(age>lim||age<-0.1){flash.delete(i);continue}
+    const pos=it?{alt:it.alt,az:it.az,m:it.m,bv:it.bv}:extraPos(i);if(!pos)continue;const [x,y]=P(pos.alt,pos.az),rgb=pos.bv!=null?SM.starRGB(pos.bv):[255,227,168];
+    if(REDUCE){g.strokeStyle=`rgba(${rgb},.95)`;g.lineWidth=2.5;g.beginPath();g.arc(x,y,starR(Math.min(pos.m,3))+7,0,7);g.stroke()}
+    else{const f=1-age/lim,r=starR(Math.min(pos.m,4))*(2+5*(1-f));const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${rgb},${.95*f})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+  g.restore()}
+const EXTRA=new Map();function extraPos(k){return EXTRA.get(k)||null}
+const draw=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+function soloOn(){const v=$('solo').value;return v?soloList.find(x=>x.c.id===v)||null:null}
+
+// ---- sound: Web Audio only, started by a tap ----
+let ctx=null,master=null,comp=null,wet=null,drone=null,recDest=null,voices=0;
+const AC=window.AudioContext||window.webkitAudioContext;
+function vol(x){const v=(x==null?+$('vol').value:x)/100;return 0.32*v*v}   // default 35 -> about 0.04: quiet
+function initAudio(){if(ctx||!AC)return !!ctx;try{ctx=new AC()}catch(e){ctx=null;return false}
+  comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;
+  master=ctx.createGain();master.gain.value=vol();master.connect(comp);comp.connect(ctx.destination);
+  // a soft echo for space
+  const dl=ctx.createDelay(1);dl.delayTime.value=0.31;const fb=ctx.createGain();fb.gain.value=0.32;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
+  wet=ctx.createGain();wet.gain.value=0.35;wet.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(master);
+  return true}
+function out(pan){const p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=pan;p.connect(master);p.connect(wet);return p}
+function tone(f,amp,pan,t){if(voices>28)return;voices++;const o=ctx.createOscillator(),o2=ctx.createOscillator(),gn=ctx.createGain(),dst=out(pan);
+  o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;const g2=ctx.createGain();g2.gain.value=0.18;
+  gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(0.22*amp+0.0002,t+0.012);gn.gain.exponentialRampToValueAtTime(0.0001,t+1.5);
+  o.connect(gn);o2.connect(g2);g2.connect(gn);gn.connect(dst);o.start(t);o2.start(t);o.stop(t+1.55);o2.stop(t+1.55);o.onended=()=>{voices--;try{gn.disconnect();dst.disconnect()}catch(e){}}}
+function bell(f,amp,pan,t){if(voices>28)return;voices++;const dst=out(pan);let last=null;
+  for(const [m,a,d] of [[1,1,3.2],[2.756,0.45,1.7],[5.404,0.22,0.9]]){const o=ctx.createOscillator(),gn=ctx.createGain();o.type='sine';o.frequency.value=f*m;
+    gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(0.2*amp*a+0.0002,t+0.006);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(gn);gn.connect(dst);o.start(t);o.stop(t+d+0.05);last=o}
+  last.onended=()=>{voices--};setTimeout(()=>{try{dst.disconnect()}catch(e){}},3600)}
+function startDrone(){stopDrone();if(!ctx)return;const k=SM.droneGain(SC.moon.k,SC.moon.alt);if(k<=0)return;const f=SM.freqOfStep(0,$('scale').value)/2,t=ctx.currentTime;
+  const gn=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(k,t+2.5);
+  const os=[[f,'sawtooth',0.35],[f*1.003,'sine',1],[f*1.5,'sine',0.4]].map(([fr,ty,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=ty;o.frequency.value=fr;og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);return o});
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=0.13;lg.gain.value=k*0.35;lfo.connect(lg);lg.connect(gn.gain);lfo.start(t);
+  lp.connect(gn);gn.connect(master);drone={gn,os:[...os,lfo]}}
+function stopDrone(){if(!drone||!ctx)return;const d=drone,t=ctx.currentTime;drone=null;d.gn.gain.cancelScheduledValues(t);d.gn.gain.setValueAtTime(Math.max(0.0001,d.gn.gain.value),t);d.gn.gain.exponentialRampToValueAtTime(0.0001,t+0.8);for(const o of d.os)o.stop(t+0.9)}
+function describe(it,nt){const pw=SM.panWord(it.pan),dirw=SM.dir(it.az),ear=pw==='middle'?'in the middle':`in your ${pw} ear`;
+  if(it.k==='planet')return `<b>${it.n}</b>, a planet, low in the ${dirw}`.replace('low in the',it.alt>45?'high in the':it.alt<15?'low in the':'in the')+`: a soft bell (${nt.name}), ${ear}.`;
+  const nm=SKY.n[String(it.i)],fig=CONS_OF[it.i],col=SM.colourWord(it.bv),
+    rk=it.rank===1?'the brightest star in your sky now':it.rank<=10?`the ${ord(it.rank)} brightest star up now`:`magnitude ${it.m.toFixed(1)}`;
+  const who=nm?`<b>${gpEsc(nm)}</b>${fig?' in '+gpEsc(fig):''}, ${rk}`:`<b>A ${it.m<2.5?'bright':'fainter'} star${fig?' in '+gpEsc(fig):''}</b>, ${rk}`;
+  return `${who}: ${col}, so a ${nt.reg} note (${nt.name}), ${it.m<1?'loud':it.m<2.5?'clear':'soft'}, ${ear}.`}
+const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+let capAt=0,capPri=0;
+function caption(html,pri,t){if(t-capAt<1.3&&pri<=capPri)return;capAt=t;capPri=pri;$('now').innerHTML=html}
+function sound(i,t){const it=SC.play[i];if(!it)return;flash.set(i,t);const sc=$('scale').value;
+  const nt=it.k==='planet'?{f:SM.freqOfStep(SM.PSTEP[it.p],sc),name:SM.SCALES[sc].names[SM.PSTEP[it.p]%5]}:SM.noteOf(it.bv,sc);
+  if(ctx){const at=ctx.currentTime+0.02;if(it.k==='planet')bell(nt.f,0.9,it.pan,at);else tone(nt.f,SM.loud(it.m),it.pan,at)}
+  const pri=it.k==='planet'?3:SKY.n[String(it.i)]?2:it.m<2.5?1:0;caption(describe(it,nt),pri,t)}
+function soundStar(id,t){const s=SKY.s[id],h=SC.stars[id];const it={k:'star',i:id,m:s[2],bv:s[3],alt:h.alt,az:h.az,pan:SM.panOf(h.az),rank:99};
+  const key='x'+id;EXTRA.set(key,it);flash.set(key,t);const nt=SM.noteOf(it.bv,$('scale').value);if(ctx)tone(nt.f,SM.loud(Math.min(it.m,4.5)),it.pan,ctx.currentTime+0.02);caption(describe(it,nt),1,t)}
+
+function setPlay(on){playing=on;const b=$('bPlay');b.setAttribute('aria-pressed',String(on));b.textContent=on?'❚❚ Pause':'▶ Play';
+  if(on){lastT=nowS();soloNext=lastT;if(SC.moon.alt>0)startDrone();draw()}else{stopDrone();if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})}}
+$('bPlay').addEventListener('click',async()=>{
+  if(!playing){if(AC){initAudio();if(ctx&&ctx.state!=='running'){try{await ctx.resume()}catch(e){}}}
+    $('audioMsg').textContent=!AC?'This browser has no Web Audio, so the sky plays silently: watch the stars flash.':ctx&&ctx.state==='running'?'':'Sound could not start here; the stars will flash silently.';
+    if(!SKY){$('now').textContent=skyState==='fail'?'The star map could not load; only the planets will play.':'The star map is still loading; the stars join in as soon as it arrives.'}
+    setPlay(true);if(ctx&&canRec())$('bRec').hidden=false}
+  else setPlay(false)});
+function showVol(){const v=+$('vol').value;$('volOut').textContent=v===0?'off':`${v}%`;if(master)master.gain.setTargetAtTime(vol(),ctx.currentTime,0.05)}
+function showTempo(){const v=+$('tempo').value;$('tempoOut').textContent=`${SM.TEMPO_W[v]}, one sweep in ${SM.TEMPO[v]} s`}
+$('vol').addEventListener('input',()=>{showVol();savePrefs()});
+$('tempo').addEventListener('input',()=>{showTempo();savePrefs()});
+$('scale').addEventListener('change',()=>{savePrefs();if(playing&&drone)startDrone()});
+document.querySelectorAll('input[name=sweep]').forEach(e=>e.addEventListener('change',()=>{restyle();phase=0;flash.clear();savePrefs();draw()}));
+$('solo').addEventListener('change',()=>{soloPos=0;soloNext=nowS();flash.clear();const s=soloOn();if(s&&!playing)$('now').textContent=`${s.c.n.replace(/\s/g,' ')} is ready: press Play to hear its ${s.ids.length} stars in drawing order.`;draw()});
+for(const id of ['city','when'])$(id).addEventListener('change',()=>{if(id==='city')$('placeTxt').hidden=true;const was=playing;if(was)stopDrone();flash.clear();phase=0;rebuild();if(was&&SC.moon.alt>0)startDrone();draw()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlay(false)});
+
+// ---- record 20 seconds (only where the browser can) ----
+function recType(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return '';for(const t of ['audio/webm;codecs=opus','audio/webm','audio/mp4'])if(MediaRecorder.isTypeSupported(t))return t;return ''}
+function canRec(){return !!(ctx&&ctx.createMediaStreamDestination&&recType())}
+let recording=false;
+$('bRec').addEventListener('click',()=>{if(recording||!canRec())return;const type=recType();if(!recDest){recDest=ctx.createMediaStreamDestination();comp.connect(recDest)}
+  let rec;try{rec=new MediaRecorder(recDest.stream,{mimeType:type})}catch(e){$('audioMsg').textContent='This browser could not record.';return}
+  const parts=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+  rec.onstop=()=>{recording=false;$('bRec').disabled=false;$('bRec').textContent='Record 20 s';const b=new Blob(parts,{type}),a=$('recLink');if(a.href)URL.revokeObjectURL(a.href);
+    const ext=type.includes('mp4')?'m4a':'webm',d=new Date(S.t+SM.tzOff(S.tz,S.t)).toISOString().slice(0,10);a.href=URL.createObjectURL(b);a.download=`golapada-sky-music-${d}.${ext}`;a.textContent=`Save the recording (${a.download}, ${Math.round(b.size/1024)} KB)`;a.hidden=false;$('audioMsg').textContent='Recording done. It stays on this phone until you save it.'};
+  if(!playing)$('bPlay').click();recording=true;$('bRec').disabled=true;rec.start();let left=20;$('bRec').textContent=`Recording… ${left} s`;
+  const tick=setInterval(()=>{left--;if(left<=0){clearInterval(tick);try{rec.stop()}catch(e){}}else $('bRec').textContent=`Recording… ${left} s`},1000)});
+
+// ---- checks table ----
+function runChecks(){const tb=document.querySelector('#musicchk tbody');let rows=[];
+  const nS=SC.play.filter(x=>x.k==='star').length;
+  rows.push([`Stars to play over ${S.c[0]} at ${fmtTime(S.t,S.tz)} (above the horizon, magnitude ${SM.MAG_LIM} or brighter)`,'more than 0',`${nS} stars, ${SC.play.length-nS} planets`,nS>0]);
+  let pans=true;for(const it of SC.play)if(!(it.pan>=-1&&it.pan<=1))pans=false;
+  rows.push(['Left/right of every star playing tonight','−1 to +1',pans?'all inside':'some outside',pans]);
+  try{rows=rows.concat(SM.checks(SKY))}catch(e){rows.push(['Checks ran','no errors',String(e),false])}
+  rows.push(['Web Audio in this browser','present, or reported on the page',AC?(ctx?`present, sound ${ctx.state}`:'present; sound starts only when you press Play'):'missing: the page says so and plays silently',true]);
+  rows.push(['Starting volume is low (slider at its first-visit 35%)','master level ≤ 0.1 of full',`${vol(35).toFixed(3)} of full; now ${vol().toFixed(3)} at ${$('vol').value}%`,vol(35)<=0.1&&+$('vol').getAttribute('value')===35]);
+  rows.push(['Recording','offered only where the browser can',window.MediaRecorder?(recType()?`possible (${recType()}), shown after Play`:'no supported format: button hidden'):'no MediaRecorder: button hidden',true]);
+  const ov=document.documentElement.scrollWidth-document.documentElement.clientWidth;
+  rows.push(['No sideways scrolling at this screen width','page width ≤ screen width',`${document.documentElement.scrollWidth} px in ${document.documentElement.clientWidth} px`,ov<=1]);
+  tb.innerHTML=rows.map(([c,e,v,p])=>`<tr><td>${gpEsc(c)}</td><td>${gpEsc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${gpEsc(v)}</td></tr>`).join('')}
+
+// ---- start ----
+showVol();showTempo();
+rebuild();draw();
+const SKY_INLINE=/*golapada-data:sky*/null;
+function setSky(d){if(d&&Array.isArray(d.s)&&Array.isArray(d.c)){SKY=d;skyState='ok';if(d.about)$('skyAbout').textContent=d.about;
+    CONS_OF={};for(const c of d.c)for(const p of c.l)for(const i of p)if(!(i in CONS_OF))CONS_OF[i]=String(c.n).replace(/\s/g,' ');
+    phase=0;flash.clear();rebuild();draw()}
+  else{skyState='fail';const tb=document.querySelector('#musicchk tbody');tb.innerHTML='<tr><td>Star map</td><td>loads from this site</td><td class="bad">✗ could not load</td></tr>'}}
+const fontsIn=(document.fonts?Promise.all([`700 26px "Saira Condensed"`,`italic 400 17px "IBM Plex Sans"`].map(f=>document.fonts.load(f).catch(()=>null))):Promise.resolve()).catch(()=>null);
+fontsIn.then(()=>{if(SKY)return;drawStatic();draw()});
+if(SKY_INLINE)setSky(SKY_INLINE);else fetch('data/sky.json').then(r=>r.ok?r.json():null).then(setSky).catch(()=>setSky(null));
+addEventListener('resize',()=>{if(SKY)runChecks()});
+})();
+</script>

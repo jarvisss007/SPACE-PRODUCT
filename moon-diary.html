@@ -1,0 +1,556 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Moon Diary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a reason to look up every night. Tonight's real Moon for your place, one button to mark that you saw it,
+   then this lunation's ring of moons (new Moon to new Moon), your Moon year, the poster, and the checks.
+   Everything is worked out and kept on the phone (one localStorage key, gp-moondiary). Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--moon:#f6eed6;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;background:transparent}*{box-sizing:border-box}
+.wrap{max-width:980px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+
+/* the night behind the page (same as the Sky Riddle) */
+.skybg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#0d1a33 0,#04060b 60%)}
+.skybg i{position:absolute;inset:0;animation:tw 6s ease-in-out infinite alternate}
+.skybg i:nth-child(1){background-image:radial-gradient(circle at 23px 41px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 141px 17px,#cfe3ff 0 .8px,transparent 1.4px),radial-gradient(circle at 88px 133px,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 177px 96px,#ffe9c4 0 .8px,transparent 1.4px),radial-gradient(circle at 52px 182px,#fff 0 .7px,transparent 1.3px);background-size:211px 197px;opacity:.5}
+.skybg i:nth-child(2){background-image:radial-gradient(circle at 61px 29px,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 211px 77px,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 131px 201px,#ffe9c4 0 .9px,transparent 1.5px),radial-gradient(circle at 239px 223px,#fff 0 .8px,transparent 1.4px);background-size:263px 241px;animation-duration:8s;animation-delay:-3s;opacity:.35}
+@keyframes tw{from{opacity:.12}to{opacity:.6}}
+
+/* tonight */
+.tonight{background:linear-gradient(180deg,#0e1830 0%,#0b1017 60%);border-color:#2a3a55}
+.tn{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:640px){.tn{grid-template-columns:minmax(0,1fr)}}
+#moonNow{display:block;width:100%;max-width:260px;height:auto;aspect-ratio:1;margin:0 auto}
+.phase{font:700 clamp(26px,5.4vw,36px)/1 var(--display);text-transform:uppercase;color:#fff6d6;margin:0 0 4px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.facts div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.facts dt{font:600 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.facts dd{margin:2px 0 0;font-size:14.5px;color:var(--ink);overflow-wrap:anywhere}
+.facts div.w{grid-column:1/-1}
+.notice{margin:14px 0 0;background:#101a2b;border:1px solid #2c3d5c;border-left:4px solid var(--met);border-radius:6px;padding:10px 12px}
+.notice b{font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--met);display:block;margin-bottom:2px}
+.notice p{margin:4px 0 0;color:#e2e8ef}
+.mark{margin-top:16px;border-top:1px solid #2a3a55;padding-top:14px;display:flex;flex-direction:column;gap:10px}
+button.big{font-size:21px;min-height:60px;width:100%;border-radius:8px;letter-spacing:.08em;box-shadow:0 0 30px #e8c46a33}
+button.big.done{background:#173a2c;border-color:var(--ok);color:#dff7ea;box-shadow:none}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+@media (max-width:420px){.mrow{grid-template-columns:minmax(0,1fr)}}
+#msg{min-height:1.5em;margin:0;color:#dfe6ee}
+
+/* the ring */
+.ringbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.ringbox{grid-template-columns:minmax(0,1fr)}}
+#ring{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible}
+#ring .mn{cursor:pointer}#ring .mn:focus{outline:none}
+#ring .hit{fill:transparent;stroke:none}
+#ring .mn:focus-visible .hit{stroke:#9ee7ff;stroke-width:2.5}
+#ring .dk{fill:#121a28;stroke:#33445a;stroke-width:1}
+#ring .lt{fill:var(--moon)}
+#ring .s .dk{fill:#1c2540;stroke:#e8c46a88}#ring .s .lt{filter:drop-shadow(0 0 4px #fff2c8aa)}
+#ring .c .lt{fill:#8fa3bf;opacity:.6}#ring .c .dk{stroke:#8fa3bf;stroke-dasharray:3 3}
+#ring .x .lt{opacity:.16}#ring .x .dk{stroke-dasharray:2 3}
+#ring .f{cursor:default}#ring .f .lt{opacity:.09}#ring .f .dk{stroke:#1f2a38}
+#ring .tn0{fill:none;stroke:var(--gold);stroke-width:2}
+#ring .lab{font:600 11px var(--display);letter-spacing:.12em;fill:#8a97a8;text-transform:uppercase}
+#ring .cnum{font:700 64px var(--display);fill:#e8c46a}
+#ring .ctx{font:600 13px var(--display);letter-spacing:.16em;fill:#c3ccd6}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px;padding:0;list-style:none;font-size:13px;color:#c3ccd6}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #33445a}
+.legend .ls{background:var(--moon);box-shadow:0 0 6px #fff2c8}.legend .lc{background:#8fa3bf}.legend .lx{background:#2a3240;border-style:dashed}
+.keyd{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.keyd li{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13.5px;min-width:0}
+.keyd b{display:block;font:600 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.notes li{font-size:14px;color:#d6dde5;border-left:2px solid #2c3d5c;padding:2px 0 2px 10px;overflow-wrap:anywhere}
+.notes li span{color:var(--dim);font-size:12.5px;margin-right:6px}
+#post{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1080/1350;border-radius:4px;box-shadow:0 18px 50px #000a,0 0 0 1px #1f2a38;background:#060a14;margin:0 auto}
+
+/* your Moon year */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;min-width:0}
+.stats b{display:block;font:700 30px/1 var(--display);color:var(--gold)}.stats span{font-size:12.5px;color:var(--dim)}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+button.lun{display:flex;flex-direction:column;align-items:center;gap:2px;width:96px;min-height:0;padding:6px 4px;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;border-radius:8px;background:#0e1520}
+button.lun svg{width:64px;height:64px;display:block}
+button.lun span{font:500 12px var(--body);letter-spacing:0;text-transform:none;color:var(--dim)}
+button.lun[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+button.lun.full svg{filter:drop-shadow(0 0 6px #e8c46a99)}
+.danger{border-color:#5a2e2e;color:#ffb3ab}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+label.filebtn{display:inline-flex;align-items:center;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+label.filebtn:focus-within{outline:2px solid var(--met);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.skybg i{opacity:.4}}
+</style>
+
+<div class="skybg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Look up · Moon Diary</div>
+  <h1>Moon Diary</h1>
+  <p>A reason to look up every night. Here is tonight's real Moon over your place: its true shape, when it rises and sets, and where to look. When you have seen it, press the button. Night by night your marks fill a ring of moons, one for each night from one new Moon to the next.</p>
+</header>
+
+<!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Go outside, find the Moon, and tick it off. The page shows what the Moon looks like tonight and where it will be.</p><p class="gs-try"><b>Try this first:</b> Look at the time under <b>Best seen</b>, go out then, and press <b>I saw the Moon tonight</b>. Come back tomorrow: the Moon rises about 50 minutes later each night and its shape changes.</p><ul><li>One ring is one lunation: about 29½ days, from one new Moon to the next.</li><li>Bright moons in the ring are nights you saw it. Faint ones are nights you missed.</li><li>Cloudy nights and the few nights around new Moon, when nobody can see it, do not break your streak.</li></ul></section>
+<!-- golapada-simple:end -->
+
+<main>
+<section class="card tonight" aria-labelledby="tn-h">
+  <h2 id="tn-h">Tonight's Moon</h2>
+  <label class="f">Your place<select id="city"></select></label>
+  <p class="sub" id="placeTxt" hidden style="margin:6px 0 0"></p>
+  <div class="tn" style="margin-top:14px">
+    <canvas id="moonNow" width="520" height="520" role="img" aria-label="Tonight's Moon, being drawn"></canvas>
+    <div>
+      <p class="eyebrow" id="nightTxt" style="margin:0 0 4px"></p>
+      <p class="phase" id="phaseTxt">…</p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </div>
+  <div class="notice" id="notice" aria-live="polite"><b>What to notice tonight</b><p id="noticeTxt"></p></div>
+  <div class="mark">
+    <button type="button" class="go big" id="bSeen">I saw the Moon tonight</button>
+    <div class="mrow">
+      <label class="f">A line for your diary (optional, up to 80 letters)<input type="text" id="note" maxlength="80" autocomplete="off" placeholder="Orange, low over the water tank"></label>
+      <button type="button" id="bCloud">Clouds: couldn't see</button>
+    </div>
+    <p class="sub" style="margin:0">Your marks and lines stay on this phone only. Nothing is sent anywhere.</p>
+    <p id="msg" role="status"></p>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="ring-h">
+  <h2 id="ring-h">This lunation</h2>
+  <p class="sub" id="ringDates"></p>
+  <div class="ringbox">
+    <div>
+      <svg id="ring" viewBox="0 0 400 400" role="group" aria-labelledby="ring-h ringSum"></svg>
+      <p id="ringSum" style="text-align:center;margin-top:6px"></p>
+      <ul class="legend" aria-label="Key to the ring"><li><i class="ls"></i>Seen</li><li><i class="lc"></i>Clouds</li><li><i class="lx"></i>Missed</li><li><i style="border-color:#e8c46a;border-width:2px"></i>Tonight</li></ul>
+      <p class="sub">Each little moon is drawn at its real shape for that night. Tap a night that has passed to mark it: seen, then clouds, then clear again.</p>
+      <h3>Key dates</h3>
+      <ul class="keyd" id="keyDates"></ul>
+      <div id="notesBox" hidden><h3>Your lines</h3><ul class="notes" id="notesList"></ul></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Your poster</h3>
+      <canvas id="post" width="1080" height="1350" role="img" aria-label="Moon Diary poster, being drawn"></canvas>
+      <label class="f" style="margin-top:10px">A line for the poster (optional, up to 60 letters)<input type="text" id="pline" maxlength="60" autocomplete="off" placeholder="Every night from the roof"></label>
+      <div class="btns" style="margin-top:10px"><button type="button" class="go" id="bPoster">Save as poster</button><button type="button" id="bShare" hidden>Share</button></div>
+      <p class="sub" id="pmsg" role="status" style="margin:6px 0 0"></p>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="yr-h">
+  <h2 id="yr-h">Your Moon year</h2>
+  <div class="stats"><div><b id="sStreak">0</b><span>night streak</span></div><div><b id="sYear">0</b><span id="sYearL">nights seen this year</span></div><div><b id="sRings">0</b><span>whole rings</span></div><div><b id="sBest">0</b><span>best streak</span></div></div>
+  <h3>Your rings</h3>
+  <ul class="strip" id="strip" aria-label="Lunations, newest first"></ul>
+  <p class="sub" id="stripTxt" style="margin-top:8px"></p>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+  <h2 id="how-h">How the Moon changes</h2>
+  <p>The Moon is always half lit by the Sun. What changes is how much of that lit half faces us. At <b>new Moon</b> it sits between Earth and the Sun and we see only its dark side; at <b>full Moon</b> it is on the far side of Earth from the Sun and we see all of the lit half. One round, new Moon to new Moon, takes 29.53 days on average, but any single lunation can run from about 29¼ to 29¾ days because the Moon's orbit is an ellipse; this page times each one.</p>
+  <p>The Moon moves about 13° a day eastward among the stars, so it rises on average about 50 minutes later each night. A waxing Moon (growing) is an evening Moon; a waning Moon (shrinking) is a late-night and morning Moon. The line between day and night on the Moon is the <b>terminator</b>: there the Sun is low in the lunar sky, shadows are long, and binoculars show craters and mountains best.</p>
+  <p>The ring and the drawing show the Moon as it looks from the <span id="hemiTxt">northern</span> hemisphere, with the lit side of a waxing Moon on the <span id="sideTxt">right</span>. Through the night the whole Moon tilts as it crosses the sky.</p>
+  <h3>Your diary on this phone</h3>
+  <p class="sub" id="storeTxt">Your marks are kept in this browser only, under one name (gp-moondiary). They are never sent anywhere. Clearing the browser's site data deletes them, so save a backup file now and then.</p>
+  <div class="btns"><button type="button" id="bBackup">Save a backup file</button><label class="filebtn">Restore from a backup<input type="file" id="fRestore" accept=".json,application/json" class="vh"></label><button type="button" class="danger" id="bForget">Forget my diary</button></div>
+</section>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="moonchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows with fixed dates run the page's own maths on fixed inputs, so their answers do not change from day to day; the last rows test this page as it is drawn now. None of them needs the network.</p>
+</details>
+</main>
+
+<footer class="card">
+  <b>Sources and method.</b> Golapada runs no model of its own: everything is calculated in your browser from published formulas. Moon position: the main terms of the ELP-2000/82 series as given in Jean Meeus, <i>Astronomical Algorithms</i> (2nd ed. 1998), chapter 47, the same code as the <a href="kundli.html">Kundli Lab</a>; Sun: Meeus chapter 25; lit fraction from the phase angle (Meeus chapter 48); new and full Moon times from the Moon–Sun angle, which match NASA's published phase table (F. Espenak, GSFC) for 2026 to within about 2 minutes (see <a href="me.html">My Space</a>'s panchang test). Moonrise and moonset: when the Moon's centre is 0.7275 × its parallax − 0.567° from a flat horizon (Meeus chapter 15, with average refraction), searched in 10-minute steps; expect them to be good to a few minutes, more on a hilly or built-up horizon. Tithi: the traditional lunar day, each 12° of the Moon–Sun angle, as in My Space (a calendar name, nothing more). Maria on the drawing are a simple sketch of the main dark plains, not a map.
+  <br><b>Kept on your phone only:</b> your marks and lines, in one browser storage item (gp-moondiary, at most 1,200 nights). The page reads the place saved in <a href="me.html">My Space</a>, if any, and never changes it. Your poster line exists only inside the picture. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the Moon (Kundli Lab, ELP-2000/82 main terms, Meeus ch. 47) and the panchang engine, written in by build_site.py ----
+/*golapada-moon*/
+/*golapada-panchang*/
+// ---- Moon Diary maths: pure functions, no page needed (the checks table runs these) ----
+const MD=(()=>{
+'use strict';
+const D=Math.PI/180,DAY=864e5,norm=a=>((a%360)+360)%360,pad=n=>String(n).padStart(2,'0');
+const jdUT=t=>GP.jdUT(t),jdTT=t=>GP.jdTT(t);
+// the Moon's distance (km): the largest terms of Meeus Table 47.A
+const RT=[[0,0,1,0,-20905355],[2,0,-1,0,-3699111],[2,0,0,0,-2955968],[0,0,2,0,-569925],[0,1,0,0,48888],[0,0,0,2,-3149],[2,0,-2,0,246158],[2,-1,-1,0,-152138],[2,0,1,0,-170733],[2,-1,0,0,-204586],[0,1,-1,0,-129620],[1,0,0,0,108743],[0,1,1,0,104755],[2,0,0,-2,10321],[0,0,1,-2,79661],[4,0,-1,0,-34782],[0,0,3,0,-23210],[4,0,-2,0,-21636],[2,1,-1,0,24208],[2,1,0,0,30824],[1,0,-1,0,-8379],[1,1,0,0,-16675],[2,-1,1,0,-12831],[2,0,2,0,-10445],[4,0,0,0,-11650],[2,0,-3,0,14403],[0,1,-2,0,-7003],[2,-1,-2,0,10056],[1,0,1,0,6322],[2,-2,0,0,-9884]];
+function dist(jd){const T=(jd-2451545)/36525,Dm=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.2720950+483202.0175233*T,E=1-0.002516*T;
+  let s=0;for(const [d,m,mp,f,c] of RT)s+=c*(m?Math.pow(E,Math.abs(m)):1)*Math.cos((d*Dm+m*M+mp*Mp+f*F)*D);return 385000.56+s/1000}
+// the Moon in the sky: apparent ecliptic longitude/latitude, right ascension, declination, distance, parallax
+function moonAt(t){const jd=jdTT(t),m=moonApparent(jd),T=(jd-2451545)/36525,eps=(23.4392911-0.0130042*T+0.00256*Math.cos((125.04-1934.136*T)*D))*D,l=m.lon*D,b=m.lat*D,r=dist(jd);
+  return {lon:m.lon,lat:m.lat,ra:Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l)),dec:Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l)),dist:r,par:Math.asin(6378.14/r)/D}}
+const gmst=t=>norm(280.46061837+360.98564736629*(jdUT(t)-2451545));
+// altitude (geocentric, and topocentric = seen from the ground) and azimuth (from north, through east)
+function altaz(t,lat,lon){const m=moonAt(t),H=(gmst(t)+lon)*D-m.ra,la=lat*D,alt=Math.asin(Math.sin(la)*Math.sin(m.dec)+Math.cos(la)*Math.cos(m.dec)*Math.cos(H));
+  const az=norm(Math.atan2(-Math.sin(H)*Math.cos(m.dec),Math.cos(la)*Math.sin(m.dec)-Math.sin(la)*Math.cos(m.dec)*Math.cos(H))/D);
+  return {alt:alt/D,top:alt/D-m.par*Math.cos(alt),az,par:m.par,dist:m.dist}}
+// phase: el = Moon minus Sun in longitude (0 new, 90 first quarter, 180 full, 270 last quarter); k = lit fraction (Meeus 48.2–48.3)
+function phase(t){const m=moonAt(t),sl=GP.sunLon(jdTT(t)),c=Math.cos(m.lat*D)*Math.cos((m.lon-sl)*D),psi=Math.acos(Math.max(-1,Math.min(1,c))),R=149597870.7;
+  const i=Math.atan2(R*Math.sin(psi),m.dist-R*Math.cos(psi)),el=GP.elong(t);return {k:(1+Math.cos(i))/2,el,wax:el<180,dist:m.dist}}
+// one lunation: the new Moon at or before t, the next one, and the three quarters between
+function quarter(a,b,target){let lo=a+36e5,hi=b-36e5;while(hi-lo>1000){const md=(lo+hi)/2;GP.elong(md)<target?lo=md:hi=md}return hi}
+function lunation(t){const nm0=GP.prevNewMoon(t);if(!nm0)return null;const nm1=GP.prevNewMoon(nm0+31*DAY);if(!nm1||nm1<=nm0)return null;
+  return {nm0,nm1,fq:quarter(nm0,nm1,90),fm:quarter(nm0,nm1,180),lq:quarter(nm0,nm1,270)}}
+const prevLunation=L=>lunation(L.nm0-12*36e5);
+// nights: a night is named by the date of its evening and runs from that day's noon to the next day's noon (local time)
+const keyOf=(tz,t)=>{const p=GP.parts(tz,t);return `${p.y}-${pad(p.m)}-${pad(p.d)}`};
+const kp=k=>k.split('-').map(Number);
+const addDays=(k,n)=>{const [y,m,d]=kp(k);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+const nightMid=(tz,k)=>{const [y,m,d]=kp(k);return GP.fromLocal(tz,y,m,d+1,0,0)};
+const nightSpan=(tz,k)=>{const [y,m,d]=kp(k);return [GP.fromLocal(tz,y,m,d,12,0),GP.fromLocal(tz,y,m,d+1,12,0)]};
+const nightOf=(tz,t)=>{const p=GP.parts(tz,t),k=keyOf(tz,t);return p.h<12?addDays(k,-1):k};
+// the nights of a lunation: every night whose midnight falls between its two new Moons (29 or 30 of them)
+function nights(L,tz){const out=[];let k=addDays(keyOf(tz,L.nm0),-1);for(let i=0;i<34;i++){const mid=nightMid(tz,k);if(mid>=L.nm1)break;if(mid>=L.nm0)out.push({key:k,mid,...phase(mid)});k=addDays(k,1)}return out}
+// near new Moon nobody can see it: those nights neither count nor break a streak
+const hidden=el=>el<20||el>340;
+// moonrise and moonset during a night (noon to noon): the centre at 0.7275 x parallax - 0.5667 deg (Meeus ch. 15)
+function riseSet(tz,k,lat,lon){const [a,b]=nightSpan(tz,k),f=t=>{const h=altaz(t,lat,lon);return h.alt-(0.7275*h.par-0.5667)},ev=[],st=6e5;
+  let p=f(a);const up0=p>0;for(let t=a+st;t<=b;t+=st){const q=f(t);if((p>0)!==(q>0)){let lo=t-st,hi=t;const rising=q>0;for(let i=0;i<14;i++){const md=(lo+hi)/2;(f(md)>0)===rising?hi=md:lo=md}const tt=(lo+hi)/2;ev.push({kind:rising?'rise':'set',t:tt,az:altaz(tt,lat,lon).az})}p=q}
+  return {ev,up0,upEnd:p>0}}
+// when it is best seen: the highest the Moon gets while the sky is dark (Sun 6 deg or more below the horizon)
+function best(tz,k,lat,lon){const [a,b]=nightSpan(tz,k);let dark=null,tw=null,from=null,to=null;
+  for(let t=a;t<=b;t+=6e5){const s=GP.sunAlt(t,lat,lon);if(s>-0.833)continue;const h=altaz(t,lat,lon);
+    if(s<-6){if(h.top>5){if(from==null)from=t;to=t}if(h.top>5&&(!dark||h.top>dark.alt))dark={t,alt:h.top,az:h.az}}
+    else if(h.top>1&&(!tw||h.top>tw.alt))tw={t,alt:h.top,az:h.az}}
+  if(dark)return {mode:'dark',...dark,from,to};if(tw)return {mode:'twilight',...tw};return {mode:'none'}}
+// the traditional lunar day (tithi): 30 a month, one per 12 deg of the Moon-Sun angle
+const TITHI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi'];
+const tithiName=i=>(i<15?'Shukla ':'Krishna ')+(i===14?'Purnima':i===29?'Amavasya':TITHI[i%15]);
+function tithi(t){const i=GP.tithiAt(t);return {i,name:tithiName(i),end:GP.nextChange(GP.tithiAt,t)}}
+// words
+const DIR16=['north','north-north-east','north-east','east-north-east','east','east-south-east','south-east','south-south-east','south','south-south-west','south-west','west-south-west','west','west-north-west','north-west','north-north-west'];
+const dir=az=>DIR16[Math.round(norm(az)/22.5)%16];
+function phaseName(el){if(el<6||el>354)return 'New Moon';if(Math.abs(el-90)<6)return 'First quarter';if(Math.abs(el-180)<6)return 'Full Moon';if(Math.abs(el-270)<6)return 'Last quarter';
+  return el<90?'Waxing crescent':el<180?'Waxing gibbous':el<270?'Waning gibbous':'Waning crescent'}
+// what to notice tonight: plain facts that fit the phase
+function notice(el,distKm,lat){const S=lat<0,out=[];
+  if(el<20||el>340)out.push('The Moon is too close to the Sun to see tonight; it is lost in the Sun\'s glare. That makes this a dark week for faint stars and the Milky Way. The ring does not count these nights against you.');
+  else if(el<45)out.push('A thin waxing crescent, low in the west after sunset. Look at the dark part of the disc: it glows a faint grey. That is earthshine, sunlight bounced off Earth onto the Moon and back to your eye.');
+  else if(el<80)out.push('The crescent is growing. With binoculars, follow the terminator, the line between lunar day and night: craters there throw long shadows because the Sun is low in their sky. The small dark oval near the bright edge is Mare Crisium.');
+  else if(el<100)out.push(`Near first quarter the Moon is 90° from the Sun, so it is highest around sunset and sets around midnight. The terminator is almost straight; mountain peaks just beyond it catch the sunlight before the ground below them does.`);
+  else if(el<150)out.push('Waxing gibbous. Each night the terminator slides about 12° further across the Moon, bringing new ground into sunlight. Around the ninth night the big crater Copernicus sits near it, and the bright rays of Tycho, in the southern highlands, begin to stand out.');
+  else if(el<172)out.push('Nearly full. Shadows are short now, so the craters look flat, and the bright ray systems, Tycho\'s above all, stand out against the dark plains.');
+  else if(el<188)out.push('Full Moon: the Moon is opposite the Sun, so it rises in the east around sunset and sets around sunrise. Low on the horizon it looks huge. Hold a fingertip at arm\'s length against it, then again when it is high: it is the same size. This is the Moon illusion, a trick of the eye.');
+  else if(el<260)out.push('Waning gibbous. It rises after dark, later each night, so it is best late in the evening or before dawn. The shadows are back, but on the other side: along the terminator the Sun is now setting on the Moon.');
+  else if(el<280)out.push(`Last quarter: it rises around midnight and is high in the ${S?'north':'south'} at dawn. Look for it in the clear blue morning sky after sunrise, too.`);
+  else out.push('A waning crescent, low in the east before dawn. Earthshine shows again on the dark part. In a few days the Moon passes between Earth and the Sun and is lost in its glare.');
+  if(distKm<362000)out.push(`The Moon is near perigee, its closest to Earth this month (about ${(Math.round(distKm/1000)*1000).toLocaleString('en-GB')} km), so it looks a little larger than average; side by side the difference would be easy to see, but on its own it is hard to notice.`);
+  else if(distKm>404000)out.push(`The Moon is near apogee, its farthest from Earth this month (about ${(Math.round(distKm/1000)*1000).toLocaleString('en-GB')} km), so it looks a little smaller than average.`);
+  return out}
+// ---- the diary, as stored: {v:1,m:{"YYYY-MM-DD":[1 seen | 2 clouds, "optional line"]}} ----
+const KEY='gp-moondiary',MAXN=1200,NOTE=80;
+const cleanNote=s=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,NOTE);
+function sanitize(o){const out={v:1,m:{}};if(!o||typeof o!=='object'||o.v!==1||!o.m||typeof o.m!=='object'||Array.isArray(o.m))return out;
+  const ks=Object.keys(o.m).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&!isNaN(Date.parse(k))).sort().slice(-MAXN);
+  for(const k of ks){const e=o.m[k];if(!Array.isArray(e)||(e[0]!==1&&e[0]!==2))continue;const n=cleanNote(e[1]);out.m[k]=n?[e[0],n]:[e[0]]}return out}
+const parse=txt=>{try{return sanitize(JSON.parse(txt))}catch(e){return {v:1,m:{}}}};
+const serialize=st=>JSON.stringify(sanitize(st));
+// streak: nights in a row that you looked (seen or clouds); hidden nights are skipped; tonight, if not yet marked, does not break it
+function streak(m,endKey,isHidden){let k=endKey,n=0;if(!m[k])k=addDays(k,-1);for(let i=0;i<MAXN+60;i++){if(m[k])n++;else if(!isHidden(k))break;k=addDays(k,-1)}return n}
+function bestStreak(m,endKey,isHidden){const ks=Object.keys(m).sort();if(!ks.length)return 0;let k=ks[0],run=0,b=0;
+  for(let i=0;i<MAXN+400&&k<=endKey;i++){if(m[k]){run++;b=Math.max(b,run)}else if(!isHidden(k)&&k<endKey)run=0;k=addDays(k,1)}return b}
+const ringStats=(ns,m)=>{let s=0,c=0,h=0;for(const n of ns){const e=m[n.key];if(e&&e[0]===1)s++;else if(e&&e[0]===2)c++;else if(hidden(n.el))h++}return {seen:s,clouds:c,hidden:h,whole:ns.length>0&&s+c+h===ns.length&&s>0}};
+const fileName=(tz,L)=>`golapada-moon-diary-${keyOf(tz,L.nm0)}.png`;
+const BANNED=['will bri'+'ng','lu'+'ck','desti'+'ny','you will fi'+'nd','fortu'+'ne','ausp'+'icious','omen'];
+
+// ---- checks on fixed inputs ----
+function checks(){const rows=[],ok=(c,e,v,p)=>rows.push([c,e,v,!!p]),hm=(t,tz)=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t);
+  const Lx=lunation(Date.UTC(2026,11,30,12)),mins=(a,b)=>(a-b)/6e4;
+  const d1=mins(Lx.nm0,Date.UTC(2026,11,9,0,52)),d2=mins(Lx.fm,Date.UTC(2026,11,24,1,28)),d3=mins(Lx.nm1,Date.UTC(2027,0,7,20,24));
+  ok('New Moon of December 2026 (NASA: 9 Dec, 00:52 UT)','within 5 minutes',`${new Date(Lx.nm0).toISOString().slice(0,16).replace('T',' ')} UT (${d1>0?'+':''}${d1.toFixed(1)} min)`,Math.abs(d1)<=5);
+  ok('Full Moon of December 2026 (NASA: 24 Dec, 01:28 UT)','within 5 minutes',`${new Date(Lx.fm).toISOString().slice(0,16).replace('T',' ')} UT (${d2>0?'+':''}${d2.toFixed(1)} min)`,Math.abs(d2)<=5);
+  ok('New Moon of January 2027 (NASA: 7 Jan, 20:24 UT)','within 5 minutes',`${new Date(Lx.nm1).toISOString().slice(0,16).replace('T',' ')} UT (${d3>0?'+':''}${d3.toFixed(1)} min)`,Math.abs(d3)<=5);
+  const kf=phase(Lx.fm).k,kn=phase(Lx.nm0).k;
+  ok('Lit fraction at that full and new Moon','full > 99%, new < 1%',`full ${(kf*100).toFixed(2)}%, new ${(kn*100).toFixed(2)}%`,kf>0.99&&kn<0.01);
+  const q=phase(Lx.fq);ok('Half lit at first quarter (17 Dec 2026)','48–52% lit',(q.k*100).toFixed(1)+'%',Math.abs(q.k-0.5)<0.02);
+  const ns=nights(Lx,'Asia/Kolkata'),len=(Lx.nm1-Lx.nm0)/DAY;
+  ok('Ring for the lunation of 9 Dec 2026 – 7 Jan 2027 (India)','30 nights, 9 Dec to 7 Jan (the new Moon comes at 1:54 am on 8 Jan in India)',`${ns.length} nights, ${ns[0].key} to ${ns[ns.length-1].key}; lunation ${len.toFixed(2)} days`,(ns.length===29||ns.length===30)&&ns[0].key==='2026-12-09'&&ns[ns.length-1].key==='2027-01-07'&&ns.length===30);
+  const DL=[28.61,77.21,'Asia/Kolkata'],rs=riseSet(DL[2],'2026-12-23',DL[0],DL[1]),rise=rs.ev.find(e=>e.kind==='rise'),sset=GP.cross(nightSpan(DL[2],'2026-12-23')[0],nightSpan(DL[2],'2026-12-23')[1],DL[0],DL[1],false);
+  ok('Full Moon rises near sunset, in the north-east (Delhi, night of 23 Dec 2026)','within 75 min of sunset; azimuth 40–75°',rise?`moonrise ${hm(rise.t,DL[2])} at ${rise.az.toFixed(0)}° (${dir(rise.az)}), sunset ${hm(sset,DL[2])}`:'no moonrise found',rise&&sset&&Math.abs(rise.t-sset)<75*6e4&&rise.az>40&&rise.az<75);
+  const nq=riseSet(DL[2],'2026-12-31',DL[0],DL[1]).ev.find(e=>e.kind==='rise');
+  ok('Last-quarter Moon rises near midnight (Delhi, night of 31 Dec 2026)','between 10 pm and 2 am',nq?hm(nq.t,DL[2]):'none',nq&&((h=>h>=22||h<2)(+hm(nq.t,DL[2]).slice(0,2))));
+  const t0=tithi(Date.UTC(2026,11,24,0,0)),t1=tithi(Date.UTC(2026,11,24,3,0));
+  ok('Tithi just before and after that full Moon','Shukla Purnima, then Krishna Pratipada',`${t0.name}, then ${t1.name}`,t0.i===14&&t1.i===15);
+  const sample={v:1,m:{'2026-12-20':[1,'Bright over the trees'],'2026-12-21':[2],'2026-12-22':[1]}},back=parse(serialize(sample));
+  ok('Diary round trip: save then read back','identical',JSON.stringify(back)===JSON.stringify(sample)?'identical':JSON.stringify(back),JSON.stringify(back)===JSON.stringify(sample));
+  const junk=[parse('nonsense'),parse('{"v":2,"m":{"2026-12-01":[1]}}'),parse('{"v":1,"m":{"<b>":[1],"2026-12-01":[9],"2026-12-02":"x"}}')];
+  ok('Diary ignores broken or foreign data','three empty diaries',junk.map(j=>Object.keys(j.m).length).join(', '),junk.every(j=>Object.keys(j.m).length===0));
+  const big={v:1,m:{}};for(let i=0;i<1500;i++)big.m[addDays('2023-01-01',i)]=[1,'x'.repeat(200)];const bs=serialize(big),bp=parse(bs);
+  ok('Diary is capped: 1,500 nights with 200-letter lines','1,200 nights kept, lines cut to 80, under 150 KB',`${Object.keys(bp.m).length} nights, line ${bp.m[Object.keys(bp.m)[0]][1].length}, ${(bs.length/1024).toFixed(0)} KB`,Object.keys(bp.m).length===MAXN&&bp.m[Object.keys(bp.m)[0]][1].length===NOTE&&bs.length<150*1024);
+  const E='2026-12-30',fx={[E]:[1],[addDays(E,-1)]:[1],[addDays(E,-2)]:[2],[addDays(E,-4)]:[1]},hid=k=>k===addDays(E,-3);
+  const s1=streak(fx,E,hid),fx2={...fx};delete fx2[E];const s2=streak(fx2,E,hid);
+  ok('Streak: seen, seen, clouds, a new-Moon night, seen, then a gap','4 (and 3 while tonight is not yet marked)',`${s1} and ${s2}`,s1===4&&s2===3);
+  const lines=[0,30,60,90,120,160,180,220,270,310,350].flatMap(e=>notice(e,370000,20)).concat(notice(180,358000,-30),notice(0,406000,10)),badw=lines.filter(l=>BANNED.some(b=>l.toLowerCase().includes(b)));
+  ok('"What to notice" lines: facts only, no fortune-telling words','none',badw.length?badw[0].slice(0,60):`none in ${lines.length} lines`,!badw.length);
+  ok('File name for the lunation that began 9 Dec 2026 (India)','golapada-moon-diary-2026-12-09.png',fileName('Asia/Kolkata',Lx),fileName('Asia/Kolkata',Lx)==='golapada-moon-diary-2026-12-09.png');
+  return rows}
+return {D,DAY,norm,moonAt,altaz,phase,lunation,prevLunation,keyOf,addDays,nightMid,nightSpan,nightOf,nights,hidden,riseSet,best,tithi,tithiName,dir,phaseName,notice,KEY,MAXN,NOTE,cleanNote,sanitize,parse,serialize,streak,bestStreak,ringStats,fileName,checks}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=MD.D,DAY=MD.DAY;
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/*golapada-lib:place*/
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+const place=()=>{const c=CITIES[+$('city').value]||CITIES[0];return {n:String(c[0]).replace(/\s*\(.*\)$/,''),lat:+c[1],lon:+c[2],tz:gpOkTZ(c[3])?c[3]:'UTC'}};
+
+// ---- the diary on this phone: one key, gp-moondiary ----
+let canStore=true;
+let DIARY=(()=>{try{return MD.parse(localStorage.getItem(MD.KEY)||'')}catch(e){canStore=false;return {v:1,m:{}}}})();
+function save(){DIARY=MD.sanitize(DIARY);try{if(Object.keys(DIARY.m).length)localStorage.setItem(MD.KEY,MD.serialize(DIARY));else localStorage.removeItem(MD.KEY);canStore=true}catch(e){canStore=false}
+  if(!canStore)$('storeTxt').textContent='This browser is not letting the page save (private mode, or storage is full), so tonight\'s marks last only until you close the page.'}
+
+// ---- formatting ----
+const fmtTime=(t,tz)=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(t).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
+const fmtDay=(t,tz)=>new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:tz}).format(t);
+const fmtDate=(t,tz,y)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',...(y?{year:'numeric'}:{}),timeZone:tz}).format(t);
+const keyDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(Date.UTC(y,m-1,d,12))};
+const keyDayLong=k=>{const [y,m,d]=k.split('-').map(Number);return new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(Date.UTC(y,m-1,d,12))};
+const span=(a,b,k,tz)=>{const ka=MD.keyOf(tz,a),kb=MD.keyOf(tz,b);return ka===kb?`${fmtTime(a,tz)} to ${whenT(b,k,tz)}`:`${whenT(a,k,tz)} to ${whenT(b,k,tz)}`};
+const whenT=(t,k,tz)=>{const same=MD.keyOf(tz,t)===k;return fmtTime(t,tz)+(same?'':' '+(MD.keyOf(tz,t)===MD.addDays(k,1)?'tomorrow':fmtDay(t,tz)))};
+
+// ---- drawing the Moon (canvas): lit side by the true phase, a sketch of the dark plains, earthshine on thin crescents ----
+// maria: [selenographic latitude, longitude, half-height, half-width] in degrees (a sketch, not a map)
+const MARIA=[[33,-16,15,17],[28,17.5,9,10],[8.5,31,9,11],[17,59,6,5],[-8,51,8,6],[-15,35,5,5],[-21,-17,8,8],[15,-55,22,15],[56,2,5,24],[-24,-39,5,5],[8,-31,6,7],[13,4,3.5,4],[2,-10,3,5],[-8,-45,7,6]];
+function litPath(g,r,k){const e=r*Math.abs(2*k-1);g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2,false);g.ellipse(0,0,Math.max(e,0.01),r,0,Math.PI/2,-Math.PI/2,k<0.5);g.closePath()}
+function face(g,r,col){g.fillStyle=col;for(const [la,lo,hh,hw] of MARIA){const x=r*Math.cos(la*D)*Math.sin(lo*D),y=-r*Math.sin(la*D);g.beginPath();g.ellipse(x,y,Math.max(1,r*Math.sin(hw*D)*Math.cos(lo*D)),Math.max(1,r*Math.sin(hh*D)*Math.cos(la*D)),0,0,7);g.fill()}}
+function rays(g,r,a){const tx=r*Math.cos(-43*D)*Math.sin(-11*D),ty=r*Math.sin(43*D);g.strokeStyle=`rgba(255,252,240,${a})`;g.lineWidth=Math.max(1,r/90);
+  for(let i=0;i<14;i++){const an=i/14*Math.PI*2+0.3,l=r*(0.35+0.4*((i*7)%5)/5);g.beginPath();g.moveTo(tx,ty);g.lineTo(tx+l*Math.cos(an),ty+l*Math.sin(an));g.stroke()}
+  g.fillStyle=`rgba(255,253,245,${Math.min(1,a*3)})`;g.beginPath();g.arc(tx,ty,r*0.03,0,7);g.fill()}
+// south: seen from the southern hemisphere the Moon is turned upside down
+function drawMoon(g,x,y,r,k,wax,south,o={}){const A=g.globalAlpha;g.save();g.translate(x,y);
+  if(o.glow){const gR=r*(o.glowMax?Math.min(o.glowMax,1.7+0.8*k):1.7+0.8*k),gr=g.createRadialGradient(0,0,r*0.95,0,0,gR);gr.addColorStop(0,`rgba(255,246,214,${0.12+0.25*k})`);gr.addColorStop(1,'rgba(255,246,214,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,gR,0,7);g.fill()}
+  g.fillStyle=o.dark||'#151c2c';g.beginPath();g.arc(0,0,r,0,7);g.fill();
+  if(o.earth&&k<0.4&&k>0.01){g.save();g.beginPath();g.arc(0,0,r,0,7);g.clip();g.fillStyle='rgba(150,170,210,.13)';g.fillRect(-r,-r,2*r,2*r);if(south)g.rotate(Math.PI);face(g,r,'rgba(5,8,16,.35)');g.restore()}
+  // the lit part: built in its own frame (lit side towards +x), then clipped while the face is drawn the right way up
+  g.save();if(wax===south)g.scale(-1,1);litPath(g,r,k);g.restore();
+  g.save();g.clip();const lg=g.createRadialGradient(-r*0.2,-r*0.25,r*0.1,0,0,r);lg.addColorStop(0,o.lit||'#fbf4de');lg.addColorStop(1,o.edge||'#d8cfb6');g.fillStyle=lg;g.globalAlpha=A*(o.alpha==null?1:o.alpha);g.fillRect(-r,-r,2*r,2*r);
+  if(o.face!==false){if(south)g.rotate(Math.PI);face(g,r,o.mare||'rgba(118,110,96,.42)');if(k>0.6)rays(g,r,0.08+0.12*(k-0.6)/0.4)}g.restore();
+  g.strokeStyle=o.rim||'rgba(251,244,222,.25)';g.lineWidth=Math.max(1,r/60);g.beginPath();g.arc(0,0,r,0,7);g.stroke();g.restore()}
+
+// ---- the ring (SVG) ----
+const svgMoon=(r,k,wax,south)=>{const e=(r*Math.abs(2*k-1)).toFixed(2),sw=k>=0.5?1:0;return `<circle r="${r}" class="dk"/><path class="lt" d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${e} ${r} 0 0 ${sw} 0 ${-r}Z"${wax===south?' transform="scale(-1,1)"':''}/>`};
+const status=(m,k)=>{const e=m[k];return e?(e[0]===1?'s':'c'):''};
+
+// ---- state ----
+let P=place(),NOWK='',CUR=null,SEL=null,LUNS=[];
+// lunations from the current one back to the one holding your oldest mark (at most 13, a year and a bit)
+function lunList(){const out=[CUR.L];const ks=Object.keys(DIARY.m).sort(),oldest=ks.length?MD.nightMid(P.tz,ks[0]):Infinity;let L=CUR.L;
+  for(let i=0;i<12&&L&&L.nm0>oldest;i++){L=MD.prevLunation(L);if(L)out.push(L)}return out}
+const nightsCache=new Map();
+function nightsOf(L){const key=P.tz+'|'+L.nm0;if(!nightsCache.has(key))nightsCache.set(key,MD.nights(L,P.tz));return nightsCache.get(key)}
+const hidCache=new Map();
+const isHidden=k=>{const c=P.tz+'|'+k;if(!hidCache.has(c))hidCache.set(c,MD.hidden(MD.phase(MD.nightMid(P.tz,k)).el));return hidCache.get(c)};
+
+function compute(){P=place();const now=Date.now();NOWK=MD.nightOf(P.tz,now);
+  const mid=MD.nightMid(P.tz,NOWK),L=MD.lunation(mid);
+  CUR={now,L,ph:MD.phase(now),rs:MD.riseSet(P.tz,NOWK,P.lat,P.lon),best:MD.best(P.tz,NOWK,P.lat,P.lon),ti:MD.tithi(now),mph:MD.phase(mid)};
+  if(!SEL||!LUNS.some(x=>x.nm0===SEL.nm0))SEL=L;LUNS=lunList();if(!LUNS.some(x=>x.nm0===SEL.nm0))SEL=L}
+
+// ---- tonight ----
+const cvM=$('moonNow'),gm=cvM.getContext('2d');
+function drawTonight(){const {ph}=CUR,south=P.lat<0;gm.setTransform(1,0,0,1,0,0);gm.clearRect(0,0,520,520);
+  drawMoon(gm,260,260,165,ph.k,ph.wax,south,{glow:true,glowMax:1.55,earth:true});
+  const age=(CUR.now-CUR.L.nm0)/DAY;
+  cvM.setAttribute('aria-label',`Tonight's Moon as seen from ${P.n}: ${MD.phaseName(ph.el).toLowerCase()}, ${Math.round(ph.k*100)}% lit, ${age.toFixed(1)} days after new Moon, lit on the ${ph.wax!==south?'right':'left'}.`);
+  $('hemiTxt').textContent=south?'southern':'northern';$('sideTxt').textContent=south?'left':'right'}
+function renderTonight(){const {ph,rs,best,ti,L}=CUR,tz=P.tz,age=(CUR.now-L.nm0)/DAY,hr=MD.keyOf(tz,CUR.now)!==NOWK;
+  $('nightTxt').textContent=`The night of ${keyDayLong(NOWK)}`;
+  $('phaseTxt').textContent=MD.phaseName(ph.el);
+  const f=[];
+  f.push(['Lit',`${Math.round(ph.k*100)}%, ${ph.wax?'growing':'shrinking'}`]);
+  f.push(['Age',`${age.toFixed(1)} days since new Moon`]);
+  const ev=rs.ev.map(e=>`${e.kind==='rise'?'Rises':'Sets'} ${whenT(e.t,NOWK,tz)}, ${MD.dir(e.az)}`);
+  if(!ev.length)ev.push(rs.up0?'Up all night tonight':'Does not rise tonight');
+  f.push(['Rise and set',ev.join(' · '),1]);
+  let b;if(best.mode==='dark'){b=`${whenT(best.t,NOWK,tz)}, ${Math.round(best.alt)}° up in the ${MD.dir(best.az)}`;if(best.from&&best.to&&best.to-best.from>36e5)b+=` (in a dark sky from ${span(best.from,best.to,NOWK,tz)})`}
+  else if(best.mode==='twilight')b=`Only in twilight: ${whenT(best.t,NOWK,tz)}, ${Math.round(best.alt)}° up in the ${MD.dir(best.az)}. Find a clear, low horizon.`;
+  else b=MD.hidden(ph.el)?'Not tonight: it is too close to the Sun':'Not in a dark sky tonight; look for it in daylight';
+  f.push(['Best seen',b,1]);
+  if(ti.end)f.push(['Traditional lunar day (tithi)',`${ti.name}, until ${fmtTime(ti.end,tz)} ${fmtDay(ti.end,tz)}`,1]);
+  $('facts').innerHTML=f.map(([k,v,w])=>`<div${w?' class="w"':''}><dt>${gpEsc(k)}</dt><dd>${gpEsc(v)}</dd></div>`).join('');
+  $('noticeTxt').innerHTML=MD.notice(ph.el,ph.dist,P.lat).map(gpEsc).join('</p><p>');
+  const e=DIARY.m[NOWK],bs=$('bSeen'),lbl=hr?'I saw the Moon last night':'I saw the Moon tonight';
+  if(e&&e[0]===1){bs.textContent='Seen ✓ (press to undo)';bs.classList.add('done')}else{bs.textContent=lbl;bs.classList.remove('done')}
+  $('bCloud').textContent=e&&e[0]===2?'Clouds ✓ (press to undo)':'Clouds: couldn\'t see';
+  if(document.activeElement!==$('note'))$('note').value=e&&e[1]?e[1]:'';
+  drawTonight()}
+
+// ---- the ring ----
+function renderRing(){const L=SEL,ns=nightsOf(L),m=DIARY.m,south=P.lat<0,N=ns.length,R=160,r=Math.min(14,Math.PI*R/N*0.82),tz=P.tz;
+  let h='';const st=MD.ringStats(ns,m),lab=[];
+  ns.forEach((n,i)=>{const a=-Math.PI/2+2*Math.PI*i/N,x=200+R*Math.cos(a),y=200+R*Math.sin(a),fut=n.key>NOWK,s=status(m,n.key),cls=fut?'f':s||'x';
+    const word=s==='s'?'seen':s==='c'?'clouds':MD.hidden(n.el)?'not visible (near new Moon)':fut?'still to come':'not marked';
+    const nm=`${keyDay(n.key)}: ${MD.phaseName(n.el).toLowerCase()}, ${Math.round(n.k*100)}% lit, ${word}${n.key===NOWK?' (tonight)':''}`;
+    h+=fut?`<g class="mn f" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" aria-hidden="true">${svgMoon(r,n.k,n.wax,south)}</g>`
+      :`<g class="mn ${cls}" data-k="${n.key}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" tabindex="0" aria-label="${gpEsc(nm)}"><circle class="hit" r="${r+4}"/>${svgMoon(r,n.k,n.wax,south)}${n.key===NOWK?`<circle class="tn0" r="${r+5}"/>`:''}</g>`;
+    for(const [t,w] of [[L.fq,'1st qtr'],[L.fm,'full'],[L.lq,'last qtr']])if(t>=n.mid-DAY/2&&t<n.mid+DAY/2)lab.push([a,w])});
+  lab.push([-Math.PI/2,'new']);
+  for(const [a,w] of lab){const c=Math.cos(a),x=200+(R-r-20)*c,y=200+(R-r-20)*Math.sin(a)+4;h+=`<text class="lab" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${c>0.3?'end':c<-0.3?'start':'middle'}" aria-hidden="true">${w}</text>`}
+  h+=`<text class="cnum" x="200" y="214" text-anchor="middle" aria-hidden="true">${st.seen}</text><text class="ctx" x="200" y="240" text-anchor="middle" aria-hidden="true">OF ${N} NIGHTS</text>`;
+  $('ring').innerHTML=h;
+  const ended=L.nm1<=CUR.now;
+  $('ringSum').textContent=`${st.seen} seen${st.clouds?`, ${st.clouds} cloudy`:''} of ${N} nights.${st.whole&&ended?' A whole ring: every night that could be seen, you looked.':''}`;
+  $('ringDates').textContent=`New Moon ${fmtDay(L.nm0,tz)}, ${fmtTime(L.nm0,tz)} → next new Moon ${fmtDay(L.nm1,tz)}, ${fmtTime(L.nm1,tz)}. This lunation lasts ${Math.floor((L.nm1-L.nm0)/DAY)} days ${Math.round(((L.nm1-L.nm0)%DAY)/36e5)} hours. Times for ${P.n}.`;
+  $('keyDates').innerHTML=[['New Moon',L.nm0],['First quarter',L.fq],['Full Moon',L.fm],['Last quarter',L.lq]].map(([w,t])=>`<li><b>${w}</b>${fmtDay(t,tz)}, ${fmtTime(t,tz)}</li>`).join('');
+  const nl=ns.filter(n=>m[n.key]&&m[n.key][1]);$('notesBox').hidden=!nl.length;
+  $('notesList').innerHTML=nl.map(n=>`<li><span>${keyDay(n.key)} · ${Math.round(n.k*100)}%</span>${gpEsc(m[n.key][1])}</li>`).join('')}
+function cycle(k){if(k>NOWK)return;const e=DIARY.m[k];if(!e)DIARY.m[k]=[1];else if(e[0]===1)DIARY.m[k]=e[1]?[2,e[1]]:[2];else delete DIARY.m[k];save();
+  const s=status(DIARY.m,k);$('msg').textContent=`${keyDay(k)}: ${s==='s'?'marked as seen':s==='c'?'marked as cloudy':'mark cleared'}.`;renderAll(k)}
+$('ring').addEventListener('click',e=>{const g=e.target.closest('.mn[data-k]');if(g)cycle(g.dataset.k)});
+$('ring').addEventListener('keydown',e=>{const g=e.target.closest('.mn[data-k]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cycle(g.dataset.k)}});
+
+// ---- your Moon year ----
+function renderYear(){const m=DIARY.m,yr=NOWK.slice(0,4);
+  $('sStreak').textContent=MD.streak(m,NOWK,isHidden);$('sBest').textContent=MD.bestStreak(m,NOWK,isHidden);
+  $('sYear').textContent=Object.entries(m).filter(([k,e])=>k.startsWith(yr)&&e[0]===1).length;$('sYearL').textContent=`nights seen in ${yr}`;
+  let whole=0;const items=LUNS.map(L=>{const ns=nightsOf(L),st=MD.ringStats(ns,m),done=L.nm1<=CUR.now&&st.whole;if(done)whole++;
+    const N=ns.length,dots=ns.map((n,i)=>{const a=-Math.PI/2+2*Math.PI*i/N,x=32+26*Math.cos(a),y=32+26*Math.sin(a),s=status(m,n.key),fut=n.key>NOWK;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s==='s'?3.4:2.6}" fill="${s==='s'?'#f6eed6':s==='c'?'#8fa3bf':fut?'#1f2a38':'#3a4658'}"/>`}).join('');
+    const nm=`${fmtDate(L.nm0,P.tz)} – ${fmtDate(L.nm1,P.tz)}`;
+    return `<li><button type="button" class="lun${done?' full':''}" data-n="${L.nm0}" aria-pressed="${L.nm0===SEL.nm0}" aria-label="Lunation ${nm}: ${st.seen} of ${N} nights seen${done?', a whole ring':''}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="${done?'#e8c46a':'#121a28'}" opacity="${done?.9:1}"/>${dots}</svg>${L===CUR.L?'This one':gpEsc(nm)}<span>${st.seen}/${N}</span></button></li>`});
+  $('sRings').textContent=whole;$('strip').innerHTML=items.join('');
+  $('stripTxt').textContent=Object.keys(m).length?'Tap a ring to see it above and make its poster.':'Your past rings will line up here, newest first, one for each lunation.'}
+$('strip').addEventListener('click',e=>{const b=e.target.closest('button.lun');if(!b)return;const L=LUNS.find(x=>String(x.nm0)===b.dataset.n);if(L){SEL=L;renderRing();renderYear();drawPoster();$('pmsg').textContent=''}});
+
+// ---- the poster: a portrait keepsake (1080 x 1350), drawn on the phone like the Sky Postcard ----
+const SANS='"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',DISP='"Saira Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif';
+const W=1080,H=1350,CX=540,CY=636;
+const cv=$('post'),g=cv.getContext('2d');
+const setLS=px=>{if('letterSpacing' in g)g.letterSpacing=px+'px'};
+const rnd=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+function spark(x,y,s,col,under){g.save();if(under){g.fillStyle=under;g.beginPath();g.arc(x,y,s*.62,0,7);g.fill()}g.fillStyle=col;g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);g.quadraticCurveTo(x,y,x,y-s);g.fill();g.restore()}
+function fitFont(text,weight,family,maxPx,maxW){let px=maxPx;do{g.font=`${weight} ${px}px ${family}`;if(g.measureText(text).width<=maxW)break;px-=2}while(px>20);return px}
+function wrapT(text,maxW){const words=text.split(' '),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+const pline=()=>String($('pline').value||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,60);
+function drawPoster(){const L=SEL,ns=nightsOf(L),m=DIARY.m,tz=P.tz,south=P.lat<0,N=ns.length,st=MD.ringStats(ns,m),ended=L.nm1<=CUR.now,r0=rnd(Math.floor(L.nm0/DAY));
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0c1838');bg.addColorStop(1,'#03060f');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  for(let i=0;i<520;i++){g.fillStyle=`rgba(246,236,212,${r0()*.14})`;g.fillRect(r0()*W,r0()*H,1.3,1.3)}
+  const v=g.createRadialGradient(CX,CY,300,CX,CY,W*.95);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=v;g.fillRect(0,0,W,H);
+  g.strokeStyle='#d9b45a';g.globalAlpha=.85;g.lineWidth=3;g.strokeRect(30,30,W-60,H-60);g.lineWidth=1;g.strokeRect(42,42,W-84,H-84);g.globalAlpha=1;
+  for(const [x,y] of [[42,42],[W-42,42],[42,H-42],[W-42,H-42]])spark(x,y,13,'#d9b45a','#03060f');
+  // words at the top
+  g.textAlign='center';g.fillStyle='#cbb889';g.font=`600 21px ${DISP}`;setLS(7);g.fillText('A MOON DIARY FROM GOLAPADA',CX,98);setLS(0);
+  const title=st.whole&&ended?'A whole lunation':st.seen===1?'One Moon seen':`${st.seen} Moons seen`;
+  const px=fitFont(title,700,DISP,78,W-180);g.fillStyle='#f6ecd4';g.font=`700 ${px}px ${DISP}`;g.fillText(title,CX,172);
+  g.font=`400 24px ${SANS}`;g.fillStyle='#cbb889';g.fillText(`${fmtDate(L.nm0,tz,1)} – ${fmtDate(L.nm1,tz,1)} · ${P.n}`,CX,214,W-180);
+  // the ring
+  const R=318,rr=Math.min(29,Math.PI*R/N*0.8);
+  g.strokeStyle='rgba(217,180,90,.22)';g.lineWidth=1.2;g.setLineDash([2,8]);g.beginPath();g.arc(CX,CY,R,0,7);g.stroke();g.setLineDash([]);
+  // a faint full Moon behind the count
+  g.globalAlpha=.12;drawMoon(g,CX,CY,150,1,true,south,{dark:'#0a1430',rim:'rgba(251,244,222,.5)'});g.globalAlpha=1;
+  ns.forEach((n,i)=>{const a=-Math.PI/2+2*Math.PI*i/N,x=CX+R*Math.cos(a),y=CY+R*Math.sin(a),s=status(m,n.key),fut=n.key>NOWK;
+    if(s==='s')drawMoon(g,x,y,rr,n.k,n.wax,south,{glow:true,dark:'#1c2540',earth:true,face:rr>18});
+    else if(s==='c'){drawMoon(g,x,y,rr,n.k,n.wax,south,{dark:'#141b2b',lit:'#9fb0c8',edge:'#7f90a8',alpha:.55,face:false,rim:'rgba(159,176,200,.5)'});g.strokeStyle='rgba(159,176,200,.6)';g.lineWidth=2;g.setLineDash([4,5]);g.beginPath();g.arc(x,y,rr+6,0,7);g.stroke();g.setLineDash([])}
+    else{drawMoon(g,x,y,rr,n.k,n.wax,south,{dark:'#0d1426',alpha:fut?.07:.15,face:false,rim:fut?'rgba(251,244,222,.10)':'rgba(251,244,222,.22)'})}
+    for(const [t,w] of [[L.nm0-1,'NEW'],[L.fq,'FIRST QUARTER'],[L.fm,'FULL'],[L.lq,'LAST QUARTER']])if((w==='NEW'&&i===0)||(w!=='NEW'&&t>=n.mid-DAY/2&&t<n.mid+DAY/2)){
+      const ca=Math.cos(a),lx=CX+(R-rr-26)*ca,ly=CY+(R-rr-26)*Math.sin(a)+6;g.font=`600 17px ${DISP}`;setLS(4);g.fillStyle='#cbb889';g.textAlign=ca>0.3?'right':ca<-0.3?'left':'center';g.fillText(w,lx,ly);setLS(0)}});
+  g.textAlign='center';g.fillStyle='#ffd979';g.font=`700 200px ${DISP}`;g.fillText(String(st.seen),CX,CY+62);
+  g.font=`600 26px ${DISP}`;setLS(8);g.fillStyle='#f6ecd4';g.fillText(`OF ${N} NIGHTS`,CX,CY+108);setLS(0);
+  // key dates and lines
+  let y=1068;g.strokeStyle='#d9b45a';g.globalAlpha=.5;g.lineWidth=1;g.beginPath();g.moveTo(140,y-36);g.lineTo(W-140,y-36);g.stroke();g.globalAlpha=1;
+  g.font=`500 20px ${SANS}`;g.fillStyle='#f6ecd4';g.fillText(`New ${fmtDate(L.nm0,tz)}  ·  First quarter ${fmtDate(L.fq,tz)}  ·  Full ${fmtDate(L.fm,tz)}  ·  Last quarter ${fmtDate(L.lq,tz)}`,CX,y,W-170);
+  const days=(L.nm1-L.nm0)/DAY,dl=`${Math.floor(days)} days ${Math.round((days%1)*24)} hours`;
+  const s1=st.whole&&ended?`Every night the Moon could be seen, from one new Moon to the next, watched from ${P.n}.`:`The Moon, seen on ${st.seen} of ${N} nights from ${P.n}${st.clouds?`; ${st.clouds} more lost to clouds`:''}.`;
+  g.font=`400 28px ${SANS}`;let lines=wrapT(s1,W-220);y=1128;for(const l of lines.slice(0,2)){g.fillText(l,CX,y);y+=38}
+  g.font=`400 22px ${SANS}`;g.fillStyle='#cbb889';g.fillText(`This lunation lasted ${dl}.`,CX,y+2);y+=36;
+  const own=pline();if(own){g.font=`600 40px ${DISP}`;setLS(1);g.fillStyle='#ffd979';const ny=Math.max(y+30,1250),nw=Math.min(g.measureText(own).width,W-200);g.fillText(own,CX,ny,W-200);setLS(0);spark(CX-nw/2-26,ny-13,9,'#ffd979');spark(CX+nw/2+26,ny-13,9,'#ffd979')}
+  g.font=`400 15px ${SANS}`;g.fillStyle='#cbb889';g.globalAlpha=.8;g.fillText('golapada · Moon worked out on the phone: ELP-2000/82 main terms (Meeus, Astronomical Algorithms, ch. 47)',CX,H-60,W-140);g.globalAlpha=1;
+  cv.setAttribute('aria-label',`Moon Diary poster: ${title}. ${st.seen} of ${N} nights seen from ${P.n}, lunation ${fmtDate(L.nm0,tz,1)} to ${fmtDate(L.nm1,tz,1)}, shown as a ring of moons at their true phases.${own?' Your line: '+own:''}`)}
+let pRaf=0;const soonPoster=()=>{if(!pRaf)pRaf=setTimeout(()=>{pRaf=0;drawPoster()},60)};
+$('pline').addEventListener('input',soonPoster);
+const blob=()=>new Promise(res=>cv.toBlob(res,'image/png'));
+$('bPoster').addEventListener('click',async()=>{drawPoster();const b=await blob();if(!b){$('pmsg').textContent='This browser could not make the picture.';return}
+  const fn=MD.fileName(P.tz,SEL),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('pmsg').textContent=`Saved ${fn}.`});
+try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}))$('bShare').hidden=false}catch(e){}
+$('bShare').addEventListener('click',async()=>{drawPoster();const b=await blob();if(!b)return;const f=new File([b],MD.fileName(P.tz,SEL),{type:'image/png'});
+  try{await navigator.share({files:[f],title:'Moon Diary'})}catch(e){if(e&&e.name!=='AbortError')$('pmsg').textContent='Sharing did not work here; use Save as poster instead.'}});
+
+// ---- marking tonight ----
+function mark(kind){const e=DIARY.m[NOWK],note=MD.cleanNote($('note').value);
+  if(e&&e[0]===kind){delete DIARY.m[NOWK];$('msg').textContent='Mark taken off.'}
+  else{DIARY.m[NOWK]=note?[kind,note]:[kind];$('msg').textContent=kind===1?`Marked: you saw the Moon on the night of ${keyDay(NOWK)}.${note?' Your line is saved with it.':''}`:'Marked as cloudy. A cloudy night does not break your streak.'}
+  save();if(SEL.nm0!==CUR.L.nm0)SEL=CUR.L;renderAll(NOWK)}
+$('bSeen').addEventListener('click',()=>mark(1));$('bCloud').addEventListener('click',()=>mark(2));
+$('note').addEventListener('change',()=>{const e=DIARY.m[NOWK];if(e){const n=MD.cleanNote($('note').value);DIARY.m[NOWK]=n?[e[0],n]:[e[0]];save();renderRing()}});
+
+// ---- backup, restore, forget ----
+$('bBackup').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([MD.serialize(DIARY)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='golapada-moon-diary-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('msg').textContent='Backup file saved. It holds only your marks and lines.'});
+$('fRestore').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>400*1024){$('msg').textContent='That file is too big to be a Moon Diary backup.';return}
+  const got=MD.parse(await f.text()),n=Object.keys(got.m).length;if(!n){$('msg').textContent='That file is not a Moon Diary backup.';return}
+  DIARY={v:1,m:{...DIARY.m,...got.m}};save();renderAll();$('msg').textContent=`Restored ${n} night${n===1?'':'s'} from the backup.`;e.target.value=''});
+$('bForget').addEventListener('click',()=>{if(!confirm('Delete every mark and line in your Moon Diary on this phone? This cannot be undone (unless you saved a backup file).'))return;DIARY={v:1,m:{}};save();renderAll();$('msg').textContent='Your Moon Diary is empty again.'});
+
+function renderAll(focusKey){renderTonight();renderRing();renderYear();soonPoster();
+  if(focusKey){const el=$('ring').querySelector(`.mn[data-k="${focusKey}"]`);if(el&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#ring'))el.focus()}}
+$('city').addEventListener('change',()=>{$('placeTxt').hidden=true;SEL=null;compute();renderAll()});
+// a new night begins at noon: refresh when the page comes back into view, and every few minutes
+let lastK='';const tick=()=>{const k=MD.nightOf(place().tz,Date.now());if(k!==lastK||document.visibilityState==='visible'){lastK=k;const keep=SEL&&SEL.nm0!==(CUR&&CUR.L.nm0)?SEL:null;compute();if(keep&&LUNS.some(x=>x.nm0===keep.nm0))SEL=LUNS.find(x=>x.nm0===keep.nm0);renderAll()}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()});setInterval(tick,5*60e3);
+
+compute();lastK=NOWK;renderAll();
+
+// ---- checks table ----
+const fontsIn=(document.fonts?Promise.all([`700 200px "Saira Condensed"`,`600 20px "Saira Condensed"`,`400 28px "IBM Plex Sans"`].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>document.fonts.ready):Promise.resolve()).catch(()=>null);
+const tb=document.querySelector('#moonchk tbody'),row=([c,e,v,p])=>`<tr><td>${gpEsc(c)}</td><td>${gpEsc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${gpEsc(v)}</td></tr>`;
+let rows;try{rows=MD.checks()}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+tb.innerHTML=rows.map(row).join('');
+fontsIn.then(()=>{drawPoster();requestAnimationFrame(()=>{const live=[];
+  try{const px=g.getImageData(30,300,1,1).data;
+    live.push(['Poster canvas','1080 × 1350, frame drawn',`${cv.width} × ${cv.height}, frame pixel rgba(${px[0]},${px[1]},${px[2]},${px[3]})`,cv.width===1080&&cv.height===1350&&px[3]>0&&px[0]>120])}catch(e){live.push(['Poster canvas','1080 × 1350, frame drawn',String(e),false])}
+  const ns=nightsOf(SEL),drawn=$('ring').querySelectorAll('.mn').length;live.push(['Ring on screen has one moon per night of its lunation',`${ns.length}`,`${drawn} drawn`,drawn===ns.length&&(ns.length===29||ns.length===30)]);
+  const back=MD.parse(MD.serialize(DIARY));live.push(['Your diary reads back exactly as it is saved',`${Object.keys(DIARY.m).length} nights`,`${Object.keys(back.m).length} nights`,JSON.stringify(back)===JSON.stringify(MD.sanitize(DIARY))]);
+  const sw=document.documentElement.scrollWidth-document.documentElement.clientWidth;live.push(['No sideways scrolling at this width','0 px',`${sw} px at ${document.documentElement.clientWidth} px wide`,sw<=1]);
+  tb.insertAdjacentHTML('beforeend',live.map(row).join(''))})});
+})();
+</script>
