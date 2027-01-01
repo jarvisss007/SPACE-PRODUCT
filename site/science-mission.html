@@ -629,7 +629,7 @@ setTimeout(()=>{const tb=document.querySelector('#missionchk tbody'),rows=[],R=(
   R('Riverside, night of 22 Jan 2027 (full Moon)','Moon or Algol, never a star count',p22.pick,p22.pick==='moon'||(p22.pick==='var'&&!!p22.algol));
   const back=parse(serialize(BOOK));R('Logbook reads back exactly as saved',`${BOOK.log.length} entries`,`${back.log.length} entries`,JSON.stringify(back.log)===JSON.stringify(sanitize(BOOK).log));
   const bad=parse('{"log":[{"t":"x","k":"hack"},{"t":1,"k":"moon","r":"ok"}],"evil":1}');R('Logbook ignores malformed entries','1 entry kept',bad.log.length+' kept',bad.log.length===1&&!('evil' in bad));
-  const w=[...GP_WRITES];R('Storage: this page writes only its own key','gp-science-mission or nothing',w.join(', ')||'nothing written yet',w.every(k=>k===KEY));
+  const w=[...GP_WRITES];R('Storage: this page writes only its own key','gp-science-mission or nothing (plus the site menu\'s golapada-seen)',w.join(', ')||'nothing written yet',w.every(k=>k===KEY||k==='golapada-seen'));
   const res=performance.getEntriesByType('resource').map(r=>{try{return new URL(r.name).host}catch(e){return ''}}).filter(h=>h&&h!==location.host&&!/^fonts\.(googleapis|gstatic)\.com$/.test(h));
   R('No requests to other sites (the shared web font aside)','0',String(res.length)+(res.length?' ('+[...new Set(res)].join(', ')+')':''),res.length===0);
   const small=[...document.querySelectorAll('main button,main select,main input:not([type=checkbox]):not([type=range])')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.height<43.5});
