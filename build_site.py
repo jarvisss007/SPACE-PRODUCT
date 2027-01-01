@@ -30,6 +30,7 @@ PAGES = [
     ("riddle.html", "Riddle", None),
     ("moon-diary.html", "Moon Diary", None),
     ("light-mail.html", "Light Mail", None),
+    ("my-year.html", "My year", None),
     ("sky-games.html", "Sky games", None),
     ("star-party.html", "Star Party Kit", None),
     ("sky-guide.html", "Sky Guide", None),
@@ -143,7 +144,7 @@ NAV_GROUPS = [
     ("Discoveries", [("aryabhata-lab.html", "Aryabhata"), ("discoveries.html", "Do what they did"),
                      ("indian-astronomy-vedas.html", "Indian astronomy and the Vedas"), ("nalanda.html", "Nalanda"),
                      ("old-records.html", "Old books, ancient numbers")]),
-    ("You", [("astrology.html", "Space birthday and kundli"), ("personality.html", "Know yourself")]),
+    ("You", [("my-year.html", "Your Year in the Sky"), ("astrology.html", "Space birthday and kundli"), ("personality.html", "Know yourself")]),
     ("Teachers", [("teachers.html", "For teachers"), ("star-party.html", "Star Party Kit"), ("about.html", "About Golapada")]),
 ]
 
@@ -353,6 +354,7 @@ RELATED = {
     "my-sky.html": ["stars.html", "postcard.html", "tonight.html"],
     "orbit-art.html": ["solar-system-lab.html", "aryabhata-lab.html", "postcard.html"],
     "light-mail.html": ["voyager-now.html", "stars.html", "tonight.html"],
+    "my-year.html": ["moon-diary.html", "passport.html", "time-capsule.html"],
     "sky-games.html": ["stars.html", "tonight.html", "passport.html"],
     "star-party.html": ["tonight.html", "stars.html", "moon-diary.html"],
     "sky-guide.html": ["tonight.html", "stars.html", "postcard.html"],
@@ -726,6 +728,32 @@ def teach_block(fname: str) -> str:
             '<p class="note" style="font-size:12.5px;color:#8a97a8;margin-top:8px">Free to print and use in class. The answer key prints only if it is showing.</p></details>\n')
 
 
+def tonight_engine() -> str:
+    """For the home page's Tonight hero: Tonight's Sky's Sun, Moon, horizon maths, bright stars, city list,
+    night finder and its list of tonight's sights (buildList), cut from tonight.html so both pages agree."""
+    t = (HERE / "tonight.html").read_text(encoding="utf-8")
+
+    def cut(a: str, b: str, keep_b: bool) -> str:
+        i = t.index(a)
+        j = t.index(b, i)
+        return t[i:j + (len(b) if keep_b else 0)]
+    return "\n".join([cut("function sun(jd)", "\n// start on the place saved", False),
+                      cut("function crossing(", "return {noon,end,sunAlt,set,dusk,dark,dawn,rise,t0,t1}}", True),
+                      cut("const XS=", "slice(0,8).sort((a,b)=>a.t-b.t)}", True)])
+
+
+# the satellites Sky Guide and Sky Games show: catalogue name -> (short name, description, rough
+# magnitude at 1,000 km and half lit; the stations and Hubble from published standard magnitudes, the rest a guess of 3-4)
+SAT_PICK = {
+    "ISS (ZARYA)": ("ISS", "the International Space Station", -1.8),
+    "CSS (TIANHE)": ("Tiangong", "China's Tiangong space station", -1.0),
+    "HST": ("Hubble", "the Hubble Space Telescope", 2.2),
+    "ENVISAT": ("Envisat", "the retired European satellite Envisat", 3.0),
+    "SL-16 R/B": ("Zenit stage", "a spent Zenit rocket stage (one of the largest in orbit)", 3.0),
+    "GSLV R/B": ("GSLV stage", "a spent upper stage of India's GSLV rocket", 4.0),
+}
+
+
 def build() -> None:
     import json
     cards = lab_cards()
@@ -742,6 +770,20 @@ def build() -> None:
     _check_nav_groups()
     id_to_file = {aid: fname for fname, _, aid in PAGES}
     hindi = []  # Hindi pages were removed on 7 December 2026 (see HINDI_GONE in tools/merges.py)
+    # Sky Guide and Sky Games: the orbits of a few bright satellites, cut from Satellite Watch's daily snapshot
+    # (tools/refresh_tle.py rewrites its TLE line from CelesTrak), and its Sun-and-shadow test, so there is one copy
+    _sw = (HERE / "satellite-watch.html").read_text(encoding="utf-8")
+    _tl, _seen = json.loads(re.search(r"^const TLE=(\[.*?\]);\s*$", _sw, re.M).group(1)), set()
+    _pick = []
+    for _r in _tl:
+        _n = _r[0].strip()
+        if _n in SAT_PICK and _n not in _seen:
+            _seen.add(_n)
+            _pick.append(_r[:4] + list(SAT_PICK[_n]))
+    _pick.sort(key=lambda r: list(SAT_PICK).index(r[0].strip()))
+    sat_tle = json.dumps(_pick, ensure_ascii=False, separators=(",", ":"))
+    _s0 = _sw.index("function sunECI(")
+    sat_sun = _sw[_s0:_sw.index("\n", _sw.index("function sunlit(", _s0))]
     for fname in [f for f, _, _ in PAGES] + hindi:
         src = (HERE / fname).read_text(encoding="utf-8")
         hi = fname.replace(".html", ".hi.html")
@@ -786,12 +828,36 @@ def build() -> None:
             src = (src.replace("/*golapada-capsule*/null", json.dumps(_cap, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), 1)
                    .replace("/*golapada-eclipse*/", _eng, 1).replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
+        if fname == "my-year.html":  # Your Year in the Sky: Moon Diary's and Time Capsule's own maths (copied from their pages),
+            # the Moon and panchang engines, the Eclipse Lab's list and engine, and the Sky Passport's stamp names
+            _md = (HERE / "moon-diary.html").read_text(encoding="utf-8")
+            _m0 = _md.index("const MD=(()=>{")
+            _md_js = _md[_m0:_md.index("checks}})();", _m0) + len("checks}})();")]
+            _tc = (HERE / "time-capsule.html").read_text(encoding="utf-8")
+            _t0 = _tc.index("const TC=(()=>{")
+            _tc_js = inline_libs(_tc[_t0:_tc.index("\n})();", _t0) + len("\n})();")], fname)
+            _e = (HERE / "eclipse-lab.html").read_text(encoding="utf-8")
+            _el = json.loads(re.search(r"^const EL=(\{.*?\});$", _e, re.M).group(1))
+            _info = dict(re.findall(r"'(\d{4}[A-Z][a-z]{2}\d{2}[TA])':'([^']+)'", re.search(r"^const INFO=\{.*?\};$", _e, re.M).group(0)))
+            _b0 = _e.index("// ---------- Besselian engine ----------")
+            _eng = _e[_b0:_e.index("for(const k of KEYS)EL[k].k=k;", _b0)]
+            _cap = {"ecl": {k: {**v, "info": _info.get(k, "")} for k, v in _el.items()}, "showers": tdata.get("showers") or []}
+            _tc_js = (_tc_js.replace("/*golapada-capsule*/null", json.dumps(_cap, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), 1)
+                      .replace("/*golapada-eclipse*/", _eng, 1))
+            _pp = (HERE / "passport.html").read_text(encoding="utf-8")
+            _names = {m.group(1): (m.group(2) or m.group(3)) for m in re.finditer(r"^ \{id:'([a-z0-9-]+)',g:'[a-z]+',name:(?:'([^']*)'|\"([^\"]*)\")", _pp, re.M)}
+            src = (src.replace("/*golapada-moon*/", moon_js, 1)
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1)
+                   .replace("/*golapada-moondiary*/", _md_js, 1).replace("/*golapada-timecapsule*/", _tc_js, 1)
+                   .replace("/*golapada-myyear*/null", json.dumps({"stamps": _names}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), 1))
         if fname == "sky-year.html":  # Your Sky Year: the Kundli Lab's Moon and the panchang engine (phases, Purnima months)
             src = (src.replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
         if fname == "star-party.html":  # Star Party Kit: the Kundli Lab's Moon and the panchang engine (phases, new Moons, the Sun's height)
             src = (src.replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
+        if fname in ("sky-guide.html", "sky-games.html"):  # Sky Guide and Sky Games: a few bright satellites from Satellite Watch
+            src = src.replace("/*golapada-tle*/null", sat_tle, 1).replace("/*golapada-satsun*/", sat_sun, 1)
         if fname == "moon-diary.html":  # Moon Diary: the Kundli Lab's Moon and the panchang engine (new Moons, tithi, sunrise)
             src = (src.replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
@@ -830,6 +896,8 @@ def build() -> None:
             _home = {k: v for k, v in tdata.items() if k != "quiz"}
             _home["qod"] = {str(d): _qz[(d * 7919) % len(_qz)] for d in range(_d0 - 2, _d0 + 9)} if _qz else {}
             src = src.replace("/*golapada-today*/null", json.dumps(_home, ensure_ascii=False, separators=(",", ":")), 1)
+            # the Tonight hero: Tonight's Sky's own Sun, Moon, sky and list-of-sights code (one source of truth)
+            src = src.replace("/*golapada-tonight*/", tonight_engine(), 1)
         elif fname == "weekly.html":  # the printable weekly sheet: same data, but only the two questions for this and nearby weeks
             import time as _time
             _qz = tdata.get("quiz") or []

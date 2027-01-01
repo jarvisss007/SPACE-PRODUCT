@@ -47,11 +47,14 @@ const TI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Sap
   const find=target=>{let prev=((el(now)-target+540)%360)-180;for(let t=now+36e5;t<now+32*864e5;t+=36e5){const v=((el(t)-target+540)%360)-180;if(prev<0&&v>=0){let a=t-36e5,b=t;for(let i=0;i<20;i++){const m=(a+b)/2;if(((el(m)-target+540)%360)-180<0)a=m;else b=m}return b}prev=v}return null};
   const dt=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
   const fm=find(180),nm=find(0);
-  [[fm,'Full Moon','Purnima'],[nm,'New Moon','Amavasya: the darkest nights for stars']].filter(x=>x[0]).sort((a,b)=>a[0]-b[0]).forEach(([t,n,x])=>out.push([t,`<b>${dt(t)}</b> ${n} <em>${x}</em>`,'tonight.html']));
+  [[fm,'Full Moon','Purnima'],[nm,'New Moon','Amavasya: the darkest nights for stars']].filter(x=>x[0]).sort((a,b)=>a[0]-b[0]).forEach(([t,n,x])=>out.push([t,`<b>${dt(t)}</b> ${n} <em>${x}</em>`,'tonight.html',n,'sky-year.html']));
   const yr=new Date().getFullYear();let sh=null;for(const [n,m,d,z] of ((TODAY&&TODAY.showers)||[])){for(const y of [yr,yr+1]){const t=new Date(y,m-1,d,23).getTime();if(t>now-864e5&&(!sh||t<sh[0])){sh=[t,n,z]}}}
-  if(sh)out.push([sh[0],`<b>${dt(sh[0])}</b> ${sh[1]} meteor shower peaks <em>${sh[2]?'up to about '+sh[2]+' an hour from a dark site':'numbers vary year to year'}</em>`,'meteor-showers.html']);
+  if(sh)out.push([sh[0],`<b>${dt(sh[0])}</b> ${sh[1]} meteor shower peaks <em>${sh[2]?'up to about '+sh[2]+' an hour from a dark site':'numbers vary year to year'}</em>`,'meteor-showers.html',`${sh[1]} meteor shower peak`]);
   const ld=x=>{const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)};const ec=((TODAY&&TODAY.eclipses)||[]).find(e=>ld(e[0]).getTime()>now);
-  if(ec)out.push([ld(ec[0]).getTime(),`<b>${ld(ec[0]).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</b> Next total solar eclipse <em>${ec[1].split(' · ').pop()}</em>`,'eclipse-lab.html']);
+  if(ec)out.push([ld(ec[0]).getTime(),`<b>${ld(ec[0]).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</b> Next total solar eclipse <em>${ec[1].split(' · ').pop()}</em>`,'eclipse-lab.html','Total solar eclipse']);
+  // the home page's Tonight hero shows the soonest of these as "Next in the sky"
+  const hx=$('hxNext');if(hx&&out.length){const o=[...out].sort((a,b)=>a[0]-b[0])[0],days=Math.max(0,Math.round((o[0]-now)/864e5));
+    hx.href=o[4]||o[2];hx.querySelector('b').textContent=o[3];hx.querySelector('span').textContent=(days>300?new Date(o[0]).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):dt(o[0]))+' · '+(days===0?'tonight':days===1?'tomorrow':'in '+days+' days');hx.dataset.t=o[0];hx.hidden=false}
   if(!out.length){box.closest('.td').hidden=true;return}
   box.innerHTML=out.sort((a,b)=>a[0]-b[0]).map(o=>`<a href="${o[2]}">${o[1]}</a>`).join('')})();
 // your visit streak, kept only in this browser

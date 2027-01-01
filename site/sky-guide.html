@@ -115,6 +115,14 @@ label.f output{color:var(--ink)}
 .nudge{display:flex;gap:8px;align-items:center}.nudge input{flex:1}.nudge button{min-height:36px;padding:4px 10px;font-size:13px}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .seg2 button{min-height:40px;font-size:14px}.seg2 button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+/* space station passes (in More options) */
+.passes{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:linear-gradient(180deg,#0f1823,#0b1017)}
+.passes .pk{font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.pl li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:7px 0;border-top:1px solid #ffffff10;font-size:14px;color:#d6dde5}
+.pl li:first-child{border-top:0}.pl li b{font:700 17px var(--display);letter-spacing:.03em;color:var(--ink)}
+.pl li i{font-style:normal;color:var(--met)}.pl li.none{display:block;color:var(--dim)}
+.passes .sub{margin:8px 0 0;font-size:12.5px}
 /* bottom fold */
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
 td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
@@ -162,7 +170,7 @@ html body .ga-install{bottom:auto;top:max(64px,calc(env(safe-area-inset-top,0px)
 @media print{.sa-nav{display:none}}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
 </style>
-<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" class="on" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">Sky Guide</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="sky-games.html">Sky Games</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a><a href="sundial.html" data-k="Make Your Own Sundial">Make a sundial</a><a href="time-capsule.html">Sky Time Capsule</a><a href="cosmic-calendar.html">The Cosmic Calendar</a><a href="sky-year.html">Your Sky Year</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="sky-guide.html" aria-current="page">Sky Guide</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="star-party.html">Star Party Kit</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" class="on" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">Sky Guide</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="sky-games.html">Sky Games</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a><a href="sundial.html" data-k="Make Your Own Sundial">Make a sundial</a><a href="time-capsule.html">Sky Time Capsule</a><a href="cosmic-calendar.html">The Cosmic Calendar</a><a href="sky-year.html">Your Sky Year</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="sky-guide.html" aria-current="page">Sky Guide</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="my-year.html">Your Year in the Sky</a><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="star-party.html">Star Party Kit</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
 <script>
 (()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
 secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
@@ -272,6 +280,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
       <label class="chk"><input type="checkbox" id="oNames" checked>Star and constellation names</label>
       <label class="chk"><input type="checkbox" id="oGrid">Height rings every 10° (one fist)</label>
     </div>
+    <div class="passes" id="passBox" hidden><h3 class="pk" id="passL">Space station passes tonight</h3><ol class="pl" id="passList" aria-labelledby="passL"></ol><p class="sub" id="tleAge"></p></div>
     <label class="f">Zoom: <output id="zOut" for="zoom"></output><input type="range" id="zoom" min="20" max="120" step="1" value="70"></label>
     <div class="f" style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--dim)"><label for="nudge">Compass nudge: <output id="nOut" for="nudge">0°</output></label>
       <div class="nudge"><input type="range" id="nudge" min="-30" max="30" step="0.5" value="0"><button type="button" id="nReset">Reset</button></div>
@@ -283,11 +292,12 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   <h3>How it works</h3>
   <p>Your phone's motion sensors say which way it faces and how it is tilted. The page turns that into a direction in the sky, works out where every star, planet, the Sun and the Moon are for your place and minute, and draws only what lies in that direction. Phone compasses point to <b>magnetic</b> north, which is a few degrees off true north in most places; the page corrects for it with an estimate (shown in More options) and you can nudge it by dragging sideways until a star you know lines up. Metal, magnets and phone cases can throw a compass off by 10° or more: wave the phone in a figure of eight to settle it.</p>
   <p>The Sky Walk picks only what is at least 10° above your horizon (one fist at arm's length) at the walk's time: the Moon, the bright planets, the brightest stars, a few easy constellations and one harder target. It glides the view to each stop, or shows an arrow when you are steering with your phone.</p>
+  <p>Six satellites move live across the view: the ISS, China's Tiangong, Hubble, Envisat and two big spent rocket stages (a Zenit and an Indian GSLV). Each is worked out from its orbit every half second and slid smoothly in between, with a trail of its last half minute. A satellite shines only by reflected sunlight, so it is drawn bright white when the Sun lights it and your sky is dark (the Sun 6° down), pale when the sky is still too bright, and grey with a ring when it is in the Earth's shadow. If a visible Space Station pass falls inside a Sky Walk, the walk adds a stop about three minutes before it rises, waits for it, and then follows it across the sky.</p>
   <h3>Checks</h3>
   <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table"><table id="guidechk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
   <p class="sub" style="margin-top:8px">Every row runs the page's own maths on fixed inputs, so the answers do not change from day to day. They need no network and no sensors.</p>
   <h3>Sources and accuracy</h3>
-  <p class="sub"><span id="skyAbout">Stars: Yale Bright Star Catalogue 5th rev. ed. (public domain), to magnitude 5. Figures and names: d3-celestial by Olaf Frohn (BSD 3-Clause).</span> Star positions are for the year 2000 (they have shifted about 0.4° since, too little to see). Planets: JPL "Approximate Positions of the Planets" (Standish and Williams). Sun and Moon: short series after Jean Meeus, <i>Astronomical Algorithms</i>, good to a few tenths of a degree; the Moon is corrected for its parallax, and everything near the horizon is lifted for the air's bending of light (Bennett's formula). Magnetic declination: rounded values from the World Magnetic Model (NOAA/BGS) for about 60 cities, blended between them; far from those cities a tilted-dipole estimate that can be 10° or more out. Device orientation: the W3C DeviceOrientation Event specification. Voice: your browser's own speech; nothing is sent anywhere. Star distances in the walk are rounded published values and for the most distant stars are uncertain by 10–20%. Golapada runs no model of its own.</p>
+  <p class="sub"><span id="skyAbout">Stars: Yale Bright Star Catalogue 5th rev. ed. (public domain), to magnitude 5. Figures and names: d3-celestial by Olaf Frohn (BSD 3-Clause).</span> Star positions are for the year 2000 (they have shifted about 0.4° since, too little to see). Planets: JPL "Approximate Positions of the Planets" (Standish and Williams). Sun and Moon: short series after Jean Meeus, <i>Astronomical Algorithms</i>, good to a few tenths of a degree; the Moon is corrected for its parallax, and everything near the horizon is lifted for the air's bending of light (Bennett's formula). Magnetic declination: rounded values from the World Magnetic Model (NOAA/BGS) for about 60 cities, blended between them; far from those cities a tilted-dipole estimate that can be 10° or more out. Device orientation: the W3C DeviceOrientation Event specification. Voice: your browser's own speech; nothing is sent anywhere. Satellites: the element sets CelesTrak publishes, as refreshed daily for <a href="satellite-watch.html">Satellite Watch</a>, moved with the SGP4 model (Hoots and Roehrich 1980, revised by Vallado, Crawford, Hujsak and Kelso 2006); positions are good to about a kilometre near the orbits' date, so pass times are good to about a minute for a few days. Their brightness is a rough estimate from a standard magnitude and the angle of the sunlight. Star distances in the walk are rounded published values and for the most distant stars are uncertain by 10–20%. Golapada runs no model of its own.</p>
 </details>
 
 <style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="tonight.html" style="--k:#9db8ff"><b>Tonight&#x27;s Sky</b><span>What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.</span></a><a href="stars.html" style="--k:#74c7ff"><b>Connect the Stars</b><span>Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.</span></a><a href="postcard.html" style="--k:#e8c46a"><b>Sky Postcard</b><span>Tonight&#x27;s real sky over your town as a keepsake, or A night to remember: the exact sky over a birth, a wedding or a first night home, any date from 1800 to 2200. Five styles, print-ready poster files.</span></a></div></section>
@@ -529,10 +539,149 @@ function tour(t,lat,lon,opt){opt=opt||{};const sc=scene(t,lat,lon,null),picked=[
   while(out.length>10){const i=out.map((x,j)=>[x.type==='star'?x.mag:-9,j]).sort((a,b)=>b[0]-a[0])[0][1];if(out[i].type!=='star')break;out.splice(i,1)}
   const hard=sc.hard.find(h=>h.alt>=30)||sc.hard.find(h=>h.alt>=MIN+5);
   if(hard)out.push({...hard,say:`Now a challenge. ${is(hard,hard.name,/ and |Pleiades/.test(hard.name))}. ${hard.fact}`});
-  if(out.length){const place=opt.place?` over ${opt.place}`:'';out[0]={...out[0],say:`Here is tonight's sky${place}. A fist at arm's length covers about ten degrees of sky; a stretched hand span, about twenty. ${out[0].say}`}}
+  // a visible Space Station pass during the walk: a stop placed about three minutes before it rises, which waits for it
+  const words=x=>x.say.split(' ').length/2.6,p=opt.pass;let sat=null;
+  if(p&&p.vEnd>t+60000){sat={id:'sat-'+p.sid,type:'sat',name:'the Space Station',pass:p,v:vecAA(p.vEl0,p.vAz0),alt:p.vEl0,az:p.vAz0,mag:-3,say:satStopSay(p,p.vStart-18e4)};
+    const dw0=Math.max(25,Math.min(50,Math.round((600-out.reduce((s,x)=>s+words(x),0)-words(sat))/(out.length+1))));let acc=0,ins=0,at=0;
+    for(let i=0;i<=out.length;i++){if(t+acc*1000<=p.vStart-18e4){ins=i;at=acc}else break;if(i<out.length)acc+=words(out[i])+dw0}
+    sat.say=satStopSay(p,t+at*1000);sat.dwell=Math.max(20,Math.min(300,Math.round((p.vStart-t)/1000-at-words(sat)+90)));out.splice(ins,0,sat)}
+  if(out.length){const place=opt.place?` over ${opt.place}`:'',intro=`Here is tonight's sky${place}. A fist at arm's length covers about ten degrees of sky; a stretched hand span, about twenty. `;out[0]={...out[0],intro,say:intro+out[0].say}}
   // share about ten minutes between the stops: speech at about 2.6 words a second, the rest for looking
-  const talk=out.reduce((s,x)=>s+x.say.split(' ').length/2.6,0),dw=out.length?Math.max(25,Math.min(50,Math.round((600-talk)/out.length))):30;
-  return out.map((x,i)=>({...x,i,dwell:dw}))}
+  const talk=out.reduce((s,x)=>s+(x.type==='sat'?0:words(x)),0),n=out.filter(x=>x.type!=='sat').length,dw=n?Math.max(25,Math.min(50,Math.round((600-talk)/n))):30;
+  return out.map((x,i)=>({...x,i,dwell:x.type==='sat'?x.dwell:dw}))}
+
+// ---- satellites: Satellite Watch's daily orbit snapshot (written in at build time), SGP4 from tools/lib/sats.js ----
+const TLE=[["ISS (ZARYA)","1 25544U 98067A   26364.86035737  .00009442  00000+0  17273-3 0  9991","2 25544  51.6327  46.6228 0006381 185.8291 174.2624 15.50071502602242","station","ISS","the International Space Station",-1.8],["CSS (TIANHE)","1 48274U 21035A   26364.59728765  .00254299  00000+0  30229-2 0  9994","2 48274  41.4653 208.3876 0007587 164.5718 195.5353 15.59473442323848","station","Tiangong","China's Tiangong space station",-1.0],["HST","1 20580U 90037B   26365.16543406  .00005212  00000+0  15288-3 0  9991","2 20580  28.4717 172.2401 0002141 165.1399 194.9261 15.32729229818804","science","Hubble","the Hubble Space Telescope",2.2],["ENVISAT","1 27386U 02009A   26364.86889441  .00000045  00000+0  28352-4 0  9998","2 27386  98.4112 312.0579 0001088  89.0827 291.0292 14.39103327301777","bright","Envisat","the retired European satellite Envisat",3.0],["SL-16 R/B","1 16182U 85097B   26365.15247545  .00000183  00000+0  11571-3 0  9991","2 16182  71.0014 236.3976 0007319 182.1175 339.6440 14.16629781129213","bright","Zenit stage","a spent Zenit rocket stage (one of the largest in orbit)",3.0],["GSLV R/B","1 54149U 22138AN  26365.16337845  .00001410  00000+0  11651-3 0  9990","2 54149  87.3760  66.6855 0022432 146.7107 213.5541 14.97961240228298","bright","GSLV stage","a spent upper stage of India's GSLV rocket",4.0]];
+const SATSUN=(()=>{const RE=6378.137;function sunECI(date){const n=(date.getTime()/86400000+2440587.5)-2451545,L=(280.460+0.9856474*n)*D,g=(357.528+0.9856003*n)*D,lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*D,eps=(23.439-0.0000004*n)*D;return [Math.cos(lam),Math.cos(eps)*Math.sin(lam),Math.sin(eps)*Math.sin(lam)]}
+function sunlit(p,s){const d=p.x*s[0]+p.y*s[1]+p.z*s[2];if(d>0)return true;const px=p.x-d*s[0],py=p.y-d*s[1],pz=p.z-d*s[2];return Math.hypot(px,py,pz)>RE}
+  return typeof sunECI==='function'&&typeof sunlit==='function'?{sunECI,sunlit}:null})();
+/* ---- tools/lib/sats.js: where a satellite is, from its two-line elements (one shared copy) ----
+   SGP4, the near-Earth model the US Space Force's element sets are made for: F. R. Hoots and
+   R. L. Roehrich, "Spacetrack Report No. 3" (1980), in the revised form of D. A. Vallado, P. Crawford,
+   R. Hujsak and T. S. Kelso, "Revisiting Spacetrack Report #3", AIAA 2006-6753 (WGS-72 constants,
+   "improved" mode). Only the near-Earth branch: orbits shorter than 225 minutes (the space stations,
+   Hubble and the bright low satellites); deep-space orbits return null.
+   Accuracy: about a kilometre at the element set's date, growing to a few kilometres a day later;
+   pass times to within about a minute for a few days. Time is UTC (UT1 - UTC ignored).
+   Used by: sky-guide.html, sky-games.html (their element sets come from satellite-watch.html at build time).
+   Gives: gpSatParse(name,l1,l2,group) a record or null · gpSatProp(rec,ms) TEME {r,v} km, km/s ·
+   gpSatMin(rec,minutes) the same from the element set's epoch · gpSatGmst(ms) radians ·
+   gpSatLook(rec,ms,lat,lon) {az,el (°),range (km),r (TEME),ecf} · gpSatGeo(rec,ms) {lat,lon,h} ·
+   gpSatSunEl(ms,lat,lon,sunECI) the Sun's height (°) · gpSatMag(m0,range,phase°) rough magnitude ·
+   gpSatPasses(rec,t0,t1,lat,lon,sun) passes above 10° between t0 and t1 (ms), sorted, each
+   {start,end,tmax,max,az0,azMax,az1,vis,vStart,vEnd,vAz0,vEl0,vAz1,vMax,vAzMax,mag}, where sun = {sunECI, sunlit}
+   (the page's own Sun: satellite-watch.html's sunECI(date) and sunlit(p,s)) ·
+   gpSatChecks(ok,tle,sats,sun) the shared self-check rows (ok(check, expected, result, pass)). Self-contained otherwise. */
+const GPS_RE=6378.135,GPS_XKE=60/Math.sqrt(GPS_RE*GPS_RE*GPS_RE/398600.8),GPS_J2=0.001082616,GPS_J3=-0.00000253881,GPS_J4=-0.00000165597,GPS_J3OJ2=GPS_J3/GPS_J2,GPS_2PI=2*Math.PI;
+function gpSatParse(name,l1,l2,group){try{
+  l1=String(l1);l2=String(l2);if(!/^1 /.test(l1)||!/^2 /.test(l2)||l1.length<68||l2.length<68)return null;
+  const num=(s,a,b)=>parseFloat(s.slice(a,b)),expo=s=>{s=s.trim();if(!s)return 0;const m=s.match(/^([+-]?)(\d+)([+-]\d)$/);return m?parseFloat((m[1]||'')+'0.'+m[2])*Math.pow(10,+m[3]):0};
+  const yy=+l1.slice(18,20),doy=num(l1,20,32),year=yy<57?2000+yy:1900+yy,epoch=Date.UTC(year,0,1)+(doy-1)*864e5;
+  const D=Math.PI/180,rec={name:String(name).trim(),group:group||'',id:l1.slice(2,7).trim(),epoch,bstar:expo(l1.slice(53,61)),
+    inclo:num(l2,8,16)*D,nodeo:num(l2,17,25)*D,ecco:parseFloat('0.'+l2.slice(26,33).trim()),argpo:num(l2,34,42)*D,mo:num(l2,43,51)*D,revs:num(l2,52,63)};
+  if(![rec.inclo,rec.nodeo,rec.ecco,rec.argpo,rec.mo,rec.revs,rec.bstar].every(isFinite)||rec.revs<=0)return null;
+  rec.no=rec.revs/(1440/GPS_2PI);return gpSatInit(rec)?rec:null}catch(e){return null}}
+function gpSatInit(s){const {ecco,inclo,argpo,mo,bstar}=s,x2o3=2/3;
+  // recover the original mean motion and semi-major axis (initl)
+  const eccsq=ecco*ecco,omeosq=1-eccsq,rteosq=Math.sqrt(omeosq),cosio=Math.cos(inclo),cosio2=cosio*cosio;
+  const ak=Math.pow(GPS_XKE/s.no,x2o3),d1=0.75*GPS_J2*(3*cosio2-1)/(rteosq*omeosq);let del=d1/(ak*ak);
+  const adel=ak*(1-del*del-del*(1/3+134*del*del/81));del=d1/(adel*adel);const no=s.no/(1+del);
+  const ao=Math.pow(GPS_XKE/no,x2o3),sinio=Math.sin(inclo),po=ao*omeosq,con42=1-5*cosio2,con41=-con42-cosio2-cosio2,posq=po*po,rp=ao*(1-ecco);
+  if(GPS_2PI/no>=225)return false;  // deep space: not handled here
+  const ss=78/GPS_RE+1,qzms2t=Math.pow((120-78)/GPS_RE,4);let isimp=rp<220/GPS_RE+1,sfour=ss,qzms24=qzms2t;const perige=(rp-1)*GPS_RE;
+  if(perige<156){sfour=perige-78;if(perige<98)sfour=20;qzms24=Math.pow((120-sfour)/GPS_RE,4);sfour=sfour/GPS_RE+1}
+  const pinvsq=1/posq,tsi=1/(ao-sfour),eta=ao*ecco*tsi,etasq=eta*eta,eeta=ecco*eta,psisq=Math.abs(1-etasq),coef=qzms24*Math.pow(tsi,4),coef1=coef/Math.pow(psisq,3.5);
+  const cc2=coef1*no*(ao*(1+1.5*etasq+eeta*(4+etasq))+0.375*GPS_J2*tsi/psisq*con41*(8+3*etasq*(8+etasq))),cc1=bstar*cc2,cc3=ecco>1e-4?-2*coef*tsi*GPS_J3OJ2*no*sinio/ecco:0,x1mth2=1-cosio2;
+  const cc4=2*no*coef1*ao*omeosq*(eta*(2+0.5*etasq)+ecco*(0.5+2*etasq)-GPS_J2*tsi/(ao*psisq)*(-3*con41*(1-2*eeta+etasq*(1.5-0.5*eeta))+0.75*x1mth2*(2*etasq-eeta*(1+etasq))*Math.cos(2*argpo)));
+  const cc5=2*coef1*ao*omeosq*(1+2.75*(etasq+eeta)+eeta*etasq),cosio4=cosio2*cosio2,temp1=1.5*GPS_J2*pinvsq*no,temp2=0.5*temp1*GPS_J2*pinvsq,temp3=-0.46875*GPS_J4*pinvsq*pinvsq*no;
+  const mdot=no+0.5*temp1*rteosq*con41+0.0625*temp2*rteosq*(13-78*cosio2+137*cosio4);
+  const argpdot=-0.5*temp1*con42+0.0625*temp2*(7-114*cosio2+395*cosio4)+temp3*(3-36*cosio2+49*cosio4),xhdot1=-temp1*cosio;
+  const nodedot=xhdot1+(0.5*temp2*(4-19*cosio2)+2*temp3*(3-7*cosio2))*cosio;
+  const omgcof=bstar*cc3*Math.cos(argpo),xmcof=ecco>1e-4?-x2o3*coef*bstar/eeta:0,nodecf=3.5*omeosq*xhdot1*cc1,t2cof=1.5*cc1;
+  const xlcof=Math.abs(cosio+1)>1.5e-12?-0.25*GPS_J3OJ2*sinio*(3+5*cosio)/(1+cosio):-0.25*GPS_J3OJ2*sinio*(3+5*cosio)/1.5e-12,aycof=-0.5*GPS_J3OJ2*sinio;
+  const delmo=Math.pow(1+eta*Math.cos(mo),3),sinmao=Math.sin(mo),x7thm1=7*cosio2-1;let d2=0,d3=0,d4=0,t3cof=0,t4cof=0,t5cof=0;
+  if(!isimp){const cc1sq=cc1*cc1;d2=4*ao*tsi*cc1sq;const temp=d2*tsi*cc1/3;d3=(17*ao+sfour)*temp;d4=0.5*temp*ao*tsi*(221*ao+31*sfour)*cc1;
+    t3cof=d2+2*cc1sq;t4cof=0.25*(3*d3+cc1*(12*d2+10*cc1sq));t5cof=0.2*(3*d4+12*cc1*d3+6*d2*d2+15*cc1sq*(2*d2+cc1sq))}
+  Object.assign(s,{k:{no,ao,isimp,con41,x1mth2,x7thm1,cc1,cc4,cc5,d2,d3,d4,t2cof,t3cof,t4cof,t5cof,mdot,argpdot,nodedot,omgcof,xmcof,nodecf,xlcof,aycof,delmo,sinmao,eta}});return true}
+function gpSatMin(s,t){const k=s.k;if(!k)return null;const {bstar,ecco,inclo,argpo,nodeo,mo}=s;
+  const xmdf=mo+k.mdot*t,argpdf=argpo+k.argpdot*t,nodedf=nodeo+k.nodedot*t,t2=t*t;let argpm=argpdf,mm=xmdf,nodem=nodedf+k.nodecf*t2,tempa=1-k.cc1*t,tempe=bstar*k.cc4*t,templ=k.t2cof*t2;
+  if(!k.isimp){const delomg=k.omgcof*t,delm=k.xmcof*(Math.pow(1+k.eta*Math.cos(xmdf),3)-k.delmo),temp=delomg+delm;mm=xmdf+temp;argpm=argpdf-temp;const t3=t2*t,t4=t3*t;
+    tempa=tempa-k.d2*t2-k.d3*t3-k.d4*t4;tempe=tempe+bstar*k.cc5*(Math.sin(mm)-k.sinmao);templ=templ+k.t3cof*t3+t4*(k.t4cof+t*k.t5cof)}
+  const am=Math.pow(GPS_XKE/k.no,2/3)*tempa*tempa,nm=GPS_XKE/Math.pow(am,1.5);let em=ecco-tempe;if(em>=1||em<-0.001||am<0.95)return null;if(em<1e-6)em=1e-6;
+  mm=mm+k.no*templ;let xlm=mm+argpm+nodem;nodem=nodem%GPS_2PI;argpm=argpm%GPS_2PI;xlm=xlm%GPS_2PI;mm=(xlm-argpm-nodem)%GPS_2PI;
+  const sinip=Math.sin(inclo),cosip=Math.cos(inclo),axnl=em*Math.cos(argpm);let temp=1/(am*(1-em*em));const aynl=em*Math.sin(argpm)+temp*k.aycof,xl=mm+argpm+nodem+temp*k.xlcof*axnl;
+  // Kepler's equation
+  const u=(xl-nodem)%GPS_2PI;let eo1=u,tem5=9999.9,ktr=1,sineo1=0,coseo1=0;
+  while(Math.abs(tem5)>=1e-12&&ktr<=10){sineo1=Math.sin(eo1);coseo1=Math.cos(eo1);tem5=1-coseo1*axnl-sineo1*aynl;tem5=(u-aynl*coseo1+axnl*sineo1-eo1)/tem5;if(Math.abs(tem5)>=0.95)tem5=tem5>0?0.95:-0.95;eo1+=tem5;ktr++}
+  const ecose=axnl*coseo1+aynl*sineo1,esine=axnl*sineo1-aynl*coseo1,el2=axnl*axnl+aynl*aynl,pl=am*(1-el2);if(pl<0)return null;
+  const rl=am*(1-ecose),rdotl=Math.sqrt(am)*esine/rl,rvdotl=Math.sqrt(pl)/rl,betal=Math.sqrt(1-el2);temp=esine/(1+betal);
+  const sinu=am/rl*(sineo1-aynl-axnl*temp),cosu=am/rl*(coseo1-axnl+aynl*temp);let su=Math.atan2(sinu,cosu);const sin2u=(cosu+cosu)*sinu,cos2u=1-2*sinu*sinu;
+  temp=1/pl;const temp1=0.5*GPS_J2*temp,temp2=temp1*temp;
+  const mrt=rl*(1-1.5*temp2*betal*k.con41)+0.5*temp1*k.x1mth2*cos2u;su=su-0.25*temp2*k.x7thm1*sin2u;
+  const xnode=nodem+1.5*temp2*cosip*sin2u,xinc=inclo+1.5*temp2*cosip*sinip*cos2u,mvt=rdotl-nm*temp1*k.x1mth2*sin2u/GPS_XKE,rvdot=rvdotl+nm*temp1*(k.x1mth2*cos2u+1.5*k.con41)/GPS_XKE;
+  const sinsu=Math.sin(su),cossu=Math.cos(su),snod=Math.sin(xnode),cnod=Math.cos(xnode),sini=Math.sin(xinc),cosi=Math.cos(xinc),xmx=-snod*cosi,xmy=cnod*cosi;
+  const ux=xmx*sinsu+cnod*cossu,uy=xmy*sinsu+snod*cossu,uz=sini*sinsu,vx=xmx*cossu-cnod*sinsu,vy=xmy*cossu-snod*sinsu,vz=sini*cossu,vk=GPS_RE*GPS_XKE/60;
+  if(mrt<1)return null;  // decayed
+  return {r:[mrt*ux*GPS_RE,mrt*uy*GPS_RE,mrt*uz*GPS_RE],v:[(mvt*ux+rvdot*vx)*vk,(mvt*uy+rvdot*vy)*vk,(mvt*uz+rvdot*vz)*vk]}}
+const gpSatProp=(s,ms)=>gpSatMin(s,(ms-s.epoch)/6e4);
+// Greenwich mean sidereal time, IAU 1982 (as in Vallado's gstime)
+function gpSatGmst(ms){const jd=ms/864e5+2440587.5,t=(jd-2451545)/36525;let g=(-6.2e-6*t*t*t+0.093104*t*t+(876600*3600+8640184.812866)*t+67310.54841)*Math.PI/180/240;g%=GPS_2PI;return g<0?g+GPS_2PI:g}
+const gpSatEcf=(r,g)=>[r[0]*Math.cos(g)+r[1]*Math.sin(g),-r[0]*Math.sin(g)+r[1]*Math.cos(g),r[2]];
+// the observer on the WGS-84 ellipsoid, at sea level
+function gpSatSite(lat,lon){const D=Math.PI/180,a=6378.137,f=1/298.257223563,e2=f*(2-f),sl=Math.sin(lat*D),cl=Math.cos(lat*D),N=a/Math.sqrt(1-e2*sl*sl);
+  return {p:[N*cl*Math.cos(lon*D),N*cl*Math.sin(lon*D),N*(1-e2)*sl],sl,cl,so:Math.sin(lon*D),co:Math.cos(lon*D)}}
+function gpSatEnu(site,e){const d=[e[0]-site.p[0],e[1]-site.p[1],e[2]-site.p[2]],E=-site.so*d[0]+site.co*d[1],N=-site.sl*site.co*d[0]-site.sl*site.so*d[1]+site.cl*d[2],U=site.cl*site.co*d[0]+site.cl*site.so*d[1]+site.sl*d[2];
+  return {E,N,U,range:Math.hypot(E,N,U),d}}
+function gpSatLook(s,ms,lat,lon,site){const pv=gpSatProp(s,ms);if(!pv)return null;const g=gpSatGmst(ms),ecf=gpSatEcf(pv.r,g),q=gpSatEnu(site||gpSatSite(lat,lon),ecf);
+  return {az:((Math.atan2(q.E,q.N)*180/Math.PI)+360)%360,el:Math.asin(q.U/q.range)*180/Math.PI,range:q.range,r:pv.r,ecf,g,d:q.d}}
+function gpSatGeo(s,ms){const pv=gpSatProp(s,ms);if(!pv)return null;const e=gpSatEcf(pv.r,gpSatGmst(ms)),a=6378.137,f=1/298.257223563,e2=f*(2-f),p=Math.hypot(e[0],e[1]);
+  let lat=Math.atan2(e[2],p*(1-e2)),h=0;for(let i=0;i<6;i++){const sl=Math.sin(lat),N=a/Math.sqrt(1-e2*sl*sl);h=p/Math.cos(lat)-N;lat=Math.atan2(e[2],p*(1-e2*N/(N+h)))}
+  return {lat:lat*180/Math.PI,lon:Math.atan2(e[1],e[0])*180/Math.PI,h}}
+function gpSatSunEl(ms,lat,lon,sunECI){const s=sunECI(new Date(ms)),g=gpSatGmst(ms),e=gpSatEcf(s,g),site=gpSatSite(lat,lon);
+  return Math.asin(site.cl*site.co*e[0]+site.cl*site.so*e[1]+site.sl*e[2])*180/Math.PI}
+// a rough brightness: m0 at 1,000 km and half lit (a diffusely reflecting ball), phase = Sun-satellite-observer angle
+function gpSatMag(m0,range,phase){const f=phase*Math.PI/180,F=(Math.sin(f)+(Math.PI-f)*Math.cos(f))/Math.PI;return m0+5*Math.log10(range/1000)-2.5*Math.log10(Math.max(1e-4,F*Math.PI))}
+function gpSatPasses(s,t0,t1,lat,lon,sun,m0){const site=gpSatSite(lat,lon),out=[],step=20000,min=10;let up=null,prevEl=null;
+  for(let t=t0;t<=t1+step;t+=step){const l=gpSatLook(s,t,lat,lon,site);if(!l){up=null;continue}
+    if(l.el>=min){if(!up){up={start:t,max:l.el,tmax:t,az0:l.az,azMax:l.az,vis:false,vStart:null,vEnd:null,vMax:-90,mag:99}}
+      if(l.el>up.max){up.max=l.el;up.tmax=t;up.azMax=l.az}
+      const sv=sun.sunECI(new Date(t)),lit=sun.sunlit({x:l.r[0],y:l.r[1],z:l.r[2]},sv),dark=gpSatSunEl(t,lat,lon,sun.sunECI)<-6;
+      if(lit&&dark){if(up.vStart==null){up.vStart=t;up.vAz0=l.az;up.vEl0=l.el}up.vEnd=t;up.vAz1=l.az;up.vis=true;if(l.el>up.vMax){up.vMax=l.el;up.vAzMax=l.az}
+        const se=gpSatEcf(sv,l.g),to=l.d.map(x=>-x/l.range),ph=Math.acos(Math.max(-1,Math.min(1,se[0]*to[0]+se[1]*to[1]+se[2]*to[2])))*180/Math.PI;up.mag=Math.min(up.mag,gpSatMag(m0==null?3:m0,l.range,ph))}
+      up.end=t;up.az1=l.az}
+    else if(up){out.push(up);up=null}
+    prevEl=l.el}
+  if(up)out.push(up);return out.filter(p=>p.start>=t0-step&&p.start<=t1).sort((a,b)=>a.start-b.start)}
+// the self-checks every page using this file shows: parsing, SGP4 against its published test case, the ISS's height,
+// the shadow test and the pass list
+function gpSatChecks(ok,tle,sats,sun){const dw=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),ep=sats.length?Math.max(...sats.map(s=>s.epoch)):null;
+  ok("Satellite orbits parsed (Satellite Watch's daily snapshot)",'every element set read; the ISS among them',Array.isArray(tle)?`${sats.length} of ${tle.length}: ${sats.map(s=>s.short||s.name).join(', ')}; orbits from ${ep?dw(ep):'?'}`:'no orbits written into this copy',Array.isArray(tle)&&tle.length>0&&sats.length===tle.length&&sats.some(s=>s.id==='25544'));
+  const v=gpSatParse('00005','1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753','2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667'),q0=v&&gpSatMin(v,0),q6=v&&gpSatMin(v,360),
+    e0=q0?Math.hypot(q0.r[0]-7022.46529266,q0.r[1]+1400.08296755,q0.r[2]-0.03995155):1e9,e6=q6?Math.hypot(q6.r[0]+7154.03120202,q6.r[1]+3783.17682504,q6.r[2]+3536.19412294):1e9;
+  ok('SGP4 against the published test satellite 00005 (Vallado et al. 2006), at 0 and 6 hours','within 1 metre',`${(e0*1000).toFixed(2)} m and ${(e6*1000).toFixed(2)} m`,e0<0.001&&e6<0.001);
+  const iss=sats.find(s=>s.id==='25544'),g=iss&&gpSatGeo(iss,iss.epoch);
+  ok("The ISS's height at the time of its element set",'400–430 km',g?`${g.h.toFixed(1)} km`:'no ISS orbit',!!g&&g.h>=400&&g.h<=430);
+  const sl=sun&&sun.sunlit,S=[1,0,0],c=sl?[sl({x:7000,y:0,z:0},S),sl({x:-7000,y:0,z:0},S),sl({x:-7000,y:0,z:7000},S),sl({x:-7000,y:3000,z:0},S)]:[];
+  ok('Sunlight test (Sun along +x): day side, right behind the Earth, far off the shadow, just inside it','lit, shadow, lit, shadow',sl?c.map(x=>x?'lit':'shadow').join(', '):'no Sun test',c.join()==='true,false,true,false');
+  if(iss&&sun){const all=[];for(const s of sats)all.push(...gpSatPasses(s,iss.epoch,iss.epoch+864e5,28.61,77.21,sun,s.m0));const L=gpSatPasses(iss,iss.epoch,iss.epoch+864e5,28.61,77.21,sun,iss.m0);
+    const sorted=L.every((q,i)=>!i||L[i-1].start<=q.start),sane=all.every(q=>q.start<=q.tmax&&q.tmax<=q.end&&q.max>=10&&(!q.vis||(q.vStart>=q.start&&q.vEnd<=q.end)));
+    ok('Pass list: the ISS over Delhi in the day after its element set','in time order; each rises, peaks and sets, and is seen only inside the pass',`${L.length} ISS passes (${L.filter(q=>q.vis).length} visible); ${all.length} for all ${sats.length}; ${sorted&&sane?'all in order':'out of order'}`,L.length>=3&&sorted&&sane)}
+  else ok('Pass list: the ISS over Delhi','passes in time order','no orbits',false)}
+const SATS=(Array.isArray(TLE)?TLE:[]).map(r=>{const s=gpSatParse(r[0],r[1],r[2],r[3]);if(s)Object.assign(s,{short:String(r[4]||r[0]),long:String(r[5]||r[0]),m0:isFinite(+r[6])?+r[6]:3});return s}).filter(Boolean);
+const satEpoch=SATS.length?Math.max(...SATS.map(s=>s.epoch)):null;
+// one satellite seen from a place at a moment: horizon vector, height, and whether sunlight reaches it
+function satSky(s,t,site){const l=gpSatLook(s,t,0,0,site);if(!l)return null;const lit=SATSUN.sunlit({x:l.r[0],y:l.r[1],z:l.r[2]},SATSUN.sunECI(new Date(t)));return {t,v:vecAA(l.el,l.az),alt:l.el,az:l.az,range:l.range,lit}}
+// visible passes from t until the end of the coming darkness (Sun 6° down), optionally for some satellites only
+function satNight(t,lat,lon,only){if(!SATSUN||!SATS.length)return null;let a=null,b=null;
+  for(let x=t;x<=t+30*36e5;x+=6e5){const dk=sunAlt(x,lat,lon)<-6;if(dk&&a==null)a=x;if(!dk&&a!=null){b=x;break}}
+  if(a==null)return [];b=b||a+16*36e5;const out=[];
+  for(const s of SATS)if(!only||only(s))for(const q of gpSatPasses(s,Math.max(t-15*6e4,a-6e5),b,lat,lon,SATSUN,s.m0))if(q.vis&&q.vEnd>t&&q.vEnd-q.vStart>=30000)out.push({...q,sat:s,sid:s.id});
+  return out.sort((x,y)=>x.vStart-y.vStart)}
+const brightW=m=>m<-2.5?'dazzling':m<-1?'very bright':m<1?'bright':m<2.5?'easy to see':'faint';
+// what the Sky Walk says about a Space Station pass, at the moment the stop comes up
+function satStopSay(p,now){const rise=p.vEl0>18?`appear in the ${dir(p.vAz0)}, ${height(p.vEl0)}, as sunlight reaches it`:`rise in the ${dir(p.vAz0)}`,m=Math.round((p.vStart-now)/6e4),dur=Math.max(1,Math.round((p.vEnd-p.vStart)/6e4)),fade=p.vEnd<p.end-30000;
+  const head=now>=p.vStart-20000?(now<p.vEnd?`The Space Station is crossing the sky right now. It appeared in the ${dir(p.vAz0)}.`:'The Space Station has just gone by.'):`${m<=1?'In about a minute':`In ${m} minutes`} the Space Station will ${rise}.`;
+  return `${head} Look for a bright, steady dot gliding across the stars, with no blinking lights. ${p.vMax>=75?'It climbs almost straight overhead':`It climbs to ${height(p.vMax)} in the ${dir(p.vAzMax)}`}, then ${fade?"fades away as it slips into the Earth's shadow":'sets'} in the ${dir(p.vAz1)}, about ${dur} minute${dur>1?'s':''} after it appears. A few astronauts live on board, 400 kilometres up, going round the Earth every hour and a half.`}
 
 // ---- saved nights: gp-skyguide {v:1,n:{'YYYY-MM-DD':count}} ----
 const KEY='gp-skyguide',MAXN=120;
@@ -583,9 +732,16 @@ function checks(){const rows=[],ok=(c,e,v,p)=>rows.push([c,e,v,!!p]),f1=x=>x.toF
   ok('Walk lines: facts only, no fortune-telling words','none',bw.length?bw[0].slice(0,50):`none in ${lines.length} lines`,!bw.length);
   const st=parseStore('{"v":1,"n":{"2026-12-31":7,"bad":3,"2026-12-30":99,"2026-12-29":2}}'),st2=addNight(parseStore('junk'),'2026-12-31',7);
   ok('Saved nights: junk is dropped, counts are capped','{2026-12-29: 2, 2026-12-31: 7}',JSON.stringify(st.n)+'; '+JSON.stringify(st2.n),JSON.stringify(st.n)==='{"2026-12-29":2,"2026-12-31":7}'&&st2.n['2026-12-31']===7);
+  gpSatChecks(ok,TLE,SATS,SATSUN);
+  const fake={vStart:tR+6*6e4,vEnd:tR+11*6e4,end:tR+11*6e4,vAz0:270,vEl0:12,vAz1:45,vMax:62,vAzMax:340,sid:'25544',mag:-3},TW=tour(tR,RV[0],RV[1],{place:'Riverside',pass:fake}),
+    si2=TW.findIndex(x=>x.type==='sat'),st0=TW.slice(0,Math.max(0,si2)).reduce((s,x)=>s+x.dwell+x.say.split(' ').length/2.6,0),mW=mins(TW);
+  ok('Sky Walk: a Space Station pass 6 minutes in becomes a stop about 3 minutes before it rises','one stop, "In N minutes the Space Station will rise in the west", reached 2–4 minutes before the pass',
+    si2<0?'no stop':`stop ${si2+1} of ${TW.length}, ${((fake.vStart-tR)/1000-st0).toFixed(0)} s before; “${TW[si2].say.replace(/^Here is[^.]*\.[^.]*\. /,'').split('.')[0]}”`,si2>=0&&TW.filter(x=>x.type==='sat').length===1&&/In \d+ minutes the Space Station will rise in the west/.test(TW[si2].say)&&(fake.vStart-tR)/1000-st0>=100&&(fake.vStart-tR)/1000-st0<=260&&TW.every(x=>x.alt>=MIN)&&mW<16);
+  const TN=tour(tR,RV[0],RV[1],{place:'Riverside',pass:{...fake,vStart:tR-6e5,vEnd:tR-3e5,end:tR-3e5}});
+  ok('Sky Walk: a pass that is already over adds no stop','no Space Station stop',TN.some(x=>x.type==='sat')?'a stop was added':'none',!TN.some(x=>x.type==='sat'));
   return rows}
 
-return {D,norm,jdOf,sun,moon,moonPhase,planet,altaz,horizon,aaOf,vecAA,dot,sep,tzOff,wall,sunAlt,darkFrom,nightTimes,devMatrix,camOfMatrix,camLook,compassOffset,trueAlpha,quatOf,matOf,slerp,scaleFor,project,
+return {SATS,SATSUN,satEpoch,satSky,satNight,satStopSay,brightW,gpSatSite,gpSatPasses,D,norm,jdOf,sun,moon,moonPhase,planet,altaz,horizon,aaOf,vecAA,dot,sep,tzOff,wall,sunAlt,darkFrom,nightTimes,devMatrix,camOfMatrix,camLook,compassOffset,trueAlpha,quatOf,matOf,slerp,scaleFor,project,
   declination,dipoleDecl,dir,height,where,phaseWords,scene,tour,parseStore,addNight,KEY,MIN,NS,EASY,HARD,HI,PN,checks}})();
 // ---- SG end ----
 </script>
@@ -637,6 +793,26 @@ function when(){if(S.mode==='walk'&&WK.when)return WK.when;const p=place(),w=$('
 const fmtT=(t,tz)=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(t).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
 const dayKey=(t,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
 
+// ---- satellites: each one worked out at most every half second, in between slid along smoothly ----
+const SATS=SG.SATS,SATOK=SATS.length>0&&!!SG.SATSUN,ab=a=>['N','NE','E','SE','S','SW','W','NW'][Math.round(norm(a)/45)%8];
+let SITE=null,SITEK='',SCACHE=new Map(),SATOBJ=[],ANCH={w:NaN,real:0},PASSES=[],PASSK='',lastSatDraw=0,rung=new Set();
+// the satellites' clock: the real time, or, when the sky shows another moment, that moment running on in real time
+function satNow(){if(!(S.mode==='walk'&&WK.when)&&$('when').value==='now')return Date.now();const w=SCt;if(w!==ANCH.w)ANCH={w,real:Date.now()};return w+(Date.now()-ANCH.real)}
+// cached by half second; i = -1 holds the sky's darkness (the Sun 6° down) at that moment
+function satAt(i,t){const k=i+'|'+t;let v=SCACHE.get(k);if(v===undefined){if(i<0){const p=place();v=SG.sunAlt(t,p.lat,p.lon)<-6}else v=SG.satSky(SATS[i],t,SITE);SCACHE.set(k,v)}return v}
+function satUpdate(){if(!SATOK)return;const p=place(),k=p.lat+','+p.lon;if(k!==SITEK){SITEK=k;SITE=SG.gpSatSite(p.lat,p.lon);SCACHE.clear()}if(SCACHE.size>3000)SCACHE.clear();
+  const t=satNow(),tb=Math.floor(t/500)*500,f=(t-tb)/500,dk=satAt(-1,tb);
+  SATOBJ=SATS.map((s,i)=>{const a=satAt(i,tb),b=satAt(i,tb+500);if(!a||!b)return null;const v=[0,1,2].map(j=>a.v[j]+(b.v[j]-a.v[j])*f),n=Math.hypot(...v);v.forEach((x,j)=>v[j]=x/n);
+    const q=SG.aaOf(v),d=[b.v[0]-a.v[0],b.v[1]-a.v[1]];return {id:'sat-'+s.id,type:'sat',name:s.short,en:s.long.replace(/^the /,''),long:s.long,v,alt:q.alt,az:q.az,lit:a.lit,dark:dk,head:norm(Math.atan2(d[0],d[1])/D),sat:s,i}}).filter(Boolean)}
+function satWhat(o){return o.alt<0?'below the horizon':o.lit&&o.dark?'visible (sunlit)':o.lit?'sunlit, but the sky is too bright':"in Earth's shadow, not visible"}
+// the passes list in More options: the two space stations, from now to the end of tonight's darkness
+function updatePasses(force){if(!SATOK)return;const p=place(),now=Date.now(),k=`${p.lat},${p.lon},${Math.floor(now/6e5)}`;if(!force&&k===PASSK)return;PASSK=k;
+  PASSES=SG.satNight(now,p.lat,p.lon,s=>s.group==='station')||[];$('passBox').hidden=false;
+  $('passList').innerHTML=PASSES.length?PASSES.slice(0,6).map(q=>{const fade=q.vEnd<q.end-30000;return `<li><b>${fmtT(q.vStart,p.tz)}</b><span><i>${gpEsc(q.sat.short)}</i> · appears ${ab(q.vAz0)}, highest ${Math.round(q.vMax)}° ${ab(q.vAzMax)}, ${fade?'fades':'sets'} ${ab(q.vAz1)} · ${SG.brightW(q.mag)}, ${Math.max(1,Math.round((q.vEnd-q.vStart)/6e4))} min</span></li>`}).join('')
+    :`<li class="none">No visible pass of the ISS or Tiangong from ${gpEsc(p.n)} tonight: they cross in daylight or in the Earth's shadow. Look again tomorrow.</li>`;
+  const age=(now-SG.satEpoch)/864e5,dt=new Date(SG.satEpoch).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  $('tleAge').textContent=`Orbits from ${dt} (CelesTrak, as refreshed for Satellite Watch)${age>7?`, ${Math.floor(age)} days old, so times may be a few minutes off`:'; times good to about a minute'}. Brightness is a rough estimate. The live dots on the sky also show Hubble, Envisat and two big spent rocket stages.`}
+
 // ---- star catalogue: colour and size once ----
 const BV=[[-0.4,[155,178,255]],[-0.1,[180,200,255]],[0.15,[220,228,255]],[0.4,[248,247,255]],[0.65,[255,244,226]],[0.9,[255,226,184]],[1.2,[255,206,142]],[1.5,[255,183,108]],[1.9,[255,150,84]]];
 function starRGB(bv){if(bv==null||!isFinite(bv))bv=0.6;if(bv<=BV[0][0])return BV[0][1].slice();
@@ -650,7 +826,8 @@ function refresh(force){const t=when(),p=place();if(!force&&SC&&Math.abs(t-SCt)<
   $('declTxt').textContent=`Magnetic north here is about ${Math.abs(d.d).toFixed(1)}° ${d.d>=0?'east':'west'} of true north (${d.how==='dipole'?'a rough estimate, could be 10° out':'from a table of rounded values, about ±2°'}); the page corrects for it.`;
   const sa=SC.sun.alt,lbl=S.mode==='walk'?'Walk at':$('when').value==='now'?'Now':$('when').selectedOptions[0].textContent.split(',')[0];
   $('chip').innerHTML=`<b>${gpEsc(p.n)}</b> · ${lbl==='Now'?fmtT(t,p.tz):gpEsc(lbl)+' '+fmtT(t,p.tz)}${sa>-6?' · <i>daylight: stars hidden</i>':''}${S.sens.on&&S.sens.got?' · compass on':''}`;
-  $('moreSum').textContent=`${p.n} · ${$('when').value==='now'?'now':fmtT(t,p.tz)}`;
+  updatePasses(false);const nx=PASSES.find(q=>q.vEnd>Date.now());
+  $('moreSum').textContent=`${p.n} · ${$('when').value==='now'?'now':fmtT(t,p.tz)}${nx?` · ${nx.sat.short} ${nx.vStart<=Date.now()?'overhead now':fmtT(nx.vStart,p.tz)}`:''}`;
   buildSearch();DIRTY=true}
 
 // ---- drawing ----
@@ -698,7 +875,7 @@ function draw(ts){if(!SC)return;g.setTransform(DPR,0,0,DPR,0,0);LABELS=[];const 
     g.fillStyle=col;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();
     if(pl.id==='saturn'){g.strokeStyle=col;g.lineWidth=1.2;g.beginPath();g.ellipse(p[0],p[1],r*2.3,r*0.8,-0.35,0,7);g.stroke()}
     label(nameOf(pl),p[0]+r+7,p[1]+4,`600 14px ${S.lang==='hi'?DEVA:DISP}`,'#ffe9b8')}
-  moonDraw();sunDraw();
+  moonDraw();sunDraw();satDraw();
   // names: bright stars and constellations
   if(S.names){if(SC.cons){g.save();if('letterSpacing' in g)g.letterSpacing='2px';for(const c of SC.cons){const p=P(c.v);if(!onScreen(p,-20)||c.v[2]<0.02)continue;const rk=c.c.r;if(rk>2&&S.fov>80)continue;
         const t=S.lang==='hi'&&c.c.hi?c.c.hi:String(c.c.n).replace(/\s/g,' ').toUpperCase();label(t,p[0],p[1],`${rk===1?600:500} ${rk===1?12.5:11.5}px ${S.lang==='hi'?DEVA:DISP}`,`rgba(158,231,255,${rk===1?0.62:0.42})`,'center')}g.restore()}
@@ -706,6 +883,15 @@ function draw(ts){if(!SC)return;g.setTransform(DPR,0,0,DPR,0,0);LABELS=[];const 
   groundDraw(sa);
   if(tg)targetDraw(tg,ts);
   drawArrowIfNeeded(tg);}
+// satellites: a dot with a fading trail of its last half minute; bright white when it can be seen, dim grey in Earth's shadow
+function satDraw(){if(!SATOBJ.length)return;const t=satNow(),ta=Math.floor(t/2000)*2000;lastSatDraw=performance.now();g.save();g.lineCap='round';
+  for(const o of SATOBJ){if(o.alt<-1)continue;const p=P(o.v);if(!onScreen(p,60))continue;const vis=o.lit&&o.dark,col=vis?'235,248,255':o.lit?'170,200,235':'120,134,152';
+    let prev=p;for(let k=0;k<15;k++){const q=satAt(o.i,ta-k*2000);if(!q)break;const pp=P(q.v);if(!pp||Math.hypot(pp[0]-prev[0],pp[1]-prev[1])>W/2)break;
+      g.strokeStyle=`rgba(${col},${((vis?0.6:0.32)*(1-k/15)).toFixed(3)})`;g.lineWidth=vis?2.2-k*0.1:1.3;g.beginPath();g.moveTo(prev[0],prev[1]);g.lineTo(pp[0],pp[1]);g.stroke();prev=pp}
+    if(vis){const gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],12);gg.addColorStop(0,'rgba(220,245,255,.55)');gg.addColorStop(1,'rgba(220,245,255,0)');g.fillStyle=gg;g.beginPath();g.arc(p[0],p[1],12,0,7);g.fill()}
+    g.fillStyle=`rgba(${col},${vis?1:0.7})`;g.beginPath();g.arc(p[0],p[1],vis?3.3:2.3,0,7);g.fill();
+    if(!vis){g.strokeStyle=`rgba(${col},.55)`;g.lineWidth=1;g.beginPath();g.arc(p[0],p[1],5.5,0,7);g.stroke()}
+    label(o.name+(vis?'':o.lit?'':' · in shadow'),p[0]+9,p[1]-8,`600 13px ${DISP}`,vis?'#dff7ff':'rgba(176,190,208,.8)')}g.restore()}
 function moonDraw(){const m=SC.moon,p=P(m.v);if(!onScreen(p,40))return;const r=Math.max(9,K*2*Math.tan(0.26*D)*1.0);
   // the lit side faces the Sun: find the screen direction from the Moon towards the Sun
   const sv=SC.sun.v,a=m.v,d=SG.dot(a,sv);let u=[sv[0]-d*a[0],sv[1]-d*a[1],sv[2]-d*a[2]];const n=Math.hypot(...u)||1;u=u.map(x=>x/n);
@@ -747,19 +933,20 @@ function drawArrowIfNeeded(o){ARROW=null;if(!o)return;const p=P(o.v);if(onScreen
   g.font=`600 13px ${S.lang==='hi'?DEVA:DISP}`;g.textAlign='center';g.fillStyle='#f3e2b3';g.fillText(t,tx,ty)}
 
 // ---- every named thing: reticle, search and the walk all use this list ----
-function allObjs(){if(!SC)return [];const a=[SC.moon,SC.sun,...SC.planets,...SC.named,...SC.hard];
+function allObjs(){if(!SC)return [];const a=[SC.moon,SC.sun,...SC.planets,...SC.named,...SC.hard,...SATOBJ];
   if(SC.cons)for(const c of SC.cons)a.push({id:c.id,type:'con',name:String(c.c.n).replace(/\s/g,' '),en:String(c.c.en).replace(/\s/g,' '),hi:c.c.hi,rank:c.c.r,v:c.v,...SG.aaOf(c.v)});
   else a.push(...SC.easy);return a}
-function findObj(id){return allObjs().find(o=>o.id===id)||null}
+function findObj(id){if(String(id).startsWith('rise-'))return WK.stops.find(s=>'rise-'+s.id===id)||null;return allObjs().find(o=>o.id===id)||null}
 function describe(o){const up=`${Math.round(o.alt)}° up`,dn=o.alt<0;const where=dn?`below the horizon, ${SG.dir(o.az)}`:`${up}, ${SG.dir(o.az)}`;
   if(o.type==='sun')return {n:'The Sun',i:'Never look at the Sun, even through clouds',warn:true};
   if(o.type==='moon')return {n:'The Moon',i:`${cap(SG.phaseWords(o.k,o.el))} · ${where}`};
   if(o.type==='planet'){const upP=SC.planets.filter(p=>p.alt>0).sort((a,b)=>a.mag-b.mag);return {n:o.name,i:`${upP[0]===o?'Brightest planet tonight':'Planet'} · ${where}`}}
   if(o.type==='star')return {n:o.name,i:`${o.name==='Sirius'?'Brightest star of the night':o.name==='Polaris'?'The North Star':'Bright star in '+o.con} · ${o.ly>=100?Math.round(o.ly/10)*10:o.ly} light-years · ${where}`};
   if(o.type==='hard')return {n:cap(o.name),i:`A harder find · ${where}`};
+  if(o.type==='sat')return {n:o.name,i:o.alt<0?`Satellite · below the horizon, ${SG.dir(o.az)}`:`moving ${SG.dir(o.head)} · ${satWhat(o)} · ${Math.round(o.alt)}° up`};
   return {n:o.name,i:`${o.en&&o.en!==o.name?'The '+o.en+' · ':o.mean?cap(o.mean)+' · ':''}constellation · ${where}`}}
 function underReticle(){if(!SC)return null;const f=CAM.f,th=Math.max(3,S.fov*0.065);let best=null,bd=th;
-  for(const o of [SC.sun,SC.moon,...SC.planets,...SC.named,...SC.hard]){const d=SG.sep(f,o.v)-(o.type==='sun'?4:0);if(d<bd){bd=d;best=o}}
+  for(const o of [SC.sun,SC.moon,...SC.planets,...SC.named,...SC.hard,...SATOBJ.filter(s=>s.alt>0)]){const d=SG.sep(f,o.v)-(o.type==='sun'?4:o.type==='sat'?1:0);if(d<bd){bd=d;best=o}}
   if(best)return best;if(SG.aaOf(f).alt<-1)return {type:'ground'};
   let c=null,cd=16;for(const o of allObjs().filter(o=>o.type==='con')){const d=SG.sep(f,o.v);if(d<cd){cd=d;c=o}}return c}
 let lastRet='';
@@ -775,18 +962,21 @@ let lastTxt=0;
 function textEquivalent(now){if(now-lastTxt<1000||!SC)return;lastTxt=now;const a=SG.aaOf(CAM.f),seen=[];
   for(const o of [SC.moon,SC.sun,...SC.planets,...SC.named])if(o.alt>0&&SG.sep(CAM.f,o.v)<S.fov*0.6)seen.push(o.type==='moon'?'the Moon':o.type==='sun'?'the Sun (never look at it)':o.name);
   if(SC.cons)for(const c of SC.cons)if(c.c.r===1&&SG.aaOf(c.v).alt>0&&SG.sep(CAM.f,c.v)<S.fov*0.45)seen.push(String(c.c.n).replace(/\s/g,' '));
+  for(const o of SATOBJ)if(o.alt>0&&o.lit&&o.dark&&SG.sep(CAM.f,o.v)<S.fov*0.6)seen.push(`${o.name}, a satellite moving ${SG.dir(o.head)}`);
   const s=`Sky view over ${SC.place.n}, looking ${SG.dir(a.az)}, ${Math.round(a.alt)}° up. ${seen.length?'In view: '+seen.slice(0,10).join(', ')+'.':'Nothing bright in view.'}`;
   if(cv.getAttribute('aria-label')!==s){cv.setAttribute('aria-label',s);$('skyText').textContent=s}}
 
 // ---- the loop: redraw only when something changed ----
 let lastT=0;
-function frame(ts){const dt=Math.min(0.1,(ts-lastT)/1000||0.016);lastT=ts;refresh(false);
+function frame(ts){const dt=Math.min(0.1,(ts-lastT)/1000||0.016);lastT=ts;refresh(false);satUpdate();satFollow();satRing();
   const s=S.sens;let moving=false;
   if(s.on&&s.got&&s.qt){s.q=s.q?SG.slerp(s.q,s.qt,1-Math.exp(-dt/0.09)):s.qt;CAM=SG.camOfMatrix(SG.matOf(s.q));moving=true}
   else if(S.glide){const gl=S.glide,f=Math.min(1,(ts-gl.t0)/gl.ms),e=f<0.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;
     S.view.az=norm(gl.a0+gl.da*e);S.view.alt=gl.h0+(gl.h1-gl.h0)*e;if(f>=1){S.glide=null;if(gl.done)gl.done()}moving=true;CAM=SG.camLook(S.view.az,S.view.alt)}
   else CAM=SG.camLook(S.view.az,S.view.alt);
-  if(moving||DIRTY||S.target){draw(ts);reticle();DIRTY=false}
+  // a satellite in view moves on its own: redraw it about 20 times a second
+  const satMove=SATOBJ.some(o=>o.alt>-1&&SG.sep(CAM.f,o.v)<S.fov*0.9)&&ts-lastSatDraw>48;
+  if(moving||DIRTY||S.target||satMove){draw(ts);reticle();DIRTY=false}
   walkTick(ts);textEquivalent(ts);requestAnimationFrame(frame)}
 function glideTo(o,done){const a=SG.aaOf(o.v),h1=Math.max(-5,Math.min(80,a.alt)),da=((a.az-S.view.az+540)%360)-180;
   const far=Math.hypot(da,h1-S.view.alt);S.glide={t0:performance.now(),ms:RM.matches?1:Math.min(2400,700+far*12),a0:S.view.az,da,h0:S.view.alt,h1,done}}
@@ -799,7 +989,7 @@ cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const [px
   if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0>0)setFov(fov0*pinch0/d);return}
   if(Math.abs(dx)+Math.abs(dy)>0)dragged=true;const dpp=S.fov/Math.min(W,H);
   if(S.sens.on&&S.sens.got){setNudge(S.sens.nudge-dx*dpp);return}
-  S.glide=null;S.view.az=norm(S.view.az-dx*dpp);S.view.alt=Math.max(-20,Math.min(89.9,S.view.alt+dy*dpp));DIRTY=true});
+  S.glide=null;WK.follow=false;S.view.az=norm(S.view.az-dx*dpp);S.view.alt=Math.max(-20,Math.min(89.9,S.view.alt+dy*dpp));DIRTY=true});
 const up=e=>{ptrs.delete(e.pointerId);if(!ptrs.size)cv.classList.remove('grab');pinch0=0;
   if(!dragged&&ARROW&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(x-ARROW[0],y-ARROW[1])<34&&!(S.sens.on&&S.sens.got)){const o=findObj(S.target);if(o)glideTo(o)}}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -849,25 +1039,31 @@ function search(q){q=String(q||'').trim().toLowerCase().replace(/^the /,'');if(!
   if(!o){toast(`Nothing called “${q}” in this sky. Try a planet, a bright star or a constellation.`);return}
   S.target=o.id;const d=describe(o);
   if(o.type==='sun'){toast('That is the Sun: never look at it. It is marked with a red ring.',5000)}
+  else if(o.type==='sat'&&o.alt<0){const p=place(),nx=(SG.satNight(satNow(),p.lat,p.lon,s=>s===o.sat)||[])[0];toast(`${d.n} is below the horizon now.${nx?` Next visible pass: ${fmtT(nx.vStart,p.tz)}, appearing in the ${SG.dir(nx.vAz0)}.`:' It makes no visible pass from here tonight.'}`,6000)}
   else if(o.alt<0)toast(`${d.n} is below the horizon now, towards the ${SG.dir(o.az)}. Try another time in More options.`,5200);
+  else if(o.type==='sat')toast(`${d.n}: ${Math.round(o.alt)}° up, moving ${SG.dir(o.head)}, ${satWhat(o)}.`,4200);
   else toast(S.sens.on&&S.sens.got?`Follow the gold arrow to ${d.n}.`:`${d.n}: ${Math.round(o.alt)}° up, ${SG.dir(o.az)}.`,3800);
   if(!(S.sens.on&&S.sens.got)&&o.alt>-5)glideTo(o);DIRTY=true}
 $('q').addEventListener('change',()=>search($('q').value));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search($('q').value);$('q').blur()}});
 
 // ---- Sky Walk ----
-const WK={stops:[],i:0,playing:false,found:new Set(),visited:new Set(),phase:'idle',tEnd:0,speakId:0,built:'',when:0,saved:false};
+const WK={rose:false,follow:false,stops:[],i:0,playing:false,found:new Set(),visited:new Set(),phase:'idle',tEnd:0,speakId:0,built:'',when:0,saved:false};
 function buildWalk(){const p=place(),base=$('when').value==='now'?SG.darkFrom(Date.now(),p.lat,p.lon):{t:when(),now:true};
-  WK.when=base.t;WK.stops=SG.tour(base.t,p.lat,p.lon,{place:p.n});WK.i=0;WK.found=new Set();WK.visited=new Set();WK.saved=false;WK.built=p.n+'|'+$('when').value;
+  let pass=null;if(SATOK&&Math.abs(base.t-SG.satEpoch)<14*864e5){const L=SG.satNight(base.t,p.lat,p.lon,s=>s.id==='25544')||[];pass=L.find(q=>q.vEnd>base.t+60000&&q.vStart<base.t+11*6e4)||null}
+  WK.when=base.t;WK.stops=SG.tour(base.t,p.lat,p.lon,{place:p.n,pass});WK.i=0;WK.found=new Set();WK.visited=new Set();WK.saved=false;WK.built=p.n+'|'+$('when').value;
   // the walk's own moment drives the sky while it runs
   if(!base.now||$('when').value!=='now')toast(`The Sun is still up, so this walk is for ${fmtT(base.t,p.tz)} tonight.`,5200);
   $('dots').innerHTML=WK.stops.map(()=>'<i></i>').join('')}
 function walkSky(){if(S.mode==='walk'&&WK.when)refresh(true)}
 function showStop(i,glide){if(!WK.stops.length)return;WK.i=Math.max(0,Math.min(WK.stops.length-1,i));const st=WK.stops[WK.i];
-  walkSky();const o=findObj(st.id)||st;S.target=o.id;
+  walkSky();let o=findObj(st.id)||st;WK.rose=false;WK.follow=false;
+  if(st.type==='sat'){const now=satNow();st.say=(st.intro||'')+SG.satStopSay(st.pass,now);st.dwell=Math.max(20,Math.min(300,Math.round((st.pass.vStart-now)/1000-st.say.split(' ').length/2.6+90)));
+    if(!(o.alt>=8&&o.lit))o=findObj('rise-'+st.id)||st;else{WK.rose=true;WK.follow=true}}
+  S.target=o.id;
   $('capK').textContent=`Stop ${WK.i+1} of ${WK.stops.length}${st.type==='hard'?' · challenge':''}`;
   $('capW').textContent=`${Math.round(st.alt)}° up · ${SG.dir(st.az)}`;
-  $('capT').textContent=st.type==='moon'?'The Moon':cap(st.name);$('capP').textContent=st.say;$('stepN').textContent=`${WK.i+1} / ${WK.stops.length}`;
+  $('capT').textContent=st.type==='moon'?'The Moon':cap(st.name);if(st.type==='sat')$('capK').textContent=`Stop ${WK.i+1} of ${WK.stops.length} · live`;$('capP').textContent=st.say;$('stepN').textContent=`${WK.i+1} / ${WK.stops.length}`;
   [...$('dots').children].forEach((d,j)=>{d.className=j===WK.i?'cur':WK.found.has(WK.stops[j].id)?'found':WK.visited.has(j)?'done':'';d.style.removeProperty('--p')});
   WK.visited.add(WK.i);
   if(!(S.sens.on&&S.sens.got)&&glide!==false)glideTo(o,()=>{WK.found.add(st.id);markDots()});
@@ -880,6 +1076,12 @@ function speakStop(){const st=WK.stops[WK.i],id=++WK.speakId;WK.phase='speak';
   const after=()=>{if(id!==WK.speakId||!WK.playing)return;WK.phase='dwell';WK.tEnd=performance.now()+st.dwell*1000};
   if(canSpeak){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(st.say),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en';u.rate=0.95;u.onend=after;u.onerror=after;speechSynthesis.speak(u);return}catch(e){}}
   setTimeout(after,st.say.split(' ').length*380)}
+// on the Space Station stop: say when it rises, then keep it in the middle of the view (until you drag)
+function satFollow(){if(S.mode!=='walk'||!WK.stops.length)return;const st=WK.stops[WK.i];if(!st||st.type!=='sat')return;const o=findObj(st.id);if(!o)return;
+  if(!WK.rose&&o.alt>=8&&o.lit){WK.rose=true;WK.follow=true;S.target=o.id;toast(`There it is: the Space Station, ${o.alt>18?'lighting up':'rising'} in the ${SG.dir(o.az)}.`,4200)}
+  if(WK.follow&&!S.glide&&!(S.sens.on&&S.sens.got)&&!ptrs.size&&o.alt>-2){const da=((o.az-S.view.az+540)%360)-180,k=RM.matches?1:0.08;S.view.az=norm(S.view.az+da*k);S.view.alt=Math.max(-5,Math.min(80,S.view.alt+(o.alt-S.view.alt)*k));DIRTY=true}}
+// in free look, with the real clock: a short note as a space station comes into view
+function satRing(){if(S.mode!=='point'||$('when').value!=='now'||!PASSES.length)return;const now=Date.now();for(const q of PASSES){const k=q.sid+'|'+q.vStart;if(!rung.has(k)&&now>=q.vStart&&now<q.vStart+60000){rung.add(k);toast(`${q.sat.short} is ${q.vEl0>18?'lighting up':'rising'} in the ${SG.dir(q.vAz0)} now: look up for a steady dot gliding across.`,6000)}}}
 function walkTick(now){if(S.mode!=='walk'||!WK.stops.length)return;const st=WK.stops[WK.i],cur=$('dots').children[WK.i];
   if(S.sens.on&&S.sens.got){const o=findObj(st.id);if(o&&SG.sep(CAM.f,o.v)<Math.max(4,S.fov*0.07)&&!WK.found.has(st.id)){WK.found.add(st.id);toast(`Found ${st.type==='moon'?'the Moon':cap(st.name)}!`,1800)}}
   if(WK.phase==='dwell'&&cur){const left=WK.tEnd-now,p=Math.max(0,Math.min(100,100-left/(st.dwell*10)));cur.style.setProperty('--p',p.toFixed(1)+'%');if(left<=0){WK.phase='idle';nextStop()}}}

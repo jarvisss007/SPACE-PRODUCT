@@ -292,6 +292,8 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   <ul class="sub" style="padding-left:20px;margin:0 0 10px">
     <li>Tonight means the hours when the Sun is at least 12° below your horizon (6° in summer far north). The page steps through the night every 15 minutes and offers only things that are really above the horizon then: stars and figures at least 12–20° up, planets 10° up, the Moon 5° up. The hint gives its best moment in the first four hours of darkness, or the first good moment later.</li>
     <li>The card code picks and places the squares. The same code, place and night always give the same card, so a family can play one card together by reading the code out. Each night has a shared code of its own.</li>
+    <li>The satellite square turns real when the Space Station, Tiangong, Hubble or another bright satellite makes a visible pass tonight: in sunlight, over a sky at least 6° dark, 10° up for 40 seconds or more, and brighter than about magnitude 3.5 (a rough estimate). Its hint gives the minute and the direction it appears. With no such pass the card keeps a plain "A satellite" square, because fainter ones cross every clear evening.</li>
+    <li>A card never holds two squares that are one sight: the Big Dipper, Ursa Major and Mizar and Alcor; Orion, its Belt and its Nebula; Taurus, the Bull's V and Aldebaran; the Teapot and Sagittarius; the Great Square and Pegasus; the Southern Cross and Crux; the Little Dipper and the North Star. The Pleiades stay apart from Taurus, since they are spotted on their own.</li>
     <li>The Milky Way, the Andromeda Galaxy and the Beehive appear only if you say you are somewhere dark, and only when the Sun is 18° down and the Moon is down or thin.</li>
     <li>Flashcards use a Leitner box schedule: "Good" moves a card one box up, "Easy" two, "Again" back to the start. Boxes wait 0, 1, 3, 7, 14, 30 and 60 days. Up to 8 new cards a day. A card counts as learned from the 7-day box on.</li>
   </ul>
@@ -299,6 +301,7 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
   <p class="sub" style="margin-top:8px">Every row runs the page's own maths on fixed inputs (Delhi, London and Sydney, 31 Dec 2026), so the answers do not change from day to day. They need no network beyond the page's own star file.</p>
   <h2 style="margin-top:14px;font-size:20px">Sources</h2>
   <p class="sub"><span id="skyAbout">Stars: Yale Bright Star Catalogue 5th rev. ed. (public domain). Figures and names: d3-celestial by Olaf Frohn (BSD 3-Clause).</span> Hindi names of the figures come with that file. Indian names of bright stars: the nakshatra marker stars (yogataras) as listed in <a href="tonight.html">Tonight's Sky</a>, whose identifications vary a little between texts, and Dhruva for Polaris. Planets: E. M. Standish and J. G. Williams (JPL), <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>. Sun and Moon: the short series used in Tonight's Sky (about a quarter of a degree for the Moon). Positions of the asterism stars and deep-sky sights are J2000 catalogue values. The Leitner system: Sebastian Leitner, <i>So lernt man lernen</i> (1972). Golapada runs no model of its own: every position is worked out in your browser.</p>
+  <p class="sub" id="satAbout">Satellites: the element sets CelesTrak publishes, as refreshed daily for <a href="satellite-watch.html">Satellite Watch</a>, moved with the SGP4 model (Hoots and Roehrich 1980, revised by Vallado, Crawford, Hujsak and Kelso 2006). Positions are good to about a kilometre near the orbits' date, so pass times are good to about a minute for a few days; brightness is a rough estimate.</p>
   <p class="sub">Accuracy: far better than a degree for the stars and planets, which is plenty for the eye; the times are rounded to the half hour. Clouds, trees, buildings and city lights are not known to the page, so a square may be hidden where you are.</p>
 </details>
 
@@ -424,7 +427,14 @@ function pool(N,sky,opt={}){const out=[],tz=N.tz,add=(cat,id,name,sub,ic,v,extra
   if(blue.length){const [nm,s]=blue[0];add('thing','blue','A blue star','a hot star',{k:'star',bv:-0.3,mag:0},s.v,{where:`Try ${nm}: `+hintOf(s.v,tz).l.toLowerCase()})}
   // things any clear night offers
   const d0=N.dark[0],t0=N.tw[0]||d0;
-  add('thing','satellite','A satellite','a gliding dot',{k:'sat'},null,{hint:`any way · ${hhmm(d0.t,tz)}`,where:`In the first two hours after ${hhmm(d0.t,tz)}: a steady dot gliding across, no blinking.`});
+  // a satellite: a real visible pass tonight if the page has orbits (stations first, then the first four hours of
+  // darkness, then the brightest); otherwise the honest generic square
+  const sp=opt.passes;
+  if(sp&&sp.length){const fam=q=>N.start!=null&&q.vStart<=N.start+4*36e5?0:1,b=sp.slice().sort((a,c)=>(c.station-a.station)||(fam(a)-fam(c))||(a.mag-c.mag))[0],
+      mins=Math.max(1,Math.round((b.vEnd-b.vStart)/6e4)),fade=b.vEnd<b.end-30000,up=b.vMax>=72?'almost overhead':b.vMax>=50?'high':b.vMax>=25?'halfway up the sky':'only a little way up';
+    add('thing','satellite',`${b.short} pass`,'a real pass tonight',{k:'sat'},null,{hint:`${dirS(b.vAz0)}→${dirS(b.vAz1)} · ${hm(b.vStart,tz)}`,
+      where:`At ${hm(b.vStart,tz)}, ${b.long} appears in the ${dirOf(b.vAz0)}, climbs ${up} (${Math.round(b.vMax)}°) and ${fade?"fades into Earth's shadow":'sets'} in the ${dirOf(b.vAz1)} about ${mins} minute${mins>1?'s':''} later: a steady dot gliding across, no blinking.${sp.length>1?` ${sp.length-1} more visible pass${sp.length>2?'es':''} tonight.`:''}`,pass:{t:b.vStart,sid:b.sid},must:true})}
+  else add('thing','satellite','A satellite','a gliding dot',{k:'sat'},null,{hint:`any way · ${hhmm(d0.t,tz)}`,where:sp?`None of the bright satellites this page follows makes a visible pass here tonight, but fainter ones cross every clear evening. In the first two hours after ${hhmm(d0.t,tz)}, look for a steady dot gliding across, no blinking.`:`In the first two hours after ${hhmm(d0.t,tz)}: a steady dot gliding across, no blinking.`});
   add('thing','meteor','A shooting star','blink and it is gone',{k:'meteor'},null,{hint:'overhead · later',where:'Lie back and wait: a few an hour on any clear night, more after midnight.'});
   add('thing','plane','A blinking plane','not a star!',{k:'plane'},null,{hint:'any way',where:'Red, green and white lights that blink, and a hum: a plane, not a star.'});
   if(N.set){const az=norm(N.set.sunAz+180);add('thing','venusbelt','Pink sky band','the Belt of Venus',{k:'belt'},null,{hint:`${dirS(az)} · ${hhmm(N.set.t+15*6e4,tz)}`,where:`Just after sunset, look ${dirOf(az)}, low down, around ${hhmm(N.set.t+15*6e4,tz)}: a pink band above Earth's blue shadow.`})}
@@ -450,10 +460,14 @@ const nextSeeds=(s,n)=>{const o=[];let h=hash(s);while(o.length<n){h=hash(String
 function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // the card: balanced picks from each kind (round-robin with caps), shuffled into 24 squares around a free centre
 const CAP={moon:2,planet:5,star:6,fig:7,ast:5,thing:5},ORDER=['moon','planet','star','fig','ast','thing'];
-function card(items,seed){const r=rng(hash(seed)),by={};for(const c of ORDER)by[c]=shuffle(items.filter(i=>i.cat===c).sort((a,b)=>a.id<b.id?-1:1),r);
-  const pick=[],used={};for(const c of ORDER)used[c]=0;
-  let more=true;while(pick.length<24&&more){more=false;for(const c of ORDER){if(pick.length>=24)break;if(used[c]<CAP[c]&&by[c].length){pick.push(by[c].shift());used[c]++;more=true}}}
-  if(pick.length<24){const rest=shuffle(ORDER.flatMap(c=>by[c]),r);while(pick.length<24&&rest.length)pick.push(rest.shift())}
+// squares that are really one sight (finding one finds the other): a card holds at most one from each group.
+// The Pleiades stay apart from Taurus: a cluster you spot on its own, not the Bull's shape.
+const SAME=[['c-UMa','a-dipper','a-mizar'],['c-Ori','a-belt','a-nebula'],['c-Tau','a-hyades','s-Aldebaran'],['c-Sgr','a-teapot'],['c-Peg','a-square'],['c-Cru','a-cross'],['c-UMi','s-Polaris']];
+const GRP=new Map(SAME.flatMap((g,i)=>g.map(id=>[id,i])));
+function card(items,seed){const r=rng(hash(seed)),by={};for(const c of ORDER){const l=shuffle(items.filter(i=>i.cat===c).sort((a,b)=>a.id<b.id?-1:1),r);by[c]=[...l.filter(i=>i.must),...l.filter(i=>!i.must)]}  // a real satellite pass is on every card
+  const pick=[],used={},gu=new Set(),okG=it=>!GRP.has(it.id)||!gu.has(GRP.get(it.id)),take=it=>{pick.push(it);if(GRP.has(it.id))gu.add(GRP.get(it.id))};for(const c of ORDER)used[c]=0;
+  let more=true;while(pick.length<24&&more){more=false;for(const c of ORDER){if(pick.length>=24)break;if(used[c]<CAP[c]){while(by[c].length&&!okG(by[c][0]))by[c].shift();if(by[c].length){take(by[c].shift());used[c]++;more=true}}}}
+  if(pick.length<24){const rest=shuffle(ORDER.flatMap(c=>by[c]),r);while(pick.length<24&&rest.length){const it=rest.shift();if(okG(it))take(it)}}
   const sq=shuffle(pick,r);const cells=[];for(let i=0;i<25;i++)cells.push(i===12?{id:'free',cat:'free',name:'Look up!',sub:'free square'}:sq[i<12?i:i-1]||{id:'free'+i,cat:'free',name:'Free',sub:'free square'});
   return {seed,cells,short:pick.length<24}}
 const LINES=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],[0,6,12,18,24],[4,8,12,16,20]];
@@ -536,6 +550,30 @@ function fit(pts,w,h,pad){const f=projector(pts),xy=pts.map(([ra,dec])=>f(ra,dec
   const m=(ra,dec)=>{const [x,y,c]=f(ra,dec);return [ox+s*x,oy+s*y,c]};m.s=s;m.f=f;return m}
 
 // ---- checks on fixed inputs (no network; the star catalogue is needed for the rows that use it) ----
+// ---- satellites: Satellite Watch's daily orbit snapshot (written in at build time), SGP4 from tools/lib/sats.js ----
+const TLE=/*golapada-tle*/null;
+const SATSUN=(()=>{const RE=6378.137;/*golapada-satsun*/
+  return typeof sunECI==='function'&&typeof sunlit==='function'?{sunECI,sunlit}:null})();
+/*golapada-lib:sats*/
+const SATS=(Array.isArray(TLE)?TLE:[]).map(r=>{const s=gpSatParse(r[0],r[1],r[2],r[3]);if(s)Object.assign(s,{short:String(r[4]||r[0]),long:String(r[5]||r[0]),m0:isFinite(+r[6])?+r[6]:3});return s}).filter(Boolean);
+const satEpoch=SATS.length?Math.max(...SATS.map(s=>s.epoch)):null;
+// visible passes tonight: in sunlight, the sky at least 6° dark, 10° up for 40 s or more, and an estimated
+// magnitude brighter than 3.5 (easy from a town). null = no orbits on this copy, or orbits more than 14 days from the night
+function satPasses(N,sats,sun){sats=sats||SATS;sun=sun||SATSUN;if(!sun||!sats.length)return null;if(N.level==null||!N.tw.length)return [];const t0=N.tw[0].t,t1=N.tw[N.tw.length-1].t,out=[];if(Math.abs(t0-Math.max(...sats.map(s=>s.epoch)))>14*864e5)return null;  // orbits too old (or too new) to trust a pass time
+  for(const s of sats)for(const q of gpSatPasses(s,t0,t1,N.lat,N.lon,sun,s.m0))if(q.vis&&q.vEnd-q.vStart>=40000&&q.mag<3.5)out.push({...q,short:s.short,long:s.long,sid:s.id,station:s.group==='station'});
+  return out.sort((a,b)=>a.vStart-b.vStart)}
+const hm=(ms,tz)=>{const r=Math.round(ms/6e4)*6e4,x=new Date(r+tzOff(tz,r)),h=x.getUTCHours(),m=x.getUTCMinutes();return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}`};
+function satChecks(ok,sky){
+  gpSatChecks(ok,TLE,SATS,SATSUN);
+  if(!sky)return;const N=night('2026-12-31',28.61,77.21,'Asia/Kolkata'),fake=[{vStart:N.start+3600e3,vEnd:N.start+3600e3+300e3,end:N.start+3600e3+300e3,vAz0:270,vAz1:60,vMax:61,mag:-3,short:'ISS',long:'the International Space Station',sid:'25544',station:true}];
+  const pr=pool(N,sky,{passes:fake}).find(i=>i.id==='satellite'),pn=pool(N,sky,{passes:[]}).find(i=>i.id==='satellite');
+  ok('Bingo: a visible pass tonight names the satellite; none keeps the plain square','"ISS pass" with its direction and minute; "A satellite", honest wording',`"${pr.name}", ${pr.hint}; "${pn.name}"`,pr.name==='ISS pass'&&pr.hint==='W→NE · '+hm(fake[0].vStart,'Asia/Kolkata')&&pn.name==='A satellite'&&/None of the bright/.test(pn.where));
+  const cf=['KOLA','MIRA','TXLT'].map(k=>card(pool(N,sky,{passes:fake}),k).cells.some(c=>c.name==='ISS pass'));
+  ok('Bingo: a real pass is on every card that night','on all three test cards',cf.map(x=>x?'on':'missing').join(', '),cf.every(Boolean));
+  const places=[[28.61,77.21,'Asia/Kolkata'],[51.51,-0.13,'Europe/London'],[-33.87,151.21,'Australia/Sydney'],[40.71,-74.01,'America/New_York'],[34.15,77.58,'Asia/Kolkata']];let n=0,bad=null;
+  for(const [la,lo,tz] of places)for(const d of ['2026-12-31','2027-03-15','2027-08-10']){const Pp=pool(night(d,la,lo,tz),sky,{dark:la===34.15});if(Pp.length<8)continue;for(let k=0;k<12;k++){const c=card(Pp,seedFrom(hash(d+k+la))),seen=new Map();n++;
+    for(const x of c.cells)if(GRP.has(x.id)){const gi=GRP.get(x.id);if(seen.has(gi)){bad=`${seen.get(gi)} + ${x.name}`}else seen.set(gi,x.name)}}}
+  ok('No card holds two squares of one sight (Big Dipper / Ursa Major / Mizar; Orion / Belt / Nebula; Taurus / V / Aldebaran…)',`none in any card`,bad?`clash: ${bad}`:`none in ${n} cards (5 places, 3 nights, 12 codes)`,!bad&&n>=100)}
 function checks(sky){const rows=[],ok=(c,e,v,pass)=>rows.push([c,e,v,!!pass]);
   const DL=[28.61,77.21,'Asia/Kolkata'],N1=night('2026-12-31',...DL);
   ok('Night of 31 Dec 2026, Delhi: properly dark (Sun 12° down) from','about 6:30 pm to 6:30 am (to the half hour)',`${hhmm(N1.start,DL[2])} to ${hhmm(N1.end,DL[2])}`,Math.abs(new Date(N1.start+tzOff(DL[2],N1.start)).getUTCHours()*60+new Date(N1.start+tzOff(DL[2],N1.start)).getUTCMinutes()-18*60-30)<=30);
@@ -552,7 +590,7 @@ function checks(sky){const rows=[],ok=(c,e,v,pass)=>rows.push([c,e,v,!!pass]);
   ok('Bingo lines: the top row and the diagonal through the free centre','top row + diagonal',ln.map(i=>LNAME[i]).join(' + ')||'none',ln.length===2&&ln.includes(0)&&ln.includes(10));
   const bad=readStore('{"v":1,"b":{"seed":"kola","date":"x","st":[1]},"f":{"deck":"evil","c":{"c:Ori":[9,1,1],"x:<b>":[1,1,1],"s:Vega":[2,500,3]}}}');
   ok('Saved data is checked before use (bad values dropped)','bad card and deck dropped; Vega kept',`card ${bad.b?'kept':'dropped'}, deck ${bad.f.deck}, cards ${Object.keys(bad.f.c).join(' ')}`,!bad.b&&bad.f.deck==='fam'&&Object.keys(bad.f.c).join()==='s:Vega');
-  if(!sky){ok('Star catalogue','loaded','not loaded',false);return rows}
+  if(!sky){ok('Star catalogue','loaded','not loaded',false);satChecks(ok,null);return rows}
   const P=pool(N1,sky),c1=card(P,'KOLA'),c2=card(P,'KOLA'),c3=card(P,'MIRA');
   const ids=c1.cells.map(c=>c.id);
   ok('Delhi, 31 Dec 2026, code KOLA: 25 squares, free centre, none repeated','25 / centre free / 25 different',`${ids.length} / centre ${c1.cells[12].id} / ${new Set(ids).size} different`,ids.length===25&&c1.cells[12].id==='free'&&new Set(ids).size===25);
@@ -570,10 +608,11 @@ function checks(sky){const rows=[],ok=(c,e,v,pass)=>rows.push([c,e,v,!!pass]);
   ok('No Moon square on a night the Moon is down (new Moon, 9 Dec 2026)','no Moon square',PM.some(i=>i.id==='moon')?'Moon offered':'none',!PM.some(i=>i.id==='moon'));
   const all=cards(sky);ok('All 88 deck: every official constellation once','88',String(deckOf(all,'all',N1).length),deckOf(all,'all',N1).length===88);
   const m=fit(AST.dipper.p,100,100,10),[axD]=m(165.93,61.75),[axK]=m(206.89,49.31),[,yN]=m(206.89,60),[,yS]=m(206.89,40);
+  satChecks(ok,sky);
   ok('Star patterns are drawn as the sky looks: north up, east on the left','Alkaid (east) left of Dubhe; north above',`Alkaid x ${axK.toFixed(0)}, Dubhe x ${axD.toFixed(0)}; north y ${yN.toFixed(0)} < ${yS.toFixed(0)}`,axK<axD&&yN<yS);
   return rows}
 
-return {D,norm,jdOf,sun,moon,moonPhase,planet,altaz,aa,tzOff,wall,ymd,addDay,hhmm,night,tonight,seen,pool,card,okSeed,nightSeed,nextSeeds,seedFrom,hash,rng,AB,LINES,LNAME,lines,
+return {SATS,satPasses,satEpoch,SAME,GRP,hm,D,norm,jdOf,sun,moon,moonPhase,planet,altaz,aa,tzOff,wall,ymd,addDay,hhmm,night,tonight,seen,pool,card,okSeed,nightSeed,nextSeeds,seedFrom,hash,rng,AB,LINES,LNAME,lines,
   IV,review,nextIv,ivWords,dueList,learned,NEW_PER_DAY,readStore,writeStore,cards,deckOf,upTonight,bestMonth,fallbackHook,fit,projector,consFig,checks,dirOf,height,AST,FAM,EASY,PLN}})();
 </script>
 
@@ -644,7 +683,7 @@ const STAMP_SVG=`<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stro
 // ---- bingo ----
 const cv=$('fx'),fxg=cv.getContext('2d');
 function nightLabel(){return new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(N.date+'T12:00:00Z'))}
-function compute(){const p=place();N=SG.tonight(Date.now(),p.lat,p.lon,p.tz);POOL=SG.pool(N,SKY,{dark:$('darkOn').checked})}
+function compute(){const p=place();N=SG.tonight(Date.now(),p.lat,p.lon,p.tz);POOL=SG.pool(N,SKY,{dark:$('darkOn').checked,passes:SG.satPasses(N)})}
 function deal(seed,keep){SEED=seed;CARD=SG.card(POOL,seed);STAMP=new Set([12]);
   if(keep&&store.b&&store.b.seed===seed&&store.b.date===N.date)for(const i of store.b.st)STAMP.add(i);
   sel=-1;renderBoard();$('bCode').textContent=seed}
@@ -687,7 +726,7 @@ $('bPrint').addEventListener('click',()=>{if(!CARD||!CARD.cells.length)return;co
   const back=[1,0,3,2].map(k=>{const c=cs[k],cells=[];for(let r=0;r<5;r++)for(let col=4;col>=0;col--)cells.push(c.cells[r*5+col]);
     return `<div class="pc"><div class="ph"><span>Where to look</span><span>Card <b>${c.seed}</b></span></div><div class="pl"><span>O</span><span>G</span><span>N</span><span>I</span><span>B</span></div><div class="pg hint">${cells.map(q=>`<div><b>${gpEsc(q.name)}</b><span>${gpEsc(q.cat==='free'?'Free!':(q.hint||''))}</span></div>`).join('')}</div></div>`});
   $('printSheet').innerHTML=`<section class="pp"><h1>Sky Bingo · ${gpEsc(p.n)}</h1><p class="ps">Night of ${gpEsc(when)}. Cross off a square when you see it; five in a row wins. Print on both sides, flipping on the long edge: each square's "where to look" lands behind it. Made at golapada for this place and night.</p><div class="p4">${front.join('')}</div></section>`+
-    `<section class="pp"><h1>Where to look tonight</h1><p class="ps">Direction and time for each square, from ${gpEsc(p.n)}. Times are rounded to the half hour; clouds and buildings are not known.</p><div class="p4">${back.join('')}</div></section>`;
+    `<section class="pp"><h1>Where to look tonight</h1><p class="ps">Direction and time for each square, from ${gpEsc(p.n)}. Times are rounded to the half hour (a satellite pass to the minute); clouds and buildings are not known.</p><div class="p4">${back.join('')}</div></section>`;
   document.body.classList.add('gp-print');const off=()=>{document.body.classList.remove('gp-print');removeEventListener('afterprint',off)};addEventListener('afterprint',off);print()});
 
 // ---- flashcards ----

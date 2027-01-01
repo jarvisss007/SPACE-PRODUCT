@@ -26,6 +26,7 @@ LABS = [
  ("sky-guide.html","Sky Guide","Hold up your phone and the real sky appears where you point: stars, planets, the Moon at its true phase, every one named. Or take a ten-minute spoken Sky Walk round tonight's sky, with heights in fists and hand spans.","tonight learn","night",'#9ee7ff'),
  ("star-party.html","Star Party Kit","Host a sky evening for a class, a family or a temple group: pick the best night by the Moon and the planets, then print a poster, a minute-by-minute plan for the host, a sky map, a Moon page, a kids' worksheet and a checklist, all worked out for your place.","tonight learn","night",'#ffb86b'),
  ("sky-games.html","Sky Games","Two games from the real night sky. Sky Bingo deals a card from what is really up over your town tonight: tap to stamp, five in a row wins, share the four-letter code so the family plays one card, or print four. Flashcards teach the constellations and bright stars a few minutes a day.","tonight learn","night",'#ff9ec4'),
+ ("my-year.html","Your Year in the Sky","Your year with the sky as a story, card by card: the Moons you saw, your passport stamps, the constellations you drew, riddles, letters and capsules, then what the sky did over your town. Save each card or one poster. Made only from what this phone saved.","tonight learn","night",'#e8c46a'),
  ("stars.html","Connect the Stars","Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.","tonight learn","night",'#74c7ff'),
  ("earth-from-above.html","Earth from Above","Today's photographs of the whole sunlit Earth from NASA's camera 1.5 million km away. Spin the day and find India.","tonight explore","",'#6ec3ff'),
  ("space-weather.html","Space Weather Now","Live from NOAA and NASA: the Sun right now, solar flares, the solar wind and storm levels, plus a storm launcher that predicts when a solar cloud hits Earth.","tonight explore learn india","energy",'#ffb347'),
@@ -220,9 +221,55 @@ _g1 = _t.index("\n", _t.index("function altaz(", _g0))
 PLANETS_JS = (Path(__file__).resolve().parent / "lib" / "planets.js").read_text(encoding="utf-8").strip() + "\n" + _t[_g0:_g1]
 TODAY_JS = (Path(__file__).resolve().parent / "today.js").read_text(encoding="utf-8").replace("@@MOON@@", _k[_a:_b]).replace("@@PLANETS@@", PLANETS_JS)
 e = html.escape
-cards = "\n".join(
-  f'      <a class="lab" href="{f}" data-use="{u}" data-topic="{tp}" data-text="{e((t+" "+d).lower())}" style="--acc:{c}"><b>{e(t)}</b><span>{e(d)}</span><em>{" · ".join(dict(USES)[x] for x in u.split())}</em></a>'
-  for f,t,d,u,tp,c in LABS)
+# The labs, tidied: six favourites to start with, then every lab in one of a few topic groups (closed until
+# opened, or opened by the search). A lab not named in GROUP_OF goes to the group of its first use.
+START = [
+ ("sky-guide.html","Point your phone at the sky and it names what you see.","guide"),
+ ("tonight.html","The planets, the Moon and the space station from your town.","tonight"),
+ ("riddle.html","One riddle a day from the real sky. Keep your streak.","riddle"),
+ ("postcard.html","Tonight's sky, or the night someone was born, as a poster.","postcard"),
+ ("moon-diary.html","Look up each night and watch a whole Moon cycle fill in.","diary"),
+ ("cosmic-calendar.html","All 13.8 billion years squeezed into one calendar year.","calendar"),
+]
+ICONS = {  # small line drawings for the Start here tiles (24 x 24, stroke only)
+ "guide": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ "tonight": '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/><path d="M17 3v3M15.5 4.5h3"/>',
+ "riddle": '<path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8V15"/><circle cx="12" cy="18.5" r=".6"/><circle cx="12" cy="12" r="10"/>',
+ "postcard": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M14 9h4M14 12h4M6 15l3-4 2 2 2-3"/>',
+ "diary": '<path d="M15 4a8 8 0 1 0 0 16 6.5 8 0 0 1 0-16z"/><path d="M19 6v.01M21 11v.01M19 17v.01"/>',
+ "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2.2"/>',
+}
+GROUPS = [
+ ("sky","Tonight’s sky","Find it, learn it and keep it: the real sky over your town.",'#9db8ff'),
+ ("make","Make and play","Music, art and letters from the sky, a sundial, and the universe in one year.",'#e8c46a'),
+ ("missions","Missions and rockets","Fly India’s and the world’s spacecraft, from lift-off to landing.",'#ffa24a'),
+ ("earth","Live Earth and the Sun","Weather, fires, quakes, storms on the Sun and asteroids passing, from public data.",'#5aa9ff'),
+ ("universe","The universe","Telescopes, other worlds, black holes and the great discoveries.",'#b6a4ff'),
+ ("heritage","India’s sky heritage, and you","Aryabhata, the Vedas and Nalanda, astrology and numerology, and pages for teachers.",'#ff9933'),
+]
+GROUP_OF = {
+ **{f: "sky" for f in ("tonight.html passport.html riddle.html postcard.html moon-diary.html my-sky.html time-capsule.html sky-year.html "
+                      "sky-guide.html star-party.html sky-games.html stars.html meteor-showers.html eclipse-lab.html satellite-watch.html").split()},
+ **{f: "make" for f in "sky-music.html orbit-art.html light-mail.html sundial.html cosmic-calendar.html".split()},
+ **{f: "earth" for f in "earth-from-above.html space-weather.html asteroid-watch.html planetary-defense-lab.html me.html weather-outdoors.html live-earth.html facts.html".split()},
+ **{f: "universe" for f in "one-sky-lab.html telescope-lab.html voyager-now.html solar-system-lab.html milky-way-atlas.html exoplanet-explorer.html black-holes.html comets.html discoveries.html".split()},
+ **{f: "heritage" for f in "astrology.html aryabhata-lab.html indian-astronomy-vedas.html nalanda.html old-records.html personality.html teachers.html".split()},
+}
+FIRST_USE = {"tonight": "sky", "learn": "universe", "explore": "universe", "mission": "missions", "india": "missions", "ancient": "heritage"}
+group_of = lambda f, u: GROUP_OF.get(f) or FIRST_USE.get(u.split()[0], "universe")
+CARD = {f: (t, d, c) for f, t, d, u, tp, c in LABS}
+for f, *_ in START:
+    assert f in CARD, f"Start here: {f} has no card"
+card = lambda f,t,d,u,tp,c: (f'<a class="lab" href="{f}" data-use="{u}" data-topic="{tp}" data-text="{e((t+" "+d).lower())}" style="--acc:{c}">'
+                             f'<b>{e(t)}</b><span>{e(d)}</span><em>{" · ".join(dict(USES)[x] for x in u.split())}</em></a>')
+groups_html = "\n".join(
+  f'      <details class="grp" data-g="{k}" style="--acc:{c}"><summary><b>{e(n)}</b><span>{e(d)}</span><em class="gn">{sum(1 for r in LABS if group_of(r[0], r[3]) == k)} labs</em></summary>'
+  f'<div class="grid">' + "".join(card(*r) for r in LABS if group_of(r[0], r[3]) == k) + '</div></details>'
+  for k, n, d, c in GROUPS)
+assert sum(groups_html.count(f'href="{f}"') for f, *_ in LABS) >= len(LABS)
+starts_html = "".join(
+  f'<a class="st" href="{f}" style="--acc:{CARD[f][2]}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[ic]}</svg><b>{e(CARD[f][0])}</b><span>{e(why)}</span></a>'
+  for f, why, ic in START)
 TITLE = TITLE_ALL
 for _k, _n, _d, _c, steps in PATHS:
     for f, _ in steps:
@@ -232,52 +279,124 @@ paths_html = "\n".join(
   + "".join(f'<li data-f="{f}"><a href="{f}"><b>{e(TITLE[f])}</b><span>{e(why)}</span></a></li>' for f, why in steps)
   + '</ol></details>'
   for k, n, d, c, steps in PATHS)
-chips = "".join(f'<button type="button" class="chip" data-f="{k}" aria-pressed="{str(k=="all").lower()}">{e(v)}</button>' for k,v in USES)
 topics = "\n".join(
-  f'      <div class="topic"><h3>{e(n)}</h3><p>{e(d)}</p><div class="tl">' + "".join(f'<a href="{f}">{e(t)}</a>' for f,t,_,_,tp,_ in LABS if k in tp.split()) + (f'<a class="ws" href="worksheets.html?topic={WS[k]}">Printable worksheet</a>' if k in WS else '') + '</div></div>'
+  f'      <div class="topic"><h4>{e(n)}</h4><p>{e(d)}</p><div class="tl">' + "".join(f'<a href="{f}">{e(t)}</a>' for f,t,_,_,tp,_ in LABS if k in tp.split()) + (f'<a class="ws" href="worksheets.html?topic={WS[k]}">Printable worksheet</a>' if k in WS else '') + '</div></div>'
   for k,n,d in TOPICS)
+# the daily ring: five circles that read other pages' own records on this phone (never written here)
+RING = [("rcRiddle","riddle.html","Sky Riddle","Today’s riddle"),("rcDiary","moon-diary.html","Moon Diary","Look up tonight"),
+        ("rcCards","sky-games.html","Flashcards","Learn a few"),("rcCosmic","cosmic-calendar.html","Cosmic day","Collect today"),
+        ("rcPass","passport.html","Passport","Ink a stamp")]
+ring_html = "".join(
+  f'<li><a class="rc" id="{i}" href="{f}"><span class="rw"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="20"/><circle class="rv" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="0 100" style="opacity:0"/></svg><i aria-hidden="true">+</i></span>'
+  f'<b>{e(n)}</b><span class="rs">{e(s)}</span></a></li>' for i, f, n, s in RING)
+HOME_JS = (Path(__file__).resolve().parent / "home.js").read_text(encoding="utf-8")
+HOME_CSS = r'''
+/* the Tonight hero */
+.hx{position:relative;overflow:hidden;border:1px solid #18243a;border-radius:18px;padding:20px 18px 16px;margin-top:14px;background:#050913;isolation:isolate}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hx-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.brand{display:flex;align-items:baseline;gap:10px}.brand .deva{font-family:var(--deva);color:var(--gold);font-size:20px;line-height:1}
+.brand h1{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.2em;text-transform:uppercase;margin:0;color:#dfe6ee}
+.hx-place{margin:0;font-size:13.5px;color:#aab6c4}.hx-place b{color:var(--ink);font-weight:600}.hx-place a{color:var(--lox)}
+.hx-kick{margin:22px 0 6px;font:700 13px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hx-line{font-family:var(--display);font-weight:700;font-size:clamp(32px,6.4vw,62px);line-height:.98;margin:0;text-transform:uppercase;letter-spacing:.005em;max-width:20ch;text-wrap:balance}
+.hx-line i{font-style:normal;color:var(--gold);padding:0 .18em;opacity:.8}
+.hx-src{margin:8px 0 0;font-size:12.5px;color:var(--dim)}
+.hx-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;margin-top:20px}
+.hx-moon{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#hxMoon{width:168px;height:168px;display:block}
+.hx-moon figcaption{font-size:13.5px;color:#c3ccd6;line-height:1.4}.hx-moon figcaption b{display:block;font:700 17px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.hx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hx-list a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-decoration:none;color:var(--ink);background:rgba(11,16,23,.66);backdrop-filter:blur(4px);border:1px solid #1f2c3f;border-radius:12px;padding:10px 14px;transition:border-color .15s,transform .15s}
+.hx-list a:hover{border-color:#3a5070;transform:translateX(2px)}
+.hx-list svg{grid-row:1/3;width:40px;height:40px}.hx-list .cmp{fill:none;stroke:#2b3b52;stroke-width:1.5}.hx-list .arw{fill:var(--gold)}
+.hx-list b{font:700 21px var(--display);text-transform:uppercase;line-height:1.05;letter-spacing:.02em}
+.hx-list time{grid-column:3;grid-row:1;font:700 16px var(--display);color:var(--gold);letter-spacing:.04em;white-space:nowrap}
+.hx-list span{grid-column:2/4;font-size:13.5px;color:#b9c4d0}.hx-list em{font-style:normal;color:#8f9bab}
+.hx-list .empty{color:#c3ccd6;font-size:14.5px;background:rgba(11,16,23,.66);border:1px dashed #2b3b52;border-radius:12px;padding:12px 14px}
+.hx-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.hx-next{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;color:var(--ink);background:rgba(182,164,255,.10);border:1px solid rgba(182,164,255,.45);border-radius:999px;padding:8px 16px}
+.hx-next small{font:700 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}.hx-next b{font:700 17px var(--display);text-transform:uppercase;letter-spacing:.03em}.hx-next span{font-size:13.5px;color:#c3ccd6}
+.hx-next:hover{border-color:var(--violet)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;text-decoration:none;min-height:40px}
+.cta.main{background:var(--gold);color:#1b1404}.cta.alt{border:1px solid #3a4a60;color:var(--ink);background:rgba(11,16,23,.6)}
+/* the daily ring */
+.ring{margin:18px 0 0;padding:14px 0 0;border-top:1px solid #1a2637}
+.ring h3{margin:0 0 10px;font:700 12.5px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.ring h3 span{letter-spacing:.02em;text-transform:none;font:400 12.5px var(--body);margin-left:6px}
+.ring ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:640px}
+.rc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;text-decoration:none;color:var(--ink);padding:6px 2px;border-radius:12px;min-width:0}
+.rc:hover{background:rgba(255,255,255,.04)}
+.rw{position:relative;width:52px;height:52px;margin-bottom:2px}.rw i{position:absolute;inset:0;display:grid;place-items:center;font:700 17px var(--display);font-style:normal;color:#9fb0c4}
+.rc svg{width:100%;height:100%;transform:rotate(-90deg);display:block}.rc.done .rw i{color:#8fe3b8}.rc .rt{fill:rgba(11,16,23,.6);stroke:#24324a;stroke-width:4}
+.rc .rv{fill:none;stroke:var(--rk,#74c7ff);stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .8s ease}
+.rc b{font:700 14px var(--display);text-transform:uppercase;letter-spacing:.03em;line-height:1.1}.rc .rs{font-size:12px;color:#9aa7b8;line-height:1.25}
+.rc.done .rs{color:#8fe3b8}
+/* the labs, tidied */
+.st-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:0 0 18px}
+.st{position:relative;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 16%,var(--panel2)),var(--panel) 70%);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;transition:transform .15s,border-color .15s}
+.st:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.st svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.st b{font:700 20px var(--display);text-transform:uppercase;line-height:1.05}.st span{font-size:13.5px;color:#c3ccd6}
+.groups{display:flex;flex-direction:column;gap:8px}
+.grp{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;min-width:0}
+.grp>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:13px 16px;align-items:center}
+.grp>summary::-webkit-details-marker{display:none}.grp>summary:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+.grp>summary b{font:700 21px var(--display);text-transform:uppercase;line-height:1.1}
+.grp>summary span{grid-column:1;font-size:13.5px;color:#aeb9c6}
+.grp>summary .gn{grid-column:2;grid-row:1/3;font-style:normal;font-size:12.5px;font-weight:600;color:var(--acc);white-space:nowrap}
+.grp>summary .gn::after{content:"  ▸";color:var(--dim)}.grp[open]>summary .gn::after{content:"  ▾"}
+.grp>.grid,.grp>.paths,.grp>.topics,.grp>.gi{padding:0 14px 14px}
+.grp.alt{border-left-color:#3a4a60}
+.about{border-top:1px solid var(--line);padding-top:8px}.about>summary{cursor:pointer;color:var(--lox);font-weight:600;padding:8px 0}
+.about>summary:focus-visible{outline:2px solid var(--lox);outline-offset:2px}.about p{color:#c3ccd6;max-width:75ch}
+table.chk{border-collapse:collapse;font-size:13.5px;width:100%;margin-top:10px}table.chk td,table.chk th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.chk th{color:var(--dim);font-weight:600}td.ok{color:#8fe3b8}td.bad{color:#ff8a7a}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+@media (max-width:640px){
+ .hx{padding:16px 14px 12px;border-radius:14px}.hx-kick{margin-top:16px}
+ .hx-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .hx-moon{flex-direction:row;text-align:left;gap:14px}#hxMoon{width:96px;height:96px;flex:none}
+ .hx-list em{display:none}.hx-line{font-size:clamp(30px,8.6vw,40px)}
+ .hx-list a{padding:9px 12px;grid-template-columns:34px minmax(0,1fr) auto}.hx-list svg{width:34px;height:34px}.hx-list b{font-size:19px}
+ .rw{width:46px;height:46px}.rc b{font-size:12.5px}.rc .rs{font-size:11px}.ring ul{gap:2px}
+ .st-row{grid-template-columns:repeat(2,minmax(0,1fr))}.st b{font-size:18px}.st span{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.hx-list a,.st,.lab,.rc .rv{transition:none}.hx-list a:hover,.st:hover,.lab:hover{transform:none}}
+@media print{html,body{background:#fff!important;color:#000}.hx,.ring,#today,.groups,.st-row,#sky{display:none}}
+'''
 page = f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Golapada</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
 <style>
-/* Layout: a front door. A sky hero with the name and two ways in, then the labs filtered by what you want to do, then the same labs by school topic, then what makes them trustworthy. Single dark look. */
+/* Layout: three things. Tonight over your place (with your daily ring), today in space, and the labs: six to start with,
+   the rest in closed topic groups. What the site is and the home page's checks sit in one closed box at the foot. Single dark look. */
 :root{{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--flame:#ffa24a;--lox:#74c7ff;--gold:#e8c46a;--violet:#b6a4ff;--mars:#e0774a;--saffron:#ff9933;
   --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--deva:"Tiro Devanagari Sanskrit","Noto Serif Devanagari",serif}}
 html,body{{background:var(--void)}}body{{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}}*{{box-sizing:border-box}}
-.wrap{{max-width:1180px;margin:0 auto;padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}}
-.hero{{position:relative;min-height:min(78vh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding:56px 0 28px;overflow:hidden}}
-#sky{{position:absolute;inset:0;width:100%;height:100%;z-index:0}}
-.hero>*:not(canvas){{position:relative;z-index:1}}
-.deva{{font-family:var(--deva);font-size:clamp(28px,5vw,44px);color:var(--gold);line-height:1;margin:0 0 6px}}
-h1{{font-family:var(--display);font-weight:700;font-size:clamp(56px,12vw,128px);line-height:.86;margin:0;letter-spacing:.01em;text-transform:uppercase}}
-.lede{{font-size:clamp(17px,2.1vw,21px);max-width:44ch;color:#d5dde6;margin:14px 0 6px}}
-.meaning{{font-size:13.5px;color:var(--dim);max-width:62ch;margin:0 0 18px}}
-.ctas{{display:flex;flex-wrap:wrap;gap:10px}}
-.cta{{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;text-decoration:none}}
-.cta.main{{background:var(--gold);color:#1b1404}}.cta.alt{{border:1px solid #3a4a60;color:var(--ink);background:rgba(11,16,23,.6)}}
-.cta:focus-visible,.chip:focus-visible,.lab:focus-visible,#q:focus-visible{{outline:2px solid var(--lox);outline-offset:2px}}
+.wrap{{max-width:1180px;margin:0 auto;padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:34px}}
+.cta:focus-visible,.lab:focus-visible,.st:focus-visible,.rc:focus-visible,.hx-list a:focus-visible,.hx-next:focus-visible,#q:focus-visible{{outline:2px solid var(--lox);outline-offset:2px}}
 h2{{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,34px);margin:0 0 6px;text-transform:uppercase}}
 .sub{{color:var(--dim);margin:0 0 14px;max-width:70ch}}
-.bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}}
-.chip{{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:#c3ccd6;border-radius:999px;padding:7px 13px;font-size:13.5px}}
-.chip[aria-pressed="true"]{{background:var(--ink);color:#0a0d12;border-color:var(--ink)}}
-#q{{font:inherit;flex:1 1 220px;min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px}}
+.bar{{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}}
+#q{{font:inherit;flex:1 1 220px;min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px}}
+#qn{{font-size:13px;color:var(--dim)}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}}
 .lab{{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:10px;padding:16px;min-width:0;transition:transform .15s,border-color .15s,box-shadow .15s}}
 .lab:hover{{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.45);border-color:#2c3a4d;border-top-color:var(--acc)}}
-.lab b{{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.05;text-transform:uppercase}}.lab span{{font-size:14px;color:#c3ccd6}}.lab em{{font-style:normal;font-size:12px;color:var(--dim);margin-top:auto;padding-top:6px}}
-.lab[hidden]{{display:none}}
+.lab b{{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.05;text-transform:uppercase}}.lab span{{font-size:14px;color:#c3ccd6}}.lab em{{font-style:normal;font-size:12px;color:var(--dim);margin-top:auto;padding-top:6px}}
+.lab[hidden],.grp[hidden]{{display:none}}
 #none{{color:var(--dim)}}
-.topics{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}}
-.topic{{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}}.topic h3{{margin:0 0 4px;font-family:var(--display);font-size:20px;text-transform:uppercase}}.topic p{{margin:0 0 10px;font-size:13.5px;color:#c3ccd6}}
-.tl{{display:flex;flex-wrap:wrap;gap:6px}}.tl a{{font-size:13px;color:var(--ink);text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}}.tl a:hover{{border-color:var(--lox)}}.tl a.ws{{background:rgba(168,230,161,.12);border-color:#3f6b3a;color:#cdeec8}}
+.topics{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}}
+.topic{{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px}}.topic h4{{margin:0 0 4px;font-family:var(--display);font-size:20px;text-transform:uppercase}}.topic p{{margin:0 0 10px;font-size:13.5px;color:#c3ccd6}}
+.tl{{display:flex;flex-wrap:wrap;gap:6px}}.tl a{{font-size:13px;color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px}}.tl a:hover{{border-color:var(--lox)}}.tl a.ws{{background:rgba(168,230,161,.12);border-color:#3f6b3a;color:#cdeec8}}
 .trust{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}}.trust div{{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}}.trust b{{font-family:var(--display);font-size:20px;text-transform:uppercase;display:block;margin-bottom:4px}}.trust span{{font-size:13.5px;color:#c3ccd6}}
 .paths{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}}
 .path{{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:14px 16px;min-width:0}}
 .path summary{{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:4px}}.path summary::-webkit-details-marker{{display:none}}
-.path summary b{{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.05;text-transform:uppercase}}.path summary span{{font-size:14px;color:#c3ccd6}}
+.path summary b{{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.05;text-transform:uppercase}}.path summary span{{font-size:14px;color:#c3ccd6}}
 .path .pp{{font-style:normal;font-size:12.5px;color:var(--acc);font-weight:600}}.path summary:focus-visible{{outline:2px solid var(--lox);outline-offset:3px}}
 .path ol{{list-style:none;margin:12px 0 0;padding:0;counter-reset:st}}
 .path li{{counter-increment:st;position:relative;padding:0 0 10px 36px}}
@@ -293,10 +412,10 @@ h2{{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,34px);
 .td .tin{{font-size:13px;color:var(--saffron);margin-top:4px}}.td a{{color:var(--ink);text-decoration:none;font-size:14px;display:block;padding:3px 0}}.td a:hover{{color:var(--acc)}}
 .td .ty{{display:inline;font-family:var(--display);font-weight:700;color:var(--acc);margin-right:4px;font-size:15px}}.td .more{{margin-top:auto;font-size:13px;color:var(--acc)}}
 .td[hidden]{{display:none}}
-.tdmore{{margin-top:12px}}.tdmore>summary,.tfold>summary{{cursor:pointer;list-style:none;color:var(--lox);font-weight:600;font-size:15px;padding:8px 0}}
-.tdmore>summary::-webkit-details-marker,.tfold>summary::-webkit-details-marker{{display:none}}.tdmore>summary::before,.tfold>summary::before{{content:"▸ ";color:var(--gold)}}
-.tdmore[open]>summary::before,.tfold[open]>summary::before{{content:"▾ "}}.tdmore>summary:focus-visible,.tfold>summary:focus-visible{{outline:2px solid var(--lox);outline-offset:2px}}
-.tdmore .today{{margin-top:6px}}.tfold>summary{{color:var(--ink)}}
+.tdmore{{margin-top:12px}}.tdmore>summary{{cursor:pointer;list-style:none;color:var(--lox);font-weight:600;font-size:15px;padding:8px 0}}
+.tdmore>summary::-webkit-details-marker{{display:none}}.tdmore>summary::before{{content:"▸ ";color:var(--gold)}}
+.tdmore[open]>summary::before{{content:"▾ "}}.tdmore>summary:focus-visible{{outline:2px solid var(--lox);outline-offset:2px}}
+.tdmore .today{{margin-top:6px}}
 .td .tq{{font-size:15px;color:var(--ink);margin-bottom:6px}}.td details{{margin:2px 0 6px}}.td details summary{{cursor:pointer;color:var(--acc);font-size:13.5px;font-weight:600}}
 .td details summary:focus-visible{{outline:2px solid var(--lox);outline-offset:2px}}.td details span{{margin-top:6px;background:var(--panel2);border-radius:6px;padding:8px 10px}}
 .td #tdSky a b,.td a b{{display:inline;font-size:16px;margin-right:4px}}.td a em{{display:block;font-style:normal;font-size:12.5px;color:var(--dim)}}
@@ -315,120 +434,106 @@ h2{{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,34px);
 #tdBday span{{margin-top:4px}}#tdIss span{{margin-top:4px}}#tdPlan span{{margin-top:4px}}.bd-l select{{font:inherit;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 9px;max-width:240px;color-scheme:dark}}#tdBday a{{display:inline;color:var(--violet);text-decoration:underline}}
 .td .tq b,.td details b,.td .tq i{{display:inline;font-family:inherit;font-size:inherit;text-transform:none;line-height:inherit;margin:0;color:var(--ink)}}
 footer{{color:var(--dim);font-size:12.5px;max-width:100ch;line-height:1.6}}
-@media (max-width:560px){{.hero{{min-height:72vh;padding-top:36px}}}}
-.astro{{display:flex;flex-direction:column;gap:2px;margin:14px 0 0;padding:12px 16px;border-radius:8px;text-decoration:none;background:linear-gradient(90deg,#2a1f45,#1b2433);border:1px solid #b6a4ff;color:#e7edf3;position:relative;z-index:2}}
-.astro b{{font:700 19px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#e8d9ff}}
+.astro{{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:10px;text-decoration:none;background:linear-gradient(90deg,#2a1f45,#1b2433);border:1px solid #b6a4ff;color:#e7edf3;min-width:0}}
+.astro b{{font:700 18px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#e8d9ff}}
 .astro span{{font-size:13.5px;color:#c3ccd6}}
 .astro:hover,.astro:focus-visible{{border-color:#e8c46a;outline:none}}
+{HOME_CSS}
 </style>
 
 <div class="wrap">
-  <a class="astro" href="me.html" style="border-color:#74c7ff;background:linear-gradient(90deg,#14304a,#1b2433)"><b style="color:#cfeaff">☀ My Space: your day in space</b><span>Sunrise, Moon, tonight's planets, panchang, Rahu kaal and what's coming up, for your city and birthday →</span></a>
-  <a class="astro" href="born.html"><b>✦ Your birthday: astrology, numerology and your life in space</b><span>Type a date of birth (and a name) for the Moon sign, nakshatra, dasha periods, numbers and more →</span></a>
-  <header class="hero">
+  <section class="hx" id="tonight" aria-labelledby="hxLine">
     <canvas id="sky" aria-hidden="true"></canvas>
-    <p class="deva" lang="sa">गोलपाद</p>
-    <h1>Golapada</h1>
-    <p class="lede">Space science you can play with. {len(LABS)} interactive labs built on real mission data, from tonight’s sky to the edge of the galaxy.</p>
-    <p class="meaning"><i>Golapada</i>, “the chapter on the sphere”, is the part of Aryabhata’s <i>Aryabhatiya</i> (499 CE) where he explained the turning Earth, the sky and eclipses.</p>
-    <div class="ctas"><a class="cta main" href="me.html">My Space today</a><a class="cta main" href="born.html">Astrology and numerology</a><a class="cta main" href="tonight.html">What’s in my sky tonight?</a><a class="cta alt" href="#paths">Start a guided path</a><a class="cta alt" href="#labs">Explore all {len(LABS)} labs</a><a class="cta alt" href="schools.html">For schools</a></div>
-  </header>
+    <div class="hx-top">
+      <div class="brand"><span class="deva" lang="sa">गोलपाद</span><h1>Golapada</h1></div>
+      <p class="hx-place" id="hxPlace">Tonight over your sky · <a href="me.html">set your place</a></p>
+    </div>
+    <p class="hx-kick" id="hxKick">Tonight</p>
+    <h2 class="hx-line" id="hxLine">What’s up tonight</h2>
+    <p class="hx-src" id="hxSrc">Worked out on this phone for tonight, from the same sky maths as Tonight’s Sky.</p>
+    <div class="hx-grid">
+      <figure class="hx-moon"><canvas id="hxMoon" width="168" height="168" role="img" aria-label="Tonight’s Moon"></canvas><figcaption id="hxMoonTxt"><b>Tonight’s Moon</b></figcaption></figure>
+      <ol class="hx-list" id="hxList" aria-label="The best sights tonight"><li class="empty">Working out the best sights tonight…</li></ol>
+    </div>
+    <div class="hx-foot">
+      <a class="hx-next" id="hxNext" href="sky-year.html" hidden><small>Next in the sky</small><b>…</b><span></span></a>
+      <a class="cta main" href="tonight.html">Tonight’s sky map</a>
+      <a class="cta alt" href="sky-guide.html">Point your phone up</a>
+      <a class="cta alt" href="sky-year.html">Your sky year</a>
+    </div>
+    <div class="ring" id="ring">
+      <h3>Your day <span id="ringSum">five small things, kept only on this phone</span></h3>
+      <ul>{ring_html}</ul>
+    </div>
+  </section>
 
   <section id="today">
     <h2>Today in space</h2>
-    <p class="sub">Changes every day, from the same live data the labs use. <a href="facts.html">Space in Numbers</a></p>
+    <p class="sub">Changes every day, from the same live data the labs use. <a href="facts.html" style="color:var(--lox)">Space in Numbers</a></p>
+    <div class="doors">
+      <a class="astro" href="me.html" style="border-color:#74c7ff;background:linear-gradient(90deg,#14304a,#1b2433)"><b style="color:#cfeaff">☀ My Space: your day in space</b><span>Sunrise, Moon, planets, panchang, Rahu kaal and what’s coming up, for your city →</span></a>
+      <a class="astro" href="born.html"><b>✦ Your birthday: astrology and numerology</b><span>A date of birth (and a name) for the Moon sign, nakshatra, dasha periods, numbers and more →</span></a>
+    </div>
     <p class="since" id="tdSince" hidden></p>
+    <div class="today">
+      <div class="td" style="--acc:var(--flame)"><div class="k">Next launch</div><div id="tdLaunch" aria-live="polite"><b>Rocket launches</b><span>Loading the launch list…</span></div><a class="more" href="launch-watch.html">All launches →</a></div>
+      <div class="td" style="--acc:var(--lox)"><div class="k">Space station over you</div><div id="tdIss" aria-live="polite"></div><a class="more" href="satellite-watch.html">Every satellite, live →</a></div>
+      <div class="td" style="--acc:var(--violet)"><div class="k">From history</div><div id="tdHist"></div></div>
+    </div>
+    <details class="tdmore"><summary>More for today: the Moon and planets, asteroids, a question, what’s coming, your birthday</summary>
     <p class="shr"><button type="button" id="tdShare" class="shb">Share today’s sky</button> <span class="note" id="tdShareNote">Makes a picture on your phone for WhatsApp or any app. Nothing is uploaded.</span></p>
     <div class="today">
       <div class="td" style="--acc:var(--gold)"><div class="k">Tonight's Moon</div><div id="tdMoon"></div><a class="more" href="tonight.html">What else is up tonight →</a></div>
       <div class="td" style="--acc:var(--gold)"><div class="k">Planets tonight</div><div id="tdPlan"></div><a class="more" href="tonight.html">Full sky map →</a></div>
-      <div class="td" style="--acc:var(--flame)"><div class="k">Next launch</div><div id="tdLaunch" aria-live="polite"><b>Rocket launches</b><span>Loading the launch list…</span></div><a class="more" href="launch-watch.html">All launches →</a></div>
-      <div class="td" style="--acc:var(--lox)"><div class="k">Space station over you</div><div id="tdIss" aria-live="polite"></div><a class="more" href="satellite-watch.html">Every satellite, live →</a></div>
-    </div>
-    <details class="tdmore"><summary>More for today: on this day, asteroids, a question, what’s coming, your birthday</summary>
-    <div class="today">
-      <div class="td" style="--acc:var(--violet)"><div class="k">From history</div><div id="tdHist"></div></div>
       <div class="td" style="--acc:var(--mars)"><div class="k">Asteroid this week</div><div id="tdRock"></div><a class="more" href="asteroid-watch.html">Every close pass →</a></div>
       <div class="td" style="--acc:var(--lox)"><div class="k">Question of the day</div><div id="tdQuiz"></div></div>
       <div class="td" style="--acc:var(--saffron)"><div class="k">Coming up in the sky</div><div id="tdSky"></div></div>
       <div class="td bd" style="--acc:var(--violet)"><div class="k">Your birthday in space</div><div id="tdBday"></div></div>
     </div>
+    <p class="note" style="font-size:14px;margin:12px 0 0">🖨️ For teachers: <a href="weekly.html" style="color:var(--lox)">this week on one printable page</a>, fresh every day.</p>
     </details>
     <p class="note" id="tdChal" style="font-size:14px;margin:12px 0 0"></p>
-    <p class="note" style="font-size:14px;margin:6px 0 0">🖨️ For teachers: <a href="weekly.html">this week on one printable page</a>, fresh every day.</p>
     <p class="note" id="tdStreak" hidden></p>
   </section>
 
-  <section id="paths">
-    <h2>Start with a path</h2>
-    <p class="sub">Not sure where to begin? Pick a path and follow the labs in order. The ticks fill in as you open each lab; they are remembered only in this browser.</p>
-    <div class="paths">
+  <section id="labs" data-n="{len(LABS)}">
+    <h2>Explore</h2>
+    <p class="sub">Space science you can play with: {len(LABS)} labs built on real mission data, from tonight’s sky to the edge of the galaxy. Each runs in the browser, with nothing to install.</p>
+    <h3 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Start here</h3>
+    <div class="st-row">{starts_html}</div>
+    <div class="bar"><input id="q" type="search" placeholder="Search all {len(LABS)} labs: Moon, ISRO, rockets, black holes…" aria-label="Search the labs"><span id="qn" aria-live="polite"></span></div>
+    <div class="groups" id="groups">
+{groups_html}
+      <details class="grp alt" id="paths" style="--acc:#e8c46a"><summary><b>Guided paths</b><span>Not sure where to begin? Follow a few labs in order; the ticks fill in as you go, kept only in this browser.</span><em class="gn" id="pathsN">{len(PATHS)} paths</em></summary>
+      <div class="paths">
 {paths_html}
-    </div>
-  </section>
-
-  <section id="labs">
-    <h2>What would you like to do?</h2>
-    <p class="sub">Every lab runs in the browser on a phone or a laptop, with nothing to install.</p>
-    <div class="bar">{chips}<input id="q" type="search" placeholder="Search: Moon, ISRO, rockets, black holes…" aria-label="Search the labs"></div>
-    <div class="grid" id="grid">
-{cards}
+      </div></details>
+      <details class="grp alt" style="--acc:#74c7ff"><summary><b>Learn by topic</b><span>For students and teachers: the labs grouped by the science they teach, with printable worksheets, and Kakshya’s nine short lessons.</span><em class="gn">{len(TOPICS)} topics</em></summary>
+      <div class="topics">
+{topics}
+        <div class="topic"><h4>Kakshya: nine short lessons</h4><p>India’s space programme step by step: orbits, rocket stages, the PSLV, cryogenic engines, Chandrayaan-3, Mangalyaan, Aditya-L1, Gaganyaan and India’s space start-ups. Each has a small simulation, and every fact is sourced.</p><div class="tl"><a href="kakshya/">Open Kakshya →</a></div></div>
+      </div></details>
     </div>
     <p id="none" hidden>No lab matches that yet. Try another word.</p>
   </section>
 
-  <section>
-    <details class="tfold"><summary><h2 style="display:inline">Learn by topic</h2> <span class="note">for students and teachers</span></summary>
-    <p class="sub">For students and teachers: the same labs grouped by the science they teach. Each one turns a textbook idea into something you can change and watch.</p>
-    <div class="topics">
-{topics}
-    </div>
-    </details>
-  </section>
-
-  <section>
-    <h2>Kakshya: nine short lessons</h2>
-    <p class="sub">India's space programme step by step: how orbits work, rocket stages, the PSLV, cryogenic engines, Chandrayaan-3, Mangalyaan, Aditya-L1, Gaganyaan and India's space start-ups. Each lesson has a small simulation, and every fact is sourced.</p>
-    <p><a href="kakshya/" style="color:#74c7ff;font-weight:600">Open Kakshya &rarr;</a></p>
-  </section>
-
-  <section>
-    <h2>Why you can trust it</h2>
+  <details class="about"><summary>About Golapada, why you can trust it, and this page’s checks</summary>
+    <p><i>Golapada</i>, “the chapter on the sphere”, is the part of Aryabhata’s <i>Aryabhatiya</i> (499 CE) where he explained the turning Earth, the sky and eclipses.</p>
     <div class="trust">
       <div><b>Real numbers</b><span>Mission figures come from ISRO, NASA, ESA and JPL, cited at the bottom of every lab.</span></div>
       <div><b>Checked against reality</b><span>Each lab ends with a table comparing the model with what really happened, including where it falls short.</span></div>
       <div><b>Live where it matters</b><span>Satellite orbits refresh every day from public tracking data; the planets and Moon are worked out for the moment you open the page.</span></div>
       <div><b>Free and open</b><span>No account, no ads, no tracking. It works on any phone with a browser.</span></div>
     </div>
-  </section>
+    <p><b>Tonight, at the top.</b> The planets come from JPL’s approximate planet positions (Standish and Williams), the Sun and Moon from short standard series, bright stars from the Hipparcos catalogue: the same code as <a href="tonight.html" style="color:var(--lox)">Tonight’s Sky</a>, good to well under a degree, which is far finer than the eye needs. Times are the best moment to look, between sunset and sunrise. This page asks no weather service: a cloud word appears only if Tonight’s Sky fetched a forecast (Open-Meteo) for your place in the last 12 hours, and it says so. “Next in the sky” is the soonest of the next full or new Moon (worked out here), a meteor shower peak (Meteor Showers’ list) and a total solar eclipse (Eclipse Lab’s list).</p>
+    <p><b>Your day.</b> The five circles read what the Sky Riddle, Moon Diary, Sky Games, Cosmic Calendar and Sky Passport pages keep on this phone. This page only reads them; it never writes or sends them.</p>
+    <table class="chk" id="homechk"><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Verdict</th></tr></thead><tbody></tbody></table>
+  </details>
 
   <footer>Golapada is an independent project, not affiliated with ISRO, NASA, ESA, JPL, SpaceX or CelesTrak. Mission data from their public reports and from the sources cited on each page. Satellite orbits from CelesTrak; orbit library satellite.js (MIT).</footer>
 </div>
 <script>
-(()=>{{
-'use strict';
-// the hero sky: slow-turning stars with the planets' orbits sketched in
-const c=document.getElementById('sky'),g=c.getContext('2d');let W=0,H=0,stars=[];
-function size(){{const r=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=Math.round(W*r);c.height=Math.round(H*r);g.setTransform(r,0,0,r,0,0);let s=11;const R=()=>{{s=(s*16807)%2147483647;return s/2147483647}};stars=Array.from({{length:Math.round(W*H/2600)}},()=>[R()*2-1,R()*2-1,R(),R()])}}
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(t){{const cx=W*0.72,cy=W<600?H*0.16:H*0.36,M=Math.max(W,H);g.clearRect(0,0,W,H);const bg=g.createRadialGradient(cx,cy,0,cx,cy,M*0.9);bg.addColorStop(0,'#101a35');bg.addColorStop(.55,'#060a18');bg.addColorStop(1,'#04060b');g.fillStyle=bg;g.fillRect(0,0,W,H);
-  const a=still?0:t*0.000012;for(const [x,y,m,tw] of stars){{const X=cx+(x*Math.cos(a)-y*Math.sin(a))*M,Y=cy+(x*Math.sin(a)+y*Math.cos(a))*M;if(X<0||X>W||Y<0||Y>H)continue;g.globalAlpha=.25+m*.6*(still?1:.75+.25*Math.sin(t*0.002+tw*20));g.fillStyle='#fff';g.fillRect(X,Y,m>0.93?1.8:1.1,m>0.93?1.8:1.1)}}g.globalAlpha=1;
-  const sun=g.createRadialGradient(cx,cy,0,cx,cy,26);sun.addColorStop(0,'#fff6d8');sun.addColorStop(.4,'#ffcf6b');sun.addColorStop(1,'rgba(255,180,80,0)');g.fillStyle=sun;g.beginPath();g.arc(cx,cy,26,0,7);g.fill();
-  const P=[[60,0.000060,'#c9c0b5',2.2],[95,0.000044,'#fff3c4',3.2],[135,0.000037,'#4aa3ff',3.6],[180,0.000030,'#ff8a5c',3],[250,0.000016,'#f0d7a8',6],[330,0.000012,'#e8cf8a',5]];
-  for(const [r,w,col,s] of P){{const rr=r*Math.min(1.4,M/1100);g.strokeStyle='rgba(157,184,255,.10)';g.beginPath();g.ellipse(cx,cy,rr,rr*0.42,-0.25,0,7);g.stroke();const th=(still?1:t*w)+r;const x=cx+Math.cos(th)*rr*Math.cos(-0.25)-Math.sin(th)*rr*0.42*Math.sin(-0.25),y=cy+Math.cos(th)*rr*Math.sin(-0.25)+Math.sin(th)*rr*0.42*Math.cos(-0.25);g.fillStyle=col;g.beginPath();g.arc(x,y,s,0,7);g.fill()}}
-  const fade=g.createLinearGradient(0,H*0.45,0,H);fade.addColorStop(0,'rgba(4,6,11,0)');fade.addColorStop(1,'rgba(4,6,11,.96)');g.fillStyle=fade;g.fillRect(0,0,W,H);
-  if(!still)requestAnimationFrame(draw)}}
-size();new ResizeObserver(()=>{{size();if(still)draw(0)}}).observe(c);requestAnimationFrame(draw);
-// filters and search
-const labs=[...document.querySelectorAll('.lab')],q=document.getElementById('q');let use='all';
-function apply(){{const s=q.value.trim().toLowerCase();let n=0;for(const l of labs){{const ok=(use==='all'||l.dataset.use.split(' ').includes(use))&&(!s||l.dataset.text.includes(s)||l.dataset.use.includes(s));l.hidden=!ok;if(ok)n++}}document.getElementById('none').hidden=n>0}}
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{{use=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}});
-q.addEventListener('input',apply);
-// guided paths: tick the labs this browser has opened (written by every lab page), point at the next one
-let seen=[];try{{seen=JSON.parse(localStorage.getItem('golapada-seen')||'[]')}}catch(e){{}}
-document.querySelectorAll('.path').forEach(p=>{{const li=[...p.querySelectorAll('li')];let done=0,next=null;li.forEach(x=>{{const d=seen.includes(x.dataset.f);x.classList.toggle('done',d);if(d)done++;else if(!next)next=x}});if(next&&done)next.classList.add('next');
-  p.querySelector('.pp').textContent=done?`${{done}} of ${{li.length}} done${{done===li.length?' ✓':''}}`:`${{li.length}} labs`;if(done&&done<li.length)p.open=true}});
-}})();
+{HOME_JS}
 </script>
 {TODAY_JS}
 '''
