@@ -176,6 +176,8 @@ details.more[open]>summary::before{transform:rotate(45deg)}
   .pg.hint>div{font-size:6.2pt;justify-content:center}
   .pg.hint b{font-size:6.6pt}
 }
+/* the games come straight after the title; the "In simple words" card sits just below them */
+.wrap>header{order:0}.wrap>.stage{order:1}.wrap>.gs{order:2}.wrap>*{order:3}
 </style>
 
 <div class="wrap">
@@ -185,7 +187,7 @@ details.more[open]>summary::before{transform:rotate(45deg)}
   <p class="lede">Bingo made from tonight's real sky over your town, and flashcards that teach you the stars a few minutes a day.</p>
 </header>
 
-<!-- golapada-simple:start -->
+  <!-- golapada-simple:start -->
 <style>
 .gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
 .gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
@@ -199,6 +201,8 @@ details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
 </style>
 <section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Two games about the real night sky. <b>Sky Bingo</b> makes a card from what is really up tonight over your town. <b>Flashcards</b> teach you the star patterns a few at a time.</p><p class="gs-try"><b>Try this first:</b> Go outside after dark, open <b>Sky Bingo</b> and tap a square each time you spot it. Five in a row is a Bingo!</p><ul><li>Everything on tonight's bingo card really is above your horizon at some time tonight. Tap a square to see which way to look.</li><li>Read the four-letter card code out loud: everyone in your town with the same code plays the same card.</li><li>Flashcards come back just before you would forget them, so a few minutes a day is enough to learn the sky.</li></ul></section>
 <!-- golapada-simple:end -->
+
+
 
 <section class="stage" aria-label="Sky games">
   <div class="seg" role="tablist" aria-label="Choose a game" id="seg">
