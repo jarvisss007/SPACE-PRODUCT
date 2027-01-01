@@ -400,31 +400,31 @@
    "id": "Sco",
    "title": "The Scorpion",
    "nm": {
-    "1151": "Antares",
-    "1218": "Shaula",
+    "1150": "Antares",
+    "1217": "Shaula",
     "1103": "Dschubba",
-    "1115": "Acrab",
-    "1222": "Sargas"
+    "1114": "Acrab",
+    "1221": "Sargas"
    },
    "beats": [
     {
      "t": "Scorpius, the Scorpion: {fig}. A long hook of stars curls down to the sting, Shaula, and red Antares glows in the middle as its heart.",
      "h": [
-      1151,
-      1218
+      1150,
+      1217
      ]
     },
     {
      "t": "As the old Greek story goes, this is the scorpion that killed Orion. The two were put at opposite ends of the sky, so when the Scorpion rises in the east, Orion slips away in the west.",
      "h": [
-      1218,
-      1222
+      1217,
+      1221
      ]
     },
     {
      "t": "Antares means 'rival of Mars', for its red colour. It is a supergiant so big that, put where the Sun is, it would swallow the orbit of Mars.",
      "h": [
-      1151
+      1150
      ]
     },
     {
@@ -432,9 +432,9 @@
      "h": [
       1103,
       1100,
-      1115,
-      1151,
-      1218
+      1114,
+      1150,
+      1217
      ]
     }
    ],
@@ -444,44 +444,44 @@
    "id": "Sgr",
    "title": "The Archer",
    "nm": {
-    "1284": "Kaus Australis",
-    "1279": "Kaus Media",
-    "1290": "Kaus Borealis",
-    "1263": "Alnasl",
-    "1338": "Ascella",
-    "1320": "Nunki"
+    "1283": "Kaus Australis",
+    "1278": "Kaus Media",
+    "1289": "Kaus Borealis",
+    "1262": "Alnasl",
+    "1337": "Ascella",
+    "1319": "Nunki"
    },
    "beats": [
     {
      "t": "Sagittarius, the Archer: {fig}. Most people find the Teapot first: a handful of stars with a lid, a handle and a spout.",
      "h": [
-      1284,
-      1279,
-      1290,
-      1263,
-      1338,
-      1320
+      1283,
+      1278,
+      1289,
+      1262,
+      1337,
+      1319
      ]
     },
     {
      "t": "As the old Greek story goes, the Archer is a centaur, half man and half horse, with his bow drawn and his arrow aimed at the heart of the Scorpion next door.",
      "h": [
-      1263,
-      1279
+      1262,
+      1278
      ]
     },
     {
      "t": "The steam rising from the spout is the Milky Way at its thickest. Just beyond the spout lies the centre of our galaxy, about 26,000 light-years away, hidden behind dust.",
      "h": [
-      1263
+      1262
      ]
     },
     {
      "t": "In India this is Dhanu, the bow. The Teapot holds two nakshatras, Purva Ashadha and Uttara Ashadha, 'the earlier and the later unconquered'; Uttara Ashadha is marked by Nunki.",
      "h": [
-      1279,
-      1284,
-      1320
+      1278,
+      1283,
+      1319
      ]
     }
    ],
@@ -491,36 +491,36 @@
    "id": "Cyg",
    "title": "The Swan",
    "nm": {
-    "1453": "Deneb",
-    "1369": "Albireo",
-    "1433": "Sadr"
+    "1452": "Deneb",
+    "1368": "Albireo",
+    "1432": "Sadr"
    },
    "beats": [
     {
      "t": "Cygnus, the Swan: {fig}. Its stars make a big cross lying along the Milky Way, so it is also called the Northern Cross. Deneb is the swan's tail and Albireo its beak.",
      "h": [
-      1453,
-      1369
+      1452,
+      1368
      ]
     },
     {
      "t": "As the old Greek story goes, Zeus took the shape of a swan, and here the bird flies down the river of the Milky Way with its long neck stretched out. Modern Hindi maps call it Hamsa, the same bird.",
      "h": [
-      1433,
-      1369
+      1432,
+      1368
      ]
     },
     {
      "t": "Deneb looks only fairly bright, but it is one of the most powerful stars you can see with the eye alone: tens of thousands of times as bright as the Sun, shining from well over a thousand light-years away.",
      "h": [
-      1453
+      1452
      ]
     },
     {
      "t": "Albireo, the beak, is a lovely sight in a small telescope: one star gold, the other blue. Deneb, Vega and Altair together make the Summer Triangle.",
      "h": [
-      1369,
-      1453
+      1368,
+      1452
      ]
     }
    ],
@@ -530,40 +530,40 @@
    "id": "Lyr",
    "title": "The Lyre",
    "nm": {
-    "1302": "Vega",
-    "1316": "Sheliak",
-    "1333": "Sulafat"
+    "1301": "Vega",
+    "1315": "Sheliak",
+    "1332": "Sulafat"
    },
    "beats": [
     {
      "t": "Lyra, the Lyre: {fig}. A small box of faint stars hangs beside Vega, one of the brightest stars in the sky.",
      "h": [
-      1302
+      1301
      ]
     },
     {
      "t": "As the old Greek story goes, this is the lyre of Orpheus, whose music could charm rocks and trees. After he died, it was placed among the stars.",
      "h": [
-      1316,
-      1333
+      1315,
+      1332
      ]
     },
     {
      "t": "In India Vega is Abhijit, 'the victorious'. The oldest lists had 28 nakshatras with Abhijit among them; later lists count 27 and leave it out, since Vega lies far north of the Moon's path.",
      "h": [
-      1302
+      1301
      ]
     },
     {
      "t": "In China and Japan, Vega is the Weaver Girl and Altair is the Cowherd, two lovers kept apart by the river of the Milky Way. The story lets them meet once a year, on the seventh night of the seventh month: the Qixi and Tanabata festivals.",
      "h": [
-      1302
+      1301
      ]
     },
     {
      "t": "The Earth's axis slowly wobbles, like a spinning top. About 12,000 years from now it points near Vega, and Vega takes a turn as the Pole Star.",
      "h": [
-      1302
+      1301
      ]
     }
    ],
@@ -573,37 +573,37 @@
    "id": "Aql",
    "title": "The Eagle",
    "nm": {
-    "1390": "Altair",
-    "1385": "Tarazed",
-    "1400": "Alshain"
+    "1389": "Altair",
+    "1384": "Tarazed",
+    "1399": "Alshain"
    },
    "beats": [
     {
      "t": "Aquila, the Eagle: {fig}. Bright Altair sits between two fainter stars, Tarazed and Alshain, in a short, straight row.",
      "h": [
-      1385,
-      1390,
-      1400
+      1384,
+      1389,
+      1399
      ]
     },
     {
      "t": "As the old Greek story goes, this eagle carried the thunderbolts of Zeus, and once swept the shepherd boy Ganymede up to serve the gods.",
      "h": [
-      1390
+      1389
      ]
     },
     {
      "t": "In India Altair is Shravana, 'hearing', together with its two neighbours. Some later writers link the three stars in a row with the three strides of Vishnu.",
      "h": [
-      1385,
-      1390,
-      1400
+      1384,
+      1389,
+      1399
      ]
     },
     {
      "t": "In the Chinese and Japanese story, Altair is the Cowherd, across the Milky Way from Vega, the Weaver Girl. Altair also spins very fast, once every nine hours or so; the Sun takes almost a month.",
      "h": [
-      1390
+      1389
      ]
     }
    ],
@@ -744,18 +744,18 @@
    "id": "Peg",
    "title": "The Winged Horse",
    "nm": {
-    "1604": "Markab",
-    "1602": "Scheat",
+    "1603": "Markab",
+    "1601": "Scheat",
     "5": "Algenib",
     "1": "Alpheratz",
-    "1515": "Enif"
+    "1514": "Enif"
    },
    "beats": [
     {
      "t": "Pegasus, the Winged Horse: {fig}. Four stars make the Great Square, the horse's body: Markab, Scheat, Algenib, and Alpheratz, which it shares with Andromeda.",
      "h": [
-      1604,
-      1602,
+      1603,
+      1601,
       5,
       1
      ]
@@ -763,20 +763,20 @@
     {
      "t": "As the old Greek story goes, Pegasus sprang up when Perseus cut off Medusa's head. Later the hero Bellerophon rode him into battle against the monster Chimera.",
      "h": [
-      1515
+      1514
      ]
     },
     {
      "t": "Only the front half of the horse is shown, and from northern lands he flies upside down. Enif, a little orange star, is his nose.",
      "h": [
-      1515
+      1514
      ]
     },
     {
      "t": "In India the Great Square holds two nakshatras: Purva Bhadrapada at Markab and Scheat, and Uttara Bhadrapada at Algenib and Alpheratz, 'the earlier and the later blessed feet'.",
      "h": [
-      1604,
-      1602,
+      1603,
+      1601,
       5,
       1
      ]
@@ -784,8 +784,8 @@
     {
      "t": "In 1995 a faint star in Pegasus, 51 Pegasi, became the first Sun-like star found to have a planet: a giant world racing round it every four days.",
      "h": [
-      1586,
-      1583
+      1585,
+      1582
      ]
     }
    ],
@@ -795,25 +795,25 @@
    "id": "Dra",
    "title": "The Dragon",
    "nm": {
-    "1251": "Eltanin",
-    "1219": "Rastaban",
+    "1250": "Eltanin",
+    "1218": "Rastaban",
     "961": "Thuban"
    },
    "beats": [
     {
      "t": "Draco, the Dragon: {fig}. Its long body winds between the two Bears, and four stars make its head, led by Eltanin and Rastaban.",
      "h": [
-      1251,
-      1219,
-      1246,
-      1224
+      1250,
+      1218,
+      1245,
+      1223
      ]
     },
     {
      "t": "As the old Greek story goes, this is Ladon, the dragon that guarded a tree of golden apples. Heracles killed it to take the apples, and the dragon was set in the sky.",
      "h": [
-      1251,
-      1219
+      1250,
+      1218
      ]
     },
     {
@@ -825,8 +825,8 @@
     {
      "t": "Each October the faint Draconid meteors seem to come from the Dragon's head. They are dust from Comet Giacobini–Zinner.",
      "h": [
-      1251,
-      1219
+      1250,
+      1218
      ]
     }
    ],
@@ -864,7 +864,7 @@
      "t": "To find the Crown, look between bright orange Arcturus and blue-white Vega for a little cup of stars.",
      "h": [
       1063,
-      1110
+      1109
      ]
     }
    ],
