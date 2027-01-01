@@ -1,0 +1,716 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Moon Behind a Landmark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a photographer's planner made simple. The horizon toward your landmark with the Moon (or Sun) drawn
+   at its true size on the best date, the big answer card, then the set-up; saved line-ups second; how it works,
+   sources and checks folded. No map: nothing about your location leaves the phone (one localStorage key, gp-lineup). Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--moon:#f6eed6;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;background:transparent}*{box-sizing:border-box}
+.wrap{max-width:980px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:16px 0 6px}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer;transition:border-color .15s,background .15s}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+details.gx>summary{cursor:pointer;font:700 19px var(--display);text-transform:uppercase;color:#74c7ff;list-style:none;min-height:44px;display:flex;align-items:center}
+details.gx>summary::-webkit-details-marker{display:none}
+details.gx>summary::before{content:"▸\00a0";color:var(--gold)}details.gx[open]>summary::before{content:"▾\00a0"}
+details.opt{border-top:1px solid var(--line);margin-top:12px;padding-top:2px}
+details.opt>summary{cursor:pointer;font:600 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);min-height:44px;display:flex;align-items:center;list-style:none}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary::before{content:"+\00a0";color:var(--gold)}details.opt[open]>summary::before{content:"−\00a0"}
+.skybg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#0d1a33 0,#04060b 60%)}
+.skybg i{position:absolute;inset:0;animation:tw 6s ease-in-out infinite alternate}
+.skybg i:nth-child(1){background-image:radial-gradient(circle at 23px 41px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 141px 17px,#cfe3ff 0 .8px,transparent 1.4px),radial-gradient(circle at 88px 133px,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 177px 96px,#ffe9c4 0 .8px,transparent 1.4px);background-size:211px 197px;opacity:.5}
+.skybg i:nth-child(2){background-image:radial-gradient(circle at 61px 29px,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 211px 77px,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 131px 201px,#ffe9c4 0 .9px,transparent 1.5px);background-size:263px 241px;animation-duration:8s;animation-delay:-3s;opacity:.35}
+@keyframes tw{from{opacity:.12}to{opacity:.6}}
+
+/* the panorama and the answer */
+.hero{background:linear-gradient(180deg,#0e1830 0%,#0b1017 55%);border-color:#2a3a55;padding:0;overflow:hidden}
+.panowrap{position:relative;background:#05070d}
+#pano{display:block;width:100%;height:auto;aspect-ratio:360/210}
+.panotag{position:absolute;left:12px;top:10px;font:600 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#cfe0f5;background:#04060bb0;border-radius:3px;padding:3px 8px;pointer-events:none}
+.answer{padding:16px}
+.headline{font:700 clamp(27px,5.6vw,42px)/1.02 var(--display);text-transform:uppercase;color:#fff6d6;margin:0 0 6px;overflow-wrap:anywhere}
+.when{font:600 clamp(19px,3.6vw,24px)/1.2 var(--display);letter-spacing:.04em;color:var(--gold);margin:0 0 10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0}
+@media (max-width:620px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.facts dt{font:600 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.facts dd{margin:2px 0 0;font-size:14.5px;color:var(--ink);overflow-wrap:anywhere}
+.facts div.w{grid-column:1/-1}
+.facts dd b{font:700 20px var(--display);color:#fff}
+.tip{margin:12px 0 0;background:#101a2b;border:1px solid #2c3d5c;border-left:4px solid var(--met);border-radius:6px;padding:10px 12px}
+.tip b.k{font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--met);display:block;margin-bottom:2px}
+.tip p{margin:4px 0 0;color:#e2e8ef}
+.setup{padding:0 16px 16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:620px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.pt{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pt .ttl{font:700 15px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.pt .now{font-size:13.5px;color:#dbe3ec;overflow-wrap:anywhere}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;font-size:13px;padding:6px 10px}
+.seg button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:#fff3cf}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:420px){.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.icons{display:flex;gap:6px;flex-wrap:wrap}
+.icons button{width:52px;padding:4px;display:flex;align-items:center;justify-content:center}
+.icons button svg{width:30px;height:30px;display:block}
+.icons button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+#msg{min-height:1.5em;margin:8px 0 0;color:#dfe6ee}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list button.ev{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;text-transform:none;letter-spacing:0;font:500 14px var(--body);padding:8px 10px;background:#0e1520}
+.list button.ev[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.list .ev b{display:block;font:700 16px var(--display);letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.list .ev span.s{color:var(--dim);font-size:12.5px}
+.list .ev .tag{font:600 11.5px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#1a1206;background:var(--gold);border-radius:3px;padding:2px 6px;white-space:nowrap}
+.list .ev .tag.b{background:#24344c;color:#cfe0f5}
+.list .ev svg{width:34px;height:34px}
+.saved li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.saved li span{overflow-wrap:anywhere;font-size:14px}.saved li small{display:block;color:var(--dim);font-size:12.5px}
+.danger{border-color:#5a2e2e;color:#ffb3ab}
+.copyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copyline code{font:14px ui-monospace,Consolas,monospace;background:#05080e;border:1px solid var(--line);border-radius:4px;padding:8px 10px;overflow-wrap:anywhere;min-width:0;flex:1 1 180px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.skybg i{opacity:.4}}
+</style>
+
+<div class="skybg" aria-hidden="true"><i></i><i></i></div>
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" class="on" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">Moon behind a landmark</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="sky-games.html">Sky Games</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a><a href="sundial.html" data-k="Make Your Own Sundial">Make a sundial</a><a href="time-capsule.html">Sky Time Capsule</a><a href="cosmic-calendar.html">The Cosmic Calendar</a><a href="sky-year.html">Your Sky Year</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="sky-guide.html">Sky Guide</a><a href="science-mission.html" data-k="Tonight&#x27;s Science Mission">Science Mission</a><a href="line-up.html" aria-current="page">Moon behind a landmark</a><a href="window.html">Astronaut's Window</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="see-a-launch.html" data-k="See a Launch from Your Yard">See a launch</a><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="solar-walk.html" data-k="The Solar System in Your Town">Solar walk</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="pulsar.html">Find the Pulsar</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="my-year.html">Your Year in the Sky</a><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="star-party.html">Star Party Kit</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Look up · Line-up</div>
+  <h1>Moon Behind a Landmark</h1>
+  <p>The photographer's trick: stand in the right place on the right evening and the full Moon rises exactly behind a hill, a tower or a temple. Pick the landmark and your spot; the page searches the next 12 months and shows the shot.</p>
+</header>
+
+<main>
+<section class="card hero" aria-labelledby="ans-h">
+  <div class="panowrap">
+    <svg id="pano" viewBox="0 0 360 210" role="img" aria-label="The horizon toward the landmark, being drawn"></svg>
+    <span class="panotag" id="panoTag">Working it out…</span>
+  </div>
+  <div class="answer">
+    <h2 id="ans-h" class="headline">Working it out…</h2>
+    <p class="when" id="whenTxt"></p>
+    <dl class="facts" id="facts"></dl>
+    <div class="tip" id="tip" hidden><b class="k">Telephoto tip</b><p id="tipTxt"></p></div>
+  </div>
+
+  <div class="setup">
+    <h3 style="margin-top:0">The next 12 months from this spot</h3>
+    <div class="seg" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="moon" aria-pressed="false">Moon</button><button type="button" data-f="full" aria-pressed="false">Full Moon</button><button type="button" data-f="sun" aria-pressed="false">Sun</button></div>
+    <ul class="list" id="evList" style="margin-top:8px" aria-label="Line-ups found"></ul>
+    <p class="sub" id="evNote" style="margin:6px 0 0"></p>
+    <div class="btns"><button type="button" id="evMore" hidden>Show more</button></div>
+
+    <h3>Your landmark and your spot</h3>
+    <div class="grid2">
+      <div class="pt">
+        <div class="ttl">1 · The landmark</div>
+        <label class="f">Pick one<select id="preset"></select></label>
+        <label class="f">…or paste its coordinates (“33.9839, -117.3931”, or what Google or Apple Maps copies)<input id="lmIn" type="text" autocomplete="off" spellcheck="false" placeholder="33°59'02.1&quot;N 117°23'35.2&quot;W"></label>
+        <div class="btns"><button type="button" id="lmUse">Use these</button><button type="button" id="lmGps">I'm at the landmark now</button></div>
+        <label class="f">Its name<input id="lmName" type="text" maxlength="40" autocomplete="off"></label>
+        <div class="icons" role="group" aria-label="Its shape" id="icons"></div>
+        <p class="now" id="lmNow"></p>
+      </div>
+      <div class="pt">
+        <div class="ttl">2 · Where you stand</div>
+        <div class="btns"><button type="button" class="go" id="spGps">I'm here</button></div>
+        <label class="f">…or paste the spot's coordinates<input id="spIn" type="text" autocomplete="off" spellcheck="false" placeholder="33.9700, -117.4400"></label>
+        <div class="btns"><button type="button" id="spUse">Use these</button></div>
+        <p class="now" id="spNow"></p>
+        <label class="f">Landmark top above your camera (metres)<input id="dh" type="number" inputmode="decimal" step="1"></label>
+        <p class="sub" id="dhNow" style="margin:0"></p>
+      </div>
+    </div>
+    <p id="msg" role="status"></p>
+
+    <details class="opt"><summary>Stand somewhere else for a full Moon</summary>
+      <p class="sub">Choose a Moon line-up in the list (or keep the one shown) and how far from the landmark you want to be. The page finds the point on the line from the landmark where the Moon sits on it at that moment. Check on your own map that the view is open and the ground is public.</p>
+      <div class="row3"><label class="f">Distance from landmark (km)<input id="mvKm" type="number" inputmode="decimal" step="0.1" min="0.1" max="200" value="5"></label></div>
+      <div class="btns" style="margin-top:8px"><button type="button" id="mvGo">Find the spot</button></div>
+      <div id="mvOut" style="margin-top:8px"></div>
+    </details>
+    <details class="opt"><summary>Height helper, time zone and tolerance</summary>
+      <div class="row3">
+        <label class="f">Landmark top (m above sea)<input id="topAsl" type="number" inputmode="decimal" step="1"></label>
+        <label class="f">Your camera (m above sea)<input id="camAsl" type="number" inputmode="decimal" step="1"></label>
+        <label class="f">&nbsp;<button type="button" id="dhCalc">Work out the height</button></label>
+      </div>
+      <p class="sub" style="margin-top:6px">For a building on flat ground, the height above your camera is just its height (minus about 1.5 m for your eye). “I'm here” fills your camera's height above sea when the phone knows it.</p>
+      <div class="row3">
+        <label class="f">Time zone<select id="tz"></select></label>
+        <label class="f">Where on the top<select id="place"><option value="0">Centred on the top</option><option value="1">Sitting on the top</option><option value="-0.6">Just peeking over</option></select></label>
+        <label class="f">Count it as lined up within<select id="tol"><option value="0.5">1 Moon width</option><option value="1" selected>2 Moon widths</option><option value="2">4 Moon widths</option><option value="4">8 Moon widths</option></select></label>
+      </div>
+    </details>
+    <details class="opt"><summary>No coordinates for the landmark? Use the phone's compass</summary>
+      <p class="sub">Stand at your spot, hold the phone flat with its top edge pointing at the landmark, and press Use this direction. Compasses show magnetic north: add your magnetic declination (east positive; about +11° in Riverside, about −1° around Ranebennur; NOAA's calculator gives yours).</p>
+      <div class="btns"><button type="button" id="cmpStart">Start the compass</button></div>
+      <p class="now" id="cmpNow" style="margin:8px 0">Compass off.</p>
+      <div class="row3">
+        <label class="f">Direction (° from true north)<input id="cmpAz" type="number" inputmode="decimal" step="0.1" min="0" max="360"></label>
+        <label class="f">Declination (° east)<input id="cmpDec" type="number" inputmode="decimal" step="0.1" value="0"></label>
+        <label class="f">Distance to landmark (km)<input id="cmpKm" type="number" inputmode="decimal" step="0.1" min="0.05" value="2"></label>
+      </div>
+      <div class="btns" style="margin-top:8px"><button type="button" id="cmpUse">Use this direction</button><button type="button" id="cmpOff">Back to coordinates</button></div>
+    </details>
+    <div class="btns" style="margin-top:12px"><button type="button" class="go" id="saveBtn">Save this line-up</button></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="sv-h">
+  <h2 id="sv-h">Your line-ups</h2>
+  <ul class="list saved" id="savedList"></ul>
+  <p class="sub" id="savedTxt" style="margin:8px 0 0"></p>
+</section>
+
+<details class="gx card"><summary>How it works, and sources</summary>
+  <p><b>The geometry.</b> From your spot, the landmark sits at one compass direction (azimuth) and its top sits a little above the horizon. The page works out the direction and distance on the WGS-84 ellipsoid (Vincenty's formulae), then the top's height in the sky: the angle whose tangent is height ÷ distance, lowered by the Earth's curve and raised a little by the air bending light near the ground (coefficient 0.13). The Moon or Sun lines up when its centre reaches that height in the sky while standing in that direction.</p>
+  <p><b>The sky.</b> The Moon's longitude uses the same ELP-2000/82 main terms as the Kundli Lab (Meeus, <i>Astronomical Algorithms</i>, ch. 47); its latitude and distance here use the 30 largest terms of Meeus's tables 47.A and 47.B. Because the Moon is close, where you stand shifts it by up to about 1° (parallax); the page corrects for that from your exact spot and height (Meeus ch. 40). The Sun comes from the NOAA Solar Calculator equations (site library). Air bends light from a low Moon or Sun upward by about half a degree at the horizon; the page uses Bennett's formula (Meeus ch. 16), which is an average: real air on the night can move a rising Moon by a few arc-minutes. Lit fraction from the Moon–Sun angle (Meeus ch. 48). The list searches every crossing of the right height in the next 12 months and keeps those within your tolerance; full and nearly full Moons seen in twilight (Sun between 8° below and 3° above the horizon) are ranked first because the landmark and the Moon are then both bright enough for one exposure.</p>
+  <p><b>What it cannot know.</b> Trees, buildings or haze in the way; whether the ground between is public; and small errors in the heights you type. One metre of height error at 2 km moves the Moon by about a twelfth of its own width, so measure the heights if you can. A different weather night can shift the moment by a minute or two.</p>
+  <p><b>Landmarks in the list.</b> Coordinates, summit elevations and structure heights come from the Wikipedia infoboxes for Mount Rubidoux (406 m), Griffith Observatory (346 m site elevation), the Hollywood Sign (481 m, letters 13.7 m), Mount San Antonio (3,069 m, The National Map), Gol Gumbaz (60.5 m), Virupaksha Temple in Hampi (east gopuram 50 m), the Taj Mahal (73 m) and Qutb Minar (72.5 m). The “your camera” heights filled in for the hills are rough guesses for nearby ground (for example Riverside about 252 m); put your own.</p>
+  <p><b>Privacy.</b> There is no map on purpose: a map would send your location to a tile server. “I'm here” asks the phone only when you tap it, and the numbers stay on this phone. Saved line-ups are kept in one browser storage item (gp-lineup, at most 10). Copying coordinates puts them on your own clipboard only.</p>
+  <p class="sub">Checked against: JPL Horizons (NASA/JPL Solar System Dynamics) topocentric Moon and Sun positions, Meeus's Example 47.a, and the Geoscience Australia Vincenty example (Flinders Peak to Buninyong). Golapada runs no AI model; everything is calculated in your browser.</p>
+</details>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="lineupchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows with fixed dates run the page's own maths on fixed inputs; the last rows test the page as it is drawn now. None of them needs the network.</p>
+</details>
+</main>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="moon-diary.html" style="--k:#f6eed6"><b>Moon Diary</b><span>Tonight&#x27;s real Moon over your town, then one tap: I saw it. Your nights fill a ring of moons at their true phases, new Moon to new Moon, with streaks, a Moon year and a poster to keep. Kept only on your phone.</span></a><a href="postcard.html" style="--k:#e8c46a"><b>Sky Postcard</b><span>Tonight&#x27;s real sky over your town as a keepsake, or A night to remember: the exact sky over a birth, a wedding or a first night home, any date from 1800 to 2200. Five styles, print-ready poster files.</span></a><a href="tonight.html" style="--k:#9db8ff"><b>Tonight&#x27;s Sky</b><span>What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.</span></a></div></section>
+<footer class="card">
+  <b>Sources.</b> Moon: ELP-2000/82 main terms after Jean Meeus, <i>Astronomical Algorithms</i> (2nd ed. 1998) ch. 47, parallax ch. 40, refraction ch. 16, phase ch. 48. Sun: NOAA Global Monitoring Laboratory Solar Calculator equations. Geodesy: T. Vincenty (1975), <i>Survey Review</i> 23(176), with the Geoscience Australia worked example. Reference positions: JPL Horizons. Landmark coordinates and heights: Wikipedia infoboxes (see How it works).
+  <br><b>Kept on your phone only:</b> your saved line-ups, in one browser storage item (gp-lineup). The page reads the place saved in <a href="me.html">My Space</a> only to pick a time zone and never changes it. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the Sun (site library) and the Moon's longitude (Kundli Lab), written in by build_site.py ----
+/* ---- tools/lib/sun.js: where the Sun is (one shared copy) ----
+   The NOAA Solar Calculator equations (NOAA Global Monitoring Laboratory, after Jean Meeus,
+   "Astronomical Algorithms", 2nd ed. 1998): https://gml.noaa.gov/grad/solcalc/calcdetails.html
+   Accuracy: about 0.01° in the Sun's position and a few seconds in the equation of time between
+   1800 and 2100; sunrise/sunset to about a minute (NOAA: between latitudes ±72°). Time is UT (ΔT ignored).
+   sunAltAt is geometric (no refraction); sunRiseSet uses NOAA's 90.833° zenith (refraction + the Sun's radius).
+   Used by: eratosthenes.html, sky-colour.html, precession.html.
+   Gives: sunLam(jd) apparent ecliptic longitude (°) · sunAt(ms) {dec (°), eot (minutes)} ·
+   noonOf(y,m,d,lon) local solar noon (ms, UTC) · sunAltAt(ms,lat,lon) geometric altitude (°) ·
+   sunRiseSet(y,m,d,lat,lon,sgn) sunrise (sgn=+1) or sunset (-1) in ms, null if none.
+   Longitudes east positive. Self-contained: needs nothing from the page. */
+function sunNoaa(T){const R=Math.PI/180,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T);
+  const C=Math.sin(M*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*R)*(0.019993-0.000101*T)+Math.sin(3*M*R)*0.000289,om=125.04-1934.136*T;
+  return {L0,M,om,lam:L0+C-0.00569-0.00478*Math.sin(om*R)}}
+function sunLam(jd){return sunNoaa((jd-2451545)/36525).lam}
+function sunAt(ms){const R=Math.PI/180,T=(ms/864e5+2440587.5-2451545)/36525,{L0,M,om,lam}=sunNoaa(T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60,eps=eps0+0.00256*Math.cos(om*R),dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,y=Math.tan(eps*R/2)**2;
+  const eot=4*(y*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*y*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R))/R;return {dec,eot}}
+function noonOf(y,m,d,lon){let t=Date.UTC(y,m-1,d,12)-lon/15*36e5;for(let i=0;i<3;i++){const s=sunAt(t);t=Date.UTC(y,m-1,d)+(720-4*lon-s.eot)*6e4}return t}
+function sunAltAt(ms,lat,lon){const R=Math.PI/180,s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,ha=(utcMin+s.eot+4*lon)/4-180;
+  return Math.asin(Math.sin(lat*R)*Math.sin(s.dec*R)+Math.cos(lat*R)*Math.cos(s.dec*R)*Math.cos(ha*R))/R}
+function sunRiseSet(y,m,d,lat,lon,sgn){const R=Math.PI/180;let t=noonOf(y,m,d,lon);
+  for(let i=0;i<4;i++){const s=sunAt(t),c=(Math.cos(90.833*R)-Math.sin(lat*R)*Math.sin(s.dec*R))/(Math.cos(lat*R)*Math.cos(s.dec*R));if(Math.abs(c)>1)return null;
+    const H=Math.acos(c)/R;t=Date.UTC(y,m-1,d)+(720-4*(lon+sgn*H)-s.eot)*6e4}return t}
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+const D2R=Math.PI/180,nrm=a=>((a%360)+360)%360;
+const LR=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],
+[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],
+[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],
+[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],
+[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487],
+[2,1,0,-2,-399],[0,0,2,-2,-381],[1,1,1,0,351],[3,0,-2,0,-340],[4,0,-3,0,330],[2,-1,2,0,327],[0,2,1,0,-323],[1,1,-1,0,299],[2,0,3,0,294]];
+function moonApparent(jd){const T=(jd-2451545)/36525;
+  const Lp=nrm(218.3164477+481267.88123421*T-0.0015786*T*T+T*T*T/538841-T**4/65194000);
+  const D=nrm(297.8501921+445267.1114034*T-0.0018819*T*T+T*T*T/545868-T**4/113065000);
+  const M=nrm(357.5291092+35999.0502909*T-0.0001536*T*T+T*T*T/24490000);
+  const Mp=nrm(134.9633964+477198.8675055*T+0.0087414*T*T+T*T*T/69699-T**4/14712000);
+  const F=nrm(93.2720950+483202.0175233*T-0.0036539*T*T-T*T*T/3526000+T**4/863310000);
+  const A1=nrm(119.75+131.849*T),A2=nrm(53.09+479264.290*T),E=1-0.002516*T-0.0000074*T*T;
+  let sl=0;for(const [d,m,mp,f,c] of LR){const e=Math.abs(m)===1?E:Math.abs(m)===2?E*E:1;sl+=c*e*Math.sin((d*D+m*M+mp*Mp+f*F)*D2R)}
+  sl+=3958*Math.sin(A1*D2R)+1962*Math.sin((Lp-F)*D2R)+318*Math.sin(A2*D2R);
+  const Om=nrm(125.04452-1934.136261*T),Ls=nrm(280.4665+36000.7698*T);
+  const dpsi=(-17.20*Math.sin(Om*D2R)-1.32*Math.sin(2*Ls*D2R)-0.23*Math.sin(2*Lp*D2R)+0.21*Math.sin(2*Om*D2R))/3600;
+  const meanNode=Om,trueNode=nrm(Om-1.4979*Math.sin(2*(D-F)*D2R)-0.1500*Math.sin(M*D2R)-0.1226*Math.sin(2*D*D2R)+0.1176*Math.sin(2*F*D2R)-0.0801*Math.sin(2*(Mp-F)*D2R));
+  const lat=5.128122*Math.sin(F*D2R)+0.280602*Math.sin((Mp+F)*D2R)+0.277693*Math.sin((Mp-F)*D2R)+0.173237*Math.sin((2*D-F)*D2R);
+  return {lon:nrm(Lp+sl/1e6+dpsi),lat,meanNode,trueNode,dpsi}}
+// ---- Line-up maths: pure functions, no page needed (the checks table runs these) ----
+const LU=(()=>{
+'use strict';
+const D=Math.PI/180,LU_D=D,DAY=864e5,norm=a=>((a%360)+360)%360,w180=a=>{a=norm(a);return a>180?a-360:a};
+const DT=69.2; // ΔT = TT − UT in seconds for 2026–2028 (IERS/USNO trend)
+const jdUT=t=>t/DAY+2440587.5,jdTT=t=>jdUT(t)+DT/86400;
+// Moon latitude and distance: the 30 largest terms of Meeus Tables 47.B and 47.A, with the additive terms
+const BT=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],
+ [2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359],[2,-1,-1,1,2463],[2,-1,0,1,2211],[2,-1,-1,-1,2065],[0,1,-1,-1,-1870],[4,0,-1,-1,1828],[0,1,0,1,-1794],
+ [0,0,0,3,-1749],[0,1,-1,1,-1565],[1,0,0,1,-1491],[0,1,1,1,-1475],[0,1,1,-1,-1410],[0,1,0,-1,-1344],[1,0,0,-1,-1335],[0,0,3,1,1107],[4,0,0,-1,1021],[4,0,-1,1,833]];
+const RT=[[0,0,1,0,-20905355],[2,0,-1,0,-3699111],[2,0,0,0,-2955968],[0,0,2,0,-569925],[0,1,0,0,48888],[0,0,0,2,-3149],[2,0,-2,0,246158],[2,-1,-1,0,-152138],[2,0,1,0,-170733],[2,-1,0,0,-204586],[0,1,-1,0,-129620],[1,0,0,0,108743],[0,1,1,0,104755],[2,0,0,-2,10321],[0,0,1,-2,79661],[4,0,-1,0,-34782],[0,0,3,0,-23210],[4,0,-2,0,-21636],[2,1,-1,0,24208],[2,1,0,0,30824],[1,0,-1,0,-8379],[1,1,0,0,-16675],[2,-1,1,0,-12831],[2,0,2,0,-10445],[4,0,0,0,-11650],[2,0,-3,0,14403],[0,1,-2,0,-7003],[2,-1,-2,0,10056],[1,0,1,0,6322],[2,-2,0,0,-9884]];
+function latDist(jd){const T=(jd-2451545)/36525,Lp=218.3164477+481267.88123421*T,Dm=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.2720950+483202.0175233*T,E=1-0.002516*T;
+  const A1=119.75+131.849*T,A3=313.45+481266.484*T;let b=0,r=0;
+  for(const [d,m,mp,f,c] of BT)b+=c*(m?Math.pow(E,Math.abs(m)):1)*Math.sin((d*Dm+m*M+mp*Mp+f*F)*D);
+  b+=-2235*Math.sin(Lp*D)+382*Math.sin(A3*D)+175*Math.sin((A1-F)*D)+175*Math.sin((A1+F)*D)+127*Math.sin((Lp-Mp)*D)-115*Math.sin((Lp+Mp)*D);
+  for(const [d,m,mp,f,c] of RT)r+=c*(m?Math.pow(E,Math.abs(m)):1)*Math.cos((d*Dm+m*M+mp*Mp+f*F)*D);
+  return {lat:b/1e6,dist:385000.56+r/1000}}
+function obliq(jd){const T=(jd-2451545)/36525,Om=125.04452-1934.136261*T,L=280.4665+36000.7698*T,Lp=218.3165+481267.8813*T;
+  return 23.4392911-0.0130042*T+(9.20*Math.cos(Om*D)+0.57*Math.cos(2*L*D)+0.10*Math.cos(2*Lp*D)-0.09*Math.cos(2*Om*D))/3600}
+// geocentric apparent Moon: ecliptic lon/lat, RA/Dec (degrees), distance (km), nutation in longitude
+function moonGeo(t){const jd=jdTT(t),a=moonApparent(jd),ld=latDist(jd),e=obliq(jd)*D,l=a.lon*D,b=ld.lat*D;
+  const ra=norm(Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l))/D),dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l))/D;
+  return {lon:a.lon,lat:ld.lat,ra,dec,dist:ld.dist,dpsi:a.dpsi,eps:e/D}}
+const gmst=t=>norm(280.46061837+360.98564736629*(jdUT(t)-2451545));
+// hour angle + declination to altitude/azimuth (azimuth from north through east)
+function hz(H,dec,lat){const h=H*D,d=dec*D,f=lat*D,alt=Math.asin(Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(h));
+  return {alt:alt/D,az:norm(Math.atan2(-Math.sin(h)*Math.cos(d),Math.sin(d)*Math.cos(f)-Math.cos(d)*Math.sin(f)*Math.cos(h))/D)}}
+// the Moon seen from a spot on the ground (topocentric, airless): Meeus ch. 40
+function moonTopo(t,lat,lon,elev){const m=moonGeo(t),H=norm(gmst(t)+m.dpsi*Math.cos(m.eps*D)+lon-m.ra)*D,f=lat*D,u=Math.atan(0.99664719*Math.tan(f)),hh=(elev||0)/6378140;
+  const rs=0.99664719*Math.sin(u)+hh*Math.sin(f),rc=Math.cos(u)+hh*Math.cos(f),sp=6378.14/m.dist,d=m.dec*D;
+  const dA=Math.atan2(-rc*sp*Math.sin(H),Math.cos(d)-rc*sp*Math.cos(H)),d2=Math.atan2((Math.sin(d)-rs*sp)*Math.cos(dA),Math.cos(d)-rc*sp*Math.cos(H));
+  const p=hz((H-dA)/D,d2/D,lat),dd=m.dist-6378.14*Math.sin(p.alt*D); // distance from the spot (close enough for the disc size)
+ return {alt:p.alt,az:p.az,dist:dd,geoAlt:hz(H/D,m.dec,lat).alt,sd:Math.asin(1737.4/dd)/D,m}}
+// the Sun (NOAA, site library), airless, with its small parallax
+function sunHz(t,lat,lon){const s=sunAt(t),utcMin=((t%DAY)+DAY)%DAY/6e4,H=(utcMin+s.eot+4*lon)/4-180,p=hz(H,s.dec,lat);return {alt:p.alt-0.00244*Math.cos(p.alt*D),az:p.az,sd:0.2666}}
+// refraction: Bennett (apparent → true), Saemundsson (true → apparent), arc-minutes → degrees (Meeus ch. 16)
+const refrFromApp=h=>1/Math.tan((h+7.31/(h+4.4))*D)/60,refrFromTrue=h=>1.02/Math.tan((h+10.3/(h+5.11))*D)/60;
+const appToTrue=h=>h<-1.5?h:h-refrFromApp(h),trueToApp=h=>h<-1.9?h:h+refrFromTrue(h);
+// lit fraction of the Moon and waxing (Meeus 48)
+function lit(t){const jd=jdTT(t),m=moonGeo(t),sl=sunLam(jd),c=Math.cos(m.lat*D)*Math.cos((m.lon-sl)*D),psi=Math.acos(Math.max(-1,Math.min(1,c))),R=149597870.7;
+  const i=Math.atan2(R*Math.sin(psi),m.dist-R*Math.cos(psi));return {k:(1+Math.cos(i))/2,wax:norm(m.lon-sl)<180,el:norm(m.lon-sl)}}
+// ---- geodesy on WGS-84: Vincenty inverse and direct ----
+const WA=6378137,WF=1/298.257223563,WB=WA*(1-WF);
+function inverse(p1,p2){const L=(p2.lon-p1.lon)*D,U1=Math.atan((1-WF)*Math.tan(p1.lat*D)),U2=Math.atan((1-WF)*Math.tan(p2.lat*D)),sU1=Math.sin(U1),cU1=Math.cos(U1),sU2=Math.sin(U2),cU2=Math.cos(U2);
+  let l=L,lp,it=0,ss,cs,sg,ca2,c2m;do{const sl=Math.sin(l),cl=Math.cos(l);ss=Math.sqrt((cU2*sl)**2+(cU1*sU2-sU1*cU2*cl)**2);if(ss===0)return {d:0,az1:0,az2:0};
+    cs=sU1*sU2+cU1*cU2*cl;sg=Math.atan2(ss,cs);const sa=cU1*cU2*sl/ss;ca2=1-sa*sa;c2m=ca2?cs-2*sU1*sU2/ca2:0;const C=WF/16*ca2*(4+WF*(4-3*ca2));lp=l;l=L+(1-C)*WF*sa*(sg+C*ss*(c2m+C*cs*(-1+2*c2m*c2m)))}while(Math.abs(l-lp)>1e-12&&++it<200);
+  const u2=ca2*(WA*WA-WB*WB)/(WB*WB),A=1+u2/16384*(4096+u2*(-768+u2*(320-175*u2))),B=u2/1024*(256+u2*(-128+u2*(74-47*u2)));
+  const dsg=B*ss*(c2m+B/4*(cs*(-1+2*c2m*c2m)-B/6*c2m*(-3+4*ss*ss)*(-3+4*c2m*c2m)));const sl=Math.sin(l),cl=Math.cos(l);
+  return {d:WB*A*(sg-dsg),az1:norm(Math.atan2(cU2*sl,cU1*sU2-sU1*cU2*cl)/D),az2:norm(Math.atan2(cU1*sl,-sU1*cU2+cU1*sU2*cl)/D)}}
+function direct(p,az,dist){const a1=az*D,sa1=Math.sin(a1),ca1=Math.cos(a1),tU1=(1-WF)*Math.tan(p.lat*D),cU1=1/Math.sqrt(1+tU1*tU1),sU1=tU1*cU1,s1=Math.atan2(tU1,ca1),sa=cU1*sa1,ca2=1-sa*sa;
+  const u2=ca2*(WA*WA-WB*WB)/(WB*WB),A=1+u2/16384*(4096+u2*(-768+u2*(320-175*u2))),B=u2/1024*(256+u2*(-128+u2*(74-47*u2)));
+  let sg=dist/(WB*A),sp,c2m,ss,cs,it=0;do{c2m=Math.cos(2*s1+sg);ss=Math.sin(sg);cs=Math.cos(sg);const ds=B*ss*(c2m+B/4*(cs*(-1+2*c2m*c2m)-B/6*c2m*(-3+4*ss*ss)*(-3+4*c2m*c2m)));sp=sg;sg=dist/(WB*A)+ds}while(Math.abs(sg-sp)>1e-12&&++it<200);
+  const x=sU1*ss-cU1*cs*ca1,lat=Math.atan2(sU1*cs+cU1*ss*ca1,(1-WF)*Math.sqrt(sa*sa+x*x)),lam=Math.atan2(ss*sa1,cU1*cs-sU1*ss*ca1),C=WF/16*ca2*(4+WF*(4-3*ca2));
+  const L=lam-(1-C)*WF*sa*(sg+C*ss*(c2m+C*cs*(-1+2*c2m*c2m)));return {lat:lat/D,lon:w180(p.lon+L/D)}}
+// the landmark's top as it looks from the spot: angle of height over distance, minus the Earth's curve, plus ground refraction (k = 0.13)
+const KREF=0.13,RE=6371008.8;
+const topAlt=(dh,d)=>Math.atan2(dh,d)/D-(1-KREF)*d/(2*RE)/D;
+// ---- coordinates people paste ----
+function parseCoords(s){if(typeof s!=='string')return null;let t=s.trim();if(!t||t.length>400)return null;
+  try{t=decodeURIComponent(t)}catch(e){}
+  const ok=(a,b)=>isFinite(a)&&isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180?{lat:+a.toFixed(6),lon:+b.toFixed(6)}:null;
+  let m=t.match(/@(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)/)||t.match(/[?&](?:q|ll|query|sll|daddr|center)=(-?\d{1,2}(?:\.\d+)?),\s*(-?\d{1,3}(?:\.\d+)?)/)||t.match(/!3d(-?\d{1,2}(?:\.\d+)?)!4d(-?\d{1,3}(?:\.\d+)?)/);
+  if(m)return ok(+m[1],+m[2]);
+  t=t.replace(/[′’‘`´]/g,"'").replace(/[″“”]|''/g,'"').replace(/[º˚]/g,'°').replace(/\s+/g,' ');
+  m=t.match(/^([NS])?\s*(-?\d{1,2}(?:\.\d+)?)\s*°?\s*([NS])?\s*[,; ]\s*([EW])?\s*(-?\d{1,3}(?:\.\d+)?)\s*°?\s*([EW])?$/i);
+  if(m){if((m[1]&&m[3])||(m[4]&&m[6]))return null;let a=+m[2],b=+m[5];const h1=(m[1]||m[3]||'').toUpperCase(),h2=(m[4]||m[6]||'').toUpperCase();if((h1&&a<0)||(h2&&b<0))return null;if(h1==='S')a=-a;if(h2==='W')b=-b;return ok(a,b)}
+  const re=/([NSEW])?\s*(-?\d{1,3}(?:\.\d+)?)\s*°\s*(?:(\d{1,2}(?:\.\d+)?)\s*'\s*)?(?:(\d{1,2}(?:\.\d+)?)\s*"\s*)?([NSEW])?/gi,parts=[];let r;
+  while((r=re.exec(t)))parts.push(r);
+  if(parts.length!==2)return null;
+  const rest=t.replace(re,'').replace(/[,; ]/g,'');if(rest)return null;
+  const val=p=>{const mi=+(p[3]||0),se=+(p[4]||0);if(mi>=60||se>=60)return null;let v=Math.abs(+p[2])+mi/60+se/3600;const h=(p[1]||p[5]||'').toUpperCase();if(+p[2]<0){if(h)return null;v=-v}
+    return {v:h==='S'||h==='W'?-v:v,h}};
+  const a=val(parts[0]),b=val(parts[1]);if(!a||!b)return null;
+  if(/[EW]/.test(a.h)&&(!b.h||/[NS]/.test(b.h)))return ok(b.v,a.v);
+  if(/[EW]/.test(b.h)||!b.h)return a.h&&/[EW]/.test(a.h)?null:ok(a.v,b.v);
+  return null}
+// ---- the search ----
+// geo: {lat,lon,elev (spot), A (azimuth of landmark), alt (apparent altitude of its top), place (radii above the top), tol (degrees on the sky)}
+function bodyAt(body,t,g){if(body==='moon'){const m=moonTopo(t,g.lat,g.lon,g.elev);return {alt:m.alt,az:m.az,sd:m.sd}}return sunHz(t,g.lat,g.lon)}
+function targetTrue(body,g){const sd=body==='moon'?0.259:0.2666;return appToTrue(g.alt+(g.place||0)*sd)}
+// every moment between t0 and t1 when the body's true altitude crosses the target (10-minute steps, bisection to ~2 s)
+function crossings(body,g,t0,t1,target){const out=[],step=6e5,rate=2.7;let t=t0,f0=bodyAt(body,t,g).alt-target;
+  while(t<t1){let n=Math.max(1,Math.floor(Math.abs(f0)/rate));const t2=Math.min(t1,t+n*step),f1=bodyAt(body,t2,g).alt-target;
+    if(f0===0||(f0<0)!==(f1<0)){if(n>1){const tm=t+step,fm=bodyAt(body,tm,g).alt-target;if((f0<0)===(fm<0)){t=tm;f0=fm;continue}}
+      let lo=t,hi=t2,flo=f0;while(hi-lo>2000){const md=(lo+hi)/2,fm=bodyAt(body,md,g).alt-target;if((flo<0)===(fm<0)){lo=md;flo=fm}else hi=md}
+      out.push({t:(lo+hi)/2,rise:f1>f0})}
+    t=t2;f0=f1}
+  return out}
+function describe(body,c,g){const p=bodyAt(body,c.t,g),off=w180(p.az-g.A),sky=off*Math.cos(p.alt*D),sun=sunHz(c.t,g.lat,g.lon),sunApp=trueToApp(sun.alt);
+  const e={body,t:c.t,rise:c.rise,az:p.az,alt:trueToApp(p.alt),sd:p.sd,off:sky,diam:sky/(2*p.sd),sunAlt:sunApp};
+  if(body==='moon'){const L=lit(c.t);e.k=L.k;e.wax=L.wax;e.full=L.k>=0.97;e.near=L.k>=0.85;e.twi=sunApp>-8&&sunApp<3;}
+  else{e.twi=true;e.k=1}
+  e.score=Math.abs(e.diam)*0.6+(body==='moon'?(1-e.k)*5+(e.twi?0:0.5)+(e.sunAlt>3?1:0):1.5);return e}
+function search(g,t0,days,bodies){const res=[];for(const b of bodies||['moon','sun']){const tg=targetTrue(b,g);
+    for(const c of crossings(b,g,t0,t0+days*DAY,tg)){const e=describe(b,c,g);if(Math.abs(e.off)<=g.tol)res.push(e)}}
+  return res.sort((a,b)=>a.t-b.t)}
+// the full Moons in a window (Moon − Sun = 180°), by bisection on 6-hour steps
+function fullMoons(t0,t1){const out=[],el=t=>lit(t).el;let t=t0,e0=el(t);
+  for(;t<t1;t+=6*36e5){const e1=el(t+6*36e5);if(e0<180&&e1>=180&&e1-e0<90){let lo=t,hi=t+6*36e5;while(hi-lo>6e4){const md=(lo+hi)/2;el(md)<180?lo=md:hi=md}out.push(hi)}e0=e1}
+  return out}
+// where to stand, at distance dist (m) from the landmark, so the body sits on it near time tGuess
+function moveSpot(lm,dh,place,body,tGuess,rise,dist,elev){let az=bodyAt(body,tGuess,{lat:lm.lat,lon:lm.lon,elev}).az,sp=null,t=tGuess;
+  for(let i=0;i<6;i++){sp=direct(lm,norm(az+180),dist);const g={lat:sp.lat,lon:sp.lon,elev,A:norm(az),alt:topAlt(dh,dist),place,tol:9};
+    const cs=crossings(body,g,t-3*36e5,t+3*36e5,targetTrue(body,g)).filter(c=>c.rise===rise);if(!cs.length)return null;
+    const c=cs.reduce((a,b)=>Math.abs(b.t-t)<Math.abs(a.t-t)?b:a);t=c.t;const naz=bodyAt(body,t,g).az;if(Math.abs(w180(naz-az))<1e-4){az=naz;break}az=naz}
+  sp=direct(lm,norm(az+180),dist);return {lat:+sp.lat.toFixed(5),lon:+sp.lon.toFixed(5),t,az}}
+// ---- saved line-ups (one key) ----
+const KEY='gp-lineup',MAXS=10;
+function sanitize(list){if(!Array.isArray(list))return [];const out=[];
+  for(const s of list){if(!s||typeof s!=='object')continue;const n=String(s.n||'Line-up').slice(0,40),num=v=>isFinite(+v)?+v:null;
+    const sp=Array.isArray(s.sp)?s.sp.map(num):null;if(!sp||sp[0]==null||sp[1]==null||Math.abs(sp[0])>90||Math.abs(sp[1])>180)continue;
+    const lm=Array.isArray(s.lm)?s.lm.map(num):null,okLm=lm&&lm[0]!=null&&lm[1]!=null&&Math.abs(lm[0])<=90&&Math.abs(lm[1])<=180;
+    const az=num(s.az),km=num(s.km);if(!okLm&&(az==null||km==null))continue;
+    out.push({n,sp:[sp[0],sp[1]],lm:okLm?[lm[0],lm[1]]:null,az:okLm?null:norm(az),km:okLm?null:Math.max(0.05,km),dh:num(s.dh)??50,el:num(s.el)??0,ic:['hill','tower','temple','tree','building'].includes(s.ic)?s.ic:'hill',tz:typeof s.tz==='string'?s.tz.slice(0,40):'UTC'});
+    if(out.length>=MAXS)break}
+  return out}
+// ---- checks ----
+function checks(){const rows=[],ok=(c,e,v,p)=>rows.push([c,e,v,!!p]),f=(x,n=3)=>Number(x).toFixed(n);
+  // Meeus Example 47.a: 1992 April 12, 0h TD
+  const t47=Date.UTC(1992,3,12)-DT*1000,m47=moonGeo(t47);
+  ok('Moon longitude, Meeus Example 47.a (1992 Apr 12, 0h TD)','133.167265° (apparent)',`${f(m47.lon,6)}°`,Math.abs(m47.lon-133.167265)<0.01);
+  ok('Moon latitude, same example','−3.229126°',`${f(m47.lat,6)}°`,Math.abs(m47.lat+3.229126)<0.005);
+  ok('Moon distance, same example','368409.7 km',`${f(m47.dist,1)} km`,Math.abs(m47.dist-368409.7)<30);
+  ok('Moon right ascension and declination, same example','134.688470°, 13.768368°',`${f(m47.ra,4)}°, ${f(m47.dec,4)}°`,Math.abs(m47.ra-134.68847)<0.02&&Math.abs(m47.dec-13.768368)<0.02);
+  // JPL Horizons, topocentric airless Moon, site 33.95 N 117.4 W 250 m
+  const h1=moonTopo(Date.UTC(2027,0,22,1),33.95,-117.4,250),h2=moonTopo(Date.UTC(2027,0,22,2),33.95,-117.4,250);
+  ok('Moon from the ground, with parallax: JPL Horizons, Riverside, 22 Jan 2027 01:00 UT','az 65.874°, alt 5.064°',`az ${f(h1.az)}°, alt ${f(h1.alt)}°`,Math.abs(h1.az-65.874451)<0.1&&Math.abs(h1.alt-5.063865)<0.1);
+  ok('Same, 02:00 UT','az 73.219°, alt 16.177°',`az ${f(h2.az)}°, alt ${f(h2.alt)}°`,Math.abs(h2.az-73.218537)<0.1&&Math.abs(h2.alt-16.177337)<0.1);
+  const hpx=Math.asin(6378.14/h1.m.dist)/LU_D*Math.cos(h1.alt*LU_D);
+  ok('Parallax really applied (ground minus centre of Earth, at alt 5°)',`−(horizontal parallax × cos alt) = −${f(hpx)}° ± 0.02°`,`${f(h1.alt-h1.geoAlt)}°`,Math.abs(h1.alt-h1.geoAlt+hpx)<0.02);
+  const s1=sunHz(Date.UTC(2027,5,21,1),14.62,75.62);
+  ok('Sun just after sunrise, Ranebennur, 21 Jun 2027 01:00 UT (JPL Horizons)','az 67.288°, alt 5.940°',`az ${f(s1.az)}°, alt ${f(s1.alt)}°`,Math.abs(s1.az-67.287572)<0.05&&Math.abs(s1.alt-5.939535)<0.05);
+  // Vincenty: Geoscience Australia example, Flinders Peak to Buninyong
+  const FP={lat:-(37+57/60+3.72030/3600),lon:144+25/60+29.52440/3600},BU={lat:-(37+39/60+10.15610/3600),lon:143+55/60+35.38390/3600},iv=inverse(FP,BU);
+  ok('Distance and bearing, Flinders Peak → Buninyong (Geoscience Australia)','54972.271 m, 306°52′05.37″',`${f(iv.d,3)} m, ${f(iv.az1,5)}°`,Math.abs(iv.d-54972.271)<0.01&&Math.abs(iv.az1-(306+52/60+5.37/3600))<1e-4);
+  const dv=direct(FP,306+52/60+5.37/3600,54972.271);
+  ok('Walk back the same way (Vincenty direct) lands on Buninyong','within 0.1 m',`${f(inverse(dv,BU).d,3)} m away`,inverse(dv,BU).d<0.1);
+  const a100=topAlt(100,2000);
+  ok('Top of a 100 m landmark seen from 2 km','2.862° less the curve, plus ground refraction: 2.855°',`${f(a100)}°`,Math.abs(a100-2.8546)<0.002);
+  ok('Air lifts a body on the horizon by (Bennett, apparent 0°)','34.5′ (almanacs use 34′)',`${f(refrFromApp(0)*60,1)}′`,Math.abs(refrFromApp(0)*60-34.5)<0.3);
+  ok('Refraction there and back agrees (true → apparent → true at 0.5°)','within 0.1′',`${f(Math.abs(appToTrue(trueToApp(0.5))-0.5)*60,2)}′`,Math.abs(appToTrue(trueToApp(0.5))-0.5)*60<0.1);
+  // planted case: put the spot 4 km from Mount Rubidoux, back along the Moon's line at a March 2027 moonrise, then search 12 months
+  const lm={lat:33.9839038,lon:-117.3931011},t0=Date.UTC(2027,0,1,8),fm=fullMoons(Date.UTC(2027,2,15),Date.UTC(2027,3,1))[0];
+  let planted='no full Moon found',pok=false;
+  if(fm){const g0={lat:lm.lat,lon:lm.lon,elev:250,alt:2.0,A:0,place:0,tol:9},rs=crossings('moon',g0,fm-30*36e5,fm+30*36e5,targetTrue('moon',g0)).filter(c=>c.rise);
+    if(rs.length){const tr=rs[0].t,sp=moveSpot(lm,154,0,'moon',tr,true,4000,252);
+      if(sp){const iv2=inverse(sp,lm),g={lat:sp.lat,lon:sp.lon,elev:252,A:iv2.az1,alt:topAlt(154,iv2.d),place:0,tol:0.5},hits=search(g,t0,365,['moon']);
+        const best=hits.reduce((a,b)=>!a||Math.abs(b.t-sp.t)<Math.abs(a.t-sp.t)?b:a,null);
+        planted=best?`found ${((best.t-sp.t)/6e4).toFixed(1)} min off, ${f(best.off)}°, among ${hits.length}`:'not found';pok=!!best&&Math.abs(best.t-sp.t)<12e4&&Math.abs(best.off)<0.05}}}
+  ok('Search finds a planted line-up (spot placed 4 km back from Mount Rubidoux for the March 2027 full Moon)','within 2 min and 0.05°',planted,pok);
+  const fmj=fullMoons(Date.UTC(2027,0,1),Date.UTC(2027,1,1))[0];
+  ok('Full Moon of January 2027 (NASA/Espenak phase table: 22 Jan 12:17 UT)','22 Jan, 12:17 UT ± 5 min',fmj?new Date(fmj).toISOString().slice(0,16).replace('T',' '):'none',fmj&&Math.abs(fmj-Date.UTC(2027,0,22,12,17))<5*6e4);
+  const P=[['33.9839, -117.3931',[33.9839,-117.3931]],[`33°59'02.1"N 117°23'35.2"W`,[33.983917,-117.393111]],['33.9839° N, 117.3931° W',[33.9839,-117.3931]],['https://www.google.com/maps/@33.9839,-117.3931,15z',[33.9839,-117.3931]],['14.62 N 75.62 E',[14.62,75.62]],['15°20′07″N 76°27′31″E',[15.335278,76.458611]]];
+  const pg=P.filter(([s,v])=>{const r=parseCoords(s);return r&&Math.abs(r.lat-v[0])<1e-5&&Math.abs(r.lon-v[1])<1e-5}).length;
+  ok('Pasted coordinates: decimal, Google DMS, Apple “° N”, a Maps link, hemisphere letters, curly primes','6 of 6 read',`${pg} of 6`,pg===6);
+  const J=['hello','95, 20','33.9','12°75\'N 10°E','33.9, -117.3, 5','N 33.9 S 10'].filter(s=>parseCoords(s)===null).length;
+  ok('Junk is refused (words, lat over 90, one number, 75 minutes, three numbers, two latitudes)','6 of 6 refused',`${J} of 6`,J===6);
+  const sv=sanitize([{n:'x',sp:[1,2],lm:[3,4]},{n:'bad',sp:[99,0],lm:[0,0]},{n:'c',sp:[1,2],az:400,km:2},...Array(15).fill({n:'y',sp:[1,2],lm:[3,4]})]);
+  ok('Saved line-ups are cleaned (bad rows dropped, azimuth wrapped, at most 10)','10 kept, first az ok',`${sv.length} kept, compass row az ${sv[1]&&sv[1].az}`,sv.length===10&&sv[1].az===40);
+  return rows}
+return {D,DAY,norm,w180,jdUT,moonGeo,moonTopo,sunHz,lit,trueToApp,appToTrue,refrFromApp,inverse,direct,topAlt,parseCoords,crossings,search,describe,fullMoons,moveSpot,bodyAt,targetTrue,sanitize,checks,KEY,MAXS}})();
+
+// ---- the page ----
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),D=Math.PI/180,DAY=864e5;
+const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+// landmarks: [id, name, lat, lon, time zone, top (m above sea) or null, visible height (m), shape, camera ground guess (m above sea)]
+// coordinates and heights: Wikipedia infoboxes (see How it works); camera ground guesses are rough
+const LM=[
+ ['rubidoux','Mount Rubidoux',33.9839038,-117.3931011,'America/Los_Angeles',406,154,'hill',252],
+ ['griffith','Griffith Observatory',34.11833,-118.300333,'America/Los_Angeles',346,226,'building',120],
+ ['hollywood','Hollywood Sign',34.1340611,-118.3215917,'America/Los_Angeles',495,375,'hill',120],
+ ['baldy','Mount San Antonio (Mt Baldy)',34.2888927,-117.6467218,'America/Los_Angeles',3069,2817,'hill',252],
+ ['hampi','Virupaksha Temple, Hampi',15.335165,76.458727,'Asia/Kolkata',null,50,'temple',0],
+ ['golgumbaz','Gol Gumbaz, Vijayapura',16.8300306,75.7360972,'Asia/Kolkata',null,60.5,'building',0],
+ ['qutb','Qutb Minar, Delhi',28.524355,77.185248,'Asia/Kolkata',null,72.5,'tower',0],
+ ['taj','Taj Mahal, Agra',27.175,78.0419,'Asia/Kolkata',null,73,'building',0]];
+const SHAPES=['hill','tower','temple','tree','building'];
+const S={lm:null,name:'',ic:'hill',sp:null,spOwn:false,dh:154,el:252,topAsl:406,tz:'America/Los_Angeles',place:0,tol:1,compass:null,events:[],sel:null,filter:'all'};
+let saved=[],writes=new Set();
+try{saved=LU.sanitize(JSON.parse(localStorage.getItem(LU.KEY)||'[]'))}catch(e){saved=[]}
+const store=()=>{try{localStorage.setItem(LU.KEY,JSON.stringify(saved));writes.add(LU.KEY)}catch(e){$('msg').textContent='This browser would not save (private mode?).'}};
+const esc=s=>gpEsc(s),f5=x=>Number(x).toFixed(5),cc=p=>`${f5(p.lat)}, ${f5(p.lon)}`;
+const card=a=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(LU.norm(a)/22.5)%16];
+function fmt(t,tz,opt){try{return new Intl.DateTimeFormat('en-US',{timeZone:tz,...opt}).format(new Date(t))}catch(e){return new Date(t).toUTCString()}}
+const fDate=(t,tz)=>{try{const p={};for(const x of new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short',year:'numeric'}).formatToParts(new Date(t)))p[x.type]=x.value;return `${p.weekday} ${p.day} ${p.month} ${p.year}`}catch(e){return new Date(t).toUTCString().slice(0,16)}},fTime=(t,tz)=>fmt(t,tz,{hour:'numeric',minute:'2-digit'}).replace('AM','am').replace('PM','pm');
+const km=m=>m>=10000?`${(m/1000).toFixed(0)} km`:m>=1000?`${(m/1000).toFixed(1)} km`:`${Math.round(m)} m`;
+
+// ---- time zones ----
+const TZS=[...new Set([gpPhoneTZ(),'America/Los_Angeles','America/Denver','America/Chicago','America/New_York','Asia/Kolkata','Europe/London','UTC'].filter(gpOkTZ))];
+const sp0=gpSavedPlace();if(sp0&&sp0.tz&&!TZS.includes(sp0.tz))TZS.unshift(sp0.tz);
+$('tz').innerHTML=TZS.map(z=>`<option>${esc(z)}</option>`).join('');
+$('preset').innerHTML=LM.map((l,i)=>`<option value="${i}">${esc(l[1])}</option>`).join('')+'<option value="own">My own landmark</option>';
+const ICON={hill:'M2 28 C8 20 12 8 16 8 C20 8 24 20 30 28Z',tower:'M13 28 L14.5 6 L17.5 6 L19 28Z M15 6 L16 2 L17 6Z',temple:'M8 28 L10 20 L22 20 L24 28Z M11 20 L12.5 13 L19.5 13 L21 20Z M13 13 L14 7 L18 7 L19 13Z M15.2 7 L16 3 L16.8 7Z',tree:'M15 28 L15 19 L17 19 L17 28Z M16 4 C23 4 26 12 23 17 C21 20 11 20 9 17 C6 12 9 4 16 4Z',building:'M6 28 L6 16 L26 16 L26 28Z M9 16 C9 8 23 8 23 16Z M15.4 9 L16 4 L16.6 9Z'};
+$('icons').innerHTML=SHAPES.map(s=>`<button type="button" data-ic="${s}" aria-pressed="false" aria-label="${s}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${ICON[s]}" fill="#cfe0f5"/></svg></button>`).join('');
+
+// ---- geometry from the inputs ----
+function geo(){if(!S.sp)return null;
+  if(S.compass){const d=S.compass.km*1000;return {lat:S.sp.lat,lon:S.sp.lon,elev:S.el,A:S.compass.az,alt:LU.topAlt(S.dh,d),d,place:S.place,tol:S.tol}}
+  if(!S.lm)return null;const iv=LU.inverse(S.sp,S.lm);if(iv.d<20)return null;
+  return {lat:S.sp.lat,lon:S.sp.lon,elev:S.el,A:iv.az1,alt:LU.topAlt(S.dh,iv.d),d:iv.d,place:S.place,tol:S.tol}}
+
+// ---- suggested spot: back along the line from the landmark, for the next full Moon rising in twilight ----
+function suggestSpot(){const now=Date.now(),fms=LU.fullMoons(now,now+70*DAY),dist=Math.min(60000,Math.max(800,55*S.dh));
+  for(const fm of fms){const g0={lat:S.lm.lat,lon:S.lm.lon,elev:S.el,alt:LU.topAlt(S.dh,dist),A:0,place:S.place,tol:9};
+    const rs=LU.crossings('moon',g0,fm-36*36e5,fm+36*36e5,LU.targetTrue('moon',g0)).filter(c=>c.rise&&c.t>now);if(!rs.length)continue;
+    const pick=rs.map(c=>({c,s:LU.trueToApp(LU.sunHz(c.t,S.lm.lat,S.lm.lon).alt)})).sort((a,b)=>Math.abs(a.s+2)-Math.abs(b.s+2))[0].c;
+    const sp=LU.moveSpot(S.lm,S.dh,S.place,'moon',pick.t,true,dist,S.el);if(sp)return sp}
+  return LU.direct(S.lm,270,dist)}
+
+function setPreset(i){const l=LM[i];S.lm={lat:l[2],lon:l[3]};S.name=l[1];S.tz=l[4];S.topAsl=l[5];S.dh=l[5]==null?l[6]-1.5:l[6];S.ic=l[7];S.el=l[8];S.compass=null;
+  if(!S.spOwn){const sp=suggestSpot();S.sp={lat:sp.lat,lon:sp.lon};}syncInputs()}
+function syncInputs(){$('lmName').value=S.name;$('dh').value=Math.round(S.dh*10)/10;$('topAsl').value=S.topAsl??'';$('camAsl').value=S.el;
+  if(TZS.includes(S.tz))$('tz').value=S.tz;else{TZS.unshift(S.tz);$('tz').innerHTML=TZS.map(z=>`<option>${esc(z)}</option>`).join('');$('tz').value=S.tz}
+  document.querySelectorAll('#icons button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ic===S.ic)));
+  $('lmNow').innerHTML=S.compass?`Compass mode: direction ${S.compass.az.toFixed(1)}°, about ${S.compass.km} km away.`:S.lm?`At <b>${cc(S.lm)}</b>`:'';
+  $('spNow').innerHTML=S.sp?`${S.spOwn?'Your spot':'A suggested spot, worked out for the next full Moon'}: <b>${cc(S.sp)}</b>`:'Not set yet.';
+  const g=geo();$('dhNow').textContent=g?`From here: ${km(g.d)} away, toward ${g.A.toFixed(1)}° (${card(g.A)}); its top stands ${g.alt.toFixed(2)}° above level.`:''}
+
+// ---- compute and draw ----
+let runId=0;
+function run(){const g=geo();if(!g){$('ans-h').textContent='Set a landmark and a spot';$('msg').textContent=S.sp&&S.lm?'The spot is on top of the landmark: stand further away.':'';return}
+  const id=++runId;$('panoTag').textContent='Searching 12 months…';
+  setTimeout(()=>{if(id!==runId)return;const t0=Date.now();S.events=LU.search(g,t0,366);S.g=g;
+    const best=[...S.events].sort((a,b)=>a.score-b.score)[0]||null;S.sel=best;renderList();show(best)},30)}
+function label(e){if(e.body==='sun')return e.rise?'Sunrise':'Sunset';
+  const ph=e.full?'Full Moon':e.near?'Nearly full Moon':e.k<0.1?'Thin Moon':e.k>=0.5?(e.wax?'Waxing gibbous Moon':'Waning gibbous Moon'):(e.wax?'Waxing crescent':'Waning crescent');
+  return `${ph} ${e.rise?'rises':'sets'}`}
+function side(e){const a=Math.abs(e.diam);return a<0.15?'dead centre':`${a.toFixed(1)} Moon widths ${e.off>0?'right':'left'}`}
+function show(e){const g=S.g,tz=S.tz,nm=S.name||'the landmark';
+  if(!e){$('ans-h').textContent=`Nothing lines up behind ${nm} from this spot`;$('whenTxt').textContent='';$('tip').hidden=true;
+    const mz=moonRange(g);$('facts').innerHTML=`<div class="w"><dt>Why</dt><dd>From here the landmark is toward ${g.A.toFixed(1)}° (${card(g.A)}). ${mz}</dd></div>`;
+    $('panoTag').textContent='No line-up in 12 months';drawPano(null,g);return}
+  $('ans-h').textContent=`${label(e)} behind ${nm}`;
+  $('whenTxt').textContent=`${fDate(e.t,tz)}, ${fTime(e.t,tz)} · stand here`;
+  const L=[];L.push(['Stand here',`<b>${cc(S.sp)}</b>`,'w']);
+  L.push(['Look toward',`<b>${e.az.toFixed(1)}°</b> ${card(e.az)}`]);L.push(['Height in the sky',`<b>${e.alt.toFixed(2)}°</b>`]);
+  L.push([e.body==='moon'?'Moon lit':'Sun',e.body==='moon'?`<b>${Math.round(e.k*100)}%</b> ${e.wax?'waxing':'waning'}`:`<b>${e.rise?'rising':'setting'}</b>`]);
+  L.push(['Lines up',`<b>${side(e)}</b>`]);L.push(['Landmark',`<b>${km(g.d)}</b> away`]);
+  L.push(['Sky then',e.sunAlt>3?'Daylight':e.sunAlt>-0.8?'Sun on the horizon':e.sunAlt>-6?'Civil twilight':e.sunAlt>-12?'Deep twilight':'Night']);
+  $('facts').innerHTML=L.map(([k,v,w])=>`<div${w?' class="w"':''}><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  // telephoto tip: apparent sizes
+  const mdeg=2*e.sd,ldeg=Math.atan2(S.dh,g.d)/D,ratio=mdeg/ldeg,dEq=S.dh/Math.tan(mdeg*D),fl=(24/4)/(mdeg*D);
+  const B=e.body==='moon'?'Moon':'Sun';$('tipTxt').innerHTML=`From ${km(g.d)} the ${B} (${mdeg.toFixed(2)}° wide) looks <b>${ratio>=1?ratio.toFixed(1)+'× as tall as':Math.round(ratio*100)+'% of the height of'}</b> the landmark (${ldeg.toFixed(2)}° tall). Stand about <b>${km(dEq)}</b> back for the ${B} to look as tall as the landmark; further back, it looks bigger still. To make the ${B} a quarter of the picture's height takes about a ${Math.round(fl/10)*10} mm lens on a full-frame camera; on a phone, use its longest zoom, a tripod, and crop.${e.body==='sun'?' Never look at the Sun through a lens without a proper solar filter; at sunrise or sunset only, and briefly.':''}`;
+  $('tip').hidden=false;$('panoTag').textContent=`${fDate(e.t,tz).replace(/ \d{4}$/,'')} · ${fTime(e.t,tz)}`;drawPano(e,g)}
+function moonRange(g){// where the Moon crosses the top's height this year, rising and setting, from this spot
+  const cs=LU.crossings('moon',g,Date.now(),Date.now()+366*DAY,LU.targetTrue('moon',g)).map(c=>({r:c.rise,az:LU.bodyAt('moon',c.t,g).az}));
+  const rg=r=>{const a=cs.filter(c=>c.r===r).map(c=>c.az);return a.length?`${Math.min(...a).toFixed(0)}° to ${Math.max(...a).toFixed(0)}°`:'nowhere'};
+  return `This year the Moon reaches that height only between ${rg(true)} (rising) and ${rg(false)} (setting), so it never sits on the top from this spot. Try a spot on another side of the landmark, or a wider tolerance.`}
+function renderList(){const tz=S.tz,ev=S.events.filter(e=>S.filter==='all'||(S.filter==='moon'&&e.body==='moon')||(S.filter==='full'&&e.body==='moon'&&e.near)||(S.filter==='sun'&&e.body==='sun'));
+  const top=[...ev].sort((a,b)=>a.score-b.score).slice(0,S.more?24:6).sort((a,b)=>a.t-b.t);
+  $('evList').innerHTML=top.map((e,i)=>{const j=S.events.indexOf(e);const tag=e.body==='moon'&&e.near&&e.twi?'<span class="tag">Best</span>':e.body==='moon'&&e.twi?'<span class="tag b">Twilight</span>':'';
+    return `<li><button type="button" class="ev" data-i="${j}" aria-pressed="${e===S.sel}">${miniDisc(e)}<span><b>${esc(label(e))}</b><span class="s">${esc(fDate(e.t,tz))} · ${esc(fTime(e.t,tz))} · ${esc(side(e))}</span></span>${tag}</button></li>`}).join('')||'<li class="sub">None found with this filter.</li>';
+  const nM=S.events.filter(e=>e.body==='moon').length,nS=S.events.length-nM;
+  $('evNote').textContent=`${nM} Moon and ${nS} Sun line-ups in the next 12 months within ${S.tol*2} Moon widths; ${top.length<ev.length?'the best '+top.length+' are listed':'all are listed'}. Times in ${tz}.`;$('evMore').hidden=ev.length<=6;$('evMore').textContent=S.more?'Show fewer':'Show more'}
+function miniDisc(e){const k=e.k,c=e.body==='sun'?'#ffb347':'#f6eed6';if(e.body==='sun')return `<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="${c}"/></svg>`;
+  return `<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="#1b2433"/><path d="${litPath(0,0,12,k,e.wax?0:180)}" transform="translate(17 17)" fill="${c}"/></svg>`}
+// lit part of a disc radius r at lit fraction k, bright limb toward angle ang (degrees, 0 = right, screen coordinates)
+function litPath(cx,cy,r,k,ang){if(k>0.995)return `M${cx-r},${cy}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;if(k<0.005)return '';
+  const rx=Math.abs(1-2*k)*r,big=k>0.5?1:0,a=ang*D,c=Math.cos(a),s=Math.sin(a);
+  const P=(x,y)=>`${(cx+x*c-y*s).toFixed(2)},${(cy+x*s+y*c).toFixed(2)}`;
+  return `M${P(0,-r)} A${r},${r} 0 0,1 ${P(0,r)} A${rx.toFixed(2)},${r} ${ang.toFixed(1)} 0,${big?1:0} ${P(0,-r)}Z`}
+
+// ---- the panorama ----
+let anim=null;
+function drawPano(e,g){const W=360,H=210,y0=H-30,sv=$('pano');cancelAnimationFrame(anim);
+  const body=e?e.body:'moon',sd=e?e.sd:0.259,want=(g.alt+2.6*sd+0.35);
+  const s=Math.max(8,Math.min(48,(y0-26)/Math.max(0.6,want)));
+  const X=az=>W/2+LU.w180(az-g.A)*s,Y=alt=>y0-alt*s;
+  const sunA=e?e.sunAlt:-10,sky=sunA>4?['#2b5d93','#8fb8dc']:sunA>0?['#2a3f6e','#f0a66a']:sunA>-6?['#121c3d','#c56f6a']:sunA>-12?['#070b1e','#2d2f5c']:['#03050c','#0c1430'];
+  let h=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+  <radialGradient id="gl"><stop offset="0" stop-color="${body==='sun'?'#ffd58a':'#fff6dc'}" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1420"/><stop offset="1" stop-color="#05080e"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#sk)"/>`;
+  if(sunA<-4)for(let i=0;i<40;i++){const x=(i*97.3)%W,y=(i*53.1)%(y0-20);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(i%3?0.5:0.8)}" fill="#fff" opacity="${(0.25+(i%5)*0.12).toFixed(2)}"/>`}
+  // the body's track, ±60 minutes, and the body itself
+  let disc='',trk='';
+  if(e){const pts=[];for(let m=-60;m<=60;m+=3){const t=e.t+m*6e4,p=LU.bodyAt(body,t,g);pts.push([X(p.az),Y(LU.trueToApp(p.alt))])}
+    trk=`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${body==='sun'?'#ffcf7a':'#f6eed6'}" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 3"/>`;
+    for(const m of [-9,-5,5,9]){const p=LU.bodyAt(body,e.t+m*6e4,g);trk+=`<circle cx="${X(p.az).toFixed(1)}" cy="${Y(LU.trueToApp(p.alt)).toFixed(1)}" r="${(sd*s).toFixed(2)}" fill="${body==='sun'?'#ffb347':'#f6eed6'}" opacity=".1"/>`}
+    const r=Math.max(1.2,sd*s),cx=X(e.az),cy=Y(e.alt);
+    const sun=LU.sunHz(e.t,g.lat,g.lon),ang=Math.atan2(-(LU.trueToApp(sun.alt)-e.alt),LU.w180(sun.az-e.az)*Math.cos(e.alt*D))/D;
+    disc=`<g id="bd"><circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(r*3.2).toFixed(2)}" fill="url(#gl)"/>`+(body==='sun'?`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r.toFixed(2)}" fill="#ffb347"/>`:
+      `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r.toFixed(2)}" fill="#2a3346"/><path d="${litPath(cx,cy,r,e.k,ang)}" fill="#f6eed6"/>`)+'</g>';
+    h+=trk+disc}
+  // distant ridge and the landmark
+  let ridge=`M0,${y0}`;for(let x=0;x<=W;x+=12)ridge+=` L${x},${(y0-3-2.5*Math.sin(x*0.05)-1.5*Math.sin(x*0.13+1)).toFixed(1)}`;h+=`<path d="${ridge} L${W},${y0} Z" fill="#0a111b"/>`;
+  const hp=Math.max(6,g.alt*s),x=X(g.A);h+=`<path d="${shape(S.ic,x,y0,hp)}" fill="#05080d" stroke="#1c2a3c" stroke-width=".6"/>`;
+  h+=`<rect x="0" y="${y0}" width="${W}" height="${H-y0}" fill="url(#gd)"/>`;
+  // azimuth ticks
+  const stepDeg=s>30?1:s>14?2:5;for(let a=Math.ceil((g.A-W/2/s)/stepDeg)*stepDeg;a<=g.A+W/2/s;a+=stepDeg){const xx=X(a);h+=`<line x1="${xx.toFixed(1)}" y1="${y0+2}" x2="${xx.toFixed(1)}" y2="${y0+6}" stroke="#4a5d78"/><text x="${xx.toFixed(1)}" y="${y0+17}" fill="#7f93ad" font-size="9" text-anchor="middle" font-family="IBM Plex Sans,sans-serif">${LU.norm(a).toFixed(0)}° ${card(a)}</text>`}
+  const lx=Math.max(50,Math.min(W-50,x)),inside=hp>34;
+  h+=`<text x="${lx.toFixed(1)}" y="${(inside?y0-8:y0-hp-6-(e?2*sd*s+6:0)).toFixed(1)}" fill="${inside?'#8da2bd':'#cfe0f5'}" font-size="10" text-anchor="middle" font-family="Saira Condensed,sans-serif" letter-spacing="1">${esc((S.name||'Landmark').toUpperCase())}</text>`;
+  sv.innerHTML=h;sv.setAttribute('aria-label',e?`${label(e)} behind ${S.name}: the ${body} drawn at its true size over the horizon toward ${g.A.toFixed(0)} degrees`:'The horizon toward the landmark; nothing lines up');
+  // gentle motion: the body slides along its track through the minutes around the moment
+  if(e&&!REDUCED){const bd=sv.querySelector('#bd'),t0=performance.now(),p0=[X(e.az),Y(e.alt)];
+    const tick=now=>{const u=((now-t0)/10000)%1,m=u<0.4?-7*Math.pow(1-u/0.4,2):0,p=LU.bodyAt(body,e.t+m*6e4,g);if(bd)bd.setAttribute('transform',`translate(${(X(p.az)-p0[0]).toFixed(2)} ${(Y(LU.trueToApp(p.alt))-p0[1]).toFixed(2)})`);anim=requestAnimationFrame(tick)};
+    anim=requestAnimationFrame(tick)}}
+function shape(ic,x,y,hp){const f=v=>v.toFixed(1);
+  if(ic==='hill'){const w=Math.min(300,hp*6);return `M${f(x-w/2)},${f(y)} C${f(x-w*0.3)},${f(y-hp*0.25)} ${f(x-w*0.14)},${f(y-hp)} ${f(x)},${f(y-hp)} C${f(x+w*0.14)},${f(y-hp)} ${f(x+w*0.3)},${f(y-hp*0.25)} ${f(x+w/2)},${f(y)} Z`}
+  if(ic==='tower'){const b=hp*0.09,t=hp*0.045;return `M${f(x-b)},${f(y)} L${f(x-t)},${f(y-hp*0.94)} L${f(x)},${f(y-hp)} L${f(x+t)},${f(y-hp*0.94)} L${f(x+b)},${f(y)} Z`}
+  if(ic==='temple'){const w=hp*0.62;let p=`M${f(x-w/2)},${f(y)}`;const n=6;for(let i=0;i<n;i++){const ww=w/2*(1-i*0.11),yy=y-hp*0.88*(i/n),yy2=y-hp*0.88*((i+1)/n);p+=` L${f(x-ww)},${f(yy2+hp*0.02)} L${f(x-ww*0.93)},${f(yy2)}`}
+    p+=` L${f(x-w*0.12)},${f(y-hp*0.9)} L${f(x)},${f(y-hp)} L${f(x+w*0.12)},${f(y-hp*0.9)}`;for(let i=n-1;i>=0;i--){const ww=w/2*(1-i*0.11),yy2=y-hp*0.88*((i+1)/n);p+=` L${f(x+ww*0.93)},${f(yy2)} L${f(x+ww)},${f(yy2+hp*0.02)}`}return p+` L${f(x+w/2)},${f(y)} Z`}
+  if(ic==='tree'){const r=hp*0.33;return `M${f(x-hp*0.04)},${f(y)} L${f(x-hp*0.04)},${f(y-hp*0.4)} C${f(x-r*1.4)},${f(y-hp*0.38)} ${f(x-r*1.3)},${f(y-hp*1.02)} ${f(x)},${f(y-hp)} C${f(x+r*1.3)},${f(y-hp*1.02)} ${f(x+r*1.4)},${f(y-hp*0.38)} ${f(x+hp*0.04)},${f(y-hp*0.4)} L${f(x+hp*0.04)},${f(y)} Z`}
+  const w=hp*0.9;return `M${f(x-w/2)},${f(y)} L${f(x-w/2)},${f(y-hp*0.55)} L${f(x-w*0.3)},${f(y-hp*0.55)} C${f(x-w*0.3)},${f(y-hp*0.9)} ${f(x-w*0.05)},${f(y-hp*0.93)} ${f(x)},${f(y-hp*0.93)} L${f(x)},${f(y-hp)} L${f(x)},${f(y-hp*0.93)} C${f(x+w*0.05)},${f(y-hp*0.93)} ${f(x+w*0.3)},${f(y-hp*0.9)} ${f(x+w*0.3)},${f(y-hp*0.55)} L${f(x+w/2)},${f(y-hp*0.55)} L${f(x+w/2)},${f(y)} Z`}
+
+// ---- saved line-ups ----
+function renderSaved(){$('savedList').innerHTML=saved.map((s,i)=>`<li><span>${esc(s.n)}<small>spot ${esc(s.sp[0].toFixed(4))}, ${esc(s.sp[1].toFixed(4))} · ${esc(s.tz)}</small></span><button type="button" data-load="${i}">Open</button><button type="button" class="danger" data-del="${i}" aria-label="Delete ${esc(s.n)}">✕</button></li>`).join('');
+  $('savedTxt').textContent=saved.length?`${saved.length} of ${LU.MAXS} saved on this phone only (gp-lineup).`:`Nothing saved yet. Press “Save this line-up” to keep up to ${LU.MAXS} on this phone.`}
+$('saveBtn').addEventListener('click',()=>{if(!S.sp){$('msg').textContent='Set your spot first.';return}
+  const it={n:(S.name||'Line-up').slice(0,40),sp:[+f5(S.sp.lat),+f5(S.sp.lon)],lm:S.compass?null:[+f5(S.lm.lat),+f5(S.lm.lon)],az:S.compass?S.compass.az:null,km:S.compass?S.compass.km:null,dh:S.dh,el:S.el,ic:S.ic,tz:S.tz};
+  saved=LU.sanitize([it,...saved]);store();renderSaved();$('msg').textContent=`Saved “${it.n}” on this phone.`});
+$('savedList').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.del!=null){const s=saved[+b.dataset.del];saved.splice(+b.dataset.del,1);store();renderSaved();$('msg').textContent=`Deleted “${s.n}”.`;return}
+  const s=saved[+b.dataset.load];if(!s)return;S.name=s.n;S.sp={lat:s.sp[0],lon:s.sp[1]};S.spOwn=true;S.dh=s.dh;S.el=s.el;S.ic=s.ic;S.tz=gpOkTZ(s.tz)?s.tz:gpPhoneTZ();
+  if(s.lm){S.lm={lat:s.lm[0],lon:s.lm[1]};S.compass=null}else S.compass={az:s.az,km:s.km};$('preset').value='own';syncInputs();run();window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'})});
+
+// ---- inputs ----
+function gps(cb){if(!navigator.geolocation){$('msg').textContent='This browser has no location.';return}$('msg').textContent='Asking the phone where you are…';
+  navigator.geolocation.getCurrentPosition(p=>{const c={lat:+p.coords.latitude.toFixed(5),lon:+p.coords.longitude.toFixed(5)};cb(c,p.coords.altitude);$('msg').textContent=`Got it (±${Math.round(p.coords.accuracy||0)} m). Kept on this phone only.`},
+    er=>{$('msg').textContent='Could not get your location: '+(er&&er.message||'refused')},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+$('spGps').addEventListener('click',()=>gps((c,alt)=>{S.sp=c;S.spOwn=true;if(alt!=null&&isFinite(alt)){S.el=Math.round(alt);if(S.topAsl!=null)S.dh=Math.max(1,S.topAsl-S.el-1.5)}syncInputs();run()}));
+$('lmGps').addEventListener('click',()=>gps((c,alt)=>{S.lm=c;S.compass=null;$('preset').value='own';if(alt!=null&&isFinite(alt))S.topAsl=Math.round(alt);S.name=S.name||'My landmark';syncInputs();run()}));
+$('lmUse').addEventListener('click',()=>{const c=LU.parseCoords($('lmIn').value);if(!c){$('msg').textContent='Could not read those coordinates. Try “33.9839, -117.3931”.';return}
+  S.lm=c;S.compass=null;$('preset').value='own';if(!$('lmName').value.trim()||LM.some(l=>l[1]===S.name))S.name='My landmark';syncInputs();run()});
+$('spUse').addEventListener('click',()=>{const c=LU.parseCoords($('spIn').value);if(!c){$('msg').textContent='Could not read those coordinates. Try “33.9700, -117.4400”.';return}S.sp=c;S.spOwn=true;syncInputs();run()});
+$('preset').addEventListener('change',()=>{const v=$('preset').value;if(v==='own'){$('lmIn').focus();return}setPreset(+v);run()});
+$('lmName').addEventListener('change',()=>{S.name=$('lmName').value.trim().slice(0,40)||'Landmark';run()});
+$('icons').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;S.ic=b.dataset.ic;syncInputs();if(S.g)show(S.sel)});
+$('dh').addEventListener('change',()=>{const v=+$('dh').value;if(isFinite(v)&&v>-500&&v<9000){S.dh=v;syncInputs();run()}});
+$('dhCalc').addEventListener('click',()=>{const a=+$('topAsl').value,b=+$('camAsl').value;if(!isFinite(a)||!isFinite(b)||$('topAsl').value===''||$('camAsl').value===''){$('msg').textContent='Fill both heights first.';return}
+  S.topAsl=a;S.el=b;S.dh=a-b;syncInputs();run()});
+$('tz').addEventListener('change',()=>{S.tz=$('tz').value;renderList();show(S.sel)});
+$('place').addEventListener('change',()=>{S.place=+$('place').value;run()});
+$('tol').addEventListener('change',()=>{S.tol=+$('tol').value;run()});
+document.querySelector('.seg').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;S.filter=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderList()});
+$('evMore').addEventListener('click',()=>{S.more=!S.more;renderList()});
+$('evList').addEventListener('click',ev=>{const b=ev.target.closest('button.ev');if(!b)return;S.sel=S.events[+b.dataset.i];renderList();show(S.sel)});
+// move your spot
+$('mvGo').addEventListener('click',()=>{const e=S.sel&&S.sel.body==='moon'?S.sel:[...S.events].filter(x=>x.body==='moon').sort((a,b)=>a.score-b.score)[0];
+  const d=+$('mvKm').value*1000;if(S.compass||!S.lm){$('mvOut').innerHTML='<p class="sub">This needs the landmark\'s coordinates (not compass mode).</p>';return}
+  let tG=e?e.t:null,rise=e?e.rise:true;if(!tG){const fm=LU.fullMoons(Date.now(),Date.now()+40*DAY)[0];tG=fm;}
+  if(!(d>=100&&d<=200000)){$('mvOut').innerHTML='<p class="sub">Choose between 0.1 and 200 km.</p>';return}
+  const sp=LU.moveSpot(S.lm,S.dh,S.place,'moon',tG,rise,d,S.el);if(!sp){$('mvOut').innerHTML='<p class="sub">The Moon does not reach the landmark\'s top near that time. Pick another line-up.</p>';return}
+  const mv=LU.inverse(S.sp,sp).d;
+  $('mvOut').innerHTML=`<p>On <b>${esc(fDate(sp.t,S.tz))}, ${esc(fTime(sp.t,S.tz))}</b> stand ${km(d)} from ${esc(S.name)}, looking toward ${sp.az.toFixed(1)}° (${card(sp.az)}). That is ${km(mv)} from your current spot.</p><div class="copyline"><code id="mvC">${cc(sp)}</code><button type="button" id="mvCopy">Copy</button><button type="button" id="mvUse">Use this spot</button></div>`;
+  $('mvCopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(cc(sp)).then(()=>$('msg').textContent='Copied to your clipboard. Paste it into your own map app.',()=>{})});
+  $('mvUse').addEventListener('click',()=>{S.sp={lat:sp.lat,lon:sp.lon};S.spOwn=true;syncInputs();run()})});
+// compass
+let cmpOn=false,heading=null;
+function onOri(ev){let hd=null;if(typeof ev.webkitCompassHeading==='number')hd=ev.webkitCompassHeading;else if(ev.absolute&&ev.alpha!=null)hd=LU.norm(360-ev.alpha);
+  if(hd==null){$('cmpNow').textContent='This phone gives no compass heading. Type the direction instead.';return}heading=hd;$('cmpNow').textContent=`Pointing at ${hd.toFixed(1)}° magnetic.`}
+$('cmpStart').addEventListener('click',async()=>{if(cmpOn)return;try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){$('cmpNow').textContent='Compass permission refused.';return}}}catch(e){$('cmpNow').textContent='Compass not available.';return}
+  cmpOn=true;window.addEventListener('deviceorientationabsolute',onOri);window.addEventListener('deviceorientation',onOri);$('cmpNow').textContent='Compass on: hold the phone flat.'});
+$('cmpUse').addEventListener('click',()=>{if(!S.sp){$('msg').textContent='Set your spot first (I\'m here).';return}
+  const dec=+$('cmpDec').value||0,k=+$('cmpKm').value;let az=heading!=null?LU.norm(heading+dec):+$('cmpAz').value;
+  if(!isFinite(az)||$('cmpAz').value===''&&heading==null){$('msg').textContent='Point the phone or type a direction.';return}if(!(k>0.05)){$('msg').textContent='Give a rough distance to the landmark.';return}
+  $('cmpAz').value=az.toFixed(1);S.compass={az,km:k};$('preset').value='own';if(LM.some(l=>l[1]===S.name))S.name='My landmark';syncInputs();run()});
+$('cmpOff').addEventListener('click',()=>{S.compass=null;syncInputs();run()});
+
+// ---- start: Mount Rubidoux, or an Indian landmark if the phone is set to India ----
+const startIdx=(sp0&&sp0.tz==='Asia/Kolkata')||gpPhoneTZ()==='Asia/Kolkata'?4:0;$('preset').value=String(startIdx);
+setPreset(startIdx);renderSaved();run();
+
+// ---- checks table ----
+const tb=document.querySelector('#lineupchk tbody'),row=([c,e,v,p])=>`<tr><td>${esc(c)}</td><td>${esc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${esc(v)}</td></tr>`;
+setTimeout(()=>{let rows;try{rows=LU.checks()}catch(er){rows=[['Checks ran','no errors',String(er),false]]}tb.innerHTML=rows.map(row).join('');
+  const waitDraw=()=>{if(!S.g){setTimeout(waitDraw,300);return}const live=[];
+    const sw=document.documentElement.scrollWidth-document.documentElement.clientWidth;live.push(['No sideways scrolling at this width','0 px',`${sw} px at ${document.documentElement.clientWidth} px wide`,sw<=1]);
+    const n=$('pano').querySelectorAll('path,circle').length;live.push(['Panorama drawn with landmark and body',`landmark + ${S.sel?'body':'no body'}`,`${n} shapes, body ${$('pano').querySelector('#bd')?'drawn':'none'}`,n>5&&(!!$('pano').querySelector('#bd'))===!!S.sel]);
+    if(S.sel){const e=S.sel,tru=LU.bodyAt(e.body,e.t,S.g),app=LU.trueToApp(tru.alt),want=S.g.alt+S.place*(e.body==='moon'?0.259:0.2666);
+      live.push(['Shown line-up: body at the landmark top\'s height (refraction included)',`${want.toFixed(3)}° ± 0.01°`,`${app.toFixed(3)}°`,Math.abs(app-want)<0.01])}
+    const bigT=[...document.querySelectorAll('button,select,input,summary')].filter(el=>el.offsetParent!==null).filter(el=>el.getBoundingClientRect().height<43.5);
+    live.push(['Touch targets at least 44 px tall (visible controls)','0 smaller',`${bigT.length} smaller${bigT[0]?': '+(bigT[0].id||bigT[0].textContent.trim().slice(0,20)):''}`,bigT.length===0]);
+    let keys=[];try{keys=Object.keys(localStorage).filter(k=>k.startsWith('gp-lineup'))}catch(e){}
+    const mine=[...writes].filter(k=>k!==LU.KEY&&k!=='golapada-seen');
+    live.push(['Storage: this page writes only gp-lineup (the menu may write golapada-seen)','gp-lineup only',`writes: ${[...writes].join(', ')||'none yet'}; gp-lineup* keys: ${keys.join(', ')||'none'}`,mine.length===0&&keys.every(k=>k===LU.KEY)]);
+    const res=(performance.getEntriesByType?performance.getEntriesByType('resource'):[]).map(r=>r.name).filter(u=>!u.startsWith(location.origin)&&!/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)&&!/^(data|blob):/.test(u));
+    live.push(['Network: nothing but this site and its web fonts (no maps, no location sent)','0 other requests',`${res.length} other${res[0]?': '+res[0].slice(0,60):''}`,res.length===0]);
+    tb.insertAdjacentHTML('beforeend',live.map(row).join(''))};waitDraw()},400);
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=line-up.html&amp;title=Mistake%20on%20line-up.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

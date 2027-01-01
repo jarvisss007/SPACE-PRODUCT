@@ -30,6 +30,9 @@ LABS = [
  ("science-mission.html","Tonight's Science Mission","One real observation a night, picked for your sky: count stars for light pollution like Globe at Night, count meteors like the International Meteor Organization, or judge a variable star like AAVSO observers. Your logbook stays on your phone; sharing with the real project is your choice.","tonight learn","night",'#9ee7ff'),
  ("pulsar.html","Find the Pulsar","Be Jocelyn Bell Burnell in 1967: spot the scruff on a scrolling paper chart, speed it up, measure the beat, then hear real pulsars tick and hum.","learn","light",'#c9b6ff'),
  ("window.html","Astronaut's Window","Where the Space Station is right now, what its window looks down on, day or night, and when it next flies over you. Ends with a zoom out to the Pale Blue Dot.","tonight learn","orbits",'#8fd3ff'),
+ ("see-a-launch.html","See a Launch from Your Yard","Can I see it from here? The next launches for your place, from Vandenberg, Cape Canaveral or Sriharikota: where to look, how high, how long after lift-off, and whether the twilight jellyfish will glow.","mission tonight","motion",'#ffb36b'),
+ ("line-up.html","Moon Behind a Landmark","Find the evening the full Moon rises right behind a hill, tower or temple, drawn to scale, and where to stand for the photo. Your spots stay on your phone; no maps are loaded.","tonight learn","light",'#f3e7b8'),
+ ("solar-walk.html","The Solar System in Your Town","Shrink the Sun to a grapefruit and walk to every planet from your own front door, in today's true directions. Printable signs for a school or family walk.","learn explore","orbits",'#9fd6a8'),
  ("stars.html","Connect the Stars","Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.","tonight learn","night",'#74c7ff'),
  ("earth-from-above.html","Earth from Above","Today's photographs of the whole sunlit Earth from NASA's camera 1.5 million km away. Spin the day and find India.","tonight explore","",'#6ec3ff'),
  ("space-weather.html","Space Weather Now","Live from NOAA and NASA: the Sun right now, solar flares, the solar wind and storm levels, plus a storm launcher that predicts when a solar cloud hits Earth.","tonight explore learn india","energy",'#ffb347'),
@@ -251,11 +254,12 @@ GROUPS = [
  ("heritage","India’s sky heritage, and you","Aryabhata, the Vedas and Nalanda, astrology and numerology, and pages for teachers.",'#ff9933'),
 ]
 GROUP_OF = {
+ "see-a-launch.html": "missions",
  **{f: "sky" for f in ("tonight.html passport.html riddle.html postcard.html moon-diary.html my-sky.html time-capsule.html sky-year.html "
-                      "sky-guide.html science-mission.html window.html star-party.html sky-games.html stars.html meteor-showers.html eclipse-lab.html satellite-watch.html").split()},
+                      "sky-guide.html science-mission.html window.html line-up.html star-party.html sky-games.html stars.html meteor-showers.html eclipse-lab.html satellite-watch.html").split()},
  **{f: "make" for f in "sky-music.html orbit-art.html light-mail.html sundial.html cosmic-calendar.html".split()},
  **{f: "earth" for f in "earth-from-above.html space-weather.html asteroid-watch.html planetary-defense-lab.html me.html weather-outdoors.html live-earth.html facts.html".split()},
- **{f: "universe" for f in "one-sky-lab.html telescope-lab.html voyager-now.html solar-system-lab.html milky-way-atlas.html exoplanet-explorer.html black-holes.html comets.html discoveries.html pulsar.html".split()},
+ **{f: "universe" for f in "solar-walk.html one-sky-lab.html telescope-lab.html voyager-now.html solar-system-lab.html milky-way-atlas.html exoplanet-explorer.html black-holes.html comets.html discoveries.html pulsar.html".split()},
  **{f: "heritage" for f in "astrology.html aryabhata-lab.html indian-astronomy-vedas.html nalanda.html old-records.html personality.html teachers.html".split()},
 }
 FIRST_USE = {"tonight": "sky", "learn": "universe", "explore": "universe", "mission": "missions", "india": "missions", "ancient": "heritage"}

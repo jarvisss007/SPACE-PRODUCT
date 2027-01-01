@@ -53,6 +53,15 @@ Golapada today is free and non-commercial. Nothing here is legal advice; re-chec
 | **GMRT / NCRA-TIFR and InPTA** (Gupta et al. 2017; Bhattacharyya et al. 2016; EPTA+InPTA 2023, A&A 678, A50) | India's pulsar work in pulsar.html | Facts | Cited | Fine |
 | **Natural Earth 1:110m land** (via satellite-watch.html's copy) | The map and window coastlines in window.html | Public domain | "Natural Earth" | Fine |
 | **Voyager 1 distance** (NASA/JPL figures; JPL approximate planetary elements, Standish) and **Pale Blue Dot** (PIA00452; Sagan 1994, paraphrase only) | The zoom-out in window.html | Facts and citation only; no image used | Cited | Fine |
+| **SpaceX webcast telemetry (typical values) and NASA launch blogs** | The rounded Falcon 9-class climb profile in see-a-launch.html | Facts only | SpaceX, NASA | Fine |
+| **Vandenberg SFB news release and Spaceflight Now (Iridium-4, 22 Dec 2017)** | The one real twilight-launch case used to check see-a-launch.html | Cited, not copied | VSFB, Spaceflight Now | Fine |
+| **Jean Meeus, Astronomical Algorithms (2nd ed.)** chapters 16, 40, 47, 48 | Moon position, parallax, refraction and phase in line-up.html | Published formulas | Meeus 1998 | Fine |
+| **Vincenty 1975** (Geoscience Australia worked example) | Distances and bearings on the WGS-84 ellipsoid in line-up.html | Published method | Vincenty; Geoscience Australia | Fine |
+| **JPL Horizons** (fixed reference values only) and **NASA GSFC phase tables** (F. Espenak) | Self-checks in line-up.html; the page calls nothing | US government | NASA/JPL-Caltech, NASA/GSFC | Fine |
+| **Landmark coordinates and heights** (Wikipedia infoboxes) | The preset landmarks in line-up.html | CC BY-SA, facts only | Wikipedia | Fine |
+| **NASA Planetary Fact Sheets** (NSSDCA) and **JPL approximate planet positions** | Sizes, distances and today's directions in solar-walk.html | Public domain | NASA, JPL | Fine |
+| **Sweden Solar System** and the **Voyage** model (NASA, Smithsonian) | The real scale-model walks named in solar-walk.html | Facts | Cited | Fine |
+| **Aviation Formulary** (Ed Williams) / **Movable Type** (C. Veness) | Haversine, bearing and destination formulas in solar-walk.html | Formulas, credited | Ed Williams; Chris Veness | Fine |
 | **Waugh, Sundials: Their Theory and Construction** (Dover 1973) | The standard sundial hour-line formulas in sundial.html (method only) | Formulas are not copyrightable | Cited in the footer | No change expected |
 | **UNESCO World Heritage listing 1338** (Jantar Mantar, Jaipur) | Samrat Yantra facts in sundial.html | Factual listing | Cited on the page | No change expected |
 | Galileo, *Sidereus Nuncius* (1610), Carlos translation 1880 on Wikisource | Galileo's nightly counts of Jupiter's moons | Public domain | Linked in the footer | No change |

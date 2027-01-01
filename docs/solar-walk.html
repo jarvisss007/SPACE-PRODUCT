@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/solar-walk.html">
+<meta name="description" content="Shrink the Sun to a grapefruit and walk to every planet from your own front door, in today&#x27;s true directions. Printable signs for a school or family walk.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="The Solar System in Your Town · Golapada">
+<meta property="og:description" content="Shrink the Sun to a grapefruit and walk to every planet from your own front door, in today&#x27;s true directions. Printable signs for a school or family walk.">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/solar-walk.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The Solar System in Your Town", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/solar-walk.html", "description": "Shrink the Sun to a grapefruit and walk to every planet from your own front door, in today's true directions. Printable signs for a school or family walk.", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Solar System in Your Town</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a scale model of the Solar System laid out in your own town. The ring map and the scale picker come first,
+   then the walk (the phone's own GPS, only after a tap), then a printable sign set. Science, sources and checks are folded.
+   No map tiles and no request carries a place: the "map" is drawn here from the maths. One localStorage key, gp-solarwalk. Dark only; signs print white. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--sun:#ffcf5a;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;background:transparent}*{box-sizing:border-box}
+.wrap{max-width:980px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+details.gx>summary{cursor:pointer;font:700 19px var(--display);text-transform:uppercase;color:#74c7ff;list-style:none;min-height:44px;display:flex;align-items:center}
+details.gx>summary::-webkit-details-marker{display:none}
+details.gx>summary::before{content:"▸\00a0";color:var(--gold)}details.gx[open]>summary::before{content:"▾\00a0"}
+details.mini>summary{cursor:pointer;color:var(--met);font-size:14px;min-height:44px;display:flex;align-items:center}
+.skybg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#0d1a33 0,#04060b 60%)}
+.skybg i{position:absolute;inset:0;animation:tw 6s ease-in-out infinite alternate}
+.skybg i:nth-child(1){background-image:radial-gradient(circle at 23px 41px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 141px 17px,#cfe3ff 0 .8px,transparent 1.4px),radial-gradient(circle at 88px 133px,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 177px 96px,#ffe9c4 0 .8px,transparent 1.4px);background-size:211px 197px;opacity:.5}
+.skybg i:nth-child(2){background-image:radial-gradient(circle at 61px 29px,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 211px 77px,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 131px 201px,#ffe9c4 0 .9px,transparent 1.5px);background-size:263px 241px;animation-duration:8s;animation-delay:-3s;opacity:.35}
+@keyframes tw{from{opacity:.12}to{opacity:.6}}
+
+/* the model: scale chips, place, layout, ring map */
+.hero{background:linear-gradient(180deg,#0f1a30 0%,#0b1017 55%);border-color:#2a3a55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.chips button{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;min-width:0;padding:7px 12px;border-radius:999px}
+.chips button small{font:500 12px var(--body);letter-spacing:0;text-transform:none;color:var(--dim)}
+.chips button[aria-pressed="true"]{border-color:var(--gold);background:#2a2110;box-shadow:0 0 0 1px var(--gold)}
+.chips button[aria-pressed="true"] small{color:#e8d7a8}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+@media (max-width:720px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;gap:0;border:1px solid #33445a;border-radius:6px;overflow:hidden}
+.seg button{flex:1 1 0;border:0;border-radius:0;min-width:0;padding:8px 6px;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1a1206}
+.mapbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+@media (max-width:820px){.mapbox{grid-template-columns:minmax(0,1fr)}}
+#map{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;aspect-ratio:1;touch-action:manipulation}
+#map text{font-family:var(--display);letter-spacing:.06em}
+.big1{font:700 clamp(30px,6vw,44px)/1 var(--display);color:#fff3cf;margin:0 0 4px;text-transform:uppercase}
+.plist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plist li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-width:0}
+.plist li.vis{border-color:#2f6b55}
+.plist .dot{width:14px;height:14px;border-radius:50%;justify-self:center}
+.plist b{font:700 17px var(--display);letter-spacing:.06em;text-transform:uppercase}
+.plist .d{font:700 17px var(--display);color:var(--gold);text-align:right;white-space:nowrap}
+.plist .s{grid-column:2/4;font-size:13px;color:#c3ccd6;overflow-wrap:anywhere}
+.plist .c{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--dim)}
+.plist .c code{font-size:12.5px;color:#cfe0ee;overflow-wrap:anywhere}
+.plist .c button{min-height:36px;padding:4px 10px;font-size:13px}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.star{margin-top:14px;background:#101a2b;border:1px solid #2c3d5c;border-left:4px solid var(--met);border-radius:6px;padding:10px 12px}
+.star b.k{font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--met);display:block;margin-bottom:2px}
+.star p{margin:4px 0 0;color:#e2e8ef}
+
+/* the walk */
+.walk{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:620px){.walk{grid-template-columns:minmax(0,1fr)}}
+#arrow{display:block;width:100%;max-width:220px;aspect-ratio:1;margin:0 auto}
+#arrowG{transition:transform .5s ease-out;transform-origin:100px 100px}
+.next{font:700 clamp(28px,6vw,40px)/1 var(--display);text-transform:uppercase;color:#fff3cf;margin:0 0 6px}
+.togo{font:700 clamp(40px,9vw,64px)/1 var(--display);color:var(--gold);margin:0 0 6px}
+button.big{font-size:21px;min-height:60px;width:100%;border-radius:8px;letter-spacing:.08em;box-shadow:0 0 30px #e8c46a33}
+.prog{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0;padding:0;list-style:none}
+.prog li{width:26px;height:26px;border-radius:50%;border:1px solid #33445a;display:grid;place-items:center;font:600 11px var(--display);color:var(--dim)}
+.prog li.on{background:var(--ok);border-color:var(--ok);color:#06130d}
+#wmsg{min-height:1.5em;margin:8px 0 0;color:#dfe6ee}
+.cele{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#02040acc;padding:16px}
+.cele .box{position:relative;max-width:440px;width:100%;background:linear-gradient(180deg,#17233b,#0b1017);border:1px solid var(--gold);border-radius:12px;padding:20px;text-align:center;box-shadow:0 0 60px #e8c46a44;overflow:hidden}
+.cele h2{font-size:clamp(30px,7vw,42px);margin:6px 0}
+.cele .fact{font-size:16.5px;color:#f1f5f9;max-width:none}
+.cele svg.burst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cele .burst i{}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fly{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.cele .box{animation:pop .45s ease-out}
+.cele .spark{position:absolute;left:50%;top:40%;width:6px;height:6px;border-radius:50%;background:var(--gold);animation:fly 1.4s ease-out forwards}
+
+/* the signs: built on screen but only shown on paper */
+#signs{display:none}
+.sign{width:180mm;height:250mm;overflow:hidden;position:relative;font-family:var(--body);color:#000;background:#fff;padding:9mm 10mm;border:0.6mm solid #000;display:flex;flex-direction:column;gap:3mm}
+.sign .k{font:600 11pt var(--display);letter-spacing:.2em;text-transform:uppercase}
+.sign h2{font:700 54pt/1 var(--display);margin:0;text-transform:uppercase;color:#000}
+.sign .dist{font:700 24pt/1.1 var(--display);margin:0}
+.sign p{color:#000;margin:0;font-size:12pt;max-width:none}
+.sign table{font-size:11pt}.sign td,.sign th{border-bottom:0.3mm solid #999;color:#000;padding:1.4mm 2mm}
+.sign .size{border:0.3mm dashed #777;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;padding:1.5mm 0}
+.sign .foot{margin-top:auto;font-size:9pt;color:#333}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.skybg i{opacity:.4}}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff!important;color:#000}
+  .wrap{background:#fff}
+  body>*:not(.wrap){display:none!important}
+  .wrap>*:not(main){display:none!important}
+  main>*:not(#sCard){display:none!important}
+  #sCard>*:not(#signs){display:none!important}
+  #sCard{border:0;padding:0;background:none}
+  .wrap,main{display:block;padding:0;max-width:none}
+  #signs{display:block}
+  .sign{break-after:page;page-break-after:always;margin:0 auto}
+  .sign:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+<style id="pageSize">@page{size:A4;margin:12mm}</style>
+
+<div class="skybg" aria-hidden="true"><i></i><i></i></div>
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" class="on" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">Solar walk</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="sky-games.html">Sky Games</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a><a href="sundial.html" data-k="Make Your Own Sundial">Make a sundial</a><a href="time-capsule.html">Sky Time Capsule</a><a href="cosmic-calendar.html">The Cosmic Calendar</a><a href="sky-year.html">Your Sky Year</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="sky-guide.html">Sky Guide</a><a href="science-mission.html" data-k="Tonight&#x27;s Science Mission">Science Mission</a><a href="line-up.html">Moon behind a landmark</a><a href="window.html">Astronaut's Window</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="see-a-launch.html" data-k="See a Launch from Your Yard">See a launch</a><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="solar-walk.html" aria-current="page" data-k="The Solar System in Your Town">Solar walk</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="pulsar.html">Find the Pulsar</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="my-year.html">Your Year in the Sky</a><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="star-party.html">Star Party Kit</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Planets · Solar Walk</div>
+  <h1>The Solar System in your town</h1>
+  <p>Shrink the Sun to a grapefruit and the whole Solar System fits in a stroll: Earth becomes a poppy seed 15 metres away, and Neptune stands nearly half a kilometre down the road. Pick what your Sun is, put it where you stand, and walk out to every planet, in the true directions they lie in today.</p>
+</header>
+
+<main>
+<section class="card hero" aria-labelledby="m-h">
+  <h2 id="m-h">Your model</h2>
+  <h3 style="margin-top:0">The Sun is…</h3>
+  <ul class="chips" id="chips" aria-label="How big the Sun is in your model"></ul>
+  <label class="f" id="fitBox" hidden style="max-width:280px;margin:-4px 0 12px">Fit Neptune this many kilometres from the Sun<input type="number" id="fitKm" min="0.05" max="5000" step="0.05" value="1" inputmode="decimal"></label>
+  <div class="ctl">
+    <label class="f">The Sun stands at<select id="place"></select></label>
+    <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim)">Lay the planets out<div class="seg" role="group" aria-label="Layout"><button type="button" id="lToday" aria-pressed="true">Today's sky</button><button type="button" id="lLine" aria-pressed="false">One line</button></div></div>
+    <label class="f"><span id="dirLab">Turn the map so Earth lies</span><select id="dir"></select></label>
+  </div>
+  <div class="btns" style="margin-top:10px"><button type="button" id="bHere">I'm at my start</button></div>
+  <details class="mini"><summary>Or paste the coordinates of your start</summary>
+    <div class="btns" style="align-items:end"><label class="f" style="flex:1 1 220px">Latitude, longitude (for example 14.6200, 75.6200)<input type="text" id="coords" autocomplete="off" spellcheck="false"></label><button type="button" id="bCoords">Use these</button></div>
+  </details>
+  <p class="sub" id="placeMsg" role="status" style="margin:6px 0 0"></p>
+
+  <div class="mapbox">
+    <div>
+      <svg id="map" viewBox="0 0 600 600" role="img" aria-labelledby="mapDesc"><desc id="mapDesc">Ring map, being drawn</desc></svg>
+    </div>
+    <div>
+      <p class="big1" id="headline">…</p>
+      <p id="headSub" style="margin:0"></p>
+      <ol class="plist" id="plist" aria-label="Where each planet goes"></ol>
+      <p class="sub" style="margin:8px 0 0">Bearings are measured from true north, clockwise. Copy a planet's coordinates into any map app you trust; this page never opens one.</p>
+    </div>
+  </div>
+  <div class="star" id="star" aria-live="polite"><b class="k">And the nearest star?</b><p id="starTxt"></p><p class="sub" id="twinTxt" style="margin-top:6px"></p></div>
+</section>
+
+<section class="card" aria-labelledby="w-h">
+  <h2 id="w-h">Walk it</h2>
+  <div class="walk">
+    <svg id="arrow" viewBox="0 0 200 200" role="img" aria-label="Arrow to the next planet">
+      <circle cx="100" cy="100" r="94" fill="#0e1520" stroke="#2c3d5c" stroke-width="2"/>
+      <g id="ticks"></g>
+      <g id="arrowG"><path d="M100 22 L128 112 L100 98 L72 112 Z" fill="#e8c46a"/><path d="M100 98 L128 112 L100 178 L72 112 Z" fill="#2c3d5c"/></g>
+      <circle cx="100" cy="100" r="6" fill="#04060b" stroke="#e8c46a" stroke-width="2"/>
+      <text id="hdgTxt" x="100" y="196" text-anchor="middle" fill="#8a97a8" font-size="11" font-family="Saira Condensed,sans-serif">NORTH IS UP</text>
+    </svg>
+    <div>
+      <p class="eyebrow" id="wEyebrow" style="margin:0 0 4px">Stand at the Sun, then tap</p>
+      <p class="next" id="wNext">Start at the Sun</p>
+      <p class="togo" id="wTogo" aria-live="polite">—</p>
+      <p id="wSun" style="margin:0"></p>
+      <ol class="prog" id="prog" aria-label="Planets reached"></ol>
+      <div class="btns" style="margin-top:12px"><button type="button" class="go big" id="bWalk">Start the walk</button></div>
+      <div class="btns" style="margin-top:8px"><button type="button" id="bArrive" hidden>I'm here</button><button type="button" id="bPractise">Practise: jump to the next planet</button><button type="button" id="bReset">Start again</button></div>
+      <p id="wmsg" role="status"></p>
+      <p class="sub" style="margin:0">Your position is read by the phone's own GPS only after you tap, is used here on the phone, and is never sent anywhere. Only the Sun point and the planets you reached are kept (gp-solarwalk).</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="sCard" aria-labelledby="s-h">
+  <h2 id="s-h">Make it real: the signs</h2>
+  <p>Print one sign per world: the Sun, eight planets and the nearest star. Each shows the world's size as a circle drawn to your scale, how far it stands from the Sun, and a few facts. Put them up along a path for a school, a park or a family walk, the way the Sweden Solar System and the Voyage model in Washington do.</p>
+  <div class="btns" style="align-items:end"><label class="f" style="flex:0 1 180px">Paper<select id="paper"><option value="A4">A4</option><option value="letter">US Letter</option></select></label><button type="button" class="go" id="bPrint">Print the 10 signs</button></div>
+  <p class="sub" id="printMsg" style="margin:8px 0 0"></p>
+  <div id="signs" aria-hidden="true"></div>
+</section>
+
+<details class="gx card"><summary>Science and sources</summary>
+  <h3>How the scale works</h3>
+  <p>Everything is shrunk by the same number. If the Sun (1,391,400 km across) becomes a 13.9 cm grapefruit, the shrink is 1 to 10 billion, so each million kilometres becomes 100 metres. Planet sizes and distances use that same factor, which is why the planets come out as specks so far apart: the Solar System is almost entirely empty space.</p>
+  <p>Distances are each planet's <b>average</b> distance from the Sun (the semi-major axis of its orbit). Real orbits are slightly stretched: Mercury swings between 46 and 70 million km. Directions in the "Today's sky" layout are the planets' true heliocentric ecliptic longitudes for today, seen from above the Sun's north pole, where all planets go round anticlockwise. The picture is turned so Earth lies in the direction you choose; the angles between the planets are real. Mercury moves about 4° a day around the Sun, Neptune about 0.006°.</p>
+  <h3>Real planet walks</h3>
+  <p>The <b>Sweden Solar System</b> is the largest permanent model: the Avicii Arena (the Globe) in Stockholm is the Sun at 1 to 20 million, Earth is a 65 cm globe at the Swedish Museum of Natural History, and Neptune stands by the river in Söderhamn, about 229 km away. The <b>Voyage</b> model on the National Mall in Washington, D.C. (since October 2001, by the Challenger Center, the Smithsonian and NASA) uses 1 to 10 billion: a grapefruit Sun by the National Air and Space Museum and planets along about 600 m of path, with copies in Houston, Kansas City and Corpus Christi. It grew from a model first built at the University of Colorado Boulder. Choose "Grapefruit" or "Stockholm Globe" above to lay out either scale in your own town.</p>
+  <h3>India</h3>
+  <p>Aryabhata's <i>Aryabhatiya</i> (499 CE) gave the planets' periods around the sky and argued that the Earth turns; try his methods in the <a href="aryabhata-lab.html">Aryabhata Lab</a> and the longer story in <a href="indian-astronomy-vedas.html#indian-astronomy">Indian Astronomy Through Time</a>. For each planet's NASA figures, a trip there and a landing to try, see the <a href="solar-system-lab.html">Solar System Lab</a>. The place menu here includes Ranebennur, so you can lay the same walk out there.</p>
+  <h3>Walking with GPS</h3>
+  <p>A phone's GPS is usually good to about 5–10 m in the open and worse between buildings. At the grapefruit scale Mercury, Venus, Earth and Mars all lie within 23 m of the Sun, so the page counts you as arrived within 10 m (or 3% of the planet's distance, if larger) and always offers an "I'm here" button. Distances and bearings on the ground use the haversine and destination-point formulas on a round Earth of radius 6,371 km, good to about 0.5% — far better than GPS over a walk.</p>
+  <h3>Sources</h3>
+  <p>Planet positions: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets" (<a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">ssd.jpl.nasa.gov</a>), the same code as the rest of Golapada. Sizes, distances, year lengths and facts: NASA Planetary Fact Sheets (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">nssdc.gsfc.nasa.gov</a>) and NASA Science (<a href="https://science.nasa.gov/solar-system/">science.nasa.gov</a>). Proxima Centauri at 4.2465 light years: ESO / Gaia, as given by NASA. The Sun's position for the checks: the NOAA Solar Calculator equations (after Meeus). Ground formulas: Ed Williams, <i>Aviation Formulary</i> (its Los Angeles–New York example is in the checks) and Chris Veness, "Movable Type Scripts". Sweden Solar System: <a href="https://en.wikipedia.org/wiki/Sweden_Solar_System">Wikipedia</a> and its founders, N. Brenning and G. Gahm. Voyage: <a href="https://solarsystem.nasa.gov/resources/365">NASA</a> and the Smithsonian. Golapada runs no model of its own: everything is calculated in your browser.</p>
+</details>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="walkchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Fixed-input rows test the page's own maths against published values; the last rows test the page as drawn now. None needs the network.</p>
+</details>
+</main>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="solar-system-lab.html" style="--k:#74c7ff"><b>Solar System Lab</b><span>Every planet and big moon with NASA&#x27;s numbers, an orrery from 499 CE to 2100, and landing trials on each world.</span></a><a href="light-mail.html" style="--k:#ffe9a8"><b>Light Mail</b><span>Send a message at the speed of light and watch it pass the Moon, the Sun, Mars, Voyager 1 and the stars, with live countdowns. Your letters stay on your phone; come back to see how far they have gone. Plus your birthday stars: the light you see from them tonight set off the year you were born.</span></a><a href="orbit-art.html" style="--k:#ffb347"><b>Orbit Art</b><span>Pick two planets and join them with a line every few days as they really move: Earth and Venus draw a five-petal rose, Jupiter and Saturn a slow triangle. Watch Mars loop in our sky, start from your birthday, save it as art. A new pattern every day.</span></a></div></section>
+<footer class="card">
+  <b>Sources and method.</b> Planet directions: JPL's approximate orbital elements (Standish and Williams). Sizes and distances: NASA Planetary Fact Sheets. Proxima Centauri: 4.2465 light years. Ground distances: haversine and destination-point formulas on a 6,371 km Earth. No map tiles: the ring map is drawn on the phone from the maths. See the Science and sources fold above for the rest.
+  <br><b>Kept on your phone only:</b> your chosen scale, layout, Sun point and the planets you reached, in one browser storage item (gp-solarwalk). Your walking position is never stored or sent. The page reads the place saved in <a href="me.html">My Space</a>, if any, and never changes it. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+/* ---- tools/lib/planets.js: where the planets are (one shared copy) ----
+   Source: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets":
+   Keplerian elements and rates of Table 2a (valid 3000 BC to AD 3000), plus the extra mean-anomaly
+   terms b, c, s, f of Table 2b for Jupiter to Neptune. https://ssd.jpl.nasa.gov/planets/approx_pos.html
+   EL[name] = [[a AU, e, I°, L°, long. perihelion°, node°], [the same per Julian century], (b, c, s, f)].
+   Accuracy: JPL's own error table for this span is on that page (worst for the outer planets); for the
+   bright planets the error is far below a degree, and each page's checks table compares results with
+   published positions. Kepler's equation is solved with 20 Newton steps.
+   Gives: EL · helio(name,jd) heliocentric ecliptic x,y,z (AU, J2000 ecliptic) · eclToEq(v) ecliptic to
+   equatorial (mean obliquity 23.4393°) · radec(v) {ra, dec (radians), r} · MAGF[name](r,d,phase°)
+   apparent magnitude (Mercury to Saturn) · planet(name,jd) geocentric {ra, dec, r, mag}.
+   jd = Julian Date (TT; UT is close enough here). Self-contained: needs nothing from the page.
+   Used by: tonight.html, tonight.hi.html, kundli.html, kundli.hi.html, jupiter-moons.html, bhaskara.html,
+   clues-in-old-books.html, solar-system-lab.html, solar-system-lab.hi.html; build_site.py and
+   tools/make_index.py also paste it into me.html, aaj.html and the home page's Today strip. */
+const EL={mercury:[[0.38709843,0.20563661,7.00559432,252.25166724,77.45771895,48.33961819],[0,0.00002123,-0.00590158,149472.67486623,0.15940013,-0.12214182]],
+ venus:[[0.72332102,0.00676399,3.39777545,181.97970850,131.76755713,76.67261496],[-0.00000026,-0.00005107,0.00043494,58517.81560260,0.05679648,-0.27274174]],
+ earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]],
+ uranus:[[19.18797948,0.04685740,0.77298127,314.20276625,172.43404441,73.96250215],[-0.00020455,-0.00001550,-0.00180155,428.49512595,0.09266985,0.05739699],[0.00058331,-0.97731848,0.17689245,7.67025000]],
+ neptune:[[30.06952752,0.00895439,1.77005520,304.22289287,46.68158724,131.78635853],[0.00006447,0.00000818,0.00022400,218.46515314,0.01009938,-0.00606302],[-0.00041348,0.68346318,-0.10162547,7.67025000]]};
+function helio(name,jd){const R=Math.PI/180,[b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*R)+x[2]*Math.sin(x[3]*T*R);M=(((M+180)%360)+360)%360-180;
+  const es=e/R;let E=M+es*Math.sin(M*R);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*R)))/(1-e*Math.cos(E*R));const w=wb-O,xp=a*(Math.cos(E*R)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*R),cw=Math.cos(w*R),sw=Math.sin(w*R),cO=Math.cos(O*R),sO=Math.sin(O*R),cI=Math.cos(I*R),sI=Math.sin(I*R);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
+const eclToEq=([x,y,z])=>{const ob=23.4393*(Math.PI/180);return [x,y*Math.cos(ob)-z*Math.sin(ob),y*Math.sin(ob)+z*Math.cos(ob)]};
+const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+const MAGF={mercury:(r,d,a)=>-0.6+5*Math.log10(r*d)+0.0498*a-0.000488*a*a+0.000003*a*a*a,venus:(r,d,a)=>-4.47+5*Math.log10(r*d)+0.0103*a+0.000057*a*a,mars:(r,d,a)=>-1.6+5*Math.log10(r*d)+0.016*a,jupiter:(r,d,a)=>-9.4+5*Math.log10(r*d)+0.005*a,saturn:(r,d,a)=>-8.9+5*Math.log10(r*d)};
+function planet(name,jd){const p=helio(name,jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],r=Math.hypot(...p),d=Math.hypot(...g),re=Math.hypot(...e),pa=Math.acos(Math.max(-1,Math.min(1,(r*r+d*d-re*re)/(2*r*d))))/(Math.PI/180);return {...radec(eclToEq(g)),mag:MAGF[name](r,d,pa)}}
+/* ---- tools/lib/sun.js: where the Sun is (one shared copy) ----
+   The NOAA Solar Calculator equations (NOAA Global Monitoring Laboratory, after Jean Meeus,
+   "Astronomical Algorithms", 2nd ed. 1998): https://gml.noaa.gov/grad/solcalc/calcdetails.html
+   Accuracy: about 0.01° in the Sun's position and a few seconds in the equation of time between
+   1800 and 2100; sunrise/sunset to about a minute (NOAA: between latitudes ±72°). Time is UT (ΔT ignored).
+   sunAltAt is geometric (no refraction); sunRiseSet uses NOAA's 90.833° zenith (refraction + the Sun's radius).
+   Used by: eratosthenes.html, sky-colour.html, precession.html.
+   Gives: sunLam(jd) apparent ecliptic longitude (°) · sunAt(ms) {dec (°), eot (minutes)} ·
+   noonOf(y,m,d,lon) local solar noon (ms, UTC) · sunAltAt(ms,lat,lon) geometric altitude (°) ·
+   sunRiseSet(y,m,d,lat,lon,sgn) sunrise (sgn=+1) or sunset (-1) in ms, null if none.
+   Longitudes east positive. Self-contained: needs nothing from the page. */
+function sunNoaa(T){const R=Math.PI/180,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T);
+  const C=Math.sin(M*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*R)*(0.019993-0.000101*T)+Math.sin(3*M*R)*0.000289,om=125.04-1934.136*T;
+  return {L0,M,om,lam:L0+C-0.00569-0.00478*Math.sin(om*R)}}
+function sunLam(jd){return sunNoaa((jd-2451545)/36525).lam}
+function sunAt(ms){const R=Math.PI/180,T=(ms/864e5+2440587.5-2451545)/36525,{L0,M,om,lam}=sunNoaa(T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60,eps=eps0+0.00256*Math.cos(om*R),dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,y=Math.tan(eps*R/2)**2;
+  const eot=4*(y*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*y*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R))/R;return {dec,eot}}
+function noonOf(y,m,d,lon){let t=Date.UTC(y,m-1,d,12)-lon/15*36e5;for(let i=0;i<3;i++){const s=sunAt(t);t=Date.UTC(y,m-1,d)+(720-4*lon-s.eot)*6e4}return t}
+function sunAltAt(ms,lat,lon){const R=Math.PI/180,s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,ha=(utcMin+s.eot+4*lon)/4-180;
+  return Math.asin(Math.sin(lat*R)*Math.sin(s.dec*R)+Math.cos(lat*R)*Math.cos(s.dec*R)*Math.cos(ha*R))/R}
+function sunRiseSet(y,m,d,lat,lon,sgn){const R=Math.PI/180;let t=noonOf(y,m,d,lon);
+  for(let i=0;i<4;i++){const s=sunAt(t),c=(Math.cos(90.833*R)-Math.sin(lat*R)*Math.sin(s.dec*R))/(Math.cos(lat*R)*Math.cos(s.dec*R));if(Math.abs(c)>1)return null;
+    const H=Math.acos(c)/R;t=Date.UTC(y,m-1,d)+(720-4*(lon+sgn*H)-s.eot)*6e4}return t}
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+// ---- Solar Walk maths: pure functions, no page needed (the checks table runs these) ----
+const SW=(()=>{'use strict';
+const D=Math.PI/180,AU=1.495978707e11,SUN_KM=1391400,LY_AU=63241.077,PROX_LY=4.2465,C_LIGHT=299792458,RE=6371008.8;
+const norm=a=>((a%360)+360)%360;
+// [key, name, diameter km, NASA mean distance (million km), year (days), colour, one fact]
+const PL=[
+ ['mercury','Mercury',4879,57.9,88.0,'#b8b2a8','A day on Mercury, from one sunrise to the next, lasts 176 Earth days: twice as long as its whole year of 88 days.'],
+ ['venus','Venus',12104,108.2,224.7,'#e9d29a','Venus is the hottest planet, about 465 °C at the ground, hotter than Mercury, because its thick carbon dioxide air traps the heat. It also spins backwards.'],
+ ['earth','Earth',12756,149.6,365.2,'#6fb6ff','The only world known to have life. About 71% of its surface is ocean.'],
+ ['mars','Mars',6792,228.0,687.0,'#ff7a52','Olympus Mons on Mars is the biggest volcano known in the Solar System, more than twice as tall as Mount Everest.'],
+ ['jupiter','Jupiter',142984,778.5,4331,'#e0b48a','Jupiter has more than twice the mass of all the other planets put together, and its Great Red Spot is a storm wider than Earth.'],
+ ['saturn','Saturn',120536,1432.0,10747,'#f0d98c','Saturn is less dense than water. Its rings span about 280,000 km but are mostly only about 10 metres thick.'],
+ ['uranus','Uranus',51118,2867.0,30589,'#8fe3e8','Uranus spins tipped on its side, so each pole gets about 42 years of sunlight and then 42 years of darkness.'],
+ ['neptune','Neptune',49528,4515.0,59800,'#6f8dff','Neptune takes 165 years to go round the Sun: found in 1846, it finished its first orbit since then only in 2011. Its winds reach about 2,000 km/h.']];
+const aAU=k=>EL[k][0][0];
+// the Sun in the model: presets by what the Sun is, or "fit Neptune into X km"
+const SCALES=[['grape','Grapefruit','13.9 cm · Voyage, Washington',0.13914],['foot','Football','22 cm',0.22],['beach','Beach ball','50 cm',0.5],['car','A car','4.5 m',4.5],['globe','Stockholm Globe','70 m · Sweden Solar System',SUN_KM*1000/2e7],['fit','Fit Neptune in…','you choose',null]];
+function sunM(sc){if(sc.k==='fit'){const km=Math.min(5000,Math.max(0.05,+sc.fit||1));return km*1000/(aAU('neptune')*AU)*SUN_KM*1000}const s=SCALES.find(x=>x[0]===sc.k)||SCALES[0];return s[3]}
+const factor=sc=>sunM(sc)/(SUN_KM*1000);           // model metres per real metre
+const distM=(k,f)=>aAU(k)*AU*f;                    // planet distance in the model (m)
+const sizeMM=(km,f)=>km*1e6*f;                     // planet diameter in the model (mm)
+const proxM=f=>PROX_LY*LY_AU*AU*f;
+const lightS=au=>au*AU/C_LIGHT;
+// everyday things, by diameter in mm
+const THINGS=[[0.07,'the width of a hair'],[0.2,'a grain of fine sand'],[0.35,'a grain of salt'],[1,'a poppy seed'],[2,'a mustard seed'],[5,'a peppercorn'],[8,'a pea'],[12,'a blueberry'],[16,'a marble'],[22,'a grape'],[40,'a ping-pong ball'],[67,'a tennis ball'],[80,'an apple'],[140,'a grapefruit'],[220,'a football'],[300,'a big watermelon'],[500,'a beach ball'],[750,'a big exercise ball'],[2000,'a door'],[4500,'a car'],[12000,'a bus'],[28000,'a blue whale'],[70000,'the Stockholm Globe'],[105000,'a football pitch'],[330000,'the Eiffel Tower']];
+function like(mm){if(mm<0.04)return 'far smaller than the width of a hair';let best=THINGS[0],e=1e9;for(const t of THINGS){const d=Math.abs(Math.log(mm/t[0]));if(d<e){e=d;best=t}}return best[1]}
+// ground maths on a round Earth (haversine, initial bearing, destination point: Veness / Williams)
+function dist(la1,lo1,la2,lo2){const p1=la1*D,p2=la2*D,dp=(la2-la1)*D,dl=(lo2-lo1)*D,a=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*RE*Math.asin(Math.min(1,Math.sqrt(a)))}
+function brg(la1,lo1,la2,lo2){const p1=la1*D,p2=la2*D,dl=(lo2-lo1)*D;return norm(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/D)}
+function dest(la,lo,b,d){const p1=la*D,l1=lo*D,t=b*D,dd=d/RE,p2=Math.asin(Math.sin(p1)*Math.cos(dd)+Math.cos(p1)*Math.sin(dd)*Math.cos(t)),l2=l1+Math.atan2(Math.sin(t)*Math.sin(dd)*Math.cos(p1),Math.cos(dd)-Math.sin(p1)*Math.sin(p2));return [p2/D,((l2/D+540)%360)-180]}
+const POINTS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const compass=b=>POINTS[Math.round(norm(b)/22.5)%16];
+// heliocentric ecliptic longitude (J2000) from JPL's elements
+const jdOf=t=>t/864e5+2440587.5;
+function lonOf(k,jd){const v=helio(k,jd);return norm(Math.atan2(v[1],v[0])/D)}
+// bearings on the ground: "today" keeps the true angles, turned so Earth lies towards dir; "line" puts every planet towards dir.
+// Seen from ecliptic north the planets go anticlockwise, which on a north-up map is N -> W -> S -> E: bearing = turn - longitude.
+function bearings(layout,dir,jd){const out={};if(layout==='line'){for(const p of PL)out[p[0]]=norm(dir);return out}
+  const turn=norm(dir)+lonOf('earth',jd);for(const p of PL)out[p[0]]=norm(turn-lonOf(p[0],jd));return out}
+// arriving: within 10 m, or 3% of the planet's distance from the Sun if that is bigger (GPS is good to ~5-10 m), at most 2 km
+const tolFor=dSun=>Math.min(2000,Math.max(10,0.03*dSun));
+const arrived=(d,tol)=>isFinite(d)&&d<=tol;
+// "lat, lon" in the forms people paste: 14.62, 75.62 · 14.62 N 75.62 E · 33.95,-117.4
+function parseLL(s){const m=String(s||'').trim().toUpperCase().match(/^([+-]?\d+(?:\.\d+)?)\s*°?\s*([NS])?[\s,;]+([+-]?\d+(?:\.\d+)?)\s*°?\s*([EW])?$/);if(!m)return null;
+  let la=+m[1],lo=+m[3];if(m[2]==='S')la=-Math.abs(la);if(m[4]==='W')lo=-Math.abs(lo);if(Math.abs(la)>90||Math.abs(lo)>180)return null;return [la,lo]}
+const r5=x=>Math.round(x*1e5)/1e5;
+// saved state (one key): scale, layout, direction, Sun point, planets reached
+const KEY='gp-solarwalk';
+function clean(o){o=o&&typeof o==='object'?o:{};const k=SCALES.some(s=>s[0]===(o.sc&&o.sc.k))?o.sc.k:'grape',fit=Math.min(5000,Math.max(0.05,+(o.sc&&o.sc.fit)||1));
+  const sun=o.sun&&isFinite(+o.sun.lat)&&isFinite(+o.sun.lon)&&Math.abs(+o.sun.lat)<=90&&Math.abs(+o.sun.lon)<=180?{lat:r5(+o.sun.lat),lon:r5(+o.sun.lon),n:String(o.sun.n||'Your start').slice(0,60)}:null;
+  const vis=Array.isArray(o.vis)?PL.map(p=>p[0]).filter(k2=>o.vis.includes(k2)):[];
+  return {v:1,sc:{k,fit},lay:o.lay==='line'?'line':'today',dir:norm(Math.round(+o.dir||0)),sun,vis}}
+const ser=s=>JSON.stringify(clean(s));
+const par=t=>{try{return clean(JSON.parse(t))}catch(e){return clean(null)}};
+// a nice round length for a scale bar no longer than max
+function niceLen(max){const p=Math.pow(10,Math.floor(Math.log10(max)));for(const m of [5,2,1])if(m*p<=max)return m*p;return p}
+const fmtM=m=>m<100?`${m.toFixed(1)} m`:m<1000?`${Math.round(m)} m`:m<1e5?`${(m/1000).toFixed(m<1e4?2:1)} km`:`${Math.round(m/1000).toLocaleString('en-GB')} km`;
+const fmtMM=mm=>mm<1?`${mm.toFixed(2)} mm`:mm<10?`${mm.toFixed(1)} mm`:mm<1000?`${(mm/10).toFixed(1)} cm`:mm<1e6?`${(mm/1000).toFixed(mm<1e4?2:1)} m`:`${(mm/1e6).toFixed(1)} km`;
+function fmtS(s){if(s<60)return `${s.toFixed(1)} s`;if(s<3600){const m=Math.floor(s/60);return `${m} min ${Math.round(s-60*m)} s`}const h=Math.floor(s/3600);return `${h} h ${Math.round((s-3600*h)/60)} min`}
+// cities for "the nearest star would be as far as ..." (the distance from the Sun point is worked out here)
+const CITIES=[['New York',40.71,-74.01],['Washington, D.C.',38.90,-77.04],['Boston',42.36,-71.06],['Chicago',41.88,-87.63],['Miami',25.76,-80.19],['Seattle',47.61,-122.33],['Denver',39.74,-104.99],['Dallas',32.78,-96.80],['Houston',29.76,-95.37],['Las Vegas',36.17,-115.14],['Phoenix',33.45,-112.07],['San Francisco',37.77,-122.42],['Los Angeles',34.05,-118.24],['Mexico City',19.43,-99.13],['Honolulu',21.31,-157.86],['Anchorage',61.22,-149.90],['Toronto',43.65,-79.38],['Philadelphia',39.95,-75.17],['Lima',-12.05,-77.04],['São Paulo',-23.55,-46.63],['London',51.51,-0.13],['Paris',48.86,2.35],['Stockholm',59.33,18.07],['Moscow',55.76,37.62],['Cairo',30.04,31.24],['Nairobi',-1.29,36.82],['Cape Town',-33.92,18.42],['Dubai',25.20,55.27],['Jeddah',21.49,39.19],['Riyadh',24.71,46.68],['Baghdad',33.31,44.36],['Tehran',35.69,51.39],['Tashkent',41.30,69.24],['Addis Ababa',9.03,38.74],['Delhi',28.61,77.21],['Mumbai',19.08,72.88],['Pune',18.52,73.86],['Goa (Panaji)',15.49,73.83],['Hubballi',15.36,75.12],['Bengaluru',12.97,77.59],['Mysuru',12.30,76.64],['Chennai',13.08,80.27],['Hyderabad',17.39,78.49],['Kolkata',22.57,88.36],['Kathmandu',27.72,85.32],['Colombo',6.93,79.86],['Singapore',1.35,103.82],['Bangkok',13.76,100.50],['Kuala Lumpur',3.14,101.69],['Jakarta',-6.21,106.85],['Hanoi',21.03,105.85],['Hong Kong',22.32,114.17],['Beijing',39.90,116.40],['Tokyo',35.68,139.69],['Perth',-31.95,115.86],['Sydney',-33.87,151.21]];
+// the closest match by distance from (lat,lon) to D metres; honest about a poor match
+function farAs(lat,lon,Dm){const half=Math.PI*RE;if(Dm>half){const moon=384400e3;return {kind:'beyond',txt:Dm>moon?`farther than the Moon (${(Dm/moon).toFixed(1)} times the Earth–Moon distance)`:`farther than any place on Earth: ${(Dm/(2*half)).toFixed(1)} times around the whole planet`}}
+  let best=null,lo=null,hi=null;for(const c of CITIES){const d=dist(lat,lon,c[1],c[2]);if(d<50e3)continue;const e=Math.abs(d-Dm)/Dm,o={c:c[0],d,e};
+    if(!best||e<best.e)best=o;if(d<=Dm&&(!lo||d>lo.d))lo=o;if(d>Dm&&(!hi||d<hi.d))hi=o}
+  if(!best)return {kind:'none',txt:''};const both=lo&&hi&&lo.e<=0.12&&hi.e<=0.12;return {kind:best.e<=0.12?'close':'rough',...best,lo:both?lo:null,hi:both?hi:null}}
+// the words for it: "about as far as Boston is from Riverside (4,105 km)" or "between New York (3,869 km) and Boston (4,105 km)"
+function farTxt(fa,from){if(fa.kind==='beyond')return fa.txt;if(fa.kind==='none')return 'farther than our city list reaches';
+  if(fa.kind==='close'&&fa.lo&&fa.hi)return `between ${fa.lo.c} (${fmtM(fa.lo.d)} from ${from}) and ${fa.hi.c} (${fmtM(fa.hi.d)})`;
+  if(fa.kind==='close')return `about as far as ${fa.c} is from ${from} (${fmtM(fa.d)})`;
+  return `no city in our list is quite that far from ${from}; the nearest match is ${fa.c}, ${fmtM(fa.d)} away`}
+function checks(){const R=[],near=(a,b,t)=>Math.abs(a-b)<=t,f10=1e-10;
+  const er=12756/SUN_KM;R.push(['Earth / Sun diameter (NASA: Sun is about 109 Earths)','1/109.1 = 0.00917',`1/${(1/er).toFixed(1)}`,near(1/er,109.1,0.2)]);
+  R.push(['Grapefruit Sun is the Voyage scale','1 : 10,000,000,000',`1 : ${(1/factor({k:'grape'})).toExponential(3)}`,near(factor({k:'grape'}),f10,1e-13)]);
+  R.push(['Earth at the grapefruit scale','14.96 m (1 AU / 10¹⁰)',fmtM(distM('earth',f10)),near(distM('earth',f10),14.96,0.02)]);
+  let worst=0,wn='';for(const p of PL){const e=Math.abs(aAU(p[0])*AU/1e9-p[3])/p[3];if(e>worst){worst=e;wn=p[1]}}
+  R.push(['Model distances vs NASA fact-sheet mean distances (8 planets)','all within 1%',`worst ${(worst*100).toFixed(2)}% (${wn})`,worst<0.01]);
+  const plu=39.48*AU*f10;R.push(['Voyage: Pluto (39.48 AU) at 1 : 10 billion vs the model’s ~600 m path','about 590 m',fmtM(plu),near(plu,600,30)]);
+  const g=factor({k:'globe'});R.push(['Sweden Solar System (1 : 20 million): Earth globe size','65 cm (their Earth)',fmtMM(sizeMM(12756,g)),near(sizeMM(12756,g),650,20)]);
+  R.push(['Sweden Solar System: Neptune’s distance','about 229 km (Söderhamn)',fmtM(distM('neptune',g)),near(distM('neptune',g)/1000,229,8)]);
+  const lax=[33+57/60,-(118+24/60)],jfk=[40+38/60,-(73+47/60)],dr=dist(...lax,...jfk)/RE,b=brg(...lax,...jfk);
+  R.push(['Haversine: Los Angeles → New York (Aviation Formulary)','0.6236 rad, course 66°',`${dr.toFixed(4)} rad, ${b.toFixed(1)}°`,near(dr,0.623585,0.0005)&&near(b,66,0.5)]);
+  const d1=dist(10,20,11,20);R.push(['One degree of latitude','111.19 km',`${(d1/1000).toFixed(2)} km`,near(d1,111195,5)]);
+  const q=dest(0,0,90,Math.PI*RE/2);R.push(['Destination point: a quarter of the equator eastwards','0°, 90° E',`${q[0].toFixed(4)}°, ${q[1].toFixed(4)}°`,near(q[0],0,1e-6)&&near(q[1],90,1e-6)]);
+  const p=dest(33.95,-117.4,37,450),bd=dist(33.95,-117.4,...p),bb=brg(33.95,-117.4,...p);R.push(['Destination point round trip (450 m at 37°)','450.00 m, 37.00°',`${bd.toFixed(3)} m, ${bb.toFixed(3)}°`,near(bd,450,0.01)&&near(bb,37,0.01)]);
+  // Earth's heliocentric longitude + 180 = the Sun's geocentric longitude (NOAA, of date; take off precession since J2000, 1.397° per century)
+  for(const [lab,t] of [['1 Jan 2027',Date.UTC(2027,0,1)],['now',Date.now()]]){const jd=jdOf(t),T=(jd-2451545)/36525,e=norm(lonOf('earth',jd)+180),s=norm(sunLam(jd)-1.3970*T),dd=Math.abs(((e-s+540)%360)-180);
+    R.push([`Earth’s heliocentric longitude + 180° vs the Sun’s longitude (${lab})`,'within 0.05°',`${e.toFixed(3)}° vs ${s.toFixed(3)}° (${dd.toFixed(3)}°)`,dd<0.05])}
+  const B=bearings('today',0,jdOf(Date.UTC(2027,0,1))),B2=bearings('line',135,0);
+  const ang=(x,y)=>norm(lonOf(x,jdOf(Date.UTC(2027,0,1)))-lonOf(y,jdOf(Date.UTC(2027,0,1))));
+  R.push(['Layouts: Earth at the chosen bearing; true angle Earth→Jupiter kept; a line has one bearing',`0°, ${ang('jupiter','earth').toFixed(1)}° anticlockwise, all 135°`,`${B.earth.toFixed(1)}°, ${norm(B.earth-B.jupiter).toFixed(1)}°, ${[...new Set(Object.values(B2))].join(',')}°`,near(B.earth,0,1e-9)&&near(norm(B.earth-B.jupiter),ang('jupiter','earth'),1e-9)&&Object.values(B2).every(v=>v===135)]);
+  R.push(['Arrival rule','10 m ≤ tolerance; 5 m in, 15 m out; Neptune at car scale 437 m',`${tolFor(15)} m; ${arrived(5,tolFor(15))}, ${arrived(15,tolFor(15))}; ${Math.round(tolFor(distM('neptune',factor({k:'car'}))))} m`,tolFor(15)===10&&arrived(5,10)&&!arrived(15,10)&&!arrived(NaN,10)&&near(tolFor(distM('neptune',factor({k:'car'}))),437,3)]);
+  R.push(['Light time Sun → Earth (1 AU)','499.0 s = 8 min 19 s',`${lightS(1).toFixed(1)} s = ${fmtS(lightS(1))}`,near(lightS(1),499.005,0.01)]);
+  const pm=proxM(f10),fr=farAs(33.95,-117.4,pm),ny=dist(33.95,-117.4,40.71,-74.01);R.push(['Proxima Centauri at the grapefruit scale, from Riverside','≈ 4,018 km, near New York (~3,870 km) and Boston (~4,105 km)',`${fmtM(pm)}; ${farTxt(fr,'Riverside')}`,near(pm/1000,4018,5)&&near(ny/1000,3870,15)&&fr.kind==='close'&&!!fr.lo&&!!fr.hi&&[fr.lo.c,fr.hi.c].includes('New York')]);
+  const fr2=farAs(14.62,75.62,pm);R.push(['The same from Ranebennur','a real city within 12%',farTxt(fr2,'Ranebennur'),fr2.kind==='close']);
+  const ll=[parseLL('14.62 N, 75.62 E'),parseLL('33.95,-117.4'),parseLL('33.95 N 117.4 W'),parseLL('95, 10')];
+  R.push(['Pasted coordinates are read','14.62,75.62 · 33.95,-117.4 · 33.95,-117.4 · rejected',ll.map(x=>x?x.join(','):'rejected').join(' · '),JSON.stringify(ll)==='[[14.62,75.62],[33.95,-117.4],[33.95,-117.4],null]']);
+  const st={sc:{k:'fit',fit:2.5},lay:'line',dir:90,sun:{lat:14.62,lon:75.62,n:'Ranebennur'},vis:['earth','mercury']},bk=par(ser(st));
+  R.push(['Saved state reads back (and keeps planets in order)','fit 2.5 km, line 90°, 2 planets',`${bk.sc.k} ${bk.sc.fit} km, ${bk.lay} ${bk.dir}°, ${bk.vis.join('+')}`,bk.sc.k==='fit'&&bk.sc.fit===2.5&&bk.lay==='line'&&bk.dir===90&&bk.vis.join()==='mercury,earth'&&bk.sun.n==='Ranebennur']);
+  R.push(['Fit Neptune into 1 km puts Neptune at 1 km','1,000 m',fmtM(distM('neptune',factor({k:'fit',fit:1}))),near(distM('neptune',factor({k:'fit',fit:1})),1000,1e-6)]);
+  return R}
+return {D,AU,SUN_KM,PL,SCALES,aAU,sunM,factor,distM,sizeMM,proxM,lightS,like,dist,brg,dest,compass,jdOf,lonOf,bearings,tolFor,arrived,parseLL,r5,KEY,clean,ser,par,niceLen,fmtM,fmtMM,fmtS,farAs,farTxt,checks,norm}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),S=SW,KEYS0=Object.keys(localStorage||{});
+const RES=performance.getEntriesByType?performance.getEntriesByType('resource').length:0;
+// ---- places for the Sun: the saved place, then a few; the GPS start or pasted coordinates are added as "Your start" ----
+const IN='Asia/Kolkata';
+const PLACES=[['Riverside',33.95,-117.4],['Ranebennur',14.62,75.62],['Bengaluru',12.97,77.59],['Delhi',28.61,77.21],['Mumbai',19.08,72.88],['London',51.51,-0.13],['New York',40.71,-74.01],['Washington, D.C. (the Voyage Sun)',38.8881,-77.0199],['Stockholm (the Globe)',59.2935,18.0831]];
+let ST=(()=>{try{return S.par(localStorage.getItem(S.KEY)||'')}catch(e){return S.clean(null)}})();
+let canStore=true;
+function save(){try{localStorage.setItem(S.KEY,S.ser(ST));canStore=true}catch(e){canStore=false}}
+const saved=gpSavedPlace();
+if(saved&&!PLACES.some(p=>Math.abs(p[1]-saved.lat)<0.05&&Math.abs(p[2]-saved.lon)<0.05))PLACES.unshift([saved.n,saved.lat,saved.lon,'saved']);
+function fillPlaces(){const opts=[];if(ST.sun)opts.push(`<option value="own">Your start: ${gpEsc(ST.sun.n)} (${ST.sun.lat.toFixed(5)}, ${ST.sun.lon.toFixed(5)})</option>`);
+  PLACES.forEach((p,i)=>opts.push(`<option value="${i}">${p[3]==='saved'?'Your saved place: ':''}${gpEsc(p[0])}</option>`));$('place').innerHTML=opts.join('')}
+fillPlaces();
+let startIdx=ST.sun?'own':String(saved?Math.max(0,PLACES.findIndex(p=>Math.abs(p[1]-saved.lat)<0.05&&Math.abs(p[2]-saved.lon)<0.05)):0);
+$('place').value=startIdx;
+if(!ST.sun&&saved)$('placeMsg').innerHTML=gpPlaceLine(saved.n,'saved');
+const sunPt=()=>{const v=$('place').value;if(v==='own'&&ST.sun)return {n:ST.sun.n,lat:ST.sun.lat,lon:ST.sun.lon};const p=PLACES[+v]||PLACES[0];return {n:p[0].replace(/\s*\(.*\)$/,''),lat:p[1],lon:p[2]}};
+
+// ---- controls ----
+$('chips').innerHTML=S.SCALES.map(s=>`<li><button type="button" data-k="${s[0]}" aria-pressed="false">${gpEsc(s[1])}<small>${gpEsc(s[2])}</small></button></li>`).join('');
+$('dir').innerHTML=['N','NE','E','SE','S','SW','W','NW'].map((n,i)=>`<option value="${i*45}">${['north','north-east','east','south-east','south','south-west','west','north-west'][i]} (${i*45}°)</option>`).join('');
+function syncControls(){for(const b of $('chips').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.k===ST.sc.k));
+  $('fitBox').hidden=ST.sc.k!=='fit';$('fitKm').value=String(ST.sc.fit);
+  $('lToday').setAttribute('aria-pressed',String(ST.lay==='today'));$('lLine').setAttribute('aria-pressed',String(ST.lay==='line'));
+  $('dirLab').textContent=ST.lay==='line'?'Walk every planet towards':'Turn the map so Earth lies';
+  const dv=String(Math.round(ST.dir/45)*45%360);$('dir').value=dv}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ST.sc.k=b.dataset.k;save();syncControls();render()});
+$('fitKm').addEventListener('input',()=>{const v=+$('fitKm').value;if(v>=0.05&&v<=5000){ST.sc.fit=v;save();render()}});
+$('lToday').addEventListener('click',()=>{ST.lay='today';save();syncControls();render()});
+$('lLine').addEventListener('click',()=>{ST.lay='line';save();syncControls();render()});
+$('dir').addEventListener('change',()=>{ST.dir=+$('dir').value;save();render()});
+$('place').addEventListener('change',()=>{$('placeMsg').textContent='';render()});
+function setOwn(lat,lon,n,msg){ST.sun={lat:S.r5(lat),lon:S.r5(lon),n};ST.vis=[];save();fillPlaces();$('place').value='own';$('placeMsg').textContent=msg;render();renderWalk()}
+$('bHere').addEventListener('click',()=>{if(!navigator.geolocation){$('placeMsg').textContent='This browser has no location service. Paste your coordinates instead.';return}
+  $('placeMsg').textContent='Asking the phone where you are…';
+  navigator.geolocation.getCurrentPosition(p=>setOwn(p.coords.latitude,p.coords.longitude,'my start',`The Sun is now where you stand (±${Math.round(p.coords.accuracy)} m). This stays on your phone.`),
+    e=>{$('placeMsg').textContent=e.code===1?'Location was not allowed, so nothing changed. You can paste coordinates instead.':'The phone could not find where you are. Try again in the open, or paste coordinates.'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})});
+$('bCoords').addEventListener('click',()=>{const ll=S.parseLL($('coords').value);if(!ll){$('placeMsg').textContent='Those coordinates could not be read. Use the form 14.6200, 75.6200 (south and west negative).';return}
+  setOwn(ll[0],ll[1],'pasted point','The Sun is now at the point you pasted.')});
+
+// ---- the model for the current choices ----
+let M=null;
+function model(){const f=S.factor(ST.sc),sun=sunPt(),jd=S.jdOf(Date.now()),B=S.bearings(ST.lay,ST.dir,jd);
+  const pl=S.PL.map(([k,n,km,mk,yr,col,fact])=>{const d=S.distM(k,f),b=B[k],pt=S.dest(sun.lat,sun.lon,b,d),mm=S.sizeMM(km,f);return {k,n,km,yr,col,fact,au:S.aAU(k),d,b,lat:pt[0],lon:pt[1],mm,like:S.like(mm),tol:S.tolFor(d)}});
+  return {f,sun,jd,pl,sunMM:S.sunM(ST.sc)*1000,prox:S.proxM(f)}}
+
+// ---- the ring map (SVG, no tiles) ----
+const NS='http://www.w3.org/2000/svg',CX=300,CY=300,RMAX=262;
+function drawMap(){const m=M,nep=m.pl[7].d,k=RMAX/nep,ins={x:502,y:118,r:84},mars=m.pl[3].d,ki=(ins.r-14)/mars;
+  let s=`<defs><radialGradient id="gSun"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#ffcf5a"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gBg" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#13203a"/><stop offset="1" stop-color="#060a14"/></radialGradient></defs>
+  <rect x="0" y="0" width="600" height="600" rx="10" fill="url(#gBg)"/>`;
+  // faint street-like grid, just texture
+  for(let i=60;i<600;i+=60)s+=`<path d="M${i} 0V600M0 ${i}H600" stroke="#1a2640" stroke-width="1"/>`;
+  m.pl.forEach((p,i)=>{const r=p.d*k;if(r>3)s+=`<circle cx="${CX}" cy="${CY}" r="${r.toFixed(2)}" fill="none" stroke="${p.col}" stroke-opacity="${i>3?.6:.35}" stroke-width="1.4"${i>3?'':' stroke-dasharray="2 3"'}/>`});
+  s+=`<circle cx="${CX}" cy="${CY}" r="22" fill="url(#gSun)"/><circle cx="${CX}" cy="${CY}" r="4" fill="#fff3c4"/>`;
+  // the inner system lens on the map, and its zoomed copy
+  const lr=Math.max(6,mars*k+3);s+=`<circle cx="${CX}" cy="${CY}" r="${lr.toFixed(1)}" fill="none" stroke="#9ee7ff" stroke-opacity=".55" stroke-width="1"/><path d="M${CX+lr*0.7} ${CY-lr*0.7}L${ins.x-ins.r*0.7} ${ins.y+ins.r*0.7}" stroke="#9ee7ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 3"/>`;
+  s+=`<circle cx="${ins.x}" cy="${ins.y}" r="${ins.r}" fill="#081020" stroke="#9ee7ff" stroke-opacity=".6" stroke-width="1.2"/>`;
+  for(const p of m.pl.slice(0,4))s+=`<circle cx="${ins.x}" cy="${ins.y}" r="${(p.d*ki).toFixed(2)}" fill="none" stroke="${p.col}" stroke-opacity=".45" stroke-width="1"/>`;
+  s+=`<circle cx="${ins.x}" cy="${ins.y}" r="6" fill="url(#gSun)"/><circle cx="${ins.x}" cy="${ins.y}" r="2" fill="#fff3c4"/>`;
+  const xy=(cx,cy,r,b)=>[cx+r*Math.sin(b*S.D),cy-r*Math.cos(b*S.D)];
+  m.pl.forEach((p,i)=>{const inner=i<4,[x,y]=inner?xy(ins.x,ins.y,p.d*ki,p.b):xy(CX,CY,p.d*k,p.b),rr=inner?4:[0,0,0,0,8,7,5.5,5.5][i];
+    const vis=ST.vis.includes(p.k);
+    s+=`<g class="pm" data-k="${p.k}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="${p.col}"${vis?' stroke="#5fd6a0" stroke-width="2.5"':''}/>`;
+    if(p.k==='saturn')s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rr*1.9}" ry="${rr*0.6}" fill="none" stroke="${p.col}" stroke-width="1.3"/>`;
+    const right=inner?x>=ins.x:(x>470?false:x<130?true:x>=CX),lx=x+(right?rr+4:-rr-4);
+    s+=`<text x="${lx.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${right?'start':'end'}" fill="#e7edf3" font-size="${inner?14:21}" font-weight="600" paint-order="stroke" stroke="#060a14" stroke-width="3">${p.n.toUpperCase()}</text></g>`});
+  // the line of the walk when every planet is in one direction
+  if(ST.lay==='line'){const [x2,y2]=xy(CX,CY,RMAX+18,ST.dir);s+=`<path d="M${CX} ${CY}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#e8c46a" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="6 5"/>`}
+  // compass rose
+  const rx=54,ry=546;s+=`<g transform="translate(${rx} ${ry})"><circle r="30" fill="#0b1017" stroke="#2c3d5c"/><path d="M0 -26L6 0L0 -4L-6 0Z" fill="#e8c46a"/><path d="M0 26L6 0L0 4L-6 0Z" fill="#46566c"/><path d="M-26 0L0 5L0 -5Z M26 0L0 5L0 -5Z" fill="#2c3d5c"/><text y="-33" text-anchor="middle" fill="#e8c46a" font-size="18" font-weight="700">N</text></g>`;
+  // scale bars: main map and the inner lens
+  const bar=(x,y,maxPx,mPerPx,lab)=>{const L=S.niceLen(maxPx*mPerPx),px=L/mPerPx;return `<g transform="translate(${x} ${y})"><path d="M0 0H${px.toFixed(1)}M0 -5V5M${px.toFixed(1)} -5V5" stroke="#e7edf3" stroke-width="2"/><text x="${(px/2).toFixed(1)}" y="-9" text-anchor="middle" fill="#e7edf3" font-size="18">${lab}${S.fmtM(L)}</text></g>`};
+  s+=bar(400,572,180,1/k,'');s+=bar(ins.x-50,ins.y+ins.r+24,100,1/ki,'');
+  s+=`<text x="${ins.x}" y="${ins.y-ins.r-8}" text-anchor="middle" fill="#9ee7ff" font-size="16" font-weight="600">INNER PLANETS ×${Math.round(ki/k)}</text>`;
+  s+=`<text x="14" y="28" fill="#a3b0c0" font-size="17">${ST.lay==='line'?'ALL IN ONE LINE':'TRUE DIRECTIONS · '+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'}).format(Date.now()).toUpperCase()}</text>`;
+  s+=`<text x="14" y="50" fill="#a3b0c0" font-size="17">SUN NOT TO SCALE HERE</text>`;
+  s+=`<g id="youG"></g>`;
+  $('map').innerHTML=s;
+  $('map').setAttribute('aria-label',`Ring map around ${M.sun.n}: ${M.pl.map(p=>`${p.n} ${S.fmtM(p.d)} ${S.compass(p.b)}`).join(', ')}.`);
+  M.map={k,ki,ins}}
+function drawYou(lat,lon){const g=$('youG');if(!g||!M||!M.map)return;if(lat==null){g.innerHTML='';return}
+  const d=S.dist(M.sun.lat,M.sun.lon,lat,lon),b=S.brg(M.sun.lat,M.sun.lon,lat,lon),r=Math.min(RMAX+20,d*M.map.k),x=CX+r*Math.sin(b*S.D),y=CY-r*Math.cos(b*S.D);
+  g.innerHTML=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#5fd6a0" fill-opacity=".3"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#5fd6a0" stroke="#04060b" stroke-width="1.5"/><text x="${(x+10).toFixed(1)}" y="${(y-8).toFixed(1)}" fill="#5fd6a0" font-size="19" font-weight="700">YOU</text>`}
+
+function renderList(){const m=M,nep=m.pl[7];
+  const mins=nep.d/(5000/60);
+  $('headline').textContent=`Neptune: ${S.fmtM(nep.d)} away`;
+  $('headSub').textContent=`Sun ${S.fmtMM(m.sunMM)} across (${S.like(m.sunMM)}) at ${m.sun.n}. Scale 1 : ${Math.round(1/m.f).toLocaleString('en-GB')}. ${mins<120?`About ${Math.max(1,Math.round(mins))} minutes' walk to Neptune.`:`About ${(mins/60).toFixed(1)} hours' walk to Neptune, or a ride.`}`;
+  $('plist').innerHTML=m.pl.map(p=>`<li class="${ST.vis.includes(p.k)?'vis':''}"><span class="dot" style="background:${p.col}"></span><b>${p.n}</b><span class="d">${S.fmtM(p.d)} · ${S.compass(p.b)}</span>
+    <span class="s">${S.fmtMM(p.mm)} across, about ${p.like}. ${Math.round(p.b)}° from north${ST.vis.includes(p.k)?' · reached ✓':''}</span>
+    <span class="c"><code>${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</code><button type="button" data-copy="${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}" aria-label="Copy ${p.n}'s coordinates">Copy</button></span></li>`).join('');
+  // the nearest star, and the same walk in the twin town
+  const fa=S.farAs(m.sun.lat,m.sun.lon,m.prox);
+  const where=gpEsc(S.farTxt(fa,m.sun.n));
+  $('starTxt').innerHTML=`On this scale Proxima Centauri, the nearest star after the Sun, would be <b>${S.fmtM(m.prox)}</b> away: ${where}. Its light takes 4.2 years to reach us; all eight planets fit inside a walk of ${S.fmtM(nep.d)}.`;
+  const rb=Math.abs(m.sun.lat-14.62)<0.3&&Math.abs(m.sun.lon-75.62)<0.3,tw=rb?['Riverside',33.95,-117.4]:['Ranebennur',14.62,75.62],ft=S.farAs(tw[1],tw[2],m.prox);
+  $('twinTxt').textContent=`The same walk from ${tw[0]}: Neptune ${S.fmtM(nep.d)} from the Sun, and Proxima ${S.fmtM(m.prox)} away, ${S.farTxt(ft,tw[0])}.`}
+$('plist').addEventListener('click',async e=>{const b=e.target.closest('button[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(x){b.textContent='Select the numbers'}setTimeout(()=>{b.textContent='Copy'},1800)});
+
+// ---- the signs ----
+const SZW=160,SZH=150,fitsPaper=mm=>mm<=SZW-10&&mm<=SZH-10;
+function signSize(mm,col){const W=SZW,H=SZH;if(fitsPaper(mm)){const r=Math.max(mm/2,0.05);return `<svg width="${W}mm" height="${Math.max(20,Math.min(H,mm+4))}mm" viewBox="0 0 ${W} ${Math.max(20,Math.min(H,mm+4))}" class="szc" data-mm="${mm.toFixed(3)}"><circle cx="${W/2}" cy="${Math.max(20,Math.min(H,mm+4))/2}" r="${r.toFixed(3)}" fill="${col}" stroke="#000" stroke-width="${Math.min(0.3,r/4).toFixed(3)}"/></svg>`}
+  const R=mm/2,HA=68;return `<svg width="${W}mm" height="${HA}mm" viewBox="0 0 ${W} ${HA}" class="szc" data-mm="${mm.toFixed(3)}"><circle cx="${W/2}" cy="${R+6}" r="${R.toFixed(2)}" fill="${col}" stroke="#000" stroke-width="0.4"/></svg>`}
+function sizeNote(mm){return !fitsPaper(mm)?`Too big for the paper: the curve above is part of it. Draw the full circle ${S.fmtMM(mm)} across with a string ${S.fmtMM(mm/2)} long tied to a peg.`:mm<0.5?`That dot is the true size: ${S.fmtMM(mm)}, smaller than a full stop.`:`Drawn to scale: ${S.fmtMM(mm)} across.`}
+function renderSigns(){const m=M,sc=`Scale 1 : ${Math.round(1/m.f).toLocaleString('en-GB')} · the Sun is ${S.fmtMM(m.sunMM)} across`,date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(Date.now());
+  const foot=`<p class="foot">Golapada · The Solar System in your town · ${sc}. Sizes and distances: NASA Planetary Fact Sheets; directions: JPL approximate planet positions.</p>`;
+  const dirTxt=p=>ST.lay==='line'?`Walk ${S.compass(p.b)} (${Math.round(p.b)}°) from the Sun.`:`Placed ${S.compass(p.b)} (${Math.round(p.b)}°) of the Sun, where it really lies on ${date}.`;
+  const out=[];
+  out.push(`<div class="sign"><div class="k">Start here · the centre of the Solar System</div><h2>The Sun</h2><div class="size">${signSize(m.sunMM,'#ffcf5a')}</div>
+    <table><tr><th>Real size</th><td>1,391,400 km across: 109 Earths side by side</td></tr><tr><th>This model</th><td>${sizeNote(m.sunMM)} About ${S.like(m.sunMM)}.</td></tr><tr><th>Farthest planet</th><td>Neptune, ${S.fmtM(m.pl[7].d)} from this sign</td></tr></table>${foot}</div>`);
+  m.pl.forEach((p,i)=>{const nx=m.pl[i+1];out.push(`<div class="sign"><div class="k">Planet ${i+1} of 8</div><h2>${p.n}</h2><p class="dist">${S.fmtM(p.d)} from the Sun</p><div class="size">${signSize(p.mm,p.col)}<p>${sizeNote(p.mm)} About ${p.like}.</p></div>
+    <table><tr><th>Real size</th><td>${p.km.toLocaleString('en-GB')} km across</td></tr><tr><th>Average distance</th><td>${(p.au*149.5978707).toFixed(1)} million km (${p.au.toFixed(2)} AU)</td></tr><tr><th>Sunlight takes</th><td>${S.fmtS(S.lightS(p.au))} to get here</td></tr><tr><th>One year</th><td>${p.yr<1000?p.yr+' Earth days':(p.yr/365.25).toFixed(1)+' Earth years'}</td></tr><tr><th>Where</th><td>${dirTxt(p)}</td></tr></table>
+    <p>${p.fact}</p>${nx?`<p><b>Next:</b> ${nx.n}, ${S.fmtM(Math.max(0,nx.d-p.d))} farther from the Sun.</p>`:''}${foot}</div>`)});
+  const fa=S.farAs(m.sun.lat,m.sun.lon,m.prox);
+  out.push(`<div class="sign"><div class="k">The end of the walk · and the start of the stars</div><h2>Proxima Centauri</h2><p class="dist">${S.fmtM(m.prox)} from the Sun</p>
+    <p>On this scale the nearest star would not fit in town: it would be ${gpEsc(S.farTxt(fa,m.sun.n))}.</p>
+    <table><tr><th>Real distance</th><td>4.2465 light years, about 40 million million km</td></tr><tr><th>Its light takes</th><td>4.2 years to reach us</td></tr><tr><th>What it is</th><td>A small, cool red dwarf star with at least one planet, in the Alpha Centauri system</td></tr></table>
+    <p>Everything you walked past, all eight planets, fits in ${S.fmtM(m.pl[7].d)}. The gaps between stars are far, far bigger than the gaps between planets.</p>${foot}</div>`);
+  $('signs').innerHTML=out.join('');$('printMsg').textContent=`Ready: ${out.length} pages at ${sc}${ST.lay==='today'?', directions for '+date:''}.`}
+$('paper').addEventListener('change',()=>{$('pageSize').textContent=`@page{size:${$('paper').value};margin:12mm}`});
+$('bPrint').addEventListener('click',()=>{renderSigns();window.print()});
+
+// ---- the walk ----
+let watch=null,POS=null,HDG=null,HDGsrc='',simN=0;
+$('prog').innerHTML=S.PL.map(p=>`<li title="${p[1]}" data-k="${p[0]}">${p[1][0]}${p[1][1]}</li>`).join('');
+$('ticks').innerHTML=Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180,r1=i%3?86:80;return `<path d="M${100+r1*Math.sin(a)} ${100-r1*Math.cos(a)}L${100+90*Math.sin(a)} ${100-90*Math.cos(a)}" stroke="#46566c" stroke-width="2"/>`}).join('')+`<text x="100" y="18" text-anchor="middle" fill="#e8c46a" font-size="12" font-family="Saira Condensed,sans-serif" font-weight="700" id="nTick">N</text>`;
+const nextP=()=>M.pl.find(p=>!ST.vis.includes(p.k))||null;
+function renderWalk(){for(const li of $('prog').children)li.classList.toggle('on',ST.vis.includes(li.dataset.k));
+  const n=nextP();$('bArrive').hidden=!watch&&!POS;$('bWalk').textContent=watch?'Stop the walk':'Start the walk';
+  if(!n){$('wEyebrow').textContent='You walked the whole Solar System';$('wNext').textContent='All 8 planets';$('wTogo').textContent='✓';$('wSun').textContent='';$('bArrive').hidden=true;$('bPractise').disabled=true;return}
+  $('bPractise').disabled=false;
+  if(!POS){$('wEyebrow').textContent=watch?'Finding you…':'Stand at the Sun, then tap';$('wNext').textContent=`Next: ${n.n}`;$('wTogo').textContent=`${S.fmtM(n.d)} ${S.compass(n.b)}`;$('wSun').textContent=`from the Sun at ${M.sun.n}. The page counts you as there within ${S.fmtM(n.tol)}.`;setArrow(n.b);return}
+  const dT=S.dist(POS.lat,POS.lon,n.lat,n.lon),bT=S.brg(POS.lat,POS.lon,n.lat,n.lon),dS=S.dist(M.sun.lat,M.sun.lon,POS.lat,POS.lon),au=dS/M.f/S.AU;
+  $('wEyebrow').textContent=`Next: planet ${M.pl.indexOf(n)+1} of 8`;$('wNext').textContent=n.n;$('wTogo').textContent=`${S.fmtM(dT)} ${S.compass(bT)}`;
+  $('wSun').textContent=`You are ${S.fmtM(dS)} from the Sun: that is ${au<10?au.toFixed(2):au.toFixed(1)} AU in space, where sunlight takes ${S.fmtS(S.lightS(au))} to arrive.${POS.acc>30?` GPS is rough right now (±${Math.round(POS.acc)} m).`:''}`;
+  setArrow(bT);drawYou(POS.lat,POS.lon);
+  if(S.arrived(dT,n.tol))celebrate(n)}
+function setArrow(b){const rot=HDG==null?b:b-HDG;$('arrowG').style.transform=`rotate(${rot.toFixed(1)}deg)`;$('arrowG').setAttribute('transform',`rotate(${rot.toFixed(1)} 100 100)`);
+  $('hdgTxt').textContent=HDG==null?'NORTH IS UP':'TURNS WITH YOUR PHONE';$('nTick').setAttribute('transform',HDG==null?'':`rotate(${(-HDG).toFixed(1)} 100 100)`)}
+function onOrient(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==='number')h=S.norm(360-e.alpha-((screen.orientation&&screen.orientation.angle)||0));
+  if(h!=null&&isFinite(h)){HDG=h;HDGsrc='compass';if(POS)renderWalk();else{const n=nextP();if(n)setArrow(n.b)}}}
+async function startCompass(){try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}
+  window.addEventListener('deviceorientationabsolute',onOrient);window.addEventListener('deviceorientation',onOrient)}catch(e){}}
+function stopWalk(){if(watch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(watch);watch=null;POS=null;HDG=null;window.removeEventListener('deviceorientationabsolute',onOrient);window.removeEventListener('deviceorientation',onOrient);drawYou(null);renderWalk()}
+$('bWalk').addEventListener('click',()=>{if(watch!=null){stopWalk();$('wmsg').textContent='Walk paused. Your progress is kept.';return}
+  if(!navigator.geolocation){$('wmsg').textContent='This browser has no location service. Use "I\'m here" at each planet instead.';POS=null;return}
+  startCompass();$('wmsg').textContent='Walking. Keep the page open; the arrow points to the next planet.';
+  watch=navigator.geolocation.watchPosition(p=>{if(p.coords.speed>0.6&&isFinite(p.coords.heading)&&HDGsrc!=='compass')HDG=p.coords.heading;POS={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};renderWalk()},
+    e=>{$('wmsg').textContent=e.code===1?'Location was not allowed. You can still walk and tap "I\'m here" at each planet.':'The phone lost its position; it will keep trying.';if(e.code===1){watch=null;renderWalk();$('bArrive').hidden=false}},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
+  renderWalk()});
+$('bArrive').addEventListener('click',()=>{const n=nextP();if(n)celebrate(n)});
+$('bPractise').addEventListener('click',()=>{const n=nextP();if(!n)return;simN++;POS={lat:n.lat,lon:n.lon,acc:5};$('wmsg').textContent='Practice: the page pretends you are standing at the next planet.';renderWalk()});
+$('bReset').addEventListener('click',()=>{if(ST.vis.length&&!confirm('Start the walk again from the Sun? The planets you reached will be cleared.'))return;ST.vis=[];save();POS=null;closeCele();render();$('wmsg').textContent='Back at the Sun.'});
+// ---- the celebration ----
+let celeOpen=false,lastFocus=null;
+function celebrate(p){if(celeOpen||ST.vis.includes(p.k))return;ST.vis.push(p.k);ST.vis=S.clean(ST).vis;save();celeOpen=true;lastFocus=document.activeElement;
+  const nx=nextP(),last=!nx,fa=S.farAs(M.sun.lat,M.sun.lon,M.prox);
+  const el=document.createElement('div');el.className='cele';el.id='cele';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','celeH');
+  const sparks=matchMedia('(prefers-reduced-motion: reduce)').matches?'':Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,r=120+((i*37)%60);return `<i class="spark" style="--dx:${(r*Math.cos(a)).toFixed(0)}px;--dy:${(r*Math.sin(a)).toFixed(0)}px;background:${i%2?p.col:'#e8c46a'}"></i>`}).join('');
+  el.innerHTML=`<div class="box">${sparks}<div class="eyebrow">You reached planet ${M.pl.indexOf(p)+1} of 8</div><svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="30" fill="${p.col}"/>${p.k==='saturn'?`<ellipse cx="45" cy="45" rx="44" ry="11" fill="none" stroke="${p.col}" stroke-width="3"/>`:''}</svg>
+    <h2 id="celeH">${p.n}</h2><p class="fact">${p.fact}</p><p>Sunlight takes <b>${S.fmtS(S.lightS(p.au))}</b> to get here. In your model ${p.n} is ${S.fmtMM(p.mm)} across: ${p.like}.</p>
+    ${last?`<p class="fact"><b>That is the whole Solar System.</b> On this scale the nearest star, Proxima Centauri, would be ${S.fmtM(M.prox)} away: ${gpEsc(S.farTxt(fa,M.sun.n))}.</p>`:`<p>Next: <b>${nx.n}</b>, ${S.fmtM(nx.d-p.d)} farther out.</p>`}
+    <div class="btns" style="justify-content:center;margin-top:10px"><button type="button" class="go" id="celeOk">${last?'Wonderful':'Onward'}</button></div></div>`;
+  document.body.appendChild(el);$('celeOk').addEventListener('click',closeCele);el.addEventListener('keydown',e=>{if(e.key==='Escape')closeCele();if(e.key==='Tab'){e.preventDefault();$('celeOk').focus()}});$('celeOk').focus();
+  render(true)}
+function closeCele(){const el=$('cele');if(el)el.remove();celeOpen=false;if(lastFocus&&lastFocus.focus)lastFocus.focus();renderWalk()}
+
+function render(keepWalk){M=model();drawMap();renderList();renderSigns();if(!keepWalk)renderWalk();else{for(const li of $('prog').children)li.classList.toggle('on',ST.vis.includes(li.dataset.k))}if(POS)drawYou(POS.lat,POS.lon)}
+syncControls();render();
+// the planets move: redraw now and then (Mercury turns about 4° a day)
+setInterval(()=>{if(document.visibilityState==='visible'&&!watch)render()},10*60e3);
+
+// ---- checks ----
+const tb=document.querySelector('#walkchk tbody'),row=([c,e,v,p])=>`<tr><td>${gpEsc(c)}</td><td>${gpEsc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${gpEsc(v)}</td></tr>`;
+let rows;try{rows=S.checks()}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+tb.innerHTML=rows.map(row).join('');
+const fontsIn=(document.fonts?document.fonts.ready:Promise.resolve()).catch(()=>null);
+fontsIn.then(()=>setTimeout(()=>{const live=[];
+  const pm=[...$('map').querySelectorAll('.pm circle')],inb=pm.every(c=>{const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');return x>=0&&x<=600&&y>=0&&y<=600});
+  live.push(['Ring map: 8 planets drawn, all inside the map','8, inside',`${pm.length}, ${inb?'inside':'outside'}`,pm.length===8&&inb]);
+  const p0=M.pl[4],bd=S.dist(M.sun.lat,M.sun.lon,p0.lat,p0.lon),bb=S.brg(M.sun.lat,M.sun.lon,p0.lat,p0.lon);
+  live.push([`Jupiter's target point lies at its distance and bearing from the Sun point`,`${S.fmtM(p0.d)}, ${p0.b.toFixed(2)}°`,`${S.fmtM(bd)}, ${bb.toFixed(2)}°`,Math.abs(bd-p0.d)<=Math.max(0.01,p0.d*1e-6)&&Math.abs(((bb-p0.b+540)%360)-180)<0.01]);
+  // the sign set, measured as printed (180 x 250 mm boxes fit A4 and Letter inside 12 mm margins)
+  const sg=$('signs');sg.style.cssText='display:block;position:absolute;left:-9999px;top:0;visibility:hidden';const signs=[...sg.querySelectorAll('.sign')],over=signs.filter(s=>s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1).length;
+  const sunSvg=signs[0]&&signs[0].querySelector('svg.szc'),sunMM=sunSvg?+sunSvg.dataset.mm:NaN;sg.style.cssText='';
+  live.push(['Sign set: one page per world, nothing cut off','10 pages, 0 overflowing',`${signs.length} pages, ${over} overflowing`,signs.length===10&&over===0]);
+  live.push(['Sun circle on its sign is drawn at the model size',`${M.sunMM.toFixed(1)} mm`,`${sunMM.toFixed(1)} mm`,Math.abs(sunMM-M.sunMM)<0.01]);
+  const lk=[...document.querySelectorAll('a[href]')].filter(a=>/-?\d{1,3}\.\d{3,}/.test(a.getAttribute('href'))).length;
+  live.push(['No link carries coordinates','0 links',`${lk} links`,lk===0]);
+  const keys=Object.keys(localStorage||{}),added=keys.filter(k=>!KEYS0.includes(k)&&k!==S.KEY&&k!=='golapada-seen');
+  live.push(['This page writes only its own storage key','gp-solarwalk (+ golapada-seen)',added.length?`also ${added.join(', ')}`:(canStore?'only those':'storage blocked in this browser'),added.length===0]);
+  const res=performance.getEntriesByType?performance.getEntriesByType('resource').map(r=>r.name):[],ext=res.filter(u=>{try{const h=new URL(u).host;return h&&h!==location.host&&!/^fonts\.(googleapis|gstatic)\.com$/.test(h)}catch(e){return false}});
+  live.push(['No network requests except the page’s fonts','0 others',`${ext.length} others${ext.length?': '+ext.slice(0,2).join(' '):''}`,ext.length===0]);
+  const sw=document.documentElement.scrollWidth-document.documentElement.clientWidth;live.push(['No sideways scrolling at this width','0 px',`${sw} px at ${document.documentElement.clientWidth} px wide`,sw<=1]);
+  tb.insertAdjacentHTML('beforeend',live.map(row).join(''))},300));
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=solar-walk.html&amp;title=Mistake%20on%20solar-walk.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

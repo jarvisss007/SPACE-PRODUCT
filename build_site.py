@@ -38,6 +38,9 @@ PAGES = [
     ("cosmic-calendar.html", "Cosmic Calendar", None),
     ("time-capsule.html", "Time capsule", None),
     ("sundial.html", "Sundial", None),
+    ("see-a-launch.html", "See a Launch", None),
+    ("line-up.html", "Moon Behind a Landmark", None),
+    ("solar-walk.html", "Solar Walk", None),
     ("science-mission.html", "Science Mission", None),
     ("pulsar.html", "Find the Pulsar", None),
     ("window.html", "Astronaut's Window", None),
@@ -128,7 +131,7 @@ NAV_GROUPS = [
     ("Today", [("me.html", "My Space"), ("weather-outdoors.html", "Weather and outdoors"), ("weekly.html", "This week"),
                ("facts.html", "Space in numbers"), ("passport.html", "Sky Passport"), ("riddle.html", "Sky Riddle"), ("sky-games.html", "Sky Games"),
                ("postcard.html", "Sky Postcard"), ("moon-diary.html", "Moon Diary"), ("sky-music.html", "Sky Music"), ("light-mail.html", "Light Mail"), ("sundial.html", "Make a sundial"), ("time-capsule.html", "Sky Time Capsule"), ("cosmic-calendar.html", "The Cosmic Calendar"), ("sky-year.html", "Your Sky Year")]),
-    ("Night sky", [("tonight.html", "Tonight's sky"), ("sky-guide.html", "Sky Guide"), ("science-mission.html", "Science Mission"), ("window.html", "Astronaut's Window"), ("stars.html", "Connect the stars"), ("my-sky.html", "Draw your own constellation"),
+    ("Night sky", [("tonight.html", "Tonight's sky"), ("sky-guide.html", "Sky Guide"), ("science-mission.html", "Science Mission"), ("line-up.html", "Moon behind a landmark"), ("window.html", "Astronaut's Window"), ("stars.html", "Connect the stars"), ("my-sky.html", "Draw your own constellation"),
                    ("satellite-watch.html", "Live satellites"), ("meteor-showers.html", "Meteor showers"),
                    ("eclipse-lab.html", "Eclipses"), ("comets.html", "Comets"), ("telescope-lab.html", "Telescopes")]),
     ("Live Earth", [("earth-from-above.html", "Earth from above"), ("live-earth.html", "Quakes, fires, rivers, sea"),
@@ -136,11 +139,11 @@ NAV_GROUPS = [
     ("India", [("launches.html", "Launches"), ("gaganyaan-lab.html", "Gaganyaan"), ("moon.html", "The Moon"),
                ("mangalyaan.html", "Mangalyaan"), ("aditya-l1-lagrange.html", "Aditya-L1 and L-points"),
                ("navic.html", "NavIC"), ("space-startups.html", "Space startups")]),
-    ("Rockets", [("rocket-lab.html", "Rocket lab"), ("starship-catch.html", "Starship catch"),
+    ("Rockets", [("see-a-launch.html", "See a launch"), ("rocket-lab.html", "Rocket lab"), ("starship-catch.html", "Starship catch"),
                  ("reentry-lab.html", "Re-entry"), ("iss-life.html", "Life on the ISS"), ("space-debris-lab.html", "Space debris"),
                  ("planetary-defense-lab.html", "Planetary defense"), ("ion-engine-lab.html", "Ion engines"),
                  ("gravity-assist-lab.html", "Gravity assists"), ("mars.html", "Mars"), ("one-sky-lab.html", "One Sky")]),
-    ("Planets", [("solar-system-lab.html", "Solar system"), ("orbit-art.html", "Orbit Art"), ("touch-the-sun.html", "Touch the Sun"),
+    ("Planets", [("solar-system-lab.html", "Solar system"), ("solar-walk.html", "Solar walk"), ("orbit-art.html", "Orbit Art"), ("touch-the-sun.html", "Touch the Sun"),
                  ("voyager-now.html", "Voyager now"), ("milky-way-atlas.html", "Milky Way atlas"),
                  ("exoplanet-explorer.html", "Exoplanets"), ("black-holes.html", "Black holes"),
                  ("spacecraft-archive.html", "Every mission")]),
@@ -367,6 +370,9 @@ RELATED = {
     "science-mission.html": ["meteor-showers.html", "tonight.html", "sky-guide.html"],
     "pulsar.html": ["eht-lab.html", "discoveries.html", "sky-music.html"],
     "window.html": ["sky-guide.html", "satellite-watch.html", "iss-life.html"],
+    "see-a-launch.html": ["launches.html", "window.html", "rocket-lab.html"],
+    "line-up.html": ["moon-diary.html", "postcard.html", "tonight.html"],
+    "solar-walk.html": ["solar-system-lab.html", "light-mail.html", "orbit-art.html"],
     "sundial.html": ["eratosthenes.html", "indian-astronomy.html", "tonight.html"],
     "tonight.html": ["stars.html", "satellite-watch.html", "meteor-showers.html"],
     "stars.html": ["tonight.html", "indian-astronomy.html", "meteor-showers.html"],
@@ -868,6 +874,8 @@ def build() -> None:
             src = src.replace("/*golapada-tle*/null", sat_tle, 1).replace("/*golapada-satsun*/", sat_sun, 1)
         if fname == "window.html":  # Astronaut's Window: and Satellite Watch's land outlines for its map
             src = src.replace("/*golapada-land*/null", sat_land, 1)
+        if fname == "line-up.html":  # Moon Behind a Landmark: the Kundli Lab's Moon (longitude and nutation)
+            src = src.replace("/*golapada-moon*/", moon_js, 1)
         if fname == "moon-diary.html":  # Moon Diary: the Kundli Lab's Moon and the panchang engine (new Moons, tithi, sunrise)
             src = (src.replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))

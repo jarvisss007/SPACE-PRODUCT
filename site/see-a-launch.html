@@ -1,0 +1,531 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>See a Launch from Your Yard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the next launch you can see from your place (countdown, where to look, a horizon picture of the rocket's path),
+   then the coming launches each with an honest "can I see it?" verdict, then how to watch and photograph one.
+   Science, sources and checks are folded at the bottom. Stores only your starred launches (gp-launchstar). Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--flame:#ffa24a;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--jelly:#8fe3ff;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;background:transparent}*{box-sizing:border-box}
+.wrap{max-width:1040px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--flame)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,7vw,64px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);margin:0 0 8px;text-transform:uppercase;line-height:1.05}
+h3{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+button,a.btn{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.go{border-color:var(--flame);color:#1a1006;background:var(--flame)}button:hover{border-color:var(--flame)}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}td.mid{color:var(--gold)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+details.gx>summary{cursor:pointer;font:700 19px var(--display);text-transform:uppercase;color:#74c7ff;list-style:none;min-height:44px;display:flex;align-items:center}
+details.gx>summary::-webkit-details-marker{display:none}
+details.gx>summary::before{content:"▸\00a0";color:var(--gold)}details.gx[open]>summary::before{content:"▾\00a0"}
+details.opt>summary{cursor:pointer;font:600 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);min-height:44px;display:flex;align-items:center;list-style:none}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary::before{content:"+\00a0";color:var(--met)}details.opt[open]>summary::before{content:"−\00a0"}
+.skybg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#1a1733 0,#04060b 60%)}
+.skybg i{position:absolute;inset:0;animation:tw 6s ease-in-out infinite alternate;background-image:radial-gradient(circle at 23px 41px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 141px 17px,#cfe3ff 0 .8px,transparent 1.4px),radial-gradient(circle at 88px 133px,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 177px 96px,#ffe9c4 0 .8px,transparent 1.4px);background-size:211px 197px;opacity:.45}
+@keyframes tw{from{opacity:.12}to{opacity:.55}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#151a33 0%,#0b1017 75%);border-color:#2f3658;padding:18px}
+.placebar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:12px}
+.placebar button{white-space:nowrap}
+.verdict{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid #33445a;color:#c3ccd6;margin:0 0 8px}
+.verdict i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.v-jelly{color:var(--jelly);border-color:var(--jelly)}.v-star{color:var(--ok);border-color:var(--ok)}.v-day{color:var(--gold);border-color:#6b5a2a}.v-far{color:#8a97a8;border-color:#33445a}
+.lname{font:700 clamp(26px,5.2vw,42px)/1.02 var(--display);text-transform:uppercase;color:#fff;margin:0 0 4px;overflow-wrap:anywhere}
+.lmeta{font-size:14.5px;color:#c3ccd6;margin:0 0 12px}
+.count{font:700 clamp(38px,9vw,72px)/1 var(--display);letter-spacing:.02em;color:var(--flame);margin:2px 0 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.count small{display:block;font:600 12.5px var(--display);letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-bottom:4px}
+.lookline{font:600 clamp(19px,3.6vw,25px)/1.25 var(--display);color:#fff;margin:10px 0 12px;max-width:none}
+.lookline b{color:var(--jelly)}
+.pano{position:relative;margin:6px 0 10px}
+.pano svg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #26304a}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
+@media (max-width:720px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts div{background:#0d1521cc;border:1px solid var(--line);border-radius:6px;padding:9px 11px;min-width:0}
+.facts dt{font:600 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.facts dd{margin:2px 0 0;font:700 20px/1.15 var(--display);color:var(--ink);overflow-wrap:anywhere}
+.facts dd small{display:block;font:400 12.5px/1.35 var(--body);color:#aeb9c6;margin-top:2px}
+.age{margin:10px 0 0;font-size:13px;color:var(--dim)}.age.warn{color:var(--gold)}
+
+/* launch cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.lc{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.lc.on{border-color:#3d5a7a}
+.lc .when{font:600 12.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.lc .nm{font:700 22px/1.1 var(--display);color:#fff;overflow-wrap:anywhere}
+.lc .pd{font-size:13.5px;color:#aeb9c6;margin:0}
+.lc .lk{font-size:14px;color:#dbe3ec;margin:4px 0 6px}
+.lc .verdict{margin:2px 0}
+.lc .btns{margin-top:auto}
+.stars{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:#0d1521;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.srow span{min-width:0;overflow-wrap:anywhere;font-size:14px}
+.far li{margin:3px 0;font-size:13.5px;color:#aeb9c6;overflow-wrap:anywhere}
+.tips{margin:0;padding-left:20px;color:#c3ccd6}.tips li{margin:6px 0;max-width:76ch}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.skybg i{opacity:.4}}
+@media print{html,body{background:#fff!important;color:#000}.skybg,.btns,.placebar{display:none}.card{background:#fff;border-color:#999;color:#000}p,.lmeta,.lookline,.facts dd{color:#000}}
+</style>
+
+<div class="skybg" aria-hidden="true"><i></i></div>
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" class="on" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">See a launch</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="sky-games.html">Sky Games</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a><a href="sundial.html" data-k="Make Your Own Sundial">Make a sundial</a><a href="time-capsule.html">Sky Time Capsule</a><a href="cosmic-calendar.html">The Cosmic Calendar</a><a href="sky-year.html">Your Sky Year</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="sky-guide.html">Sky Guide</a><a href="science-mission.html" data-k="Tonight&#x27;s Science Mission">Science Mission</a><a href="line-up.html">Moon behind a landmark</a><a href="window.html">Astronaut's Window</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="see-a-launch.html" aria-current="page" data-k="See a Launch from Your Yard">See a launch</a><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="solar-walk.html" data-k="The Solar System in Your Town">Solar walk</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="pulsar.html">Find the Pulsar</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="my-year.html">Your Year in the Sky</a><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="star-party.html">Star Party Kit</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Rockets · From your yard</div>
+  <h1>See a Launch from Your Yard</h1>
+  <p>A rocket climbing out of the last sunlight after sunset can glow over half a continent as a giant luminous "jellyfish". This page works out, for your place, which coming launches rise above your horizon, whether the sky will be dark while the exhaust is still in sunshine, and exactly where to look.</p>
+</header>
+
+<main>
+<section class="card hero" aria-labelledby="hero-h">
+  <h2 id="hero-h" class="vh">The next launch worth looking for</h2>
+  <div class="placebar">
+    <label class="f">Your place<select id="city"></select></label>
+    <button type="button" id="bLoc" title="Uses your phone's location once, rounded to about 10 km, kept on this page only">Use my location</button>
+  </div>
+  <p class="sub" id="placeTxt" hidden></p>
+  <div id="heroBody">
+    <p class="lname">Loading the launch list…</p>
+  </div>
+  <details class="opt"><summary>Replay a famous one: Iridium-4, 22 Dec 2017</summary>
+    <p class="sub">On 22 December 2017 at 5:27 pm PST a Falcon 9 left Vandenberg with ten Iridium satellites just after sunset. Its glowing plume was seen across Southern California and as far as Arizona (Spaceflight Now, 23 Dec 2017). Replay it through this page's model from your place.</p>
+    <div class="btns"><button type="button" id="bReplay">Replay Iridium-4</button><button type="button" id="bLive" hidden>Back to coming launches</button></div>
+  </details>
+  <p class="age" id="age"></p>
+</section>
+
+<section class="card" aria-labelledby="list-h">
+  <h2 id="list-h">Coming launches: can I see it?</h2>
+  <p class="sub" id="listSub">Each verdict is for your place, worked out on your phone from the launch pad, the time and a typical climb. Tap ☆ to keep a launch in your list.</p>
+  <div id="starBox" hidden><h3>Your starred launches</h3><div class="stars" id="stars"></div></div>
+  <div class="grid" id="grid"></div>
+  <details class="opt" id="farBox" hidden><summary id="farSum">Too far from your place</summary><ul class="far" id="farList"></ul></details>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+  <h2 id="how-h">How to watch (and photograph) a launch</h2>
+  <ol class="tips">
+    <li><b>Check the time an hour before.</b> Launch times slip by minutes or days, and the time here is Launch Library's "no earlier than". Follow the provider's live webcast; it runs 10–30 seconds behind real life.</li>
+    <li><b>Face the direction shown, with a clear low horizon.</b> From a few hundred kilometres away the rocket first appears only a few degrees up; hills, trees and buildings hide it. Hold out your fist at arm's length: one fist is about 10° of sky.</li>
+    <li><b>Start looking at lift-off and keep looking for eight minutes.</b> First a small orange star climbs; after stage separation (about 2½ minutes in) a twilight plume spreads into the jellyfish, and you may see the booster's burns as separate small puffs.</li>
+    <li><b>Weather decides.</b> Clouds or marine fog between you and the rocket hide everything; the rocket itself flies far above the clouds at the pad.</li>
+    <li><b>Photographing:</b> a phone's video or night mode, propped on something steady, works. With a camera: wide lens, focus at infinity, tripod. Starting points: a jellyfish at about ISO 800–1600, f/2.8–4, ¼–1 s; a streak at ISO 200–400, f/5.6–8, 10–30 s. Binoculars show the two stages separating.</li>
+  </ol>
+</section>
+
+<details class="gx card"><summary>How it works, and sources</summary>
+  <h3>The launch list</h3>
+  <p>Coming launches come from Launch Library 2 by The Space Devs, the same shared copy every Golapada launch page uses (fetched at most every 30 minutes). Each row carries the pad's latitude and longitude, the "no earlier than" time and how exact that time is, and the mission's orbit type.</p>
+  <h3>The climb</h3>
+  <p>Every rocket is modelled with one rounded Falcon 9-class climb: about 9 km up after 1 minute, 65 km at first-stage cut-off (about T+2:30, 65 km downrange), 140 km at T+4 (about 240 km downrange), 190 km at T+6 (600 km) and about 215 km at second-stage cut-off near T+8:50, some 1,450 km downrange. These are typical values of the kind shown in SpaceX webcast telemetry and public trajectory reconstructions, rounded by Golapada; they are not any official trajectory, and other rockets (PSLV, Electron, Vulcan…) climb differently.</p>
+  <h3>Which way it flies</h3>
+  <p>The direction comes from the orbit type. For an orbit tilted i from the equator, launched from latitude φ, the heading is arcsin(cos i / cos φ) (or its mirror image when heading south). From Vandenberg, sun-synchronous orbits (i ≈ 97.6°) head about 189°, just west of south; polar orbits about 178°; other low orbits are assumed to head south-south-east (about 145°, Starlink's 53°–70° shells), which can be 20° or more off. From the Cape, low orbits head north-east (about 50°), transfer orbits east (95°), polar and sun-synchronous south (170°). From Sriharikota, transfer orbits head about 102° and sun-synchronous flights are taken as 140° (PSLV first flies south-east, then turns south to pass east of Sri Lanka). The Earth's turning under the rocket is ignored.</p>
+  <h3>Can you see it?</h3>
+  <p>Every 5 seconds of the climb the rocket's position (round Earth, radius 6,371 km) is turned into a height and compass direction from your place; below 2° it counts as hidden. The Sun's position comes from NOAA's solar equations. The exhaust is in sunshine if the Sun's rays reach it past the Earth, with the lowest 20 km of air treated as opaque (dense air and cloud near the horizon block grazing sunlight). The verdict: <b>twilight jellyfish likely</b> when your Sun is 4°–18° below the horizon while the exhaust, above 60 km, is sunlit and above your horizon; <b>moving star</b> when your sky is dark but the exhaust is not sunlit (the engine flame alone); <b>daytime</b> when your Sun is higher than 4° below the horizon; <b>too far</b> when the rocket never climbs 2° above your horizon. It cannot know the weather.</p>
+  <h3>Checked against a real case</h3>
+  <p>The Iridium-4 launch (Vandenberg, 22 December 2017, 5:27 pm PST) was reported visible across Southern California and in Arizona. The replay gives "twilight jellyfish likely" for Los Angeles, Riverside and Phoenix (see the checks table). That is one case; it does not prove the model for every launch.</p>
+  <h3>Sources</h3>
+  <ul class="sub">
+    <li>Launch times, pads and orbits: Launch Library 2, The Space Devs (thespacedevs.com, free public API), through Golapada's shared launch library.</li>
+    <li>The Sun: NOAA Global Monitoring Laboratory solar calculator equations, after J. Meeus, <i>Astronomical Algorithms</i> (1998).</li>
+    <li>Falcon 9 climb: rounded typical values as shown in SpaceX launch webcast telemetry; first-stage cut-off near T+2:30 as in NASA's launch blogs (e.g. Commercial Crew blog, 1 Aug 2025). Approximate, ±20% or more.</li>
+    <li>Launch heading from inclination: the standard spherical relation sin(azimuth) = cos(i)/cos(φ), as in Curtis, <i>Orbital Mechanics for Engineering Students</i>.</li>
+    <li>Iridium-4: Vandenberg Space Force Base, "Falcon 9 Iridium-4 successfully launched" (22 Dec 2017); Spaceflight Now, "SpaceX launch dazzles, delivering 10 more satellites for Iridium" (23 Dec 2017) and "Falcon 9 launch lights up Southern California sky" (28 Dec 2017).</li>
+    <li>City positions: rounded atlas coordinates.</li>
+  </ul>
+  <p class="sub">Golapada runs no AI model: every number is worked out in your browser from the formulas above. An independent page, not affiliated with SpaceX, ISRO, NASA, the US Space Force or The Space Devs.</p>
+</details>
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="launchchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows with fixed inputs run the page's own maths; the last rows test the page as it is now. None needs the network.</p>
+</details>
+</main>
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="window.html" style="--k:#8fd3ff"><b>Astronaut&#x27;s Window</b><span>Where the Space Station is right now, what its window looks down on, day or night, and when it next flies over you. Ends with a zoom out to the Pale Blue Dot.</span></a><a href="rocket-lab.html" style="--k:#ff7a5c"><b>Rocket Lab</b><span>Build a rocket from real engines, from Raptor and the F-1 to ISRO&#x27;s Vikas and CE-20, and see whether it reaches orbit, the Moon or Mars.</span></a></div></section>
+<footer class="card">
+  <b>Kept on your phone:</b> your starred launches (name, time and pad), in one browser storage item, gp-launchstar; at most 30, past ones dropped after two days. The launch list is shared with Golapada's other launch pages (gp-ll-upcoming). "Use my location" is rounded to 0.1° and forgotten when you leave. The .ics file is built on your phone. See <a href="about.html">About</a>.
+</footer>
+</div>
+<script>
+// ---- Launch Library 2 (shared cache) ----
+// Rocket launches, live: one shared copy of the Launch Library 2 code (The Space Devs, free public API,
+// https://thespacedevs.com/llapi, https://ll.thespacedevs.com/docs/). The free tier allows only a few
+// requests an hour per visitor, so every page shares one browser cache: localStorage 'gp-ll-<kind>'
+// holding {t: ms when fetched, d: [launch rows]}, reused for 30 minutes. Launch Watch also keeps 'gp-ll-previous'.
+// A row is {name, net (ms UTC), prec, status, rocket, prov, pad, site, lat, lon, cc (ISO alpha-3), orbit, desc}.
+// Accuracy: times are Launch Library's NET ("no earlier than"); prec says how exact it is (SEC/MIN exact, HR/DAY/MON rough).
+// Requests: exactly one GET per call to llFetch, to ll.thespacedevs.com/2.3.0/launches/<kind>/?<q>, with a timeout.
+// Used by: launch-watch.html, isro-launches.html, isro-launches.hi.html, weekly.html, aaj.html, index.html (tools/today.js),
+// and me.html (reads the cache only, through llList).
+const LL_API='https://ll.thespacedevs.com/2.3.0/launches/',LL_UPCOMING='limit=25&mode=normal&hide_recent_previous=true',LL_MAX_AGE=30*60e3;
+// one API result -> one cached row
+function llMap(L){return {name:L.name,net:Date.parse(L.net),prec:(L.net_precision||{}).abbrev||'',status:(L.status||{}).abbrev||'',rocket:((L.rocket||{}).configuration||{}).full_name||'',prov:(L.launch_service_provider||{}).name||'',pad:(L.pad||{}).name||'',site:((L.pad||{}).location||{}).name||'',lat:+(L.pad||{}).latitude,lon:+(L.pad||{}).longitude,cc:(((L.pad||{}).country)||{}).alpha_3_code||'',orbit:(((L.mission||{}).orbit)||{}).name||'',desc:((L.mission||{}).description||'').slice(0,240)}}
+// the saved cache {t,d} (or null); never throws
+function llCacheRead(kind='upcoming'){try{return JSON.parse(localStorage.getItem('gp-ll-'+kind)||'null')}catch(e){return null}}
+function llCacheWrite(kind,d){try{localStorage.setItem('gp-ll-'+kind,JSON.stringify({t:Date.now(),d}))}catch(e){}}
+// tolerant reader: the rows in a saved cache, whether saved as rows or (an older layout) as Launch Library's raw reply {results:[…]}
+function llRows(c){const d=c&&c.d;return Array.isArray(d)?d:d&&Array.isArray(d.results)?d.results.map(L=>L&&llMap(L)):null}
+// the saved rows if under 30 minutes old, else null
+function llFresh(kind='upcoming'){const c=llCacheRead(kind);return c&&Date.now()-c.t<LL_MAX_AGE?llRows(c):null}
+// one request to Launch Library 2, rows mapped; gives up after ms (default 20 s)
+async function llFetch(kind,q,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(LL_API+kind+'/?'+q,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return (await r.json()).results.map(llMap)}finally{clearTimeout(t)}}
+// the rows: from the shared cache if fresh, else fetched and saved; throws if they cannot be fetched
+async function llLive(kind='upcoming',q=LL_UPCOMING,ms){const d=llFresh(kind);if(d)return d;const n=await llFetch(kind,q,ms);llCacheWrite(kind,n);return n}
+// for pages that only read the cache: [{name, net (ms), site}] with unusable rows dropped
+function llList(c){return (llRows(c)||[]).map(r=>r&&({name:r.name,net:typeof r.net==='number'?r.net:Date.parse(r.net),site:r.site!=null?r.site:r.pad&&r.pad.location?r.pad.location.name:''})).filter(r=>r&&r.name&&isFinite(r.net))}
+// ---- the Sun (NOAA equations) ----
+/* ---- tools/lib/sun.js: where the Sun is (one shared copy) ----
+   The NOAA Solar Calculator equations (NOAA Global Monitoring Laboratory, after Jean Meeus,
+   "Astronomical Algorithms", 2nd ed. 1998): https://gml.noaa.gov/grad/solcalc/calcdetails.html
+   Accuracy: about 0.01° in the Sun's position and a few seconds in the equation of time between
+   1800 and 2100; sunrise/sunset to about a minute (NOAA: between latitudes ±72°). Time is UT (ΔT ignored).
+   sunAltAt is geometric (no refraction); sunRiseSet uses NOAA's 90.833° zenith (refraction + the Sun's radius).
+   Used by: eratosthenes.html, sky-colour.html, precession.html.
+   Gives: sunLam(jd) apparent ecliptic longitude (°) · sunAt(ms) {dec (°), eot (minutes)} ·
+   noonOf(y,m,d,lon) local solar noon (ms, UTC) · sunAltAt(ms,lat,lon) geometric altitude (°) ·
+   sunRiseSet(y,m,d,lat,lon,sgn) sunrise (sgn=+1) or sunset (-1) in ms, null if none.
+   Longitudes east positive. Self-contained: needs nothing from the page. */
+function sunNoaa(T){const R=Math.PI/180,L0=((280.46646+T*(36000.76983+T*0.0003032))%360+360)%360,M=357.52911+T*(35999.05029-0.0001537*T);
+  const C=Math.sin(M*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*R)*(0.019993-0.000101*T)+Math.sin(3*M*R)*0.000289,om=125.04-1934.136*T;
+  return {L0,M,om,lam:L0+C-0.00569-0.00478*Math.sin(om*R)}}
+function sunLam(jd){return sunNoaa((jd-2451545)/36525).lam}
+function sunAt(ms){const R=Math.PI/180,T=(ms/864e5+2440587.5-2451545)/36525,{L0,M,om,lam}=sunNoaa(T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60,eps=eps0+0.00256*Math.cos(om*R),dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,y=Math.tan(eps*R/2)**2;
+  const eot=4*(y*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*y*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R))/R;return {dec,eot}}
+function noonOf(y,m,d,lon){let t=Date.UTC(y,m-1,d,12)-lon/15*36e5;for(let i=0;i<3;i++){const s=sunAt(t);t=Date.UTC(y,m-1,d)+(720-4*lon-s.eot)*6e4}return t}
+function sunAltAt(ms,lat,lon){const R=Math.PI/180,s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,ha=(utcMin+s.eot+4*lon)/4-180;
+  return Math.asin(Math.sin(lat*R)*Math.sin(s.dec*R)+Math.cos(lat*R)*Math.cos(s.dec*R)*Math.cos(ha*R))/R}
+function sunRiseSet(y,m,d,lat,lon,sgn){const R=Math.PI/180;let t=noonOf(y,m,d,lon);
+  for(let i=0;i<4;i++){const s=sunAt(t),c=(Math.cos(90.833*R)-Math.sin(lat*R)*Math.sin(s.dec*R))/(Math.cos(lat*R)*Math.cos(s.dec*R));if(Math.abs(c)>1)return null;
+    const H=Math.acos(c)/R;t=Date.UTC(y,m-1,d)+(720-4*(lon+sgn*H)-s.eot)*6e4}return t}
+// ---- the saved place ----
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=Math.PI/180,RE=6371,HS=20,KEY='gp-launchstar',nf=new Intl.NumberFormat('en-US');
+const LS0=(()=>{try{return Object.keys(localStorage).sort()}catch(e){return []}})();
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap180=x=>((x+180)%360+360)%360-180,wrap360=x=>(x%360+360)%360;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- a typical Falcon 9-class climb: [seconds after lift-off, height km, downrange km] (rounded; see "How it works") ----
+const PROF=[[0,0,0],[30,2,.3],[60,9,2],[90,22,10],[120,42,30],[150,65,65],[180,95,115],[210,120,175],[240,140,240],[300,170,400],[360,190,600],[420,205,850],[480,212,1150],[530,215,1450]];
+const TEND=PROF[PROF.length-1][0];
+function climb(t){t=clamp(t,0,TEND);for(let i=1;i<PROF.length;i++){const a=PROF[i-1],b=PROF[i];if(t<=b[0]){const f=(t-a[0])/(b[0]-a[0]);return {h:a[1]+f*(b[1]-a[1]),dr:a[2]+f*(b[2]-a[2])}}}return {h:215,dr:1450}}
+
+// ---- round-Earth geometry ----
+const uv=(lat,lon)=>[Math.cos(lat*D)*Math.cos(lon*D),Math.cos(lat*D)*Math.sin(lon*D),Math.sin(lat*D)];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function gc(a1,o1,a2,o2){const s=Math.sin((a2-a1)*D/2)**2+Math.cos(a1*D)*Math.cos(a2*D)*Math.sin((o2-o1)*D/2)**2;return 2*RE*Math.asin(Math.min(1,Math.sqrt(s)))}
+function bearing(a1,o1,a2,o2){const y=Math.sin((o2-o1)*D)*Math.cos(a2*D),x=Math.cos(a1*D)*Math.sin(a2*D)-Math.sin(a1*D)*Math.cos(a2*D)*Math.cos((o2-o1)*D);return wrap360(Math.atan2(y,x)/D)}
+function dest(lat,lon,c,az){const p=lat*D,a=az*D,la=Math.asin(Math.sin(p)*Math.cos(c)+Math.cos(p)*Math.sin(c)*Math.cos(a));
+  return [la/D,wrap180(lon+Math.atan2(Math.sin(a)*Math.sin(c)*Math.cos(p),Math.cos(c)-Math.sin(p)*Math.sin(la))/D)]}
+// height above the horizon and compass direction of a point (lat, lon, h km) seen from an observer at sea level
+function lookAt(o,lat,lon,h){const U=uv(o.lat,o.lon),P=uv(lat,lon).map(x=>x*(RE+h)),d=[P[0]-RE*U[0],P[1]-RE*U[1],P[2]-RE*U[2]],r=Math.hypot(...d);
+  const E=[-Math.sin(o.lon*D),Math.cos(o.lon*D),0],N=[-Math.sin(o.lat*D)*Math.cos(o.lon*D),-Math.sin(o.lat*D)*Math.sin(o.lon*D),Math.cos(o.lat*D)];
+  return {el:Math.asin(clamp(dot(d,U)/r,-1,1))/D,az:wrap360(Math.atan2(dot(d,E),dot(d,N))/D),r}}
+// horizon: how far away (along the ground) a point h km up is still on the horizon; and the straight line-of-sight distance
+const horizonArc=h=>RE*Math.acos(RE/(RE+h)),horizonLine=h=>Math.sqrt(2*RE*h+h*h);
+// the Sun: unit vector toward it (Earth-fixed), from NOAA declination and equation of time
+function sunVec(ms){const s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4;return uv(s.dec,wrap180((720-utcMin-s.eot)/4))}
+// is a point h km above (lat, lon) in sunshine? Earth's shadow is a cylinder of radius RE+HS (lowest 20 km of air taken as opaque)
+function sunlit(lat,lon,h,S){const P=uv(lat,lon).map(x=>x*(RE+h)),d=dot(P,S);if(d>=0)return true;return Math.hypot(P[0]-d*S[0],P[1]-d*S[1],P[2]-d*S[2])>RE+HS}
+function sunDirFrom(o,S){const E=[-Math.sin(o.lon*D),Math.cos(o.lon*D),0],N=[-Math.sin(o.lat*D)*Math.cos(o.lon*D),-Math.sin(o.lat*D)*Math.sin(o.lon*D),Math.cos(o.lat*D)];
+  return {az:wrap360(Math.atan2(dot(S,E),dot(S,N))/D),el:Math.asin(clamp(dot(S,uv(o.lat,o.lon)),-1,1))/D}}
+
+// ---- which way a launch flies ----
+const PADS={vsfb:[34.63,-120.61,'Vandenberg'],cape:[28.5,-80.6,'Cape Canaveral / Kennedy'],shar:[13.72,80.23,'Sriharikota']};
+const headingFor=(i,lat,south)=>{const s=clamp(Math.cos(i*D)/Math.cos(lat*D),-1,1),a=Math.asin(s)/D;return wrap360(south?180-a:a)};
+function padKind(lat,lon){for(const k in PADS)if(gc(lat,lon,PADS[k][0],PADS[k][1])<80)return k;return ''}
+function ascent(L){const o=String(L.orbit||'').toLowerCase(),k=padKind(L.lat,L.lon),sso=/sun-sync|sso/.test(o),polar=/polar/.test(o),gto=/geo|gto|transfer|lunar|helio|escape|mars/.test(o);
+  if(k==='vsfb'){if(sso)return {az:189,why:'sun-synchronous: just west of south'};if(polar)return {az:178,why:'polar: due south'};return {az:145,why:'assumed south-south-east (most Vandenberg low orbits); can be 20° off'}}
+  if(k==='cape'){if(sso||polar)return {az:170,why:'polar corridor: south along the Florida coast'};if(gto)return {az:95,why:'transfer orbit: east'};return {az:50,why:'assumed north-east (low orbit); can be 20° off'}}
+  if(k==='shar'){if(gto)return {az:102,why:'transfer orbit: east-south-east'};if(sso||polar)return {az:140,why:'sun-synchronous: south-east, then a turn south (ignored)'};return {az:110,why:'assumed east-south-east'}}
+  if(sso||polar)return {az:L.lat>=0?180:0,why:'assumed toward the pole, over the sea'};return {az:90,why:'assumed due east'}}
+
+// ---- the model: the whole climb as seen from your place ----
+function evaluate(L,o){const padD=gc(o.lat,o.lon,L.lat,L.lon),A=ascent(L),res={padD,padAz:bearing(o.lat,o.lon,L.lat,L.lon),A,samples:[],v:'far'};
+  if(!isFinite(padD))return res;res.sun0=sunAltAt(L.net,o.lat,o.lon);if(padD>3600)return res;
+  const S=sunVec(L.net+240e3);
+  for(let t=0;t<=TEND;t+=5){const c=climb(t),[la,lo]=dest(L.lat,L.lon,c.dr/RE,A.az),lk=lookAt(o,la,lo,c.h),ms=L.net+t*1e3,sun=t%60===0||t===TEND?sunAltAt(ms,o.lat,o.lon):null;
+    res.samples.push({t,h:c.h,lat:la,lon:lo,el:lk.el,az:lk.az,r:lk.r,lit:sunlit(la,lo,c.h,S)})}
+  let sp=null;for(const s of res.samples){if(s.t%60===0||s.t===TEND)sp=sunAltAt(L.net+s.t*1e3,o.lat,o.lon);s.sun=sp;
+    s.cls=s.el<2?'':s.sun>=-4?'day':s.sun>=-18&&s.lit&&s.h>=60?'jelly':'star'}
+  for(const v of ['jelly','star','day']){const w=res.samples.filter(s=>s.cls===v);if(w.length){res.v=v;res.win=w;break}}
+  const up=res.samples.filter(s=>s.el>=2);res.maxEl=up.length?Math.max(...up.map(s=>s.el)):Math.max(...res.samples.map(s=>s.el));
+  if(res.win){const best=res.win.reduce((a,b)=>b.el>a.el?b:a);res.best=best;res.t1=res.win[0].t;res.t2=res.win[res.win.length-1].t;res.low=best.el<6}
+  return res}
+const VLABEL={jelly:'Twilight jellyfish likely',star:'Visible as a moving star if clear',day:'Daytime: hard to see',far:'Too far / below your horizon'};
+const VRANK={jelly:0,star:1,day:2,far:3};
+const PT16=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const compass=az=>PT16[Math.round(wrap360(az)/22.5)%16];
+const fists=el=>{const f=Math.max(.5,Math.round(el/10*2)/2);return (f%1?(f<1?'':Math.floor(f))+'½':String(f))+(f<=1?' fist':' fists')};
+const minRange=(a,b)=>{const m1=Math.max(0,Math.floor(a/60)),m2=Math.max(m1+1,Math.ceil(b/60));return `${m1}–${m2} minutes`};
+function lookLine(e){if(e.v==='far')return `Below your horizon the whole climb: the pad is ${nf.format(Math.round(e.padD))} km away.`;
+  const a=compass(e.win[0].az),b=compass(e.best.az),dir=a===b?a:`${a}, then ${b}`;
+  return `Look <b>${dir}</b> about ${minRange(e.t1,e.t2)} after lift-off, up to <b>${fists(e.best.el)}</b> high (${Math.round(e.best.el)}°)${e.low?', low: needs a clear horizon':''}.`}
+
+// ---- places ----
+const LA='America/Los_Angeles',IN='Asia/Kolkata';
+const PLACES=[['Riverside',33.95,-117.4,LA],['Los Angeles',34.05,-118.24,LA],['San Diego',32.72,-117.16,LA],['Santa Barbara',34.42,-119.7,LA],['San Francisco',37.77,-122.42,LA],['Las Vegas',36.17,-115.14,LA],['Phoenix',33.45,-112.07,'America/Phoenix'],
+  ['Orlando',28.54,-81.38,'America/New_York'],['Miami',25.76,-80.19,'America/New_York'],['Houston',29.76,-95.37,'America/Chicago'],['New York',40.71,-74.01,'America/New_York'],
+  ['Ranebennur',14.62,75.62,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Hyderabad',17.39,78.49,IN],['Mumbai',19.08,72.88,IN],['Delhi',28.61,77.21,IN],['London',51.51,-0.13,'Europe/London']];
+const ST=gpStartPlace(PLACES,gpSavedPlace());if(ST.row)PLACES.push(ST.row);
+let OWN=ST.row?PLACES.length-1:-1;const START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+function fillPlaces(sel){$('city').innerHTML=PLACES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':c[4]?'':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(sel)}
+fillPlaces(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(PLACES[START][0],ST.from);$('placeTxt').hidden=false}
+const place=()=>{const c=PLACES[+$('city').value]||PLACES[0];return {n:String(c[0]),lat:+c[1],lon:+c[2],tz:gpOkTZ(c[3])?c[3]:gpPhoneTZ()}};
+$('bLoc').addEventListener('click',()=>{if(!navigator.geolocation){$('bLoc').textContent='No location on this phone';return}
+  $('bLoc').textContent='Finding you…';navigator.geolocation.getCurrentPosition(p=>{const lat=Math.round(p.coords.latitude*10)/10,lon=Math.round(p.coords.longitude*10)/10;
+    const i=PLACES.findIndex(c=>c[4]==='geo');const row=['Your location (rounded)',lat,lon,gpPhoneTZ(),'geo'];if(i>=0)PLACES[i]=row;else PLACES.push(row);
+    fillPlaces(i>=0?i:PLACES.length-1);$('bLoc').textContent='Use my location';render()},()=>{$('bLoc').textContent='Location not allowed'},{maximumAge:6e5,timeout:15000})});
+$('city').addEventListener('change',render);
+
+// ---- time ----
+const fmtT=(ms,tz)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(ms));
+const fmtY=(ms,tz)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(ms));
+const pad2=n=>String(n).padStart(2,'0');
+function countdown(net){const d=net-Date.now(),a=Math.abs(d)/1e3,dd=Math.floor(a/86400),hh=Math.floor(a%86400/3600),mm=Math.floor(a%3600/60),ss=Math.floor(a%60);
+  const s=(dd?dd+'d ':'')+`${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;return d>=0?'T− '+s:a<3600?'T+ '+s:null}
+const exact=L=>/^(SEC|MIN)$/.test(L.prec||'');
+const rough=L=>{if(exact(L)||!L.prec)return '';const p=String(L.prec),w=p==='HR'?'the hour':p==='DAY'?'the day':p==='MON'?'the month':/^Q/.test(p)?'the quarter':/^H/.test(p)?'the half-year':/^(Y|FY)$/.test(p)?'the year':'';return w?` · time known only to ${w}`:' · time not exact yet'};
+
+// ---- starred launches (one storage item) ----
+const lkey=L=>(L.name||'')+'|'+(L.pad||'');
+function starsRead(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.k==='string'&&isFinite(x.net)&&x.net>Date.now()-2*864e5).slice(0,30):[]}catch(e){return []}}
+function starsWrite(a){try{if(a.length)localStorage.setItem(KEY,JSON.stringify(a.slice(0,30)));else localStorage.removeItem(KEY)}catch(e){}}
+function toggleStar(L){const a=starsRead(),k=lkey(L),i=a.findIndex(x=>x.k===k);if(i>=0)a.splice(i,1);else a.push({k,name:String(L.name).slice(0,120),net:L.net,prec:L.prec||'',pad:String(L.pad||'').slice(0,80),site:String(L.site||'').slice(0,80),lat:L.lat,lon:L.lon,orbit:String(L.orbit||'').slice(0,60)});
+  a.sort((x,y)=>x.net-y.net);starsWrite(a);render()}
+const isStar=L=>starsRead().some(x=>x.k===lkey(L));
+
+// ---- a calendar file, built on the phone ----
+const icsT=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\r?\n/g,'\\n');
+function icsFor(L,e,o){const desc=`${VLABEL[e.v]} from ${o.n}. ${lookLine(e).replace(/<[^>]+>/g,'')} Launch times slip: check the live time before going out. From Golapada, See a Launch.`;
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Golapada//See a Launch//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:${icsT(L.net)}-${lkey(L).replace(/[^A-Za-z0-9]+/g,'-').slice(0,40)}@golapada`,`DTSTAMP:${icsT(Date.now())}`,
+    `DTSTART:${icsT(L.net-5*6e4)}`,`DTEND:${icsT(L.net+15*6e4)}`,`SUMMARY:${icsEsc('Rocket launch: '+L.name)}`,`DESCRIPTION:${icsEsc(desc)}`,`LOCATION:${icsEsc(L.pad+(L.site?', '+L.site:''))}`,
+    'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT30M',`DESCRIPTION:${icsEsc('Launch in 30 minutes: '+L.name)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+function downloadIcs(L){const o=place(),e=evaluate(L,o),b=new Blob([icsFor(L,e,o)],{type:'text/calendar'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download='launch-'+(String(L.name).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'rocket')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+
+// ---- the horizon picture ----
+function pano(e,o,L){const nar=(document.documentElement.clientWidth||800)<560,W=nar?420:800,H=nar?330:300,G=H-48;const vis=e.samples.filter(s=>s.el>-3&&s.t>=20);
+  const pts=(vis.length?vis:e.samples).map(s=>s.az);let c=e.best?e.best.az:e.padAz;
+  if(pts.length){const sx=pts.reduce((a,z)=>a+Math.sin(z*D),0),cx=pts.reduce((a,z)=>a+Math.cos(z*D),0);c=wrap360(Math.atan2(sx,cx)/D)}
+  const spread=pts.length?Math.max(...pts.map(z=>Math.abs(wrap180(z-c)))):0,span=clamp(2*spread+40,70,180);
+  const top=clamp(Math.ceil(((e.maxEl>0?e.maxEl:5)+6)/10)*10,20,90);
+  const X=az=>W/2+wrap180(az-c)/span*W,Y=el=>G-el/top*(G-16);
+  const S=sunDirFrom(o,sunVec(L.net+120e3)),sunX=X(S.az),sunIn=Math.abs(wrap180(S.az-c))<span/2+40;
+  const day=S.el>0,tw=S.el<=0&&S.el>-18;
+  const sky=day?['#2a5b8c','#7fb0db']:tw?['#060d22','#1d2f5a']:['#02040a','#0a1426'];
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizon picture: where the rocket crosses your sky"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+    <radialGradient id="gg"><stop offset="0" stop-color="#ff9a55" stop-opacity="${day?0:tw?clamp(.75+S.el/24,.08,.75):0}"/><stop offset="1" stop-color="#ff9a55" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gj"><stop offset="0" stop-color="#e8fbff" stop-opacity=".95"/><stop offset=".35" stop-color="#8fe3ff" stop-opacity=".55"/><stop offset="1" stop-color="#5a7dff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#gs)"/>`;
+  if(sunIn&&!day)svg+=`<ellipse cx="${sunX.toFixed(0)}" cy="${G}" rx="${W*.33}" ry="120" fill="url(#gg)"/>`;
+  for(let el=10;el<top;el+=10)svg+=`<line x1="0" x2="${W}" y1="${Y(el).toFixed(1)}" y2="${Y(el).toFixed(1)}" stroke="#ffffff14"/><text x="6" y="${(Y(el)-3).toFixed(1)}" fill="#ffffff66" font-size="12" font-family="IBM Plex Sans,sans-serif">${el}°</text>`;
+  // the path: dark flame orange, sunlit exhaust pale blue
+  let seg='',prev=null;for(const s of e.samples){if(s.el<-1||s.t<10){prev=null;continue}const x=X(s.az),y=Y(s.el);
+    if(prev&&Math.abs(x-prev.x)<W/2)seg+=`<line x1="${prev.x.toFixed(1)}" y1="${prev.y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${s.cls==='jelly'?'#8fe3ff':'#ffa24a'}" stroke-width="${s.cls==='jelly'?4:2.5}" stroke-linecap="round" opacity="${s.el<2?.35:1}"/>`;prev={x,y}}
+  if(e.v==='jelly'){const j=e.win[Math.floor(e.win.length*.55)];svg+=`<ellipse class="jf" cx="${X(j.az).toFixed(0)}" cy="${Y(j.el).toFixed(0)}" rx="70" ry="48" fill="url(#gj)"/>`}
+  svg+=seg;
+  for(const s of e.samples)if(s.t%60===0&&s.t>0&&s.el>-1){const x=X(s.az),y=Y(s.el);if(x<10||x>W-10)continue;svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#fff"/><text x="${(x+6).toFixed(1)}" y="${(y-7).toFixed(1)}" fill="#fff" font-size="13" font-family="Saira Condensed,sans-serif">T+${s.t/60}m</text>`}
+  // ground
+  let hill=`M0 ${G}`;for(let x=0;x<=W;x+=40)hill+=` L${x} ${(G-6-5*Math.sin(x/53)-4*Math.sin(x/17+1)).toFixed(1)}`;hill+=` L${W} ${H} L0 ${H} Z`;
+  svg+=`<path d="${hill}" fill="#05070c"/><line x1="0" x2="${W}" y1="${G}" y2="${G}" stroke="#2c3a52"/>`;
+  for(let a=0;a<360;a+=22.5){const x=X(a);if(Math.abs(wrap180(a-c))>span/2)continue;svg+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${G}" y2="${G+8}" stroke="#8a97a8"/><text x="${x.toFixed(1)}" y="${G+26}" text-anchor="middle" fill="${a%90===0?'#e8c46a':'#aeb9c6'}" font-size="${a%90===0?17:13}" font-family="Saira Condensed,sans-serif" font-weight="700">${PT16[Math.round(a/22.5)%16]}</text>`}
+  if(Math.abs(wrap180(e.padAz-c))<span/2){const x=X(e.padAz);svg+=`<path d="M${x.toFixed(1)} ${G-2} l-5 -9 h10 z" fill="#ffa24a"/><text x="${x.toFixed(1)}" y="${G-14}" text-anchor="${x>W-70?'end':x<70?'start':'middle'}" fill="#ffa24a" font-size="12" font-family="IBM Plex Sans,sans-serif">pad, ${nf.format(Math.round(e.padD))} km</text>`}
+  if(vis.length)svg+=`<circle id="rk" r="5" fill="#fff" stroke="#ffa24a" stroke-width="2" cx="-20" cy="-20"/>`;
+  return svg+'</svg>'}
+let anim=0;function animate(e){cancelAnimationFrame(anim);const rk=document.getElementById('rk');if(!rk||REDUCED)return;const sv=rk.ownerSVGElement,pts=[...sv.querySelectorAll('line[stroke-width]')];if(!pts.length)return;
+  const t0=performance.now();const f=now=>{const k=((now-t0)/7000)%1,i=Math.min(pts.length-1,Math.floor(k*pts.length)),l=pts[i];rk.setAttribute('cx',l.getAttribute('x2'));rk.setAttribute('cy',l.getAttribute('y2'));anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+
+// ---- data ----
+let ROWS=[],REPLAY=null,AGE=null,ERR='';
+const IRIDIUM4={name:'Falcon 9 | Iridium NEXT Mission 4 (replay)',net:Date.UTC(2017,11,23,1,27,23),prec:'SEC',status:'Success',rocket:'Falcon 9',prov:'SpaceX',pad:'Space Launch Complex 4E',site:'Vandenberg SFB, CA, USA',lat:34.632,lon:-120.611,orbit:'Polar Orbit',replay:true};
+function upcoming(){const now=Date.now();return ROWS.filter(L=>L&&isFinite(L.net)&&isFinite(L.lat)&&isFinite(L.lon)&&L.net>now-15*6e4).sort((a,b)=>a.net-b.net)}
+
+// ---- draw ----
+let heroL=null,heroE=null;
+function heroHtml(L,e,o){const cd=countdown(L.net),star=isStar(L);
+  const when=L.replay?`Flew ${fmtY(L.net,o.tz)}`:`${fmtT(L.net,o.tz)}${rough(L)}${L.status==='TBD'?' · date not confirmed':''}`;
+  return `<div class="verdict v-${e.v}"><i></i>${VLABEL[e.v]}${L.replay?' · replay':''}</div>
+  <p class="lname">${gpEsc(L.name)}</p>
+  <p class="lmeta">${gpEsc(L.pad)}${L.site?', '+gpEsc(L.site):''} · ${gpEsc(when)}</p>
+  <div class="count" id="cd"><small>${cd?'Countdown':'Lift-off'}</small><span>${cd||gpEsc(fmtY(L.net,o.tz))}</span></div>
+  <p class="lookline">${lookLine(e)}</p>
+  <div class="pano">${pano(e,o,L)}</div>
+  <dl class="facts">
+    <div><dt>Where to look</dt><dd>${e.best?compass(e.best.az)+' '+Math.round(e.best.az)+'°':'—'}<small>${e.best?'best moment T+'+Math.floor(e.best.t/60)+':'+pad2(e.best.t%60):'never above 2°'}</small></dd></div>
+    <div><dt>How high</dt><dd>${e.best?fists(e.best.el):Math.round(e.maxEl)+'°'}<small>${e.best?Math.round(e.best.el)+'° above the horizon':'highest point of the climb'}</small></dd></div>
+    <div><dt>Your Sun</dt><dd>${isFinite(e.sun0)?(e.sun0>0?'+':'')+e.sun0.toFixed(0)+'°':'—'}<small>${e.sun0>0?'daylight':e.sun0>-4?'bright dusk/dawn':e.sun0>-18?'twilight: the jellyfish window is −4° to −18°':'full night'}</small></dd></div>
+    <div><dt>The pad</dt><dd>${nf.format(Math.round(e.padD))} km<small>${compass(e.padAz)} of you · heading ${Math.round(e.A.az)}° (${gpEsc(e.A.why)})</small></dd></div>
+  </dl>
+  <div class="btns">${L.replay?'':`<button type="button" id="hStar" aria-pressed="${star}">${star?'★ Starred':'☆ Star it'}</button><button type="button" id="hIcs">Add to calendar (.ics)</button>`}</div>
+  <p class="note">Approximate: one typical Falcon 9 climb, the direction guessed from the orbit type, no weather. Launch times often slip; check the live time before you go out.</p>`}
+function render(){const o=place(),list=REPLAY?[]:upcoming(),ev=list.map(L=>({L,e:evaluate(L,o)}));
+  let h=null;if(REPLAY)h={L:REPLAY,e:evaluate(REPLAY,o)};else{h=ev.find(x=>x.e.v==='jelly'||x.e.v==='star')||ev.find(x=>x.e.v==='day')||ev[0]||null}
+  heroL=h&&h.L;heroE=h&&h.e;
+  if(h){$('heroBody').innerHTML=heroHtml(h.L,h.e,o);animate(h.e);
+    const bs=$('hStar'),bi=$('hIcs');if(bs)bs.onclick=()=>toggleStar(h.L);if(bi)bi.onclick=()=>downloadIcs(h.L)}
+  else $('heroBody').innerHTML=`<p class="lname">${ERR?'No launch list just now':'No coming launches in the list'}</p><p class="lmeta">${ERR?gpEsc(ERR)+' Try the Iridium-4 replay below meanwhile.':'Launch Library lists about the next 25 launches worldwide.'}</p>`;
+  $('bLive').hidden=!REPLAY;
+  // cards
+  const near=ev.filter(x=>x.e.v!=='far'),far=ev.filter(x=>x.e.v==='far');
+  $('grid').innerHTML=near.slice(0,10).map((x,i)=>{const L=x.L,e=x.e,st=isStar(L);return `<article class="lc${x===h?' on':''}">
+    <div class="when">${gpEsc(fmtT(L.net,o.tz))}${gpEsc(rough(L))}</div><div class="nm">${gpEsc(L.name)}</div>
+    <p class="pd">${gpEsc(L.pad)} · ${nf.format(Math.round(e.padD))} km ${compass(e.padAz)} of you</p>
+    <div class="verdict v-${e.v}"><i></i>${VLABEL[e.v]}</div><p class="lk">${lookLine(e)}</p>
+    <div class="btns"><button type="button" data-star="${i}" aria-pressed="${st}" aria-label="${st?'Unstar':'Star'} ${gpEsc(L.name)}">${st?'★':'☆'}</button><button type="button" data-ics="${i}">.ics</button></div></article>`}).join('')||(REPLAY?'':`<p class="sub">None of the listed launches climbs above your horizon from ${gpEsc(o.n)}.</p>`);
+  $('grid').querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>toggleStar(near[+b.dataset.star].L));
+  $('grid').querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>downloadIcs(near[+b.dataset.ics].L));
+  $('farBox').hidden=!far.length;$('farSum').textContent=`Too far from ${o.n} (${far.length})`;
+  $('farList').innerHTML=far.map(x=>`<li>${gpEsc(fmtT(x.L.net,o.tz))}: ${gpEsc(x.L.name)}, ${gpEsc(x.L.site||x.L.pad)} (${nf.format(Math.round(x.e.padD))} km)</li>`).join('');
+  // starred
+  const sa=starsRead();$('starBox').hidden=!sa.length;
+  $('stars').innerHTML=sa.map((s,i)=>{const e=evaluate(s,o);return `<div class="srow"><span><b>${gpEsc(s.name)}</b><br><small class="sub">${gpEsc(fmtT(s.net,o.tz))} · ${VLABEL[e.v]}</small></span><button type="button" data-si="${i}">.ics</button><button type="button" data-sx="${i}" aria-label="Remove ${gpEsc(s.name)}">✕</button></div>`}).join('');
+  $('stars').querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>downloadIcs(sa[+b.dataset.si]));
+  $('stars').querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>toggleStar(sa[+b.dataset.sx]));
+  showAge()}
+function showAge(){const a=$('age');if(REPLAY){a.textContent='Replay of a past launch: the model run on its published time and pad.';a.className='age';return}
+  if(AGE==null){a.textContent=ERR||'';a.className='age warn';return}const m=(Date.now()-AGE)/6e4;
+  a.textContent=`Launch list from Launch Library 2, fetched ${m<1?'just now':m<90?Math.round(m)+' min ago':Math.round(m/60)+' h ago'}${m>180?' (old: times may have changed)':''}.`;a.className=m>180?'age warn':'age'}
+$('bReplay').addEventListener('click',()=>{REPLAY=IRIDIUM4;render();$('hero-h').closest('section').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'})});
+$('bLive').addEventListener('click',()=>{REPLAY=null;render()});
+setInterval(()=>{if(document.hidden||!heroL)return;const c=$('cd');if(!c)return;const s=countdown(heroL.net);if(s)c.querySelector('span').textContent=s},1000);
+
+// ---- checks ----
+function checks(){const tb=document.querySelector('#launchchk tbody'),rows=[],ok=(c,e,r,p)=>rows.push([c,e,r,p===true?'ok':p==='mid'?'mid':'bad']);
+  const O0={lat:0,lon:0},[pla,plo]=dest(0,0,250/RE,90),g=lookAt(O0,pla,plo,100),th=250/RE,ref=Math.atan((Math.cos(th)-RE/(RE+100))/Math.sin(th))/D;
+  ok('Height in the sky of a point 100 km up and 250 km away (round Earth)',`${ref.toFixed(2)}° (closed formula; flat-Earth would say 21.8°)`,`${g.el.toFixed(2)}° toward ${g.az.toFixed(0)}°`,Math.abs(g.el-ref)<0.02&&Math.abs(g.az-90)<0.5);
+  const ha=horizonArc(100),hl=horizonLine(100);ok('Horizon distance for 100 km height: ground arc R·arccos(R/(R+h)), sight line √(2Rh+h²)','about 1,122 km and 1,133 km',`${ha.toFixed(0)} km and ${hl.toFixed(0)} km`,Math.abs(ha-1122)<2&&Math.abs(hl-1133)<2);
+  const [hla,hlo]=dest(0,0,ha/RE,0),gh=lookAt(O0,hla,hlo,100);ok('A point 100 km up exactly at the horizon distance sits on the horizon','0° ± 0.05°',`${gh.el.toFixed(3)}°`,Math.abs(gh.el)<0.05);
+  // sunlit tests: Sun placed 10° below the observer's horizon (equator, Sun at longitude 100°E)
+  const S10=uv(0,100),t150=sunlit(0,0,150,S10),t50=sunlit(0,0,50,S10),shh=(RE+HS)/Math.cos(10*D)-RE;
+  ok('Earth\u2019s shadow with your Sun 10° down: 150 km overhead lit, 50 km dark',`shadow edge ${shh.toFixed(0)} km (20 km of air opaque)`,`150 km ${t150?'lit':'dark'}, 50 km ${t50?'lit':'dark'}`,t150&&!t50);
+  const Sday=uv(0,30),Smid=uv(0,180);ok('Sunlit test at noon-side and midnight','Sun 60° up: 10 km lit; Sun 90° below: 200 km dark',`${sunlit(0,0,10,Sday)?'lit':'dark'}, ${sunlit(0,0,200,Smid)?'lit':'dark'}`,sunlit(0,0,10,Sday)&&!sunlit(0,0,200,Smid));
+  const rvD=gc(33.95,-117.4,34.63,-120.61),rvB=bearing(33.95,-117.4,34.63,-120.61);ok('Riverside → Vandenberg SLC-4E','300–310 km, 280–290° (WNW)',`${rvD.toFixed(0)} km, ${rvB.toFixed(1)}° (${compass(rvB)})`,rvD>300&&rvD<310&&rvB>280&&rvB<290&&compass(rvB)==='WNW');
+  const rsD=gc(14.62,75.62,13.72,80.23),rsB=bearing(14.62,75.62,13.72,80.23);ok('Ranebennur → Sriharikota (straight line)','500–515 km, a little south of east',`${rsD.toFixed(0)} km, ${rsB.toFixed(1)}° (${compass(rsB)})`,rsD>500&&rsD<515&&rsB>95&&rsB<110);
+  const h1=headingFor(97.6,34.63,true),h2=headingFor(51.6,28.5,false);ok('Launch heading from inclination: SSO 97.6° from Vandenberg; Space Station 51.6° from the Cape','about 189° and about 45°',`${h1.toFixed(1)}° and ${h2.toFixed(1)}°`,Math.abs(h1-189.2)<1&&Math.abs(h2-44.9)<1);
+  const m=climb(150),s=climb(TEND),mono=PROF.every((p,i)=>!i||(p[0]>PROF[i-1][0]&&p[1]>=PROF[i-1][1]&&p[2]>=PROF[i-1][2]));
+  ok('Climb profile: first-stage cut-off at T+2:30; second-stage cut-off; always rising and moving away','60–70 km at T+2:30; 200–230 km near T+8:50',`${m.h} km at T+2:30 (${m.dr} km downrange); ${s.h} km at T+${Math.floor(TEND/60)}:${pad2(TEND%60)}; ${mono?'monotone':'not monotone'}`,m.h>=60&&m.h<=70&&s.h>=200&&s.h<=230&&mono);
+  const so=sunAt(Date.UTC(2026,5,21,8,24));ok('Sun library: June 2026 solstice declination','23.43–23.45°',`${so.dec.toFixed(3)}°`,so.dec>23.43&&so.dec<23.45);
+  const LAo={lat:34.05,lon:-118.24},RVo={lat:33.95,lon:-117.4},PHo={lat:33.45,lon:-112.07},eLA=evaluate(IRIDIUM4,LAo),eRV=evaluate(IRIDIUM4,RVo),ePH=evaluate(IRIDIUM4,PHo);
+  ok('Real case: Iridium-4, 22 Dec 2017 5:27 pm PST, seen across Southern California and in Arizona','jellyfish from Los Angeles, Riverside and Phoenix',`LA ${eLA.v} (Sun ${eLA.sun0.toFixed(1)}°), Riverside ${eRV.v}, Phoenix ${ePH.v} (best ${ePH.best?Math.round(ePH.best.el)+'° '+compass(ePH.best.az):'—'})`,eLA.v==='jelly'&&eRV.v==='jelly'&&ePH.v==='jelly');
+  const RNo={lat:14.62,lon:75.62},eRN=evaluate(IRIDIUM4,RNo);ok('Same launch from Ranebennur','too far',eRN.v,eRN.v==='far');
+  const noon=Object.assign({},IRIDIUM4,{net:Date.UTC(2017,11,22,20,0)}),night=Object.assign({},IRIDIUM4,{net:Date.UTC(2017,11,23,10,0)}),en=evaluate(noon,RVo),eg=evaluate(night,RVo);
+  ok('Verdict on synthetic cases from Riverside: the same flight at noon and at 2 am','day, then moving star',`${en.v}, ${eg.v}`,en.v==='day'&&eg.v==='star');
+  const shar={name:'PSLV test',net:Date.UTC(2026,0,12,0,30),lat:13.72,lon:80.23,orbit:'Sun-Synchronous Orbit',pad:'FLP'},es=evaluate(shar,RNo);
+  ok('A Sriharikota sun-synchronous launch seen from Ranebennur (model only)','above the horizon but low (max 3–15°), toward the east',`max ${es.maxEl.toFixed(1)}°${es.best?', best '+compass(es.best.az):''} · ${es.v}`,es.maxEl>3&&es.maxEl<15&&!!es.best&&es.best.az>60&&es.best.az<150);
+  ok('Compass and fists','285° WNW, 190° S, 101° E; 25° = 2½ fists',`${compass(285)}, ${compass(190)}, ${compass(101)}; ${fists(25)}`,compass(285)==='WNW'&&compass(190)==='S'&&compass(101)==='E'&&fists(25)==='2½ fists');
+  const ics=icsFor(IRIDIUM4,eRV,{n:'Riverside'});ok('Calendar file built on the phone','VEVENT, start 5 min before lift-off in UTC, CRLF lines',ics.includes('DTSTART:20171223T012223Z')&&ics.includes('BEGIN:VEVENT')&&ics.split('\r\n').length>15?'ok':'wrong',ics.includes('DTSTART:20171223T012223Z')&&ics.includes('BEGIN:VEVENT')&&ics.split('\r\n').length>15);
+  const sw=document.documentElement.scrollWidth,cw=document.documentElement.clientWidth;ok('No sideways scrolling at this screen width','page width ≤ screen width',`${sw} ≤ ${cw} px`,sw<=cw+1);
+  const btn=[...document.querySelectorAll('main button')].filter(b=>b.offsetParent),small=btn.filter(b=>b.getBoundingClientRect().height<43.5);ok('Touch targets','visible buttons at least 44 px tall',small.length?`${small.length} smaller`:`${btn.length} ok`,!small.length);
+  const LS1=(()=>{try{return Object.keys(localStorage)}catch(e){return []}})(),added=LS1.filter(k=>!LS0.includes(k)),allowed=k=>k===KEY||k==='golapada-seen'||/^gp-ll-/.test(k);
+  ok('Browser storage','only gp-launchstar (+ the shared launch cache gp-ll-*, golapada-seen)',added.length?'added: '+added.join(', '):'nothing new',added.every(allowed));
+  const hosts=[...new Set(performance.getEntriesByType('resource').map(r=>{try{return new URL(r.name).host}catch(e){return ''}}))].filter(h=>h&&h!==location.host),okH=['ll.thespacedevs.com','fonts.googleapis.com','fonts.gstatic.com'];
+  ok('Network','only Launch Library 2 and the site fonts',hosts.length?hosts.join(', '):'no outside requests',hosts.every(h=>okH.includes(h)));
+  tb.innerHTML=rows.map(r=>`<tr><td>${gpEsc(r[0])}</td><td>${gpEsc(r[1])}</td><td class="${r[3]}">${gpEsc(r[2])}</td></tr>`).join('');tb.querySelectorAll('td.bad').forEach(td=>td.parentNode.classList.add('bad'))}
+
+// ---- start ----
+(async()=>{const c0=llCacheRead('upcoming');try{ROWS=await llLive('upcoming',LL_UPCOMING);const c=llCacheRead('upcoming');AGE=c?c.t:Date.now()}
+  catch(e){const st=llRows(c0);if(st&&st.length){ROWS=st;AGE=c0.t}else ERR='Could not reach Launch Library 2 just now (it allows only a few requests an hour).'}
+  render();checks()})();
+render();
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{render();const t=document.querySelector('#launchchk tbody');if(t&&t.children.length)checks()},200)});
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=see-a-launch.html&amp;title=Mistake%20on%20see-a-launch.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
