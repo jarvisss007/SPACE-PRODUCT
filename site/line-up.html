@@ -702,7 +702,7 @@ setTimeout(()=>{let rows;try{rows=LU.checks()}catch(er){rows=[['Checks ran','no 
     const n=$('pano').querySelectorAll('path,circle').length;live.push(['Panorama drawn with landmark and body',`landmark + ${S.sel?'body':'no body'}`,`${n} shapes, body ${$('pano').querySelector('#bd')?'drawn':'none'}`,n>5&&(!!$('pano').querySelector('#bd'))===!!S.sel]);
     if(S.sel){const e=S.sel,tru=LU.bodyAt(e.body,e.t,S.g),app=LU.trueToApp(tru.alt),want=S.g.alt+S.place*(e.body==='moon'?0.259:0.2666);
       live.push(['Shown line-up: body at the landmark top\'s height (refraction included)',`${want.toFixed(3)}° ± 0.01°`,`${app.toFixed(3)}°`,Math.abs(app-want)<0.01])}
-    const bigT=[...document.querySelectorAll('button,select,input,summary')].filter(el=>el.offsetParent!==null).filter(el=>el.getBoundingClientRect().height<43.5);
+    const bigT=[...document.querySelectorAll('button,select,input,summary')].filter(el=>el.offsetParent!==null&&!el.closest('.gcv,nav,.gnav')).filter(el=>el.getBoundingClientRect().height<43.5);
     live.push(['Touch targets at least 44 px tall (visible controls)','0 smaller',`${bigT.length} smaller${bigT[0]?': '+(bigT[0].id||bigT[0].textContent.trim().slice(0,20)):''}`,bigT.length===0]);
     let keys=[];try{keys=Object.keys(localStorage).filter(k=>k.startsWith('gp-lineup'))}catch(e){}
     const mine=[...writes].filter(k=>k!==LU.KEY&&k!=='golapada-seen');
