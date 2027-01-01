@@ -30,6 +30,9 @@ PAGES = [
     ("riddle.html", "Riddle", None),
     ("moon-diary.html", "Moon Diary", None),
     ("light-mail.html", "Light Mail", None),
+    ("sky-games.html", "Sky games", None),
+    ("star-party.html", "Star Party Kit", None),
+    ("sky-guide.html", "Sky Guide", None),
     ("sky-year.html", "Sky Year", None),
     ("cosmic-calendar.html", "Cosmic Calendar", None),
     ("time-capsule.html", "Time capsule", None),
@@ -119,9 +122,9 @@ TOUCH_CSS = ("<style>input[type=range]{min-height:32px}"
 # and a "Find a lab" box. Labels here are the menu's words; PAGES keeps the short names used elsewhere.
 NAV_GROUPS = [
     ("Today", [("me.html", "My Space"), ("weather-outdoors.html", "Weather and outdoors"), ("weekly.html", "This week"),
-               ("facts.html", "Space in numbers"), ("passport.html", "Sky Passport"), ("riddle.html", "Sky Riddle"),
+               ("facts.html", "Space in numbers"), ("passport.html", "Sky Passport"), ("riddle.html", "Sky Riddle"), ("sky-games.html", "Sky Games"),
                ("postcard.html", "Sky Postcard"), ("moon-diary.html", "Moon Diary"), ("sky-music.html", "Sky Music"), ("light-mail.html", "Light Mail"), ("sundial.html", "Make a sundial"), ("time-capsule.html", "Sky Time Capsule"), ("cosmic-calendar.html", "The Cosmic Calendar"), ("sky-year.html", "Your Sky Year")]),
-    ("Night sky", [("tonight.html", "Tonight's sky"), ("stars.html", "Connect the stars"), ("my-sky.html", "Draw your own constellation"),
+    ("Night sky", [("tonight.html", "Tonight's sky"), ("sky-guide.html", "Sky Guide"), ("stars.html", "Connect the stars"), ("my-sky.html", "Draw your own constellation"),
                    ("satellite-watch.html", "Live satellites"), ("meteor-showers.html", "Meteor showers"),
                    ("eclipse-lab.html", "Eclipses"), ("comets.html", "Comets"), ("telescope-lab.html", "Telescopes")]),
     ("Live Earth", [("earth-from-above.html", "Earth from above"), ("live-earth.html", "Quakes, fires, rivers, sea"),
@@ -141,7 +144,7 @@ NAV_GROUPS = [
                      ("indian-astronomy-vedas.html", "Indian astronomy and the Vedas"), ("nalanda.html", "Nalanda"),
                      ("old-records.html", "Old books, ancient numbers")]),
     ("You", [("astrology.html", "Space birthday and kundli"), ("personality.html", "Know yourself")]),
-    ("Teachers", [("teachers.html", "For teachers"), ("about.html", "About Golapada")]),
+    ("Teachers", [("teachers.html", "For teachers"), ("star-party.html", "Star Party Kit"), ("about.html", "About Golapada")]),
 ]
 
 NAV_CSS = """<style>
@@ -350,6 +353,9 @@ RELATED = {
     "my-sky.html": ["stars.html", "postcard.html", "tonight.html"],
     "orbit-art.html": ["solar-system-lab.html", "aryabhata-lab.html", "postcard.html"],
     "light-mail.html": ["voyager-now.html", "stars.html", "tonight.html"],
+    "sky-games.html": ["stars.html", "tonight.html", "passport.html"],
+    "star-party.html": ["tonight.html", "stars.html", "moon-diary.html"],
+    "sky-guide.html": ["tonight.html", "stars.html", "postcard.html"],
     "sky-year.html": ["eclipse-lab.html", "meteor-showers.html", "moon-diary.html"],
     "cosmic-calendar.html": ["light-mail.html", "asteroid-watch.html", "aryabhata-lab.html"],
     "time-capsule.html": ["moon-diary.html", "meteor-showers.html", "eclipse-lab.html"],
@@ -781,6 +787,9 @@ def build() -> None:
                    .replace("/*golapada-eclipse*/", _eng, 1).replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
         if fname == "sky-year.html":  # Your Sky Year: the Kundli Lab's Moon and the panchang engine (phases, Purnima months)
+            src = (src.replace("/*golapada-moon*/", moon_js, 1)
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
+        if fname == "star-party.html":  # Star Party Kit: the Kundli Lab's Moon and the panchang engine (phases, new Moons, the Sun's height)
             src = (src.replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
         if fname == "moon-diary.html":  # Moon Diary: the Kundli Lab's Moon and the panchang engine (new Moons, tithi, sunrise)

@@ -1,0 +1,942 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Sky Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one full-bleed sky view (Point your phone / Sky Walk), a slim control bar inside it, then a
+   "More options" fold and a closed fold with how it works, checks and sources. Dark only; print is white. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--sun:#ff6b5e;
+  --glass:rgba(7,11,19,.74);--edge:rgba(255,255,255,.12);
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+/* the sky view comes straight after the title; the "In simple words" card sits just below it */
+.wrap>header{order:0}.wrap>.stage{order:1}.wrap>.gs{order:2}.wrap>*{order:3}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 6px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);margin:0 0 8px;text-transform:uppercase}
+header p{margin:0;color:#c3ccd6;max-width:60ch}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--gold)}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--gold);margin:0;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+
+/* ---- the stage ---- */
+.stage{position:relative;height:clamp(460px,76svh,780px);border-radius:16px;overflow:hidden;background:#02040a;border:1px solid var(--line);
+  box-shadow:0 24px 60px #000c,inset 0 0 0 1px #ffffff08;isolation:isolate;-webkit-user-select:none;user-select:none}
+@media (max-width:700px){.stage{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));border-radius:0;border-inline:0;height:clamp(460px,74svh,760px)}}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#sky.grab{cursor:grabbing}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid var(--edge)}
+.top{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:7}
+.top>*{pointer-events:auto}
+.seg{display:inline-flex;border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 16px;min-height:40px;font-size:14.5px;color:#c3ccd6;display:inline-flex;align-items:center;gap:7px;transition:background .25s,color .25s}
+.seg button svg{width:17px;height:17px}
+.seg button[aria-pressed="true"]{background:var(--met);color:#03121b}
+.chip{font-size:12.5px;color:#c3ccd6;border-radius:999px;padding:4px 12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip b{color:var(--ink);font-weight:600}
+.chip i{font-style:normal;color:var(--gold)}
+/* reticle */
+.ret{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25);pointer-events:none;z-index:2;transition:transform .35s,border-color .35s}
+.ret::before,.ret::after{content:"";position:absolute;background:rgba(255,255,255,.75)}
+.ret::before{left:50%;top:-9px;width:1.5px;height:9px;margin-left:-.75px;box-shadow:0 66px 0 rgba(255,255,255,.75)}
+.ret::after{top:50%;left:-9px;height:1.5px;width:9px;margin-top:-.75px;box-shadow:66px 0 0 rgba(255,255,255,.75)}
+.ret.hit{border-color:var(--gold);transform:scale(.86)}
+.rlab{position:absolute;left:50%;top:calc(50% + 44px);transform:translateX(-50%);width:max-content;max-width:min(88%,440px);text-align:center;border-radius:14px;padding:8px 14px;pointer-events:none;z-index:2;transition:opacity .3s}
+.rlab b{display:block;font:700 19px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#fff}
+.rlab span{display:block;font-size:13px;color:#cdd6e0;margin-top:2px}
+.rlab.warn{border-color:#ff6b5e99;background:rgba(48,10,8,.8)}.rlab.warn b{color:#ffb3ab}
+.rlab[hidden]{display:none}
+/* bottom bar */
+.bar{position:absolute;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;border-radius:18px;padding:6px;z-index:4}
+.ib{width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;display:inline-grid;place-items:center;background:transparent;border:1px solid transparent;color:#dfe6ee;flex:none}
+.ib svg{width:22px;height:22px}
+.ib:hover{border-color:#ffffff33;background:#ffffff0d}
+.ib[aria-pressed="true"]{background:#ff6b5e26;border-color:#ff6b5e88;color:#ffb3ab}
+.ib.on{color:var(--met);border-color:#9ee7ff66;background:#9ee7ff14}
+.ib.big{width:54px;height:54px;border-radius:50%;background:var(--met);color:#03121b}
+.ib.big:hover{background:#c6f1ff}
+.srch{flex:1;min-width:0;position:relative}
+.srch svg{position:absolute;left:11px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--dim);pointer-events:none}
+.srch input{height:44px;border-radius:12px;padding-left:36px;background:#ffffff0f;border:1px solid #ffffff1f;font-size:15px}
+.srch input::placeholder{color:#a3afbd}
+.walkctl{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+.walkctl[hidden],.srch[hidden]{display:none}
+.stepn{font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#c3ccd6;min-width:52px;text-align:center}
+/* walk caption */
+.cap{position:absolute;left:10px;right:10px;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 66px);border-radius:16px;padding:12px 14px 12px;z-index:3;max-width:560px;margin:0 auto}
+.cap[hidden]{display:none}
+.cap .k{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 12.5px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.cap .k span{color:var(--dim)}
+.cap h2{font-size:21px;margin:0 0 2px;letter-spacing:.03em}
+.cap p{margin:0;font-size:14.5px;line-height:1.45;color:#e3e9ef;max-height:8.8em;overflow-y:auto}
+.dots{display:flex;gap:4px;margin-top:10px}
+.dots i{flex:1;height:3px;border-radius:2px;background:#ffffff26;position:relative;overflow:hidden}
+.dots i.done{background:#9ee7ff99}.dots i.found{background:var(--gold)}
+.dots i.cur::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--met)}
+/* start and summary overlays */
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:20px;z-index:5;background:radial-gradient(ellipse at 50% 45%,rgba(2,4,10,.25),rgba(2,4,10,.82) 75%)}
+.ov[hidden]{display:none}
+.ovc{max-width:360px;text-align:center;border-radius:20px;padding:22px 20px 18px}
+.ovc .ic{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#9ee7ff1a;color:var(--met);border:1px solid #9ee7ff44}
+.ovc .ic svg{width:32px;height:32px}
+.ovc h2{font-size:26px;margin:0 0 6px}
+.ovc p{font-size:14.5px;color:#cdd6e0;margin:0 auto 14px}
+.ovc .go{width:100%;min-height:50px;font-size:17px;border-radius:12px}
+.ovc .ln{background:transparent;border:0;color:var(--met);text-transform:none;letter-spacing:0;font:500 14px var(--body);min-height:40px;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+.big-n{font:700 76px/1 var(--display);color:var(--gold);margin:2px 0 0;text-shadow:0 0 30px #e8c46a55}
+.found-l{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 14px;padding:0;list-style:none}
+.found-l li{font-size:12.5px;border:1px solid #e8c46a55;color:#f3e2b3;border-radius:999px;padding:2px 9px}
+.ovc .row{display:flex;gap:8px}.ovc .row button{flex:1}
+.toast{position:absolute;left:50%;top:108px;transform:translate(-50%,-6px);opacity:0;transition:opacity .35s,transform .35s;z-index:6;max-width:min(90%,420px);width:max-content;text-align:center;font-size:13.5px;color:#e7edf3;border-radius:12px;padding:8px 14px;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---- more options ---- */
+details.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 17px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary span{font:400 13.5px var(--body);letter-spacing:0;text-transform:none;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+details.more>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:-4px 4px 0;transition:transform .25s}
+details.more[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:14px}
+@media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--dim);min-width:0}
+label.f output{color:var(--ink)}
+.chk{display:flex;align-items:center;gap:9px;font-size:14.5px;color:#d6dde5;min-height:32px}
+.checks{display:flex;flex-direction:column;gap:2px}
+.nudge{display:flex;gap:8px;align-items:center}.nudge input{flex:1}.nudge button{min-height:36px;padding:4px 10px;font-size:13px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg2 button{min-height:40px;font-size:14px}.seg2 button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+/* bottom fold */
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+details.gx h3{font:700 16px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+/* night vision: the whole page in dim red, kind to dark-adapted eyes */
+html.nv body{filter:grayscale(1) sepia(1) saturate(9) hue-rotate(-44deg) brightness(.7) contrast(1.05)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{html,body{background:#fff}body{color:#000;filter:none!important}.stage,.more,.sa-nav{display:none!important}.card{background:#fff;border-color:#999}p,td,th,footer{color:#000}}
+/* keep the site-wide Install button clear of the sky view's control bar */
+html body .ga-install{bottom:auto;top:max(64px,calc(env(safe-area-inset-top,0px) + 64px))}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" class="on" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">Sky Guide</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="sky-games.html">Sky Games</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a><a href="sundial.html" data-k="Make Your Own Sundial">Make a sundial</a><a href="time-capsule.html">Sky Time Capsule</a><a href="cosmic-calendar.html">The Cosmic Calendar</a><a href="sky-year.html">Your Sky Year</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="sky-guide.html" aria-current="page">Sky Guide</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="star-party.html">Star Party Kit</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Night sky · Sky Guide</div>
+  <h1>Sky Guide</h1>
+  <p>Hold up your phone and the real sky appears where you point, every star named. Or let it walk you round tonight's sky in ten minutes.</p>
+</header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Hold up your phone and it shows the real stars, planets and Moon in the direction you point, each with its name. Or let it walk you round tonight's sky in about ten minutes, out loud.</p><p class="gs-try"><b>Try this first:</b> Tap <b>Start</b>, then point your phone at the sky. On a computer, drag the sky to look around.</p><ul><li>The circle in the middle names whatever is inside it.</li><li>Sky Walk tells you where to look in fists: a fist held at arm's length covers about 10 degrees of sky.</li><li>Never look at the Sun. It is marked with a red warning ring.</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+
+<section class="stage" id="stage" aria-label="Sky view">
+  <canvas id="sky" tabindex="0" role="img" aria-label="Sky view, loading" aria-describedby="skyText"></canvas>
+  <p class="vh" id="skyText" aria-live="off"></p>
+  <div class="top">
+    <div class="seg glass" role="group" aria-label="Mode">
+      <button type="button" id="mPoint" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Point your phone</button>
+      <button type="button" id="mWalk" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6 4.9.4-3.7 3.2 1.1 4.8L12 13.5 7.8 16l1.1-4.8L5.2 8l4.9-.4z"/><path d="M5 21c2-1.5 4-1.5 7 0s5 1.5 7 0"/></svg>Sky Walk</button>
+    </div>
+    <div class="chip glass" id="chip" aria-live="polite">Working out tonight's sky…</div>
+  </div>
+  <div class="ret" id="ret" aria-hidden="true"></div>
+  <div class="rlab glass" id="rlab" hidden><b id="rName"></b><span id="rInfo"></span></div>
+  <div class="toast glass" id="toast" role="status"></div>
+
+  <div class="cap glass" id="cap" hidden aria-live="polite">
+    <div class="k"><span id="capK" style="color:var(--gold)">Stop 1</span><span id="capW"></span></div>
+    <h2 id="capT"></h2>
+    <p id="capP"></p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+
+  <div class="bar glass" id="bar">
+    <button type="button" class="ib" id="bCompass" aria-label="Use the phone's compass" title="Use the phone's compass"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
+    <div class="srch" id="srch">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" id="q" list="qList" placeholder="Find Jupiter, Orion, the Moon…" aria-label="Find something in the sky" autocomplete="off" enterkeyhint="search">
+      <datalist id="qList"></datalist>
+    </div>
+    <div class="walkctl" id="walkctl" hidden>
+      <button type="button" class="ib" id="wBack" aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="ib big" id="wPlay" aria-label="Play the Sky Walk with voice"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" id="wPlayIc"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <button type="button" class="ib" id="wNext" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="stepn" id="stepN" aria-hidden="true">1 / 9</span>
+    </div>
+    <button type="button" class="ib" id="bNight" aria-pressed="false" aria-label="Night vision (red)" title="Night vision (red)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+
+  <div class="ov" id="ovStart" hidden>
+    <div class="ovc glass">
+      <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="17" rx="2.5"/><path d="M12 1v1.5M5.6 3.6l1 1M18.4 3.6l-1 1"/></svg></div>
+      <h2>Point at the sky</h2>
+      <p>Hold your phone up like a window. The stars, planets and their names will line up with the real ones.</p>
+      <button type="button" class="go" id="bStart">Start</button>
+      <button type="button" class="ln" id="bDrag">Just drag to look around</button>
+    </div>
+  </div>
+
+  <div class="ov" id="ovEnd" hidden>
+    <div class="ovc glass" role="dialog" aria-labelledby="endH" aria-modal="false">
+      <p class="sub" style="margin:0;text-transform:uppercase;letter-spacing:.14em;font:600 13px var(--display);color:var(--gold)">Sky Walk complete</p>
+      <div class="big-n" id="endN">0</div>
+      <h2 id="endH">things found tonight</h2>
+      <ul class="found-l" id="endL"></ul>
+      <p class="sub" id="endS" style="margin:-4px auto 12px"></p>
+      <div class="row"><button type="button" id="bAgain">Walk again</button><button type="button" class="go" id="bToPoint">Free look</button></div>
+    </div>
+  </div>
+</section>
+
+<details class="card more" id="more">
+  <summary>More options <span id="moreSum"></span></summary>
+  <div class="opts">
+    <label class="f">Your place<select id="city"></select></label>
+    <label class="f">Time<select id="when"><option value="now">Now, and keep up with the clock</option><option value="eve">Tonight, after dark</option><option value="mid">Midnight</option><option value="dawn">Before dawn</option></select></label>
+    <p class="sub" id="placeTxt" hidden style="margin:-6px 0 0;grid-column:1/-1"></p>
+    <div class="f" style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--dim)"><span id="langL">Names</span>
+      <div class="seg2" role="group" aria-labelledby="langL"><button type="button" id="lEn" aria-pressed="true">English</button><button type="button" id="lHi" aria-pressed="false" lang="hi">हिन्दी</button></div></div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="oLines" checked>Constellation lines</label>
+      <label class="chk"><input type="checkbox" id="oNames" checked>Star and constellation names</label>
+      <label class="chk"><input type="checkbox" id="oGrid">Height rings every 10° (one fist)</label>
+    </div>
+    <label class="f">Zoom: <output id="zOut" for="zoom"></output><input type="range" id="zoom" min="20" max="120" step="1" value="70"></label>
+    <div class="f" style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--dim)"><label for="nudge">Compass nudge: <output id="nOut" for="nudge">0°</output></label>
+      <div class="nudge"><input type="range" id="nudge" min="-30" max="30" step="0.5" value="0"><button type="button" id="nReset">Reset</button></div>
+      <span id="declTxt"></span></div>
+  </div>
+</details>
+
+<details class="gx card"><summary>How it works, checks and sources</summary>
+  <h3>How it works</h3>
+  <p>Your phone's motion sensors say which way it faces and how it is tilted. The page turns that into a direction in the sky, works out where every star, planet, the Sun and the Moon are for your place and minute, and draws only what lies in that direction. Phone compasses point to <b>magnetic</b> north, which is a few degrees off true north in most places; the page corrects for it with an estimate (shown in More options) and you can nudge it by dragging sideways until a star you know lines up. Metal, magnets and phone cases can throw a compass off by 10° or more: wave the phone in a figure of eight to settle it.</p>
+  <p>The Sky Walk picks only what is at least 10° above your horizon (one fist at arm's length) at the walk's time: the Moon, the bright planets, the brightest stars, a few easy constellations and one harder target. It glides the view to each stop, or shows an arrow when you are steering with your phone.</p>
+  <h3>Checks</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table"><table id="guidechk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Every row runs the page's own maths on fixed inputs, so the answers do not change from day to day. They need no network and no sensors.</p>
+  <h3>Sources and accuracy</h3>
+  <p class="sub"><span id="skyAbout">Stars: Yale Bright Star Catalogue 5th rev. ed. (public domain), to magnitude 5. Figures and names: d3-celestial by Olaf Frohn (BSD 3-Clause).</span> Star positions are for the year 2000 (they have shifted about 0.4° since, too little to see). Planets: JPL "Approximate Positions of the Planets" (Standish and Williams). Sun and Moon: short series after Jean Meeus, <i>Astronomical Algorithms</i>, good to a few tenths of a degree; the Moon is corrected for its parallax, and everything near the horizon is lifted for the air's bending of light (Bennett's formula). Magnetic declination: rounded values from the World Magnetic Model (NOAA/BGS) for about 60 cities, blended between them; far from those cities a tilted-dipole estimate that can be 10° or more out. Device orientation: the W3C DeviceOrientation Event specification. Voice: your browser's own speech; nothing is sent anywhere. Star distances in the walk are rounded published values and for the most distant stars are uncertain by 10–20%. Golapada runs no model of its own.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="tonight.html" style="--k:#9db8ff"><b>Tonight&#x27;s Sky</b><span>What you can see tonight with your own eyes: the planets and where to look, the Moon, the space station passing over, constellation lines on the sky map, and a stargazing score from the cloud forecast.</span></a><a href="stars.html" style="--k:#74c7ff"><b>Connect the Stars</b><span>Tap star to star on the real sky to draw Orion, the Great Bear or any of the 88 constellations, compare with the usual figure, see which are up tonight, and invent and save your own.</span></a><a href="postcard.html" style="--k:#e8c46a"><b>Sky Postcard</b><span>Tonight&#x27;s real sky over your town as a keepsake, or A night to remember: the exact sky over a birth, a wedding or a first night home, any date from 1800 to 2200. Five styles, print-ready poster files.</span></a></div></section>
+<footer class="card">
+  <b>Kept on your phone only:</b> if you finish a Sky Walk, how many things you found that night (one browser storage item, gp-skyguide, at most 120 nights). The page reads the place saved in <a href="me.html">My Space</a>, if any, and never changes it. Sensors are read only while this page is open, and never leave your phone. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the maths: pure functions, no page needed (the checks table and node tests run these) ----
+// ---- SG start ----
+const SG=(()=>{
+'use strict';
+const D=Math.PI/180,EPS=23.4393*D;
+const norm=a=>((a%360)+360)%360;
+const jdOf=ms=>ms/86400000+2440587.5;
+// ---- planets: JPL Table 2a (EL, helio, eclToEq, radec, MAGF, planet from tools/lib/planets.js) ----
+/* ---- tools/lib/planets.js: where the planets are (one shared copy) ----
+   Source: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets":
+   Keplerian elements and rates of Table 2a (valid 3000 BC to AD 3000), plus the extra mean-anomaly
+   terms b, c, s, f of Table 2b for Jupiter to Neptune. https://ssd.jpl.nasa.gov/planets/approx_pos.html
+   EL[name] = [[a AU, e, I°, L°, long. perihelion°, node°], [the same per Julian century], (b, c, s, f)].
+   Accuracy: JPL's own error table for this span is on that page (worst for the outer planets); for the
+   bright planets the error is far below a degree, and each page's checks table compares results with
+   published positions. Kepler's equation is solved with 20 Newton steps.
+   Gives: EL · helio(name,jd) heliocentric ecliptic x,y,z (AU, J2000 ecliptic) · eclToEq(v) ecliptic to
+   equatorial (mean obliquity 23.4393°) · radec(v) {ra, dec (radians), r} · MAGF[name](r,d,phase°)
+   apparent magnitude (Mercury to Saturn) · planet(name,jd) geocentric {ra, dec, r, mag}.
+   jd = Julian Date (TT; UT is close enough here). Self-contained: needs nothing from the page.
+   Used by: tonight.html, tonight.hi.html, kundli.html, kundli.hi.html, jupiter-moons.html, bhaskara.html,
+   clues-in-old-books.html, solar-system-lab.html, solar-system-lab.hi.html; build_site.py and
+   tools/make_index.py also paste it into me.html, aaj.html and the home page's Today strip. */
+const EL={mercury:[[0.38709843,0.20563661,7.00559432,252.25166724,77.45771895,48.33961819],[0,0.00002123,-0.00590158,149472.67486623,0.15940013,-0.12214182]],
+ venus:[[0.72332102,0.00676399,3.39777545,181.97970850,131.76755713,76.67261496],[-0.00000026,-0.00005107,0.00043494,58517.81560260,0.05679648,-0.27274174]],
+ earth:[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]],
+ mars:[[1.52371243,0.09336511,1.85181869,-4.56813164,-23.91744784,49.71320984],[0.00000097,0.00009149,-0.00724757,19140.29934243,0.45223625,-0.26852431]],
+ jupiter:[[5.20248019,0.04853590,1.29861416,34.33479152,14.27495244,100.29282654],[-0.00002864,0.00018026,-0.00322699,3034.90371757,0.18199196,0.13024619],[-0.00012452,0.06064060,-0.35635438,38.35125000]],
+ saturn:[[9.54149883,0.05550825,2.49424102,50.07571329,92.86136063,113.63998702],[-0.00003065,-0.00032044,0.00451969,1222.11494724,0.54179478,-0.25015002],[0.00025899,-0.13434469,0.87320147,38.35125000]],
+ uranus:[[19.18797948,0.04685740,0.77298127,314.20276625,172.43404441,73.96250215],[-0.00020455,-0.00001550,-0.00180155,428.49512595,0.09266985,0.05739699],[0.00058331,-0.97731848,0.17689245,7.67025000]],
+ neptune:[[30.06952752,0.00895439,1.77005520,304.22289287,46.68158724,131.78635853],[0.00006447,0.00000818,0.00022400,218.46515314,0.01009938,-0.00606302],[-0.00041348,0.68346318,-0.10162547,7.67025000]]};
+function helio(name,jd){const R=Math.PI/180,[b,r,x]=EL[name],T=(jd-2451545)/36525,[a,e,I,L,wb,O]=b.map((v,i)=>v+r[i]*T);let M=L-wb;if(x)M+=x[0]*T*T+x[1]*Math.cos(x[3]*T*R)+x[2]*Math.sin(x[3]*T*R);M=(((M+180)%360)+360)%360-180;
+  const es=e/R;let E=M+es*Math.sin(M*R);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*R)))/(1-e*Math.cos(E*R));const w=wb-O,xp=a*(Math.cos(E*R)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*R),cw=Math.cos(w*R),sw=Math.sin(w*R),cO=Math.cos(O*R),sO=Math.sin(O*R),cI=Math.cos(I*R),sI=Math.sin(I*R);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI*xp+cw*sI*yp)]}
+const eclToEq=([x,y,z])=>{const ob=23.4393*(Math.PI/180);return [x,y*Math.cos(ob)-z*Math.sin(ob),y*Math.sin(ob)+z*Math.cos(ob)]};
+const radec=v=>{const r=Math.hypot(...v);return {ra:Math.atan2(v[1],v[0]),dec:Math.asin(v[2]/r),r}};
+const MAGF={mercury:(r,d,a)=>-0.6+5*Math.log10(r*d)+0.0498*a-0.000488*a*a+0.000003*a*a*a,venus:(r,d,a)=>-4.47+5*Math.log10(r*d)+0.0103*a+0.000057*a*a,mars:(r,d,a)=>-1.6+5*Math.log10(r*d)+0.016*a,jupiter:(r,d,a)=>-9.4+5*Math.log10(r*d)+0.005*a,saturn:(r,d,a)=>-8.9+5*Math.log10(r*d)};
+function planet(name,jd){const p=helio(name,jd),e=helio('earth',jd),g=[p[0]-e[0],p[1]-e[1],p[2]-e[2]],r=Math.hypot(...p),d=Math.hypot(...g),re=Math.hypot(...e),pa=Math.acos(Math.max(-1,Math.min(1,(r*r+d*d-re*re)/(2*r*d))))/(Math.PI/180);return {...radec(eclToEq(g)),mag:MAGF[name](r,d,pa)}}
+// ---- Sun and Moon: the same short series as tonight.html and postcard.html ----
+function sun(jd){const n=jd-2451545,L=(280.460+0.9856474*n)*D,g=(357.528+0.9856003*n)*D,lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*D;return {...radec([Math.cos(lam),Math.cos(EPS)*Math.sin(lam),Math.sin(EPS)*Math.sin(lam)]),lam}}
+function moon(jd){const d=jd-2451545,Lp=218.316+13.176396*d,Mp=(134.963+13.064993*d)*D,F=(93.272+13.229350*d)*D,Dm=(297.850+12.190749*d)*D,Ms=(357.529+0.98560028*d)*D;
+  const lam=(Lp+6.289*Math.sin(Mp)+1.274*Math.sin(2*Dm-Mp)+0.658*Math.sin(2*Dm)+0.214*Math.sin(2*Mp)-0.186*Math.sin(Ms)-0.114*Math.sin(2*F)-0.059*Math.sin(2*Dm-2*Mp)-0.057*Math.sin(2*Dm-Ms-Mp)+0.053*Math.sin(2*Dm+Mp)+0.046*Math.sin(2*Dm-Ms)+0.041*Math.sin(Ms-Mp)-0.035*Math.sin(Dm)-0.031*Math.sin(Ms+Mp))*D,
+    bet=(5.128*Math.sin(F)+0.281*Math.sin(Mp+F)+0.278*Math.sin(Mp-F)+0.173*Math.sin(2*Dm-F))*D;
+  const v=[Math.cos(bet)*Math.cos(lam),Math.cos(bet)*Math.sin(lam),Math.sin(bet)];return {...radec(eclToEq(v)),lam,bet}}
+function moonPhase(jd){const m=moon(jd),s=sun(jd);const el=norm((m.lam-s.lam)/D);const k=(1-Math.cos(Math.acos(Math.cos(m.bet)*Math.cos(m.lam-s.lam))))/2;return {el,k}}
+function gmst(jd){return norm(280.46061837+360.98564736629*(jd-2451545))*D}
+
+// ---- horizon frame: vectors are [east, north, up] ----
+const vecAA=(alt,az)=>[Math.cos(alt*D)*Math.sin(az*D),Math.cos(alt*D)*Math.cos(az*D),Math.sin(alt*D)];
+const aaOf=v=>({alt:Math.asin(Math.max(-1,Math.min(1,v[2])))/D,az:norm(Math.atan2(v[0],v[1])/D)});
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const sep=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b))))/D;
+// the air lifts objects near the horizon (Bennett 1982, in arc-minutes)
+function refract(h){if(h<-2)return h;return h+1.02/Math.tan((h+10.3/(h+5.11))*D)/60}
+// a sky position (ra, dec in radians) -> horizon vector, refraction included
+function horizon(ra,dec,jd,lat,lon){const H=gmst(jd)+lon*D-ra,la=lat*D,sd=Math.sin(dec),cd=Math.cos(dec),ch=Math.cos(H);
+  const E=-cd*Math.sin(H),N=Math.cos(la)*sd-Math.sin(la)*cd*ch,U=Math.sin(la)*sd+Math.cos(la)*cd*ch,a=aaOf([E,N,U]);return vecAA(refract(a.alt),a.az)}
+const altaz=(ra,dec,jd,lat,lon)=>aaOf(horizon(ra,dec,jd,lat,lon));
+
+// ---- time zones: a wall-clock time in a place's zone -> the real moment (ms) ----
+function tzOff(tz,ms){const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)))p[x.type]=x.value;
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function wall(y,mo,d,h,mi,tz){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(tz,g);t=g-tzOff(tz,t);return t}
+const sunAlt=(t,lat,lon)=>{const jd=jdOf(t),s=sun(jd);return altaz(s.ra,s.dec,jd,lat,lon).alt};
+// the moment a walk (or "tonight") should use: now if it is dark, else the next time the Sun is 15° down
+function darkFrom(t,lat,lon){if(sunAlt(t,lat,lon)<-12)return {t,now:true};let lo=t,lv=99;
+  for(let x=t;x<=t+26*36e5;x+=6e5){const a=sunAlt(x,lat,lon);if(a<-15)return {t:x,now:false};if(a<lv){lv=a;lo=x}}return {t:lo,now:false,light:true}}
+// the night that follows the given date (place time zone): after dark, midnight and before dawn
+function nightTimes(t,lat,lon,tz){const p=new Date(t+tzOff(tz,t)),y=p.getUTCFullYear(),m=p.getUTCMonth()+1,d=p.getUTCDate(),h=p.getUTCHours();
+  const dd=h<6?d-1:d,t0=wall(y,m,dd,12,0,tz),t1=wall(y,m,dd+1,12,0,tz);let dusk=null,dawn=null,prev=sunAlt(t0,lat,lon),low=t0,lv=99;
+  for(let x=t0+6e5;x<=t1;x+=6e5){const a=sunAlt(x,lat,lon);if(dusk==null&&prev>=-18&&a<-18)dusk=x;if(prev<-18&&a>=-18)dawn=x;if(a<lv){lv=a;low=x}prev=a}
+  return {eve:dusk!=null?dusk+36e5:low,mid:wall(y,m,dd+1,0,0,tz),dawn:dawn!=null?dawn-36e5:low}}
+
+// ---- the phone: W3C DeviceOrientation (alpha about up, beta about the phone's x, gamma about its y) ----
+const mul=(A,B)=>A.map((r,i)=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+const Rz=a=>{const c=Math.cos(a*D),s=Math.sin(a*D);return [[c,-s,0],[s,c,0],[0,0,1]]};
+const Rx=a=>{const c=Math.cos(a*D),s=Math.sin(a*D);return [[1,0,0],[0,c,-s],[0,s,c]]};
+const Ry=a=>{const c=Math.cos(a*D),s=Math.sin(a*D);return [[c,0,s],[0,1,0],[-s,0,c]]};
+// columns = the phone's own axes (x right, y up the screen, z out of the screen) in [east, north, up]
+function devMatrix(alpha,beta,gamma,screenAngle){return mul(mul(mul(Rz(alpha),Rx(beta)),Ry(gamma)),Rz(-(screenAngle||0)))}
+// the camera looks out of the back of the phone
+const camOfMatrix=M=>({r:[M[0][0],M[1][0],M[2][0]],u:[M[0][1],M[1][1],M[2][1]],f:[-M[0][2],-M[1][2],-M[2][2]]});
+// looking at (az, alt) with the horizon level
+function camLook(az,alt){const a=alt*D,z=az*D;return {f:[Math.cos(a)*Math.sin(z),Math.cos(a)*Math.cos(z),Math.sin(a)],r:[Math.cos(z),-Math.sin(z),0],u:[-Math.sin(a)*Math.sin(z),-Math.sin(a)*Math.cos(z),Math.cos(a)]}}
+// a compass reading (iPhone webkitCompassHeading, clockwise from magnetic north) turns relative alpha into absolute:
+// alpha_true = alpha + offset - declination - nudge, with offset = 360 - heading - alpha
+const compassOffset=(heading,alpha)=>norm(360-heading-alpha);
+const trueAlpha=(alpha,off,decl,nudge)=>alpha+off-decl-nudge;
+// rotation matrix <-> quaternion, for smooth sensor motion
+function quatOf(M){const t=M[0][0]+M[1][1]+M[2][2];let w,x,y,z;
+  if(t>0){const s=Math.sqrt(t+1)*2;w=s/4;x=(M[2][1]-M[1][2])/s;y=(M[0][2]-M[2][0])/s;z=(M[1][0]-M[0][1])/s}
+  else if(M[0][0]>M[1][1]&&M[0][0]>M[2][2]){const s=Math.sqrt(1+M[0][0]-M[1][1]-M[2][2])*2;w=(M[2][1]-M[1][2])/s;x=s/4;y=(M[0][1]+M[1][0])/s;z=(M[0][2]+M[2][0])/s}
+  else if(M[1][1]>M[2][2]){const s=Math.sqrt(1+M[1][1]-M[0][0]-M[2][2])*2;w=(M[0][2]-M[2][0])/s;x=(M[0][1]+M[1][0])/s;y=s/4;z=(M[1][2]+M[2][1])/s}
+  else{const s=Math.sqrt(1+M[2][2]-M[0][0]-M[1][1])*2;w=(M[1][0]-M[0][1])/s;x=(M[0][2]+M[2][0])/s;y=(M[1][2]+M[2][1])/s;z=s/4}
+  return [w,x,y,z]}
+function matOf([w,x,y,z]){return [[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]]}
+function slerp(a,b,t){let c=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];if(c<0){b=b.map(v=>-v);c=-c}
+  if(c>0.9995){const q=a.map((v,i)=>v+(b[i]-v)*t),n=Math.hypot(...q);return q.map(v=>v/n)}
+  const th=Math.acos(c),s=Math.sin(th),wa=Math.sin((1-t)*th)/s,wb=Math.sin(t*th)/s;return a.map((v,i)=>wa*v+wb*b[i])}
+
+// ---- stereographic projection: keeps shapes true even for a wide view ----
+// scale so that fov (degrees) spans the shorter side of the screen
+const scaleFor=(fov,short)=>short/(4*Math.tan(fov*D/4));
+function project(v,cam,k,cx,cy){const z=dot(v,cam.f);if(z<-0.6)return null;const m=2*k/(1+z);return [cx+m*dot(v,cam.r),cy-m*dot(v,cam.u),z]}
+
+// ---- magnetic declination (east positive): rounded World Magnetic Model values near 2026, blended ----
+const DECL=[[28.6,77.2,1],[19.1,72.9,-0.4],[13.0,77.6,-1.5],[13.1,80.3,-1.4],[22.6,88.4,-0.6],[17.4,78.5,-0.8],[23.0,72.6,0.6],[18.5,73.9,-0.5],[26.9,75.8,1],[26.8,81,0.5],[26.1,91.7,-0.7],[34.1,74.8,2.5],[8.5,76.9,-2.3],[34.2,77.6,2.5],
+  [27.7,85.3,0.3],[23.8,90.4,-0.8],[6.9,79.9,-2.4],[24.9,67.0,1.8],[34.5,69.2,3.4],
+  [51.5,-0.1,1.0],[48.9,2.4,1.6],[52.5,13.4,4.6],[41.9,12.5,4.2],[40.4,-3.7,1.4],[55.8,37.6,12.3],[41.0,29.0,6.3],[30.0,31.2,5.2],[35.7,51.4,5.6],[24.7,46.7,3.6],[25.2,55.3,2.3],
+  [40.7,-74.0,-12.8],[42.4,-71.1,-14.0],[41.9,-87.6,-3.3],[25.8,-80.2,-6.6],[43.7,-79.4,-9.6],[39.7,-105.0,7.6],[33.9,-117.4,11.4],[34.1,-118.2,11.6],[37.8,-122.4,12.9],[47.6,-122.3,15.0],[49.3,-123.1,15.4],[32.8,-96.8,2.6],[29.8,-95.4,1.4],[33.4,-112.1,10.0],[19.4,-99.1,4.4],[21.3,-157.9,9.1],[61.2,-149.9,14.6],
+  [-23.6,-46.6,-21.9],[-34.6,-58.4,-9.5],[-12.0,-77.0,-2.6],[4.7,-74.1,-8.3],
+  [-33.9,151.2,12.9],[-37.8,145.0,11.8],[-31.9,115.9,-0.6],[-27.5,153.0,11.2],[-36.8,174.8,20.0],
+  [35.7,139.7,-7.9],[37.6,127.0,-9.2],[39.9,116.4,-7.6],[31.2,121.5,-6.1],[22.3,114.2,-3.3],[1.35,103.8,0.1],[-6.2,106.8,0.6],[13.8,100.5,-0.6],[14.6,121.0,-2.2],
+  [-1.3,36.8,0.3],[6.5,3.4,-1.5],[-26.2,28.0,-18.6],[-33.9,18.4,-25.6],[9.0,38.7,2.3]];
+const gcd=(a1,o1,a2,o2)=>{const p=Math.sin(a1*D)*Math.sin(a2*D)+Math.cos(a1*D)*Math.cos(a2*D)*Math.cos((o2-o1)*D);return Math.acos(Math.max(-1,Math.min(1,p)))/D*111.2};
+// tilted dipole (geomagnetic north pole about 80.8° N, 72.6° W): the bearing to the pole; rough, often 5–15° off
+function dipoleDecl(lat,lon){const a=lat*D,b=80.8*D,dl=(-72.6-lon)*D,y=Math.sin(dl)*Math.cos(b),x=Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(dl);let d=Math.atan2(y,x)/D;return d>180?d-360:d}
+function declination(lat,lon){const near=DECL.map(r=>[gcd(lat,lon,r[0],r[1]),r[2]]).sort((p,q)=>p[0]-q[0]).slice(0,3);
+  if(near[0][0]<30)return {d:near[0][1],how:'table',km:near[0][0]};
+  const use=near.filter(n=>n[0]<1500);if(!use.length)return {d:Math.round(dipoleDecl(lat,lon)*2)/2,how:'dipole',km:near[0][0]};
+  let w=0,s=0;for(const [km,dv] of use){const ww=1/(km*km);w+=ww;s+=ww*dv}return {d:Math.round(s/w*10)/10,how:'blend',km:near[0][0]}}
+
+// ---- what is worth naming ----
+const PL=['mercury','venus','mars','jupiter','saturn'];
+const PN={mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn'};
+const HI={mercury:'बुध',venus:'शुक्र',mars:'मंगल',jupiter:'बृहस्पति',saturn:'शनि',moon:'चंद्रमा',sun:'सूर्य'};
+const PFACT={mercury:'The smallest planet never strays far from the Sun, so it is seen only low in twilight. Spotting it is a real achievement.',
+  venus:'After the Moon it is the brightest thing in the night sky. Thick white clouds reflect most of the sunlight that reaches it.',
+  mars:'Its orange-red colour is rusty dust. It looks steadier than the stars because it is a tiny disc, not a point.',
+  jupiter:'The biggest planet. Hold binoculars very still and you may see up to four of its moons as tiny dots in a line.',
+  saturn:'Steady and golden. Even a small telescope shows its rings.'};
+// the 18 named stars of data/sky.json: [index, name, Hindi, ra°, dec°, mag, B-V, constellation, light-years, short fact]
+const NS=[[68,'Polaris','ध्रुव',37.95,89.26,2.02,0.6,'Ursa Minor',430,'The North Star. It hardly moves: face it and you are facing north, and its height above your horizon equals your latitude.'],
+  [77,'Achernar','',24.43,-57.24,0.46,-0.16,'Eridanus',140,'The bright star at the end of Eridanus, the river. It spins so fast it is shaped like a squashed ball.'],
+  [279,'Aldebaran','रोहिणी',68.98,16.51,0.85,1.54,'Taurus',65,'The orange eye of Taurus the Bull, at the tip of a V of stars.'],
+  [331,'Capella','ब्रह्महृदय',79.17,46,0.08,0.8,'Auriga',43,'A yellow star like the Sun, but really two pairs of stars too close to split by eye.'],
+  [332,'Rigel','',78.63,-8.2,0.12,-0.03,'Orion',860,"Orion's blue-white foot, a young supergiant thousands of times brighter than the Sun."],
+  [398,'Betelgeuse','आर्द्रा',88.79,7.41,0.5,1.85,'Orion',550,"Orion's red shoulder, a supergiant so big that in the Sun's place it would swallow Mars's orbit."],
+  [435,'Canopus','अगस्त्य',95.99,-52.7,-0.72,0.15,'Carina',310,'The second brightest star of the night sky, a favourite of navigators.'],
+  [455,'Sirius','लुब्धक',101.29,-16.72,-1.46,0,'Canis Major',8.6,'The brightest star of the night sky and one of the closest. Low down it flashes colours as the moving air bends its light.'],
+  [526,'Procyon','',114.83,5.23,0.38,0.42,'Canis Minor',11.5,'The Little Dog star, one of our nearest neighbours.'],
+  [536,'Pollux','पुनर्वसु',116.33,28.03,1.14,1,'Gemini',34,'The brighter of the Gemini twins, an orange giant with a planet of its own.'],
+  [703,'Regulus','मघा',152.09,11.97,1.35,-0.11,'Leo',79,"The heart of Leo, at the bottom of the backwards question mark of the lion's mane."],
+  [922,'Spica','चित्रा',201.3,-11.16,0.98,-0.23,'Virgo',250,'A blue-white star in Virgo; follow the curve of the Big Dipper’s handle to Arcturus, then speed on to Spica.'],
+  [972,'Arcturus','स्वाति',213.92,19.18,-0.04,1.23,'Boötes',37,'An orange giant, the brightest star in the northern half of the sky.'],
+  [1151,'Antares','ज्येष्ठा',247.35,-26.43,0.96,1.83,'Scorpius',550,'The red heart of the Scorpion. Its name means rival of Mars, because of its colour.'],
+  [1302,'Vega','अभिजित',279.23,38.78,0.03,0,'Lyra',25,'Blue-white Vega. In about 12,000 years the wobble of the Earth will make it the pole star.'],
+  [1390,'Altair','श्रवण',297.7,8.87,0.77,0.22,'Aquila',17,'The eagle’s eye, with a fainter star on each side. It spins so fast that it bulges at its middle.'],
+  [1453,'Deneb','',310.36,45.28,1.25,0.09,'Cygnus',2600,'The tail of the Swan, so far away that its light set off long before the pyramids were built.'],
+  [1596,'Fomalhaut','',344.41,-29.62,1.16,0.09,'Piscis Austrinus',25,'The lonely bright star of the autumn sky, with a ring of dust and rock around it.']];
+// easy constellations, in the order the walk prefers them: [id, name, the meaning, ra°, dec° of the label, stars it covers, how to see it]
+const EASY=[['Ori','Orion','the Hunter',84,6,['Betelgeuse','Rigel'],'Three stars in a row make his belt. Red Betelgeuse is his shoulder, blue-white Rigel his foot, and the misty patch below the belt is a nursery of new stars.'],
+  ['UMa','the Big Dipper','part of the Great Bear',180,55,[],'Seven stars make a big ladle. The two stars at the end of the bowl point towards the North Star.'],
+  ['Cas','Cassiopeia','the Queen',10,60,[],'Five stars in a big W or M, depending on which way up it is tonight.'],
+  ['Sco','Scorpius','the Scorpion',249,-30,['Antares'],'One of the few that really looks like its name: a long curling tail, with red Antares as its heart.'],
+  ['Cru','the Southern Cross','Crux',187,-60,[],'The smallest constellation but a famous one: four bright stars in a kite-shaped cross. Its long arm points towards the south pole of the sky.'],
+  ['Cyg','Cygnus','the Swan',305,40,['Deneb'],'Also called the Northern Cross. It flies down the Milky Way with bright Deneb at its tail.'],
+  ['Leo','Leo','the Lion',158,18,['Regulus'],"A backwards question mark makes the lion's mane, with Regulus at its foot and a triangle for its back legs."],
+  ['Tau','Taurus','the Bull',66,17,['Aldebaran'],"A V of stars makes the bull's face, with orange Aldebaran as its eye. The little dipper-shaped cluster nearby is the Pleiades."],
+  ['Gem','Gemini','the Twins',107,24,['Pollux'],'Two long lines of stars, the twins, with Castor and Pollux as their heads.'],
+  ['Sgr','Sagittarius','the Archer',284,-27,[],'Its brightest stars make a teapot. The centre of our galaxy lies just above its spout.'],
+  ['Peg','the Great Square of Pegasus','the Winged Horse',350,20,[],'Four stars make a huge square. Count the faint stars inside it: from a dark place you may see a dozen.'],
+  ['Aur','Auriga','the Charioteer',82,40,['Capella'],'A big five-sided shape topped by yellow Capella.'],
+  ['Boo','Boötes','the Herdsman',218,28,['Arcturus'],'A long kite with orange Arcturus at its tail.'],
+  ['Lyr','Lyra','the Lyre',283,36,['Vega'],'A tiny parallelogram hanging from brilliant Vega.'],
+  ['Aql','Aquila','the Eagle',297,8,['Altair'],'Altair with a fainter star on each side makes the eagle’s head and shoulders.'],
+  ['CMa','Canis Major','the Great Dog',102,-22,['Sirius'],'Sirius is the dog’s nose; a triangle of stars below it makes its back legs and tail.'],
+  ['Per','Perseus','the Hero',52,45,[],'A curving chain of stars. Algol, in the middle, dims for a few hours every three days as a companion star passes in front of it.'],
+  ['Cen','Centaurus','the Centaur',210,-50,[],'Its two brightest stars point to the Southern Cross. The brighter, Alpha Centauri, is the nearest star system to the Sun.']];
+// one harder target per walk, in this order of preference: [id, name, ra°, dec°, what to look for]
+const HARD=[['m31','the Andromeda Galaxy',10.68,41.27,'A faint oval smudge. Its light set off 2.5 million years ago: it is the farthest thing most people can see without a telescope. Look slightly to one side of it; the edge of your eye sees faint light better.'],
+  ['dc','the Double Cluster',34.75,57.13,'Two faint fuzzy patches side by side, between Perseus and Cassiopeia. Binoculars turn each into a jewel box of stars.'],
+  ['mizar','Mizar and Alcor',200.98,54.93,'The middle star of the Big Dipper’s handle. Look hard: a faint star, Alcor, sits just beside it. This was once an eyesight test.'],
+  ['m42','the Orion Nebula',83.82,-5.39,'The middle "star" of Orion’s sword is not a star at all: it is a glowing cloud of gas where new stars are being born, 1,300 light-years away.'],
+  ['m44','the Beehive Cluster',130.1,19.67,'A faint misty patch in dim Cancer, between Gemini and Leo. Binoculars show dozens of stars, like bees round a hive.'],
+  ['omc','Omega Centauri',201.7,-47.48,'It looks like a fuzzy star, but it is a ball of about ten million stars.'],
+  ['m8','the Lagoon Nebula',270.9,-24.38,'A small misty patch above the spout of the Teapot: a cloud of glowing gas 4,000 light-years away.'],
+  ['m45','the Pleiades',56.75,24.12,'A tiny dipper of stars, also called the Seven Sisters or Krittika. How many can you count? Most people see six.']];
+
+// ---- words for where to look ----
+const DIRS=['north','north-east','east','south-east','south','south-west','west','north-west'];
+const dir=a=>DIRS[Math.round(norm(a)/45)%8];
+const NUMW=['no','one','two','three','four','five','six'];
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+// a fist held at arm's length covers about 10°, a stretched hand span about 20°
+function height(alt){if(alt<8)return 'just above the horizon';if(alt>=75)return 'almost straight overhead';
+  if(alt>62)return 'high up, about two thirds of the way to overhead';
+  if(alt<35){const f=Math.max(1,Math.round(alt/10));return `about ${NUMW[f]} fist${f>1?'s':''} above the horizon`}
+  const h=Math.round(alt/10)/2,w=Math.floor(h),half=h-w>0.2;return `about ${NUMW[w]}${half?' and a half':''} hand span${w>1||half?'s':''} above the horizon`}
+const where=(alt,az)=>alt>=75?'Look almost straight up':`Face ${dir(az)}. ${cap1(height(alt))}`;
+// "Face east. About two fists above the horizon is Jupiter" / "Look almost straight up: that is Capella"
+const is=(o,name,plural)=>o.alt>=75?`Look almost straight up: that ${plural?'is where':'is'} ${name}${plural?' are':''}`:`${where(o.alt,o.az)} ${plural?'are':'is'} ${name}`;
+const lookFor=(o,name)=>o.alt>=75?`Look almost straight up for ${name}`:`${where(o.alt,o.az)}, look for ${name}`;
+function phaseWords(k,el){const wax=el<180,p=Math.round(k*100);if(k<0.03)return 'new';if(k>0.97)return `full, ${p}% lit`;
+  return `${k<0.35?`a ${wax?'waxing':'waning'} crescent`:k<0.65?(wax?'at first quarter, half lit':'at last quarter, half lit'):`a ${wax?'waxing':'waning'} gibbous`}${k<0.35||k>=0.65?`, ${p}% lit`:''}`}
+
+// ---- the sky at one moment: everything as horizon vectors ----
+const GAL=[[-0.0548755604,-0.8734370902,-0.4838350155],[0.4941094279,-0.4448296300,0.7469822445],[-0.8676661490,-0.1980763734,0.4559837762]];
+function scene(t,lat,lon,sky){const jd=jdOf(t),H=(ra,dec)=>horizon(ra*D,dec*D,jd,lat,lon),o={t,jd,lat,lon};
+  const s=sun(jd);o.sun={id:'sun',type:'sun',name:'the Sun',v:horizon(s.ra,s.dec,jd,lat,lon)};
+  const m=moon(jd),ph=moonPhase(jd);let mv=horizon(m.ra,m.dec,jd,lat,lon),ma=aaOf(mv);ma.alt-=0.95*Math.cos(ma.alt*D);mv=vecAA(ma.alt,ma.az); // parallax: the Moon sits lower for us than for the Earth's centre
+  o.moon={id:'moon',type:'moon',name:'the Moon',v:mv,k:ph.k,el:ph.el,mag:-3-9*ph.k};
+  o.planets=PL.map(p=>{const q=planet(p,jd);return {id:p,type:'planet',name:PN[p],v:horizon(q.ra,q.dec,jd,lat,lon),mag:q.mag}});
+  o.named=NS.map(r=>({id:'s'+r[0],type:'star',idx:r[0],name:r[1],hi:r[2],con:r[7],ly:r[8],fact:r[9],mag:r[5],bv:r[6],v:H(r[3],r[4])}));
+  o.easy=EASY.map(r=>({id:r[0],type:'con',name:r[1],mean:r[2],stars:r[5],fact:r[6],v:H(r[3],r[4])}));
+  o.hard=HARD.map(r=>({id:r[0],type:'hard',name:r[1],fact:r[4],v:H(r[2],r[3])}));
+  for(const x of [o.sun,o.moon,...o.planets,...o.named,...o.easy,...o.hard])Object.assign(x,aaOf(x.v));
+  o.mw=[];for(let l=0;l<360;l+=4){const c=Math.cos(l*D),sn=Math.sin(l*D),v=[GAL[0][0]*c+GAL[1][0]*sn,GAL[0][1]*c+GAL[1][1]*sn,GAL[0][2]*c+GAL[1][2]*sn];
+    o.mw.push({l,v:horizon(Math.atan2(v[1],v[0]),Math.asin(v[2]),jd,lat,lon)})}
+  if(sky){o.sv=new Float32Array(sky.s.length*3);sky.s.forEach((r,i)=>{const v=H(r[0],r[1]);o.sv[3*i]=v[0];o.sv[3*i+1]=v[1];o.sv[3*i+2]=v[2]});
+    o.cons=sky.c.map(c=>({id:c.id,v:H(c.p[0],c.p[1]),c}))}
+  return o}
+
+// ---- the Sky Walk: about ten minutes, only things at least 10° up ----
+const MIN=10;
+function tour(t,lat,lon,opt){opt=opt||{};const sc=scene(t,lat,lon,null),picked=[],up=x=>x.alt>=MIN;
+  if(up(sc.moon)&&sc.moon.k>0.03)picked.push({...sc.moon,say:`${is(sc.moon,'the Moon')}, ${phaseWords(sc.moon.k,sc.moon.el)}. ${sc.moon.k<0.4?'Look for a faint glow on its dark part: sunlight bounced back from the Earth, called earthshine.':sc.moon.k<0.7?'Along the line between light and dark the shadows are longest, so craters stand out, even in binoculars.':'The dark patches are old lava plains, the "seas" of the Moon.'}`});
+  const pls=sc.planets.filter(p=>up(p)&&p.mag<(p.id==='mercury'?0.5:2.5)).sort((a,b)=>a.mag-b.mag).slice(0,3);
+  pls.forEach((p,i)=>picked.push({...p,say:`${is(p,p.name)}${i===0?', the brightest planet tonight':''}. ${PFACT[p.id]}`}));
+  let cons=sc.easy.filter(c=>c.alt>=25);if(cons.length<3)cons=sc.easy.filter(c=>c.alt>=15);cons=cons.slice(0,4);
+  const covered=new Set(cons.flatMap(c=>c.stars));
+  cons.forEach(c=>picked.push({...c,say:`${lookFor(c,c.name)}, ${c.mean}. ${c.fact}`}));
+  const stars=sc.named.filter(s=>up(s)&&s.name!=='Polaris'&&!covered.has(s.name)).sort((a,b)=>a.mag-b.mag).slice(0,3);
+  stars.forEach(s=>picked.push({...s,say:`${is(s,s.name)}${s.name==='Sirius'?'':`, in ${s.con}`}. ${s.fact} Its light takes about ${s.ly>=100?Math.round(s.ly/10)*10:s.ly} years to reach you.`}));
+  const pol=sc.named.find(s=>s.name==='Polaris');
+  if(up(pol))picked.push({...pol,say:`Face north. ${cap1(height(pol.alt))} is Polaris, the North Star. It is not very bright, but it hardly moves: every other star circles around it through the night.`});
+  // order: start at the brightest thing, then sweep round the sky clockwise
+  const first=picked.reduce((b,x)=>b==null||(x.mag??9)<(b.mag??9)?x:b,null),out=[];
+  if(first){out.push(first);const rest=picked.filter(x=>x!==first).sort((a,b)=>norm(a.az-first.az)-norm(b.az-first.az));out.push(...rest)}
+  while(out.length>10){const i=out.map((x,j)=>[x.type==='star'?x.mag:-9,j]).sort((a,b)=>b[0]-a[0])[0][1];if(out[i].type!=='star')break;out.splice(i,1)}
+  const hard=sc.hard.find(h=>h.alt>=30)||sc.hard.find(h=>h.alt>=MIN+5);
+  if(hard)out.push({...hard,say:`Now a challenge. ${is(hard,hard.name,/ and |Pleiades/.test(hard.name))}. ${hard.fact}`});
+  if(out.length){const place=opt.place?` over ${opt.place}`:'';out[0]={...out[0],say:`Here is tonight's sky${place}. A fist at arm's length covers about ten degrees of sky; a stretched hand span, about twenty. ${out[0].say}`}}
+  // share about ten minutes between the stops: speech at about 2.6 words a second, the rest for looking
+  const talk=out.reduce((s,x)=>s+x.say.split(' ').length/2.6,0),dw=out.length?Math.max(25,Math.min(50,Math.round((600-talk)/out.length))):30;
+  return out.map((x,i)=>({...x,i,dwell:dw}))}
+
+// ---- saved nights: gp-skyguide {v:1,n:{'YYYY-MM-DD':count}} ----
+const KEY='gp-skyguide',MAXN=120;
+function parseStore(raw){let o=null;try{o=JSON.parse(raw||'null')}catch(e){return {v:1,n:{}}}const n={};
+  if(o&&typeof o==='object'&&o.v===1&&o.n&&typeof o.n==='object')for(const [k,v] of Object.entries(o.n))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&Number.isInteger(v)&&v>=0&&v<=30)n[k]=v;
+  const ks=Object.keys(n).sort().slice(-MAXN),out={};for(const k of ks)out[k]=n[k];return {v:1,n:out}}
+function addNight(st,day,count){const n={...st.n};n[day]=Math.max(n[day]||0,Math.max(0,Math.min(30,count|0)));return parseStore(JSON.stringify({v:1,n}))}
+
+// ---- checks on fixed inputs ----
+const BANNED=['will bri'+'ng','lu'+'ck','desti'+'ny','you will fi'+'nd','fa'+'te ','ausp'+'icious','fortu'+'ne','om'+'en '];
+function checks(){const rows=[],ok=(c,e,v,p)=>rows.push([c,e,v,!!p]),f1=x=>x.toFixed(1);
+  const RV=[33.95,-117.40],tR=Date.UTC(2027,0,1,6,0),jR=jdOf(tR);  // Riverside, 31 Dec 2026, 10:00 pm PST
+  const pol=altaz(37.95*D,89.26*D,jR,RV[0],RV[1]);
+  ok('Polaris at Riverside stands at about the latitude (33.95°)','within 1°',`${f1(pol.alt)}° up, azimuth ${f1(pol.az>180?pol.az-360:pol.az)}°`,Math.abs(pol.alt-RV[0])<1&&Math.abs(((pol.az+180)%360)-180)<1.5);
+  const si=altaz(101.29*D,-16.72*D,jR,RV[0],RV[1]);
+  ok('Sirius at Riverside, 31 Dec 2026, 10 pm PST','south-east, 30–34° up (az 145–152°)',`${f1(si.alt)}° up, azimuth ${f1(si.az)}° (${dir(si.az)})`,si.alt>30&&si.alt<34&&si.az>145&&si.az<152);
+  const be=altaz(88.79*D,7.41*D,jdOf(Date.UTC(2026,11,31,18,0)),28.61,77.21); // Delhi, 31 Dec 2026, 11:30 pm IST
+  ok('Betelgeuse from Delhi, 31 Dec 2026, 11:30 pm IST','high in the south, 66–71° up',`${f1(be.alt)}° up, azimuth ${f1(be.az)}°`,be.alt>66&&be.alt<71&&(be.az>150&&be.az<215));
+  const sA=sunAlt(Date.UTC(2026,5,21,19,0),28.61,77.21),sB=sunAlt(Date.UTC(2026,11,21,6,49),28.61,77.21);
+  ok('The Sun: Delhi 21 Jun 2026 at 00:30 IST far below, 21 Dec at noon 38° up','below −30°; 37–39°',`${f1(sA)}°; ${f1(sB)}°`,sA<-30&&sB>37&&sB<39);
+  const fm=moonPhase(jdOf(Date.UTC(2026,11,24,1,28))).k,nm=moonPhase(jdOf(Date.UTC(2027,0,7,20,24))).k;
+  ok('The Moon: full on 24 Dec 2026, new on 7 Jan 2027 (NASA)','over 99% lit; under 1%',`${(fm*100).toFixed(1)}%; ${(nm*100).toFixed(1)}%`,fm>0.99&&nm<0.01);
+  const c0=camOfMatrix(devMatrix(0,90,0,0)),a0=aaOf(c0.f),u0=aaOf(c0.u);
+  ok('Phone held upright, top edge up, facing north','camera looks north at the horizon, screen-up is straight up',`looks ${f1(a0.alt)}° up at azimuth ${f1(norm(a0.az+180)-180)}°, screen-up ${f1(u0.alt)}° up`,Math.abs(a0.alt)<0.1&&Math.abs(norm(a0.az+180)-180)<0.1&&u0.alt>89.9);
+  const c1=camOfMatrix(devMatrix(270,90,0,0)),a1=aaOf(c1.f);
+  ok('Turned a quarter to the right (alpha 270°)','looks east (90°)',`azimuth ${f1(a1.az)}°`,Math.abs(a1.az-90)<0.1);
+  const c2=camOfMatrix(devMatrix(0,135,0,0)),a2=aaOf(c2.f);
+  ok('Tilted back to look up (beta 135°)','looks 45° up, still north',`${f1(a2.alt)}° up, azimuth ${f1(norm(a2.az+180)-180)}°`,Math.abs(a2.alt-45)<0.1&&Math.abs(norm(a2.az+180)-180)<0.1);
+  const off=compassOffset(90,123),c3=camOfMatrix(devMatrix(trueAlpha(123,off,0,0),90,0,0)),a3=aaOf(c3.f);
+  ok('iPhone: compass says 90°, motion sensor alpha is an arbitrary 123°','looks east (90°)',`azimuth ${f1(a3.az)}°`,Math.abs(a3.az-90)<0.1);
+  const c4=camOfMatrix(devMatrix(trueAlpha(0,0,11.4,0),90,0,0)),a4=aaOf(c4.f);
+  ok('Magnetic north at Riverside (declination +11.4°)','true azimuth 11.4°',`${f1(a4.az)}°`,Math.abs(a4.az-11.4)<0.1);
+  const c5=camOfMatrix(devMatrix(0,0,-90,90)),u5=aaOf(c5.u);
+  ok('Landscape, phone turned left (screen angle 90°), held upright','screen-up is straight up',`screen-up ${f1(u5.alt)}° up`,u5.alt>89.9);
+  const q=slerp(quatOf(devMatrix(10,80,5,0)),quatOf(devMatrix(30,80,5,0)),0.5),a6=aaOf(camOfMatrix(matOf(q)).f),a6e=aaOf(camOfMatrix(devMatrix(20,80,5,0)).f);
+  ok('Smoothing: halfway between two poses','the pose halfway between',`${f1(sep(vecAA(a6.alt,a6.az),vecAA(a6e.alt,a6e.az))*60)} arc-minutes apart`,sep(vecAA(a6.alt,a6.az),vecAA(a6e.alt,a6e.az))<0.05);
+  const cam=camLook(135,30),p0=project(vecAA(30,135),cam,500,200,300),p1=project(vecAA(30,145),cam,500,200,300),p2=project(vecAA(40,135),cam,500,200,300);
+  ok('Drawing: the view centre, 10° right, 10° up','centre; right; up',`(${p0[0].toFixed(0)}, ${p0[1].toFixed(0)}); ${p1[0]>p0[0]?'right':'left'}; ${p2[1]<p0[1]?'up':'down'}`,Math.abs(p0[0]-200)<0.01&&Math.abs(p0[1]-300)<0.01&&p1[0]>p0[0]&&p2[1]<p0[1]);
+  const dR=declination(33.95,-117.4),dD=declination(28.61,77.21),dX=declination(-20,-140);
+  ok('Declination estimate: Riverside, Delhi, mid-Pacific','about +11°, about +1°, a rough dipole value',`${dR.d}° (${dR.how}), ${dD.d}° (${dD.how}), ${dX.d}° (${dX.how})`,Math.abs(dR.d-11.4)<1&&Math.abs(dD.d-1)<1&&dX.how==='dipole');
+  ok('Heights in fists and hand spans','12° one fist · 30° three fists · 40° two spans · 80° overhead',[12,30,40,80].map(height).join(' · '),height(12).includes('one fist')&&height(30).includes('three fists')&&height(40).includes('two hand spans')&&height(80).includes('overhead'));
+  const T1=tour(tR,RV[0],RV[1],{place:'Riverside'}),T2=tour(Date.UTC(2026,11,31,17,0),28.61,77.21,{place:'Delhi'}),T3=tour(Date.UTC(2026,11,31,12,0),-33.87,151.21,{place:'Sydney'});
+  const low=[...T1,...T2,...T3].filter(x=>x.alt<MIN);
+  ok('Sky Walk: Riverside, Delhi and Sydney on 31 Dec 2026','every stop at least 10° up, 7–12 stops each',`${T1.length}, ${T2.length}, ${T3.length} stops; lowest ${f1(Math.min(...[...T1,...T2,...T3].map(x=>x.alt)))}°`,!low.length&&[T1,T2,T3].every(T=>T.length>=7&&T.length<=12));
+  const mins=T=>T.reduce((s,x)=>s+x.dwell+x.say.split(' ').length/2.6,0)/60,m1=mins(T1),m3=mins(T3);
+  ok('Sky Walk ends with a harder target and lasts about ten minutes','last stop is a challenge; 8–12 minutes',`${T1[T1.length-1].name}; ${m1.toFixed(1)} and ${m3.toFixed(1)} min`,T1[T1.length-1].type==='hard'&&[m1,m3].every(m=>m>=8&&m<=12));
+  const lines=[...T1,...T2,...T3].map(x=>x.say.toLowerCase()),bw=lines.filter(l=>BANNED.some(b=>l.includes(b)));
+  ok('Walk lines: facts only, no fortune-telling words','none',bw.length?bw[0].slice(0,50):`none in ${lines.length} lines`,!bw.length);
+  const st=parseStore('{"v":1,"n":{"2026-12-31":7,"bad":3,"2026-12-30":99,"2026-12-29":2}}'),st2=addNight(parseStore('junk'),'2026-12-31',7);
+  ok('Saved nights: junk is dropped, counts are capped','{2026-12-29: 2, 2026-12-31: 7}',JSON.stringify(st.n)+'; '+JSON.stringify(st2.n),JSON.stringify(st.n)==='{"2026-12-29":2,"2026-12-31":7}'&&st2.n['2026-12-31']===7);
+  return rows}
+
+return {D,norm,jdOf,sun,moon,moonPhase,planet,altaz,horizon,aaOf,vecAA,dot,sep,tzOff,wall,sunAlt,darkFrom,nightTimes,devMatrix,camOfMatrix,camLook,compassOffset,trueAlpha,quatOf,matOf,slerp,scaleFor,project,
+  declination,dipoleDecl,dir,height,where,phaseWords,scene,tour,parseStore,addNight,KEY,MIN,NS,EASY,HARD,HI,PN,checks}})();
+// ---- SG end ----
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=SG.D,norm=SG.norm;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/* ---- tools/lib/place.js: which city to start a page on (one shared copy) ----
+   Reads the place saved in My Space (localStorage 'golapada-place', {n,lat,lon,tz}); never writes it.
+   No network: the time-zone guess uses only the phone's own time-zone setting.
+   Used by: tonight.html, eclipse-lab.html, meteor-showers.html, me.html.
+   Gives: gpSavedPlace() the saved place {n,lat,lon,tz} or null ·
+   gpPickIndex(list,saved) the list row matching the saved place by name, else within 0.05°, else -1 ·
+   gpGuessByZone(list,tz) the first row in time zone tz (default: the phone's), else -1 ·
+   gpOkTZ(tz) true if the browser knows that time zone ·
+   gpStartPlace(list,saved,tz) where a page starts: {i,from:'saved'|'zone'|'',row} where row (only when the
+   saved place is not in the list) is [name,lat,lon,tz] to add as "Your saved place" ·
+   gpPlaceLine(name,from) the short line shown under the picker (HTML, name escaped) · gpEsc(s) HTML-escapes s.
+   List rows are [name,lat,lon,tz,...]. */
+function gpOkTZ(tz){if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}}
+function gpSavedPlace(){let p=null;try{p=JSON.parse(localStorage.getItem('golapada-place')||'null')}catch(e){return null}
+  if(!p||typeof p!=='object')return null;const lat=+p.lat,lon=+p.lon;
+  if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {n:String(p.n||'Your saved place').slice(0,60),lat,lon,tz:gpOkTZ(p.tz)?p.tz:''}}
+function gpPickIndex(list,saved){if(!Array.isArray(list)||!saved)return -1;let i=list.findIndex(c=>c[0]===saved.n);
+  if(i<0&&isFinite(+saved.lat)&&isFinite(+saved.lon))i=list.findIndex(c=>Math.abs(c[1]-saved.lat)<0.05&&Math.abs(c[2]-saved.lon)<0.05);return i}
+function gpGuessByZone(list,tz){if(tz===undefined){try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){tz=''}}
+  if(!Array.isArray(list)||typeof tz!=='string'||!tz)return -1;return list.findIndex(c=>c[3]===tz)}
+function gpPhoneTZ(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return gpOkTZ(z)?z:'UTC'}catch(e){return 'UTC'}}
+function gpStartPlace(list,saved,tz){if(saved){const i=gpPickIndex(list,saved);return i>=0?{i,from:'saved'}:{i:-1,from:'saved',row:[saved.n,saved.lat,saved.lon,gpOkTZ(saved.tz)?saved.tz:gpPhoneTZ()]}}
+  const g=gpGuessByZone(list,tz);return g>=0?{i:g,from:'zone'}:{i:-1,from:''}}
+function gpEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gpPlaceLine(name,from){const n=gpEsc(name);
+  return from==='saved'?`Showing ${n}, your place from <a href="me.html">My Space</a>.`:from==='zone'?`Showing ${n}, a city in your time zone. Pick yours below, or save it in <a href="me.html">My Space</a>.`:''}
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+
+// ---- state ----
+const S={mode:'point',lang:'en',lines:true,names:true,grid:false,fov:70,view:{az:150,alt:32},glide:null,target:null,
+  sens:{on:false,got:false,kind:'',off:0,hasOff:false,q:null,qt:null,decl:0,nudge:0},night:false};
+let SKY=null,skyState='wait',SC=null,SCt=0,DIRTY=true,W=0,H=0,DPR=1,CAM=SG.camLook(150,32),K=1;
+const place=()=>{const c=CITIES[+$('city').value]||CITIES[0];return {n:c[0],lat:c[1],lon:c[2],tz:gpOkTZ(c[3])?c[3]:'UTC'}};
+function when(){if(S.mode==='walk'&&WK.when)return WK.when;const p=place(),w=$('when').value,now=Date.now();if(w==='now')return now;const n=SG.nightTimes(now,p.lat,p.lon,p.tz);return n[w]||now}
+const fmtT=(t,tz)=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(t).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
+const dayKey=(t,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+
+// ---- star catalogue: colour and size once ----
+const BV=[[-0.4,[155,178,255]],[-0.1,[180,200,255]],[0.15,[220,228,255]],[0.4,[248,247,255]],[0.65,[255,244,226]],[0.9,[255,226,184]],[1.2,[255,206,142]],[1.5,[255,183,108]],[1.9,[255,150,84]]];
+function starRGB(bv){if(bv==null||!isFinite(bv))bv=0.6;if(bv<=BV[0][0])return BV[0][1].slice();
+  for(let i=1;i<BV.length;i++)if(bv<=BV[i][0]){const [a,ca]=BV[i-1],[b,cb]=BV[i],f=(bv-a)/(b-a);return ca.map((v,j)=>Math.round(v+(cb[j]-v)*f))}return BV[BV.length-1][1].slice()}
+let STAR=null;
+function prepSky(){STAR=SKY.s.map(r=>{const c=starRGB(r[3]);return {m:r[2],col:`rgb(${c[0]},${c[1]},${c[2]})`,glow:`rgba(${c[0]},${c[1]},${c[2]},`}})}
+
+// ---- the scene, refreshed every 15 seconds (or on any change of place or time) ----
+function refresh(force){const t=when(),p=place();if(!force&&SC&&Math.abs(t-SCt)<15000&&SC.lat===p.lat&&SC.lon===p.lon)return;
+  SC=SG.scene(t,p.lat,p.lon,SKY);SCt=t;SC.place=p;const d=SG.declination(p.lat,p.lon);S.sens.decl=d.d;
+  $('declTxt').textContent=`Magnetic north here is about ${Math.abs(d.d).toFixed(1)}° ${d.d>=0?'east':'west'} of true north (${d.how==='dipole'?'a rough estimate, could be 10° out':'from a table of rounded values, about ±2°'}); the page corrects for it.`;
+  const sa=SC.sun.alt,lbl=S.mode==='walk'?'Walk at':$('when').value==='now'?'Now':$('when').selectedOptions[0].textContent.split(',')[0];
+  $('chip').innerHTML=`<b>${gpEsc(p.n)}</b> · ${lbl==='Now'?fmtT(t,p.tz):gpEsc(lbl)+' '+fmtT(t,p.tz)}${sa>-6?' · <i>daylight: stars hidden</i>':''}${S.sens.on&&S.sens.got?' · compass on':''}`;
+  $('moreSum').textContent=`${p.n} · ${$('when').value==='now'?'now':fmtT(t,p.tz)}`;
+  buildSearch();DIRTY=true}
+
+// ---- drawing ----
+const cv=$('sky'),g=cv.getContext('2d'),stage=$('stage');
+function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);DIRTY=true}
+new ResizeObserver(resize).observe(cv);
+const DISP='"Saira Condensed","Arial Narrow",sans-serif',SANS='"IBM Plex Sans",system-ui,sans-serif',DEVA='"Noto Sans Devanagari","Nirmala UI","Mangal",'+SANS;
+let CY=0;const P=v=>SG.project(v,CAM,K,W/2,CY);
+const onScreen=(p,m)=>p&&p[0]>-m&&p[0]<W+m&&p[1]>-m&&p[1]<H+m;
+const nameOf=o=>{if(S.lang==='hi'){if(o.type==='planet'||o.type==='moon'||o.type==='sun')return SG.HI[o.id];if(o.type==='star'&&o.hi)return o.hi}return o.type==='moon'?'Moon':o.type==='sun'?'Sun':cap(o.name)};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let LABELS=[];
+function label(text,x,y,font,color,align){g.font=font;const w=g.measureText(text).width,h=14,lx=align==='center'?x-w/2:x,r=[lx-3,y-h,lx+w+3,y+4];
+  if(LABELS.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))return false;LABELS.push(r);g.fillStyle=color;g.textAlign=align||'left';g.fillText(text,x,y);return true}
+function skyColour(sa){const n=[2,4,10],tw=[14,28,56],dy=[40,88,150],f=sa<=-18?0:sa>=0?1:(sa+18)/18,c=f<0.66?n.map((v,i)=>v+(tw[i]-v)*(f/0.66)):tw.map((v,i)=>v+(dy[i]-v)*((f-0.66)/0.34));return c.map(Math.round)}
+function draw(ts){if(!SC)return;g.setTransform(DPR,0,0,DPR,0,0);LABELS=[];const short=Math.min(W,H);CY=S.mode==='walk'?H*0.33:H/2;K=SG.scaleFor(S.fov,short);
+  const sa=SC.sun.alt,bg=skyColour(sa),starA=sa>-4?0.35:sa>-12?0.75:1;
+  // sky: darker high up, a faint glow towards the horizon
+  const hz=P([CAM.f[0],CAM.f[1],0].map((v,i,a)=>v/(Math.hypot(a[0],a[1])||1))),gy=hz?Math.max(-H,Math.min(2*H,hz[1])):H;
+  const gr=g.createLinearGradient(0,gy-H*0.9,0,gy);gr.addColorStop(0,`rgb(${bg})`);gr.addColorStop(1,`rgb(${bg.map((v,i)=>Math.min(255,v+[10,18,30][i]))})`);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  // the Milky Way: a soft band along the galaxy's plane, brightest towards its centre in Sagittarius
+  if(sa<-10){g.save();g.lineCap='butt';g.lineJoin='round';const bw=K*0.2,pts=SC.mw.map(m=>P(m.v));
+    const band=(from,to,w,al)=>{g.strokeStyle=`rgba(160,182,230,${al*starA})`;g.lineWidth=bw*w;g.beginPath();let on=false;
+      for(let i=0;i<SC.mw.length;i++){const l=SC.mw[i].l,ok=from<to?l>=from&&l<=to:l>=from||l<=to,p=pts[i],q=pts[(i+SC.mw.length-1)%SC.mw.length];
+        if(!ok||!p||(on&&q&&Math.hypot(p[0]-q[0],p[1]-q[1])>short)){on=false;if(!ok||!p)continue}on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=true}g.stroke()};
+    band(0,360,2.4,.035);band(0,360,1.2,.04);band(296,64,1.7,.025);band(312,48,1.4,.025);band(328,32,1.1,.03);band(342,18,0.8,.03);g.restore()}
+  // height rings
+  if(S.grid){g.strokeStyle='rgba(158,231,255,.13)';g.lineWidth=1;g.font=`500 11px ${SANS}`;g.fillStyle='rgba(158,231,255,.45)';
+    for(let a=10;a<90;a+=10){g.beginPath();let on=false;for(let z=0;z<=360;z+=3){const p=P(SG.vecAA(a,z));if(!p){on=false;continue}on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=true}g.stroke()}}
+  // constellation lines
+  if(SKY&&SC.sv&&S.lines){g.strokeStyle=`rgba(158,231,255,${0.32*starA+0.05})`;g.lineWidth=1.1;g.beginPath();
+    for(const c of SKY.c)for(const l of c.l){let prev=null;for(const i of l){const p=P([SC.sv[3*i],SC.sv[3*i+1],SC.sv[3*i+2]]);if(p&&prev&&Math.hypot(p[0]-prev[0],p[1]-prev[1])<short){g.moveTo(prev[0],prev[1]);g.lineTo(p[0],p[1])}prev=p}}g.stroke()}
+  // stars, sized by brightness and tinted by colour
+  if(SKY&&SC.sv){const zs=Math.max(0.8,Math.min(1.8,70/S.fov))**0.6;
+    for(let i=0;i<STAR.length;i++){const st=STAR[i],p=P([SC.sv[3*i],SC.sv[3*i+1],SC.sv[3*i+2]]);if(!onScreen(p,8))continue;
+      const r=Math.max(0.55,(5.4-st.m)*0.62)*zs;if(st.m<1.6){const gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r*4.2);gg.addColorStop(0,st.glow+(0.42*starA)+')');gg.addColorStop(1,st.glow+'0)');g.fillStyle=gg;g.beginPath();g.arc(p[0],p[1],r*4.2,0,7);g.fill()}
+      g.globalAlpha=starA*(st.m>4.4?0.65:1);g.fillStyle=st.col;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();g.globalAlpha=1}}
+  else for(const s of SC.named){const p=P(s.v);if(!onScreen(p,8))continue;const c=starRGB(s.bv);g.globalAlpha=starA;g.fillStyle=`rgb(${c})`;g.beginPath();g.arc(p[0],p[1],Math.max(1,(5.4-s.mag)*0.62),0,7);g.fill();g.globalAlpha=1}
+  // the target, if any: a soft pulsing ring
+  const tg=S.target&&findObj(S.target);
+  // planets, Moon and Sun
+  for(const pl of SC.planets){const p=P(pl.v);if(!onScreen(p,20))continue;const r=Math.max(2.6,4.2-pl.mag*0.75);
+    const col={mercury:'#d9d2c4',venus:'#fff6dc',mars:'#ff9a6a',jupiter:'#ffe6bd',saturn:'#f1d9a0'}[pl.id];
+    const gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r*4.5);gg.addColorStop(0,col+'99');gg.addColorStop(1,col+'00');g.fillStyle=gg;g.beginPath();g.arc(p[0],p[1],r*4.5,0,7);g.fill();
+    g.fillStyle=col;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();
+    if(pl.id==='saturn'){g.strokeStyle=col;g.lineWidth=1.2;g.beginPath();g.ellipse(p[0],p[1],r*2.3,r*0.8,-0.35,0,7);g.stroke()}
+    label(nameOf(pl),p[0]+r+7,p[1]+4,`600 14px ${S.lang==='hi'?DEVA:DISP}`,'#ffe9b8')}
+  moonDraw();sunDraw();
+  // names: bright stars and constellations
+  if(S.names){if(SC.cons){g.save();if('letterSpacing' in g)g.letterSpacing='2px';for(const c of SC.cons){const p=P(c.v);if(!onScreen(p,-20)||c.v[2]<0.02)continue;const rk=c.c.r;if(rk>2&&S.fov>80)continue;
+        const t=S.lang==='hi'&&c.c.hi?c.c.hi:String(c.c.n).replace(/\s/g,' ').toUpperCase();label(t,p[0],p[1],`${rk===1?600:500} ${rk===1?12.5:11.5}px ${S.lang==='hi'?DEVA:DISP}`,`rgba(158,231,255,${rk===1?0.62:0.42})`,'center')}g.restore()}
+    for(const s of SC.named){const p=P(s.v);if(!onScreen(p,0)||s.alt<-1)continue;label(nameOf(s),p[0]+7,p[1]-5,`500 12.5px ${S.lang==='hi'?DEVA:SANS}`,'rgba(231,237,243,.78)')}}
+  groundDraw(sa);
+  if(tg)targetDraw(tg,ts);
+  drawArrowIfNeeded(tg);}
+function moonDraw(){const m=SC.moon,p=P(m.v);if(!onScreen(p,40))return;const r=Math.max(9,K*2*Math.tan(0.26*D)*1.0);
+  // the lit side faces the Sun: find the screen direction from the Moon towards the Sun
+  const sv=SC.sun.v,a=m.v,d=SG.dot(a,sv);let u=[sv[0]-d*a[0],sv[1]-d*a[1],sv[2]-d*a[2]];const n=Math.hypot(...u)||1;u=u.map(x=>x/n);
+  const q=[0,1,2].map(i=>Math.cos(2*D)*a[i]+Math.sin(2*D)*u[i]),pq=P(q),ang=pq?Math.atan2(pq[1]-p[1],pq[0]-p[0]):0,k=m.k;
+  const gg=g.createRadialGradient(p[0],p[1],r*0.8,p[0],p[1],r*4);gg.addColorStop(0,`rgba(255,246,222,${0.18+0.3*k})`);gg.addColorStop(1,'rgba(255,246,222,0)');g.fillStyle=gg;g.beginPath();g.arc(p[0],p[1],r*4,0,7);g.fill();
+  g.save();g.translate(p[0],p[1]);g.rotate(ang);g.fillStyle='#1b2232';g.beginPath();g.arc(0,0,r,0,7);g.fill();
+  g.fillStyle='#fff3d6';g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2,false);const rx=r*Math.abs(1-2*k);
+  if(k>=0.5)g.ellipse(0,0,rx,r,0,Math.PI/2,3*Math.PI/2,false);else g.ellipse(0,0,rx,r,0,Math.PI/2,-Math.PI/2,true);g.fill();g.restore();
+  label(nameOf(m),p[0]+r+8,p[1]+4,`600 14px ${S.lang==='hi'?DEVA:DISP}`,'#fff3d6')}
+function sunDraw(){const s=SC.sun,p=P(s.v);if(!onScreen(p,60))return;const r=Math.max(10,K*2*Math.tan(0.27*D));
+  const gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r*5);gg.addColorStop(0,'rgba(255,236,170,.9)');gg.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gg;g.beginPath();g.arc(p[0],p[1],r*5,0,7);g.fill();
+  g.fillStyle='#fff1c2';g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();
+  g.save();g.strokeStyle='#ff6b5e';g.lineWidth=3;g.setLineDash([7,5]);g.beginPath();g.arc(p[0],p[1],r+16,0,7);g.stroke();g.setLineDash([]);
+  g.beginPath();g.moveTo(p[0]-(r+16)*0.707,p[1]+(r+16)*0.707);g.lineTo(p[0]+(r+16)*0.707,p[1]-(r+16)*0.707);g.stroke();g.restore();
+  label(S.lang==='hi'?'सूर्य — कभी सीधे न देखें':'SUN — NEVER LOOK AT IT',p[0],p[1]+r+36,`700 13px ${S.lang==='hi'?DEVA:DISP}`,'#ffb3ab','center')}
+function groundDraw(sa){const pts=[];for(let z=0;z<=360;z+=2){const v=SG.vecAA(0,z),x=SG.dot(v,CAM.r),y=SG.dot(v,CAM.u),f=SG.dot(v,CAM.f);let m;
+    if(f<-0.9){const n=Math.hypot(x,y)||1;m=40*Math.max(W,H)/n}else m=2*K/(1+f);pts.push([W/2+m*x,CY-m*y])}
+  const nz=[0,0,-1],fz=SG.dot(nz,CAM.f);let inside;
+  if(fz<-0.9)inside=false;else{const np=SG.project(nz,CAM,K,W/2,CY)||(()=>{const m=2*K/(1+fz);return [W/2+m*SG.dot(nz,CAM.r),CY-m*SG.dot(nz,CAM.u)]})();
+    inside=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>np[1])!==(yj>np[1])&&np[0]<(xj-xi)*(np[1]-yi)/(yj-yi)+xi)inside=!inside}}
+  g.save();g.beginPath();if(!inside){g.rect(-10,-10,W+20,H+20)}pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
+  g.fillStyle=sa>-6?'rgba(10,16,20,.97)':'rgba(5,8,12,.985)';g.fill('evenodd');
+  g.strokeStyle='rgba(158,231,255,.55)';g.lineWidth=1.3;g.beginPath();let on=false;for(const [x,y] of pts){if(x<-W||x>2*W||y<-H||y>2*H){on=false;continue}on?g.lineTo(x,y):g.moveTo(x,y);on=true}g.stroke();g.restore();
+  // compass letters just under the horizon, ticks every 15°
+  const L=['N','NE','E','SE','S','SW','W','NW'];g.textAlign='center';
+  for(let z=0;z<360;z+=15){const p=P(SG.vecAA(0,z));if(!onScreen(p,30))continue;const mj=z%45===0;
+    g.strokeStyle=mj?'rgba(158,231,255,.8)':'rgba(158,231,255,.35)';g.lineWidth=mj?2:1;const q=P(SG.vecAA(mj?-1.6:-0.8,z));if(q){g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}
+    if(mj){const t=L[z/45],pp=P(SG.vecAA(-4.2,z));if(pp){g.font=`700 ${t.length>1?15:19}px ${DISP}`;g.fillStyle=t==='N'?'#ff8f80':'#dfe9f2';g.fillText(t,pp[0],pp[1]+6)}}}}
+function targetDraw(o,ts){const p=P(o.v);if(!onScreen(p,0))return;const pulse=RM.matches?0:(Math.sin((ts||0)/380)+1)/2,r=22+pulse*6;
+  g.save();g.strokeStyle=`rgba(232,196,106,${0.9-pulse*0.4})`;g.lineWidth=2.2;g.beginPath();g.arc(p[0],p[1],r,0,7);g.stroke();
+  g.strokeStyle='rgba(232,196,106,.35)';g.lineWidth=1;g.beginPath();g.arc(p[0],p[1],r+9,0,7);g.stroke();g.restore()}
+let ARROW=null;
+function drawArrowIfNeeded(o){ARROW=null;if(!o)return;const p=P(o.v);if(onScreen(p,-30))return;
+  const x=SG.dot(o.v,CAM.r),y=SG.dot(o.v,CAM.u),a=Math.atan2(-y,x),cx=W/2,cy=S.mode==='walk'?H*0.36:H/2,rx=W/2-34,ry=S.mode==='walk'?H*0.36-110:H/2-92;
+  const ex=cx+Math.cos(a)*rx,ey=cy+Math.sin(a)*Math.max(50,ry);ARROW=[ex,ey];
+  g.save();g.translate(ex,ey);g.fillStyle='rgba(7,11,19,.8)';g.beginPath();g.arc(0,0,24,0,7);g.fill();g.strokeStyle='#e8c46a';g.lineWidth=2;g.stroke();
+  g.rotate(a);g.fillStyle='#e8c46a';g.beginPath();g.moveTo(12,0);g.lineTo(-6,-9);g.lineTo(-2,0);g.lineTo(-6,9);g.closePath();g.fill();g.restore();
+  const t=nameOf(o),tx=Math.max(50,Math.min(W-50,ex-Math.cos(a)*44)),ty=Math.max(24,Math.min(H-24,ey-Math.sin(a)*40+4));
+  g.font=`600 13px ${S.lang==='hi'?DEVA:DISP}`;g.textAlign='center';g.fillStyle='#f3e2b3';g.fillText(t,tx,ty)}
+
+// ---- every named thing: reticle, search and the walk all use this list ----
+function allObjs(){if(!SC)return [];const a=[SC.moon,SC.sun,...SC.planets,...SC.named,...SC.hard];
+  if(SC.cons)for(const c of SC.cons)a.push({id:c.id,type:'con',name:String(c.c.n).replace(/\s/g,' '),en:String(c.c.en).replace(/\s/g,' '),hi:c.c.hi,rank:c.c.r,v:c.v,...SG.aaOf(c.v)});
+  else a.push(...SC.easy);return a}
+function findObj(id){return allObjs().find(o=>o.id===id)||null}
+function describe(o){const up=`${Math.round(o.alt)}° up`,dn=o.alt<0;const where=dn?`below the horizon, ${SG.dir(o.az)}`:`${up}, ${SG.dir(o.az)}`;
+  if(o.type==='sun')return {n:'The Sun',i:'Never look at the Sun, even through clouds',warn:true};
+  if(o.type==='moon')return {n:'The Moon',i:`${cap(SG.phaseWords(o.k,o.el))} · ${where}`};
+  if(o.type==='planet'){const upP=SC.planets.filter(p=>p.alt>0).sort((a,b)=>a.mag-b.mag);return {n:o.name,i:`${upP[0]===o?'Brightest planet tonight':'Planet'} · ${where}`}}
+  if(o.type==='star')return {n:o.name,i:`${o.name==='Sirius'?'Brightest star of the night':o.name==='Polaris'?'The North Star':'Bright star in '+o.con} · ${o.ly>=100?Math.round(o.ly/10)*10:o.ly} light-years · ${where}`};
+  if(o.type==='hard')return {n:cap(o.name),i:`A harder find · ${where}`};
+  return {n:o.name,i:`${o.en&&o.en!==o.name?'The '+o.en+' · ':o.mean?cap(o.mean)+' · ':''}constellation · ${where}`}}
+function underReticle(){if(!SC)return null;const f=CAM.f,th=Math.max(3,S.fov*0.065);let best=null,bd=th;
+  for(const o of [SC.sun,SC.moon,...SC.planets,...SC.named,...SC.hard]){const d=SG.sep(f,o.v)-(o.type==='sun'?4:0);if(d<bd){bd=d;best=o}}
+  if(best)return best;if(SG.aaOf(f).alt<-1)return {type:'ground'};
+  let c=null,cd=16;for(const o of allObjs().filter(o=>o.type==='con')){const d=SG.sep(f,o.v);if(d<cd){cd=d;c=o}}return c}
+let lastRet='';
+function reticle(){const o=underReticle(),a=SG.aaOf(CAM.f);let n='',i='',warn=false,hit=false;
+  if(!o){n='Open sky';i=`${Math.round(a.alt)}° up, ${SG.dir(a.az)}`}
+  else if(o.type==='ground'){n='The ground';i=`Tilt up to the sky · facing ${SG.dir(a.az)}`}
+  else{const d=describe(o);n=S.lang==='hi'&&o.type!=='con'&&o.type!=='hard'?nameOf(o)+' · '+d.n:d.n;i=d.i;warn=!!d.warn;hit=o.type!=='con'}
+  const k=n+'|'+i;if(k!==lastRet){lastRet=k;$('rName').textContent=n;$('rInfo').textContent=i;$('rlab').classList.toggle('warn',warn);$('ret').classList.toggle('hit',hit)}
+  const w=S.mode==='walk';$('rlab').hidden=w;$('ret').hidden=w}
+
+// ---- text for screen readers: what is in view, at most once a second ----
+let lastTxt=0;
+function textEquivalent(now){if(now-lastTxt<1000||!SC)return;lastTxt=now;const a=SG.aaOf(CAM.f),seen=[];
+  for(const o of [SC.moon,SC.sun,...SC.planets,...SC.named])if(o.alt>0&&SG.sep(CAM.f,o.v)<S.fov*0.6)seen.push(o.type==='moon'?'the Moon':o.type==='sun'?'the Sun (never look at it)':o.name);
+  if(SC.cons)for(const c of SC.cons)if(c.c.r===1&&SG.aaOf(c.v).alt>0&&SG.sep(CAM.f,c.v)<S.fov*0.45)seen.push(String(c.c.n).replace(/\s/g,' '));
+  const s=`Sky view over ${SC.place.n}, looking ${SG.dir(a.az)}, ${Math.round(a.alt)}° up. ${seen.length?'In view: '+seen.slice(0,10).join(', ')+'.':'Nothing bright in view.'}`;
+  if(cv.getAttribute('aria-label')!==s){cv.setAttribute('aria-label',s);$('skyText').textContent=s}}
+
+// ---- the loop: redraw only when something changed ----
+let lastT=0;
+function frame(ts){const dt=Math.min(0.1,(ts-lastT)/1000||0.016);lastT=ts;refresh(false);
+  const s=S.sens;let moving=false;
+  if(s.on&&s.got&&s.qt){s.q=s.q?SG.slerp(s.q,s.qt,1-Math.exp(-dt/0.09)):s.qt;CAM=SG.camOfMatrix(SG.matOf(s.q));moving=true}
+  else if(S.glide){const gl=S.glide,f=Math.min(1,(ts-gl.t0)/gl.ms),e=f<0.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;
+    S.view.az=norm(gl.a0+gl.da*e);S.view.alt=gl.h0+(gl.h1-gl.h0)*e;if(f>=1){S.glide=null;if(gl.done)gl.done()}moving=true;CAM=SG.camLook(S.view.az,S.view.alt)}
+  else CAM=SG.camLook(S.view.az,S.view.alt);
+  if(moving||DIRTY||S.target){draw(ts);reticle();DIRTY=false}
+  walkTick(ts);textEquivalent(ts);requestAnimationFrame(frame)}
+function glideTo(o,done){const a=SG.aaOf(o.v),h1=Math.max(-5,Math.min(80,a.alt)),da=((a.az-S.view.az+540)%360)-180;
+  const far=Math.hypot(da,h1-S.view.alt);S.glide={t0:performance.now(),ms:RM.matches?1:Math.min(2400,700+far*12),a0:S.view.az,da,h0:S.view.alt,h1,done}}
+
+// ---- look around by dragging, pinching, the wheel or the keys ----
+const ptrs=new Map();let pinch0=0,fov0=70,dragged=false;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);dragged=false;cv.classList.add('grab');
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);fov0=S.fov}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const [px,py]=ptrs.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0>0)setFov(fov0*pinch0/d);return}
+  if(Math.abs(dx)+Math.abs(dy)>0)dragged=true;const dpp=S.fov/Math.min(W,H);
+  if(S.sens.on&&S.sens.got){setNudge(S.sens.nudge-dx*dpp);return}
+  S.glide=null;S.view.az=norm(S.view.az-dx*dpp);S.view.alt=Math.max(-20,Math.min(89.9,S.view.alt+dy*dpp));DIRTY=true});
+const up=e=>{ptrs.delete(e.pointerId);if(!ptrs.size)cv.classList.remove('grab');pinch0=0;
+  if(!dragged&&ARROW&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(x-ARROW[0],y-ARROW[1])<34&&!(S.sens.on&&S.sens.got)){const o=findObj(S.target);if(o)glideTo(o)}}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();setFov(S.fov*Math.exp(e.deltaY*0.0012))},{passive:false});
+cv.addEventListener('keydown',e=>{const st=5*S.fov/70,m={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,st],ArrowDown:[0,-st]}[e.key];
+  if(m&&!(S.sens.on&&S.sens.got)){e.preventDefault();S.glide=null;S.view.az=norm(S.view.az+m[0]);S.view.alt=Math.max(-20,Math.min(89.9,S.view.alt+m[1]));DIRTY=true}
+  else if(e.key==='+'||e.key==='='){e.preventDefault();setFov(S.fov/1.15)}else if(e.key==='-'){e.preventDefault();setFov(S.fov*1.15)}});
+function setFov(f){S.fov=Math.max(20,Math.min(120,f));$('zoom').value=String(Math.round(S.fov));$('zOut').textContent=`${Math.round(S.fov)}° across`;DIRTY=true}
+function setNudge(n){S.sens.nudge=Math.max(-30,Math.min(30,Math.round(n*2)/2));$('nudge').value=String(S.sens.nudge);$('nOut').textContent=`${S.sens.nudge>0?'+':''}${S.sens.nudge}°`;S.sens.hasOff=S.sens.kind==='ios'?S.sens.hasOff:S.sens.hasOff;DIRTY=true}
+
+// ---- the phone's sensors ----
+let toastT=0;
+function toast(msg,ms){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||4200)}
+const scrAngle=()=>{try{if(screen.orientation&&typeof screen.orientation.angle==='number')return screen.orientation.angle}catch(e){}return typeof window.orientation==='number'?window.orientation:0};
+function onOri(e){const s=S.sens;if(e.alpha==null||e.beta==null||e.gamma==null)return;let a=+e.alpha;
+  const hd=e.webkitCompassHeading;
+  if(typeof hd==='number'&&isFinite(hd)&&hd>=0){const o=SG.compassOffset(hd,a);if(!s.hasOff){s.off=o;s.hasOff=true}else{const d=((o-s.off+540)%360)-180;s.off=norm(s.off+d*0.08)}s.kind='ios'}
+  else if(e.absolute===true||e.type==='deviceorientationabsolute'){s.off=0;s.kind='abs'}
+  else{s.kind='rel';if(!s.hasOff){const c=SG.aaOf(SG.camOfMatrix(SG.devMatrix(a,e.beta,e.gamma,scrAngle())).f);s.off=norm(c.az-S.view.az);s.hasOff=true}}
+  const decl=s.kind==='rel'?0:s.decl,M=SG.devMatrix(SG.trueAlpha(a,s.off,decl,s.nudge),+e.beta,+e.gamma,scrAngle());
+  s.qt=SG.quatOf(M);if(!s.got){s.got=true;onSensorsLive()}}
+let evName='';
+async function startCompass(){const s=S.sens;$('ovStart').hidden=true;
+  if(!('DeviceOrientationEvent' in window)){noSensors('This device has no motion sensors, so drag the sky to look around.');return}
+  try{if(typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){noSensors('Motion access is off, so drag the sky to look around. You can allow Motion & Orientation for this site in your browser settings.');return}}}
+  catch(e){noSensors('Motion access could not be turned on here, so drag the sky to look around.');return}
+  evName='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';
+  s.on=true;s.got=false;s.hasOff=false;s.q=null;window.addEventListener(evName,onOri,true);$('bCompass').classList.add('on');$('bCompass').setAttribute('aria-label','Stop using the compass');
+  toast('Hold the phone up and point it at the sky…',2600);
+  setTimeout(()=>{if(s.on&&!s.got){stopCompass();noSensors('No compass readings came through, so drag the sky to look around.')}},1800)}
+function stopCompass(){const s=S.sens;if(evName)window.removeEventListener(evName,onOri,true);if(s.on&&s.got){const a=SG.aaOf(CAM.f);S.view.az=a.az;S.view.alt=Math.max(-20,Math.min(89.9,a.alt))}
+  s.on=false;s.got=false;$('bCompass').classList.remove('on');$('bCompass').setAttribute('aria-label',"Use the phone's compass");refresh(true)}
+function noSensors(msg){S.sens.on=false;$('bCompass').classList.remove('on');toast(msg,5200)}
+function onSensorsLive(){const s=S.sens;refresh(true);
+  toast(s.kind==='rel'?'This phone gives tilt but no compass: drag sideways to line the sky up with a star you know.':'Compass on. If the stars look shifted, drag sideways to nudge them into place.',4600)}
+$('bCompass').addEventListener('click',()=>{S.sens.on?stopCompass():startCompass()});
+$('bStart').addEventListener('click',startCompass);
+$('bDrag').addEventListener('click',()=>{$('ovStart').hidden=true;cv.focus();toast('Drag to look around. Pinch or scroll to zoom.',3600)});
+const touchy=('ontouchstart' in window||navigator.maxTouchPoints>0)&&'DeviceOrientationEvent' in window;
+if(touchy)$('ovStart').hidden=false;
+
+// ---- search: an arrow at the edge leads the way ----
+function buildSearch(){const seen=new Set(),opts=[];for(const o of allObjs()){const n=o.type==='moon'?'Moon':o.type==='sun'?'Sun':cap(o.name);if(seen.has(n))continue;seen.add(n);opts.push(n);if(o.en&&o.en!==o.name&&!seen.has(o.en)){seen.add(o.en);opts.push(o.en)}}
+  const h=opts.map(n=>`<option value="${gpEsc(n)}"></option>`).join('');if($('qList').innerHTML!==h)$('qList').innerHTML=h}
+function search(q){q=String(q||'').trim().toLowerCase().replace(/^the /,'');if(!q)return;const all=allObjs(),nm=o=>[o.type==='moon'?'moon':o.type==='sun'?'sun':o.name.toLowerCase().replace(/^the /,''),(o.en||'').toLowerCase(),o.hi||'',o.id.toLowerCase()];
+  const o=all.find(o=>nm(o).some(n=>n===q))||all.find(o=>nm(o).some(n=>n&&n.startsWith(q)))||all.find(o=>nm(o).some(n=>n&&n.includes(q)));
+  if(!o){toast(`Nothing called “${q}” in this sky. Try a planet, a bright star or a constellation.`);return}
+  S.target=o.id;const d=describe(o);
+  if(o.type==='sun'){toast('That is the Sun: never look at it. It is marked with a red ring.',5000)}
+  else if(o.alt<0)toast(`${d.n} is below the horizon now, towards the ${SG.dir(o.az)}. Try another time in More options.`,5200);
+  else toast(S.sens.on&&S.sens.got?`Follow the gold arrow to ${d.n}.`:`${d.n}: ${Math.round(o.alt)}° up, ${SG.dir(o.az)}.`,3800);
+  if(!(S.sens.on&&S.sens.got)&&o.alt>-5)glideTo(o);DIRTY=true}
+$('q').addEventListener('change',()=>search($('q').value));
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search($('q').value);$('q').blur()}});
+
+// ---- Sky Walk ----
+const WK={stops:[],i:0,playing:false,found:new Set(),visited:new Set(),phase:'idle',tEnd:0,speakId:0,built:'',when:0,saved:false};
+function buildWalk(){const p=place(),base=$('when').value==='now'?SG.darkFrom(Date.now(),p.lat,p.lon):{t:when(),now:true};
+  WK.when=base.t;WK.stops=SG.tour(base.t,p.lat,p.lon,{place:p.n});WK.i=0;WK.found=new Set();WK.visited=new Set();WK.saved=false;WK.built=p.n+'|'+$('when').value;
+  // the walk's own moment drives the sky while it runs
+  if(!base.now||$('when').value!=='now')toast(`The Sun is still up, so this walk is for ${fmtT(base.t,p.tz)} tonight.`,5200);
+  $('dots').innerHTML=WK.stops.map(()=>'<i></i>').join('')}
+function walkSky(){if(S.mode==='walk'&&WK.when)refresh(true)}
+function showStop(i,glide){if(!WK.stops.length)return;WK.i=Math.max(0,Math.min(WK.stops.length-1,i));const st=WK.stops[WK.i];
+  walkSky();const o=findObj(st.id)||st;S.target=o.id;
+  $('capK').textContent=`Stop ${WK.i+1} of ${WK.stops.length}${st.type==='hard'?' · challenge':''}`;
+  $('capW').textContent=`${Math.round(st.alt)}° up · ${SG.dir(st.az)}`;
+  $('capT').textContent=st.type==='moon'?'The Moon':cap(st.name);$('capP').textContent=st.say;$('stepN').textContent=`${WK.i+1} / ${WK.stops.length}`;
+  [...$('dots').children].forEach((d,j)=>{d.className=j===WK.i?'cur':WK.found.has(WK.stops[j].id)?'found':WK.visited.has(j)?'done':'';d.style.removeProperty('--p')});
+  WK.visited.add(WK.i);
+  if(!(S.sens.on&&S.sens.got)&&glide!==false)glideTo(o,()=>{WK.found.add(st.id);markDots()});
+  if(WK.playing)speakStop();else{WK.phase='idle'}DIRTY=true}
+function markDots(){[...$('dots').children].forEach((d,j)=>{if(j!==WK.i)d.className=WK.found.has(WK.stops[j].id)?'found':WK.visited.has(j)?'done':''})}
+const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function';
+function pickVoice(){if(!canSpeak)return null;const vs=speechSynthesis.getVoices()||[],nl=(navigator.language||'en').toLowerCase();
+  return vs.find(v=>v.lang&&v.lang.toLowerCase()===nl&&nl.startsWith('en'))||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en-in'))||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'))||null}
+function speakStop(){const st=WK.stops[WK.i],id=++WK.speakId;WK.phase='speak';
+  const after=()=>{if(id!==WK.speakId||!WK.playing)return;WK.phase='dwell';WK.tEnd=performance.now()+st.dwell*1000};
+  if(canSpeak){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(st.say),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en';u.rate=0.95;u.onend=after;u.onerror=after;speechSynthesis.speak(u);return}catch(e){}}
+  setTimeout(after,st.say.split(' ').length*380)}
+function walkTick(now){if(S.mode!=='walk'||!WK.stops.length)return;const st=WK.stops[WK.i],cur=$('dots').children[WK.i];
+  if(S.sens.on&&S.sens.got){const o=findObj(st.id);if(o&&SG.sep(CAM.f,o.v)<Math.max(4,S.fov*0.07)&&!WK.found.has(st.id)){WK.found.add(st.id);toast(`Found ${st.type==='moon'?'the Moon':cap(st.name)}!`,1800)}}
+  if(WK.phase==='dwell'&&cur){const left=WK.tEnd-now,p=Math.max(0,Math.min(100,100-left/(st.dwell*10)));cur.style.setProperty('--p',p.toFixed(1)+'%');if(left<=0){WK.phase='idle';nextStop()}}}
+function nextStop(){if(WK.i>=WK.stops.length-1){endWalk();return}showStop(WK.i+1)}
+function setPlaying(on){WK.playing=on;$('wPlay').setAttribute('aria-label',on?'Pause the Sky Walk':'Play the Sky Walk with voice');
+  $('wPlayIc').innerHTML=on?'<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>':'<path d="M8 5.5v13l11-6.5z"/>';
+  if(on)speakStop();else{WK.speakId++;WK.phase='idle';if(canSpeak)try{speechSynthesis.cancel()}catch(e){}const c=$('dots').children[WK.i];if(c)c.style.removeProperty('--p')}}
+function endWalk(){setPlaying(false);const p=place(),n=WK.found.size||WK.visited.size,names=WK.stops.filter(s=>WK.found.has(s.id)).map(s=>s.type==='moon'?'Moon':cap(s.name).replace(/^The /,''));
+  $('endN').textContent=String(n);$('endH').textContent=n===1?'thing found tonight':'things found tonight';
+  $('endL').innerHTML=names.map(x=>`<li>${gpEsc(x)}</li>`).join('');
+  let st=SG.parseStore(null);try{st=SG.parseStore(localStorage.getItem(SG.KEY))}catch(e){}
+  if(!WK.saved){st=SG.addNight(st,dayKey(WK.when,p.tz),n);try{localStorage.setItem(SG.KEY,JSON.stringify(st));WK.saved=true}catch(e){}}
+  const nights=Object.keys(st.n).length,total=Object.values(st.n).reduce((a,b)=>a+b,0);
+  $('endS').textContent=nights>1?`${nights} nights of sky walks so far, ${total} finds in all.`:'Your first Sky Walk on this phone. Come back another night: the sky changes.';
+  $('ovEnd').hidden=false;$('cap').hidden=true;$('bAgain').focus()}
+$('wPlay').addEventListener('click',()=>setPlaying(!WK.playing));
+$('wNext').addEventListener('click',()=>{WK.speakId++;nextStop()});
+$('wBack').addEventListener('click',()=>{WK.speakId++;showStop(WK.i-1)});
+$('bAgain').addEventListener('click',()=>{$('ovEnd').hidden=true;$('cap').hidden=false;buildWalk();showStop(0)});
+$('bToPoint').addEventListener('click',()=>setMode('point'));
+
+// ---- modes ----
+function setMode(m){S.mode=m;$('mPoint').setAttribute('aria-pressed',m==='point');$('mWalk').setAttribute('aria-pressed',m==='walk');
+  $('srch').hidden=m==='walk';$('walkctl').hidden=m!=='walk';$('ovEnd').hidden=true;
+  if(m==='walk'){$('ovStart').hidden=true;$('cap').hidden=false;if(WK.built!==place().n+'|'+$('when').value||!WK.stops.length)buildWalk();
+    if(!WK.stops.length){$('capK').textContent='Sky Walk';$('capT').textContent='Nothing to walk to';$('capP').textContent='Nothing bright is high enough over this place at this time. Try another time in More options.';$('capW').textContent=''}else showStop(WK.i)}
+  else{setPlaying(false);$('cap').hidden=true;S.target=null;refresh(true)}
+  DIRTY=true}
+$('mPoint').addEventListener('click',()=>setMode('point'));$('mWalk').addEventListener('click',()=>setMode('walk'));
+
+// ---- more options ----
+$('city').addEventListener('change',()=>{$('placeTxt').hidden=true;WK.built='';refresh(true);if(S.mode==='walk')setMode('walk')});
+$('when').addEventListener('change',()=>{WK.built='';refresh(true);if(S.mode==='walk')setMode('walk')});
+const setLang=l=>{S.lang=l;$('lEn').setAttribute('aria-pressed',l==='en');$('lHi').setAttribute('aria-pressed',l==='hi');lastRet='';DIRTY=true};
+$('lEn').addEventListener('click',()=>setLang('en'));$('lHi').addEventListener('click',()=>setLang('hi'));
+$('oLines').addEventListener('change',e=>{S.lines=e.target.checked;DIRTY=true});$('oNames').addEventListener('change',e=>{S.names=e.target.checked;DIRTY=true});$('oGrid').addEventListener('change',e=>{S.grid=e.target.checked;DIRTY=true});
+$('zoom').addEventListener('input',e=>setFov(+e.target.value));
+$('nudge').addEventListener('input',e=>setNudge(+e.target.value));$('nReset').addEventListener('click',()=>setNudge(0));
+$('bNight').addEventListener('click',()=>{S.night=!S.night;document.documentElement.classList.toggle('nv',S.night);$('bNight').setAttribute('aria-pressed',S.night)});
+setFov(70);setNudge(0);
+
+// ---- checks table ----
+(()=>{const tb=document.querySelector('#guidechk tbody');let rows;try{rows=SG.checks()}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+  tb.innerHTML=rows.map(([c,e,v,p])=>`<tr><td>${gpEsc(c)}</td><td>${gpEsc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${gpEsc(v)}</td></tr>`).join('')})();
+
+// ---- first view: towards the brightest thing that is up ----
+function firstLook(){const p=place(),sc=SG.scene(Date.now(),p.lat,p.lon,null),c=[sc.moon,...sc.planets,...sc.named].filter(o=>o.alt>12&&o.alt<70).sort((a,b)=>(a.mag??9)-(b.mag??9))[0];
+  if(c){S.view.az=norm(c.az+8);S.view.alt=Math.max(18,Math.min(55,c.alt+4))}else{S.view.az=p.lat>=0?180:0;S.view.alt=35}}
+firstLook();resize();refresh(true);requestAnimationFrame(frame);
+
+// ---- the star catalogue (same pattern as postcard.html) ----
+const SKY_INLINE={"about":"Stars: Yale Bright Star Catalogue 5th rev. ed. (public domain), naked-eye to magnitude 5.0 plus fainter figure stars. Figures and names: d3-celestial by Olaf Frohn (BSD 3-Clause). Built by tools/build_sky.py.","s":[[1.33,-5.71,4.61,1.04],[2.1,29.09,2.06,-0.11],[2.29,59.15,2.27,0.34],[2.35,-45.75,3.88,1.03],[2.82,-15.47,4.89,0.49],[3.31,15.18,2.83,-0.23],[3.65,20.21,4.8,1.57],[3.66,-18.93,4.44,1.66],[4.27,38.68,4.61,0.06],[4.58,36.79,4.52,0.05],[4.86,-8.82,3.56,1.22],[5.02,-64.87,4.23,0.58],[6.44,-77.25,2.8,0.62],[6.57,-42.31,2.39,1.09],[6.55,-43.68,3.94,0.17],[6.98,-33.01,4.81,1.64],[7.94,54.52,4.73,-0.1],[7.85,-48.8,4.77,0.02],[7.89,-62.96,4.37,-0.07],[7.89,-62.97,4.54,0.15],[8.25,62.93,4.16,0.14],[9.24,53.9,3.66,-0.2],[9.22,33.72,4.36,-0.14],[9.64,29.31,4.37,0.87],[9.83,30.86,3.27,1.28],[10.13,56.54,2.23,1.17],[10.52,50.51,4.8,-0.11],[10.33,-46.09,4.59,0.97],[10.87,47.02,4.94,0.18],[10.9,-17.99,2.04,1.02],[10.84,-57.46,4.36,0.0],[11.18,48.28,4.54,-0.07],[11.05,-10.61,4.76,1.01],[11.83,24.27,4.06,1.12],[12.28,57.82,3.44,0.57],[12.21,50.97,4.89,-0.11],[12.17,7.58,4.43,1.5],[12.45,41.08,4.53,-0.15],[13.27,61.12,4.82,0.53],[13.25,-1.14,4.77,1.57],[13.75,58.97,4.83,1.21],[14.18,60.72,2.47,-0.15],[14.17,59.18,4.63,0.96],[14.19,38.5,3.87,0.13],[14.3,23.42,4.42,0.94],[14.65,-29.36,4.31,-0.16],[17.19,86.26,4.25,1.21],[15.74,7.89,4.28,0.96],[16.52,-46.72,3.31,0.89],[17.15,-10.18,3.45,1.16],[17.38,47.24,4.25,-0.07],[17.43,35.62,2.06,1.58],[17.1,-55.25,3.92,-0.08],[17.78,55.15,4.33,0.17],[17.86,21.03,4.66,1.03],[17.91,30.09,4.51,1.09],[18.44,24.58,4.65,1.04],[18.43,7.58,5.24,0.32],[18.8,-45.53,4.96,0.58],[18.94,-68.88,4.86,0.47],[20.02,58.23,4.98,0.68],[19.87,27.26,4.76,0.03],[20.59,45.53,4.88,1.08],[21.48,68.13,4.74,1.05],[21.01,-8.18,3.6,1.06],[21.45,60.24,2.68,0.13],[21.41,-14.6,4.9,1.23],[21.91,45.41,4.83,0.42],[37.95,89.26,2.02,0.6],[22.09,-43.32,3.41,1.57],[22.55,6.14,4.84,1.37],[22.87,15.35,3.62,0.97],[22.81,-49.07,3.95,0.99],[23.48,59.23,4.71,1.0],[24.2,41.41,4.09,0.54],[24.5,48.63,3.57,1.28],[24.84,44.39,4.98,0.89],[24.43,-57.24,0.46,-0.16],[25.14,40.58,4.94,-0.09],[25.45,42.61,4.95,0.62],[25.36,5.49,4.44,1.36],[25.91,50.69,4.07,-0.04],[25.68,-3.69,4.99,1.38],[26.02,-15.94,3.5,0.72],[26.35,9.16,4.26,0.96],[27.4,-10.69,4.67,0.33],[27.87,-10.34,3.73,1.14],[28.6,63.67,3.38,-0.15],[28.27,29.58,3.41,0.49],[28.38,19.3,4.83,null],[28.38,19.29,4.75,-0.04],[29.0,68.69,4.99,-0.1],[28.39,3.19,4.62,0.94],[28.66,20.81,2.64,0.13],[28.41,-46.3,4.41,1.59],[29.17,-22.53,4.85,1.42],[28.99,-51.61,3.7,0.85],[29.48,23.6,4.79,0.28],[28.73,-67.65,4.69,0.95],[29.29,-47.38,4.83,0.88],[30.49,70.91,4.54,0.16],[30.86,72.42,3.98,-0.01],[30.0,-21.08,4.0,1.57],[29.69,-61.57,2.86,0.28],[30.51,2.76,5.23,null],[30.51,2.76,4.33,0.03],[30.97,42.33,2.26,1.37],[30.98,42.33,4.84,0.03],[31.12,-29.3,4.69,-0.17],[31.79,23.46,2.0,1.15],[32.12,37.86,4.82,0.12],[32.39,34.99,3.0,0.14],[32.36,25.94,4.98,0.33],[33.09,30.3,4.94,0.78],[33.31,44.23,4.83,1.48],[33.25,8.85,4.37,0.89],[34.26,34.22,4.87,0.61],[34.33,33.85,4.01,0.02],[34.13,-51.51,3.56,-0.12],[34.84,-2.98,3.04,1.42],[36.41,50.28,4.71,1.53],[35.44,-68.66,4.09,0.03],[37.27,67.4,4.52,0.12],[36.49,-12.29,4.89,-0.03],[37.04,8.46,4.28,-0.06],[36.75,-47.7,4.25,-0.14],[38.02,-15.24,4.75,0.45],[38.46,-28.23,4.9,-0.05],[38.97,5.59,4.86,0.87],[39.35,-52.54,5.31,0.27],[39.87,0.33,4.07,-0.22],[39.89,-11.87,4.84,0.45],[40.56,40.19,4.91,0.59],[39.95,-42.89,4.75,0.06],[40.17,-39.86,4.11,1.02],[41.05,49.23,4.12,0.49],[40.86,27.71,4.66,-0.13],[40.16,-54.55,5.21,0.4],[40.83,3.24,3.47,0.09],[39.9,-68.27,4.11,-0.06],[40.64,-50.8,5.41,0.56],[41.03,-13.86,4.25,-0.14],[41.24,10.11,4.27,0.31],[41.28,-18.57,4.47,0.48],[41.98,29.25,4.51,1.11],[42.67,55.9,3.76,1.68],[41.39,-67.62,4.84,0.06],[42.5,27.26,3.63,-0.1],[42.65,38.32,4.23,0.34],[42.27,-32.41,4.46,0.99],[42.88,35.06,4.53,1.56],[42.76,-21.0,4.75,0.91],[43.56,52.76,3.95,0.74],[43.47,-49.89,4.0,2.11],[42.62,-75.07,4.75,1.33],[44.11,-8.9,3.89,1.11],[44.69,39.66,4.7,0.06],[44.77,35.18,4.93,1.23],[44.92,41.03,5.89,1.44],[44.8,21.34,4.63,0.04],[44.8,21.34,4.63,0.04],[44.93,8.91,4.7,-0.12],[44.57,-40.3,3.24,0.14],[44.57,-40.3,4.35,0.08],[44.7,-64.07,4.99,0.13],[45.57,4.09,2.53,1.64],[46.2,53.51,2.93,0.7],[46.38,56.71,4.76,1.02],[45.6,-23.62,4.09,0.16],[46.29,38.84,3.39,1.65],[47.98,74.39,4.87,0.02],[45.9,-59.74,5.11,0.34],[47.04,40.96,2.12,-0.05],[47.27,49.61,4.05,0.59],[47.37,44.86,3.8,0.98],[47.82,39.61,4.63,1.11],[47.91,19.73,4.35,1.03],[48.02,-28.99,3.87,0.52],[48.73,21.04,4.89,-0.01],[48.96,-8.82,4.8,0.23],[50.0,65.65,4.84,-0.15],[49.68,34.22,4.82,1.49],[49.59,-22.51,4.88,0.9],[49.84,3.37,4.83,0.68],[50.09,29.05,4.47,1.55],[50.36,43.33,4.95,0.04],[49.88,-21.76,3.69,1.62],[49.98,-43.07,4.27,0.71],[51.08,49.86,1.79,0.48],[51.2,9.03,3.6,0.89],[52.01,49.06,4.98,-0.09],[52.27,59.94,4.21,0.41],[51.79,9.73,3.74,-0.09],[52.48,58.88,4.54,0.56],[52.34,49.51,4.67,-0.09],[52.64,48.0,4.36,1.35],[52.72,12.94,4.11,1.12],[52.65,-5.08,4.73,-0.09],[52.34,-62.94,4.72,0.4],[53.23,-9.46,3.73,0.88],[54.12,48.19,4.23,-0.06],[53.45,-21.63,4.27,-0.11],[54.22,0.4,4.28,0.58],[54.27,-40.27,4.58,1.04],[55.73,47.79,3.01,-0.13],[55.59,33.97,4.97,-0.01],[56.51,63.34,4.8,0.8],[56.08,32.29,3.83,0.05],[55.56,-31.94,5.0,-0.16],[56.3,42.58,3.77,0.42],[55.81,-9.76,3.54,0.92],[56.22,24.11,3.7,-0.11],[55.71,-37.31,4.59,1.2],[56.3,24.47,4.3,-0.11],[57.59,71.33,4.63,0.03],[56.46,24.37,3.87,-0.07],[57.38,65.53,4.47,1.88],[56.58,23.95,4.18,-0.06],[56.54,-12.1,4.42,1.63],[56.87,24.11,2.87,-0.09],[56.71,-23.25,4.23,0.42],[56.05,-64.81,3.85,1.13],[57.29,24.05,3.63,-0.09],[57.15,-37.62,4.73,-0.03],[57.36,-36.2,4.17,0.95],[58.53,31.88,2.85,0.12],[59.28,61.11,5.0,1.45],[56.81,-74.24,3.24,1.62],[58.57,-2.95,4.79,0.94],[58.43,-24.61,4.65,-0.13],[59.46,40.01,2.89,-0.18],[59.74,35.79,4.04,0.01],[59.51,-13.51,2.95,1.59],[60.17,12.49,3.47,-0.12],[59.98,-24.02,4.66,-0.13],[59.69,-61.4,4.56,1.62],[60.79,5.99,3.91,0.03],[61.17,22.08,4.36,1.07],[61.65,50.35,4.29,0.02],[60.22,-62.16,4.51,1.65],[60.33,-61.08,4.97,1.42],[62.17,47.71,4.04,-0.03],[62.97,-6.84,4.04,0.33],[62.71,-41.99,4.93,0.33],[63.72,48.41,4.14,0.95],[63.72,40.48,4.71,1.01],[63.48,9.26,4.84,0.8],[63.6,-10.26,4.87,1.17],[63.88,8.89,4.29,-0.06],[64.56,50.3,4.61,0.04],[63.82,-7.65,4.43,0.82],[63.5,-42.29,3.86,1.1],[64.31,20.58,4.94,0.26],[63.61,-62.47,3.35,0.91],[64.01,-51.49,4.25,0.3],[65.1,34.57,4.93,0.94],[64.95,15.63,3.65,0.99],[64.47,-33.8,3.56,-0.12],[65.09,27.35,4.95,1.15],[65.39,46.5,4.85,-0.03],[64.12,-59.3,4.44,1.08],[65.73,17.54,3.76,0.98],[66.02,17.44,4.8,0.15],[66.34,22.29,4.22,0.13],[66.37,17.93,4.29,0.05],[66.58,22.81,4.28,0.26],[66.01,-34.02,3.96,1.49],[66.59,15.62,4.49,0.25],[66.65,14.71,4.69,0.98],[67.11,16.36,4.97,1.13],[67.15,19.18,3.53,1.01],[67.14,15.96,3.84,0.95],[67.17,15.87,3.4,0.18],[67.64,16.19,4.78,0.17],[67.97,-0.04,4.91,1.32],[67.71,-44.95,5.07,-0.19],[68.46,14.84,4.65,0.25],[68.38,-29.77,4.51,0.98],[69.17,41.26,4.25,1.22],[68.98,16.51,0.85,1.54],[68.91,10.16,4.25,0.18],[69.08,-3.35,3.93,-0.21],[68.89,-30.56,3.82,0.98],[68.5,-55.04,3.27,-0.1],[69.54,12.51,4.27,0.12],[69.82,15.92,4.69,0.15],[69.54,-14.3,3.87,1.09],[70.11,-19.67,4.32,1.61],[70.56,22.96,4.28,-0.13],[70.14,-41.86,4.45,0.34],[70.51,-37.14,5.05,0.37],[71.38,-3.25,4.02,-0.15],[72.48,37.49,4.88,1.44],[73.51,66.34,4.29,0.03],[72.46,6.96,3.19,0.45],[72.65,8.9,4.36,0.01],[73.16,36.7,4.78,1.41],[72.8,5.6,3.69,-0.17],[73.13,14.25,4.74,1.84],[73.22,-5.45,4.39,0.25],[73.56,2.44,3.72,-0.18],[74.32,53.75,4.47,-0.02],[73.72,10.15,4.65,0.09],[74.25,33.17,2.69,1.53],[74.09,13.51,4.07,1.15],[74.81,37.89,4.94,0.04],[74.64,1.71,4.47,1.4],[75.85,60.44,4.03,0.92],[75.49,43.82,2.99,0.54],[74.98,-12.54,4.79,0.26],[75.62,41.08,3.75,1.22],[75.36,-7.17,4.81,-0.19],[75.77,21.59,4.64,0.16],[75.36,-20.05,4.91,-0.05],[73.8,-74.94,5.47,1.52],[76.67,51.6,5.0,0.33],[76.14,15.4,4.68,-0.06],[76.63,41.23,3.17,-0.18],[76.1,-35.48,4.55,1.2],[76.37,-22.37,3.19,1.46],[76.86,18.64,5.0,0.65],[76.96,-5.09,2.79,0.13],[76.38,-57.47,4.72,0.52],[77.43,15.6,4.82,0.32],[75.68,-71.31,5.31,1.0],[77.29,-8.75,4.27,-0.19],[78.36,38.48,4.86,0.18],[78.07,-11.87,4.45,-0.1],[78.32,2.86,4.46,1.19],[78.23,-16.21,3.31,-0.11],[78.31,-12.94,4.36,-0.1],[79.17,46.0,0.08,0.8],[78.63,-8.2,0.12,-0.03],[79.54,33.37,4.54,1.27],[79.79,40.1,4.71,0.63],[79.4,-6.84,3.6,-0.11],[79.82,22.1,4.94,0.93],[79.37,-34.9,4.83,1.0],[78.44,-67.19,4.83,1.28],[79.89,-13.18,4.29,-0.26],[80.11,-21.24,4.71,-0.05],[80.44,-0.38,4.73,-0.17],[80.71,3.54,5.0,-0.15],[81.16,37.39,4.99,1.42],[81.11,17.38,4.99,0.53],[80.99,-7.81,4.14,0.96],[81.12,-2.4,3.36,-0.17],[81.19,1.85,4.95,-0.2],[81.28,6.35,1.64,-0.22],[81.57,28.61,1.65,-0.13],[81.91,21.94,4.88,-0.15],[81.71,3.1,4.59,-0.21],[82.06,-20.76,2.84,0.82],[82.43,-1.09,4.71,1.57],[82.7,5.95,4.2,-0.14],[83.18,32.19,4.76,0.34],[83.05,18.59,4.38,2.07],[83.0,-0.3,2.23,-0.22],[82.98,-7.3,4.62,-0.26],[82.8,-35.47,3.87,1.14],[83.18,-17.82,2.58,0.21],[83.7,9.49,4.41,-0.16],[83.78,9.93,3.54,-0.18],[83.76,-6.0,4.78,-0.25],[83.85,-4.84,4.59,-0.19],[83.86,-5.91,2.77,-0.24],[84.05,-1.2,1.7,-0.19],[84.23,9.29,4.09,0.95],[84.41,21.14,3.0,-0.19],[83.41,-62.49,3.76,0.82],[84.69,-2.6,3.81,-0.24],[84.8,4.12,4.57,-0.11],[84.72,-7.21,4.8,0.13],[85.32,16.53,4.86,-0.13],[85.19,-1.94,2.05,-0.21],[85.19,-1.94,4.21,null],[85.21,-1.13,4.95,-0.21],[82.97,-76.34,5.19,1.13],[84.91,-34.07,2.64,-0.12],[85.62,1.47,4.91,1.17],[86.12,-22.45,3.6,0.47],[87.29,39.18,4.52,0.94],[86.74,-14.82,3.55,0.1],[87.25,24.57,4.86,1.01],[86.94,-9.67,2.06,-0.17],[87.39,12.65,4.91,-0.07],[87.76,37.31,4.74,1.62],[87.87,39.15,3.97,1.13],[86.19,-65.74,4.35,0.21],[86.82,-51.07,3.85,0.17],[88.71,55.71,4.99,0.05],[88.33,27.61,4.58,-0.02],[87.83,-20.88,3.81,0.99],[88.11,1.85,4.78,1.38],[87.74,-35.77,3.12,1.16],[87.46,-56.17,4.51,1.1],[88.6,20.28,4.41,0.59],[88.28,-33.8,4.87,-0.15],[88.79,7.41,0.5,1.85],[89.88,54.28,3.72,1.0],[89.5,25.95,4.82,-0.06],[89.1,-14.17,3.71,0.33],[88.87,-37.12,4.97,1.11],[89.88,44.95,1.9,0.03],[89.98,45.94,4.26,1.72],[89.93,37.21,2.62,-0.08],[88.53,-63.09,4.65,1.05],[89.38,-35.28,4.36,-0.18],[90.01,-3.07,4.53,1.22],[89.79,-42.82,3.96,1.14],[90.6,9.65,4.12,0.16],[90.46,-10.6,4.95,-0.12],[91.03,23.26,4.16,0.82],[90.98,20.14,4.63,0.28],[91.25,-16.48,4.93,0.24],[91.54,-14.94,4.67,0.05],[91.89,14.77,4.42,-0.17],[93.01,16.13,4.95,-0.14],[92.98,14.21,4.48,-0.18],[94.71,69.32,4.8,0.03],[92.57,-54.97,4.81,-0.23],[94.48,61.52,4.98,1.83],[93.72,22.51,3.28,1.6],[93.84,29.5,4.35,1.02],[93.71,-6.27,3.98,1.32],[94.91,59.01,4.48,0.01],[94.14,-35.14,4.37,1.0],[92.56,-74.75,5.09,0.72],[95.0,-2.94,4.9,1.6],[95.08,-30.06,3.02,-0.19],[95.74,22.51,2.88,1.64],[96.22,49.29,4.91,1.97],[95.67,-17.96,1.98,-0.23],[95.53,-33.44,3.85,0.88],[95.94,4.59,4.44,0.18],[95.99,-52.7,-0.72,0.15],[97.24,20.21,4.15,-0.13],[97.2,-7.03,4.6,-0.1],[97.04,-32.58,4.48,-0.17],[98.23,7.33,4.5,0.0],[97.96,-23.42,4.33,-0.24],[98.76,-22.96,4.54,-0.05],[99.43,16.4,1.93,0.0],[99.83,42.49,4.79,1.23],[99.17,-19.26,3.95,1.06],[98.74,-52.98,4.39,-0.02],[99.47,-18.24,4.43,1.15],[99.82,-14.15,4.82,1.5],[99.44,-43.2,3.17,-0.11],[100.24,9.9,4.66,-0.25],[99.66,-48.22,4.93,0.87],[101.56,59.44,4.87,0.08],[100.98,25.13,2.98,1.4],[101.0,13.23,4.49,1.16],[101.32,12.9,3.36,0.43],[101.29,-16.72,-1.46,0.0],[101.83,8.04,4.77,1.4],[101.96,2.41,4.47,1.11],[105.02,76.98,4.55,1.36],[102.46,-32.51,3.96,-0.23],[103.2,33.96,3.6,0.1],[102.72,-34.37,4.99,1.38],[102.05,-61.94,3.27,0.21],[102.48,-50.61,2.93,1.2],[102.46,-53.62,4.4,0.92],[104.32,58.42,4.35,0.85],[103.66,13.18,4.65,0.3],[103.39,-20.22,4.83,-0.21],[103.55,-12.04,4.07,1.43],[103.53,-24.18,3.87,1.73],[104.4,45.09,4.9,0.03],[103.91,-20.14,4.68,0.37],[104.03,-14.04,5.0,1.18],[104.03,-17.05,4.37,-0.07],[104.07,-48.72,4.95,1.69],[104.66,-28.97,1.5,-0.21],[105.43,-27.93,3.47,1.73],[105.73,-4.24,4.99,-0.2],[106.03,20.57,3.79,0.79],[105.76,-23.83,3.02,-0.08],[105.94,-15.63,4.12,-0.12],[105.97,-49.58,4.93,0.13],[107.1,-26.39,1.84,0.68],[107.91,39.32,4.9,1.45],[107.79,30.25,4.41,1.26],[107.56,-4.24,4.92,1.03],[107.21,-39.66,4.83,-0.18],[107.97,-0.49,4.15,-0.01],[108.34,16.16,5.0,1.66],[107.19,-70.5,3.78,1.04],[108.14,-46.76,4.49,0.32],[112.77,82.41,4.96,1.66],[108.56,-26.35,4.66,-0.19],[108.31,-45.18,4.89,-0.02],[108.7,-26.77,3.85,-0.17],[108.66,-48.27,4.76,-0.1],[109.52,16.54,3.58,0.11],[109.15,-23.32,4.79,1.71],[109.15,-27.88,4.64,1.6],[109.29,-37.1,2.7,1.62],[110.03,21.98,3.53,0.34],[109.67,-24.56,4.98,-0.15],[109.68,-24.95,4.4,-0.15],[109.58,-36.73,4.66,-0.1],[109.21,-67.96,3.98,0.79],[110.56,-19.02,4.96,-0.04],[111.68,49.21,4.64,-0.02],[111.43,27.8,3.79,1.03],[111.02,-29.3,2.45,-0.08],[111.41,9.28,4.99,1.01],[111.79,8.29,2.9,-0.09],[112.28,31.78,4.18,0.32],[112.04,8.93,4.32,1.43],[112.45,12.01,4.54,1.28],[112.46,-23.02,4.85,0.23],[112.31,-43.3,3.25,1.51],[112.68,-30.96,4.65,0.93],[113.65,31.89,2.88,0.04],[113.65,31.89,1.98,0.03],[113.45,-14.52,4.97,1.41],[113.98,26.9,4.06,1.54],[113.51,-22.3,4.45,0.51],[113.84,-28.37,4.64,-0.11],[114.79,34.58,4.9,0.4],[113.92,-52.53,4.94,1.4],[114.34,-34.97,4.53,-0.09],[114.83,5.23,0.38,0.42],[114.57,-25.36,4.7,-0.11],[115.75,58.71,4.99,0.08],[114.71,-26.8,4.5,-0.17],[114.71,-26.8,4.62,null],[115.1,-15.26,4.94,1.56],[114.86,-38.31,4.84,-0.19],[115.31,-9.55,3.93,1.02],[115.83,28.88,4.28,1.12],[116.11,24.4,3.57,0.93],[116.33,28.03,1.14,1.0],[115.89,-28.41,4.59,1.63],[115.95,-28.95,3.96,0.18],[116.53,18.51,4.88,1.45],[116.31,-37.97,3.61,1.73],[115.45,-72.61,3.95,1.04],[117.02,-25.94,4.5,-0.05],[117.32,-24.86,3.34,1.24],[117.08,-47.08,4.71,1.06],[117.31,-46.37,4.11,-0.18],[118.37,26.77,4.97,0.09],[118.05,-40.58,3.73,1.04],[118.16,-38.86,4.49,-0.19],[118.27,-49.61,4.63,-0.23],[118.33,-48.1,4.24,-0.14],[119.21,-22.88,4.2,0.72],[119.42,-30.33,4.79,0.15],[119.19,-52.98,3.47,-0.18],[119.93,-3.68,4.93,1.21],[119.56,-49.24,4.41,-0.17],[119.97,-18.4,4.61,0.08],[120.31,-1.39,4.68,1.49],[120.57,2.33,4.39,1.25],[120.88,27.79,4.94,1.12],[120.08,-63.57,4.82,-0.17],[120.9,-40.0,2.25,-0.26],[122.11,51.51,4.84,0.05],[121.89,-24.3,2.81,0.43],[122.15,-2.98,4.34,0.97],[122.26,-19.25,4.4,-0.15],[122.37,-47.35,4.27,-0.23],[122.38,-47.34,1.78,-0.22],[122.82,-12.93,4.72,0.95],[122.25,-61.3,4.76,0.43],[121.98,-68.62,4.35,-0.11],[122.84,-39.62,4.45,1.62],[122.86,-42.99,4.75,0.18],[123.33,-15.79,4.99,1.07],[123.37,-35.9,4.78,-0.11],[123.51,-40.35,4.44,1.17],[124.13,9.19,3.52,1.48],[124.64,-36.66,4.45,0.22],[125.71,43.19,4.25,1.55],[125.35,-33.05,4.83,1.45],[125.63,-48.49,4.82,-0.15],[125.63,-59.51,1.86,1.28],[126.41,-3.91,3.9,-0.02],[124.63,-76.92,4.07,0.39],[127.57,60.72,3.36,0.84],[125.16,-77.48,4.35,1.16],[126.43,-66.14,3.77,1.13],[127.36,-44.73,4.99,-0.16],[130.05,64.33,4.6,1.17],[129.41,5.7,4.16,0.0],[128.83,-58.01,4.86,1.0],[129.69,3.34,4.44,1.21],[129.41,-42.99,4.14,0.11],[130.01,-12.48,4.98,1.42],[129.93,-29.56,4.89,0.9],[130.03,-35.31,3.97,0.94],[130.43,-15.94,4.88,1.06],[130.16,-46.65,3.84,0.71],[130.07,-52.92,3.62,-0.18],[130.82,21.47,4.66,0.02],[130.3,-47.32,4.77,0.12],[130.81,3.4,4.3,-0.2],[130.15,-59.76,4.33,-0.11],[130.92,-7.23,4.62,0.84],[131.17,18.15,3.94,1.08],[130.61,-53.11,4.86,-0.17],[130.9,-33.19,3.68,-0.18],[131.67,28.77,6.57,0.04],[131.67,28.76,4.02,1.01],[131.1,-42.65,4.07,0.87],[131.69,6.42,3.38,0.68],[131.59,-13.55,4.32,0.9],[131.18,-54.71,1.96,0.04],[131.51,-46.04,3.91,0.0],[132.11,5.84,4.36,-0.04],[131.68,-56.77,4.49,-0.17],[132.63,-27.71,4.01,1.27],[132.45,-45.31,4.93,0.05],[133.85,5.95,3.11,1.0],[133.88,-27.68,4.89,0.11],[134.8,48.04,3.14,0.19],[133.76,-60.64,3.84,-0.1],[134.62,11.86,4.25,0.14],[134.08,-52.72,4.69,-0.12],[135.64,67.63,4.76,1.53],[135.16,41.78,3.97,0.44],[134.24,-59.23,4.92,-0.19],[135.02,-41.25,4.45,0.65],[135.91,47.16,3.6,0.0],[136.63,38.45,4.56,1.04],[136.49,5.09,4.97,1.22],[136.04,-47.1,3.75,1.2],[135.61,-66.4,4.0,0.14],[137.6,67.13,4.8,0.49],[137.22,51.6,4.48,0.27],[137.73,63.51,4.67,0.35],[137.01,-25.86,4.58,1.59],[137.0,-43.43,2.21,1.66],[136.41,-70.54,4.71,-0.15],[136.29,-72.6,4.48,0.61],[137.77,-44.87,5.0,0.23],[137.74,-58.97,3.44,-0.19],[139.05,54.02,4.83,0.19],[137.82,-62.32,3.97,-0.18],[138.59,2.31,3.88,-0.06],[138.9,-38.57,4.94,1.11],[138.94,-37.41,4.62,0.45],[138.3,-69.72,1.68,0.0],[139.71,36.8,3.82,0.06],[139.05,-57.54,4.34,1.63],[139.27,-59.28,2.25,0.18],[140.26,34.39,3.13,1.55],[139.94,-11.97,4.79,0.93],[140.12,-9.56,4.8,0.93],[140.37,-25.97,4.72,1.63],[140.24,-62.4,4.81,0.94],[141.16,26.18,4.46,1.23],[140.8,-28.83,4.69,0.92],[140.53,-55.01,2.5,-0.18],[141.9,-8.66,1.98,1.44],[141.83,-22.34,4.69,1.14],[144.27,81.33,4.29,1.48],[142.88,63.06,3.67,0.33],[142.29,-2.77,4.6,0.46],[142.31,-35.95,4.51,1.44],[143.62,69.83,4.56,0.77],[142.93,22.97,4.31,1.54],[143.21,51.68,3.17,0.46],[142.99,11.3,4.97,1.05],[142.68,-40.47,3.6,0.36],[143.0,-1.19,4.57,0.1],[143.71,52.05,4.5,0.01],[143.56,36.4,4.55,0.92],[142.81,-57.03,3.13,1.55],[143.77,39.62,4.81,0.99],[143.61,-59.23,4.08,0.01],[144.3,6.84,5.0,1.05],[144.61,4.65,4.68,1.32],[144.21,-49.36,4.35,0.17],[144.96,-1.14,3.91,1.32],[145.29,9.89,3.52,0.49],[144.84,-61.33,4.52,-0.07],[145.32,-23.59,4.77,-0.12],[145.56,-23.92,4.94,0.53],[146.05,-27.77,4.79,0.51],[146.46,23.77,2.98,0.8],[146.31,-62.51,3.69,1.22],[147.75,59.04,3.8,0.29],[146.78,-65.07,3.01,0.28],[148.03,54.06,4.59,0.03],[147.87,-14.85,4.12,0.92],[148.19,26.01,3.88,1.22],[148.13,-8.11,5.05,0.04],[147.92,-46.55,4.58,1.2],[148.55,-25.93,4.88,1.23],[148.72,-19.01,4.94,1.57],[149.22,-54.57,3.54,-0.08],[150.05,8.04,4.7,1.6],[151.28,-13.06,4.6,-0.09],[151.86,35.24,4.48,0.18],[151.83,16.76,3.52,-0.03],[151.98,10.0,4.37,1.45],[151.98,-0.37,4.49,-0.04],[152.09,11.97,1.35,-0.11],[152.23,-51.81,4.86,-0.12],[152.65,-12.35,3.61,1.01],[153.68,-42.12,3.85,0.05],[154.17,23.42,3.44,0.31],[154.27,42.91,3.45,0.03],[153.43,-70.04,3.32,-0.08],[154.27,-61.33,3.4,1.54],[154.93,19.47,4.79,0.45],[154.99,19.84,2.61,1.15],[154.99,19.84,3.8,null],[154.9,-55.03,4.57,1.62],[155.58,41.5,3.05,1.59],[156.03,65.57,4.97,-0.06],[155.23,-56.04,4.5,-0.12],[155.58,-41.65,4.83,1.12],[155.74,-66.9,4.99,-0.13],[156.48,33.8,4.74,0.25],[156.52,-16.84,3.81,1.48],[156.97,36.71,4.21,0.9],[156.1,-74.03,4.0,0.35],[156.79,-31.07,4.25,1.45],[156.85,-57.64,4.66,0.51],[157.66,55.98,4.84,0.52],[156.97,-58.74,3.82,0.31],[157.37,-2.74,5.21,-0.06],[157.57,-0.64,5.09,-0.14],[158.77,75.71,4.84,0.96],[158.31,40.43,4.75,0.23],[158.2,9.31,3.85,-0.14],[157.84,-53.72,4.89,0.5],[157.58,-71.99,4.74,0.04],[158.01,-61.69,3.32,-0.09],[157.76,-73.22,4.93,1.68],[158.9,-57.56,4.45,1.62],[159.31,-27.41,4.89,1.62],[159.39,-13.38,4.82,2.68],[159.68,31.98,4.71,0.81],[159.33,-48.23,3.84,0.3],[159.65,-16.88,4.91,0.92],[158.87,-78.61,4.11,1.58],[159.69,-59.18,4.66,1.48],[159.83,-55.6,4.28,1.04],[160.77,69.08,5.0,1.38],[160.56,-64.47,4.82,-0.14],[160.74,-64.39,2.76,-0.22],[160.88,-60.57,4.57,1.71],[161.03,-63.96,4.82,-0.13],[161.69,-49.42,2.69,0.9],[161.71,-64.38,4.85,-0.15],[161.32,-80.47,5.47,0.95],[162.41,-16.19,3.11,1.25],[161.44,-80.54,4.45,-0.19],[163.33,34.22,3.83,1.04],[163.49,43.19,4.71,-0.05],[163.37,-58.85,3.78,0.95],[163.9,24.75,4.5,0.01],[164.18,-37.14,4.6,1.03],[164.94,-18.3,4.08,1.09],[165.14,3.62,4.84,1.16],[165.04,-42.23,4.39,0.11],[165.19,6.1,4.99,0.16],[165.46,56.38,2.37,-0.02],[165.46,-2.48,4.74,1.62],[165.58,20.18,4.42,0.05],[165.93,61.75,1.79,1.07],[166.25,7.34,4.63,0.33],[166.33,-27.29,4.94,0.36],[166.63,-62.42,4.61,1.03],[167.42,44.5,3.01,1.14],[167.15,-58.98,3.91,1.23],[167.14,-61.95,5.13,0.22],[167.91,-22.83,4.48,0.03],[168.15,-60.32,4.6,0.55],[168.53,20.52,2.56,0.12],[168.56,15.43,3.34,-0.01],[168.8,23.1,4.63,1.66],[169.17,-3.65,4.47,0.21],[169.55,31.53,4.87,null],[169.55,31.53,4.41,0.59],[169.62,33.09,3.48,1.4],[169.78,38.19,4.78,0.12],[169.84,-14.78,3.56,1.12],[170.28,6.03,4.05,-0.06],[170.25,-54.49,3.89,-0.15],[170.71,43.48,4.99,0.99],[170.84,-18.78,5.09,0.42],[170.8,-36.16,5.0,1.46],[170.98,10.53,3.94,0.41],[171.15,-10.86,4.83,1.56],[171.22,-17.68,4.08,0.21],[171.98,2.86,4.95,1.0],[172.58,-3.0,4.77,1.54],[172.85,69.33,3.84,1.62],[172.94,-59.44,5.13,1.08],[173.25,-31.86,3.54,0.94],[173.69,-54.26,4.62,-0.08],[173.94,-63.02,3.13,-0.04],[174.17,-9.8,4.7,-0.08],[174.24,-0.82,4.3,1.0],[175.05,-34.74,4.7,-0.07],[175.22,-62.09,4.94,1.15],[176.19,-18.35,4.73,0.97],[176.32,8.26,4.85,0.18],[176.47,6.53,4.03,1.51],[176.51,47.78,3.71,1.18],[176.4,-66.73,3.64,0.16],[176.63,-61.18,4.11,0.9],[176.63,-40.5,4.91,0.66],[177.0,20.22,4.53,0.55],[177.06,-66.81,4.72,1.54],[177.26,14.57,2.14,0.09],[177.42,-63.79,4.32,-0.15],[177.49,-70.23,4.97,1.4],[177.67,1.76,3.61,0.55],[177.79,-45.17,4.46,1.3],[177.96,-65.21,4.9,-0.11],[178.23,-33.91,4.28,-0.1],[178.46,53.69,2.44,0.0],[179.0,-17.15,5.18,-0.02],[179.91,-78.22,4.91,-0.06],[180.22,6.61,4.66,0.13],[180.76,-63.31,4.33,0.27],[181.08,-63.17,4.72,-0.08],[181.3,8.73,4.12,0.98],[181.72,-64.61,4.15,0.34],[182.02,-50.66,4.47,-0.15],[182.09,-50.72,2.6,-0.12],[182.1,-24.73,4.02,0.32],[182.53,-22.62,3.0,1.33],[182.91,-52.37,3.96,-0.15],[183.79,-58.75,2.8,-0.23],[183.86,57.03,3.31,0.08],[183.95,-17.54,2.59,-0.11],[184.09,23.95,4.95,0.97],[184.13,33.06,5.0,1.14],[184.39,-67.96,4.11,1.58],[184.59,-79.31,4.26,-0.12],[184.61,-64.0,4.04,-0.17],[184.75,-55.14,5.0,1.59],[184.98,-0.67,3.89,0.02],[185.09,3.31,4.96,1.16],[185.18,17.79,4.74,1.01],[185.34,-60.4,3.59,1.42],[185.63,25.85,4.81,0.49],[186.01,51.56,4.8,0.87],[186.63,-63.12,4.86,-0.12],[186.65,-63.1,1.33,-0.24],[186.65,-63.1,1.73,-0.26],[186.63,-51.45,4.82,-0.14],[186.6,27.27,4.95,0.27],[186.73,28.27,4.36,1.13],[186.75,26.83,5.0,0.08],[187.01,-50.23,3.91,-0.19],[187.47,-16.52,2.95,-0.05],[187.79,-57.11,1.63,1.59],[187.53,69.2,4.95,1.62],[188.12,-72.13,3.87,-0.15],[188.02,-16.2,4.31,0.38],[188.44,41.36,4.26,0.59],[188.6,-23.4,2.65,0.89],[188.37,69.79,3.87,-0.13],[188.71,22.63,4.81,0.0],[188.68,70.02,4.94,1.31],[189.3,-69.14,2.69,-0.2],[189.43,-48.54,3.86,0.05],[189.81,-8.0,4.66,1.23],[189.97,-39.99,4.64,-0.08],[190.38,-48.96,2.17,-0.01],[190.49,-59.69,4.93,-0.04],[190.41,-1.45,3.65,0.36],[190.41,-1.45,3.68,null],[190.47,10.24,4.88,0.09],[190.65,-48.81,4.66,1.09],[191.41,-60.98,4.69,1.05],[191.57,-68.11,3.05,-0.18],[191.28,45.44,4.99,2.54],[191.59,-56.49,4.65,-0.16],[191.93,-59.69,1.25,-0.23],[192.67,-34.0,4.91,-0.04],[192.92,27.54,4.94,0.67],[193.28,-48.94,4.33,1.37],[193.36,-40.18,4.27,0.21],[193.32,21.25,4.9,0.9],[193.66,-59.15,4.62,-0.15],[193.65,-57.18,4.03,-0.17],[193.59,-9.54,4.79,1.6],[193.51,55.96,1.77,-0.02],[193.9,3.4,3.38,1.58],[194.0,38.31,5.6,0.34],[194.01,38.32,2.9,-0.12],[194.73,17.41,4.78,1.56],[195.57,-71.55,3.62,1.18],[195.07,30.79,4.9,1.17],[195.18,56.37,4.93,0.36],[195.54,10.96,2.83,0.94],[195.89,-49.53,4.85,0.02],[196.57,-48.46,4.71,-0.14],[196.73,-49.91,4.27,-0.19],[196.79,27.62,4.8,1.48],[197.26,-23.12,4.95,1.05],[197.49,-5.54,4.38,-0.01],[197.5,17.53,5.22,0.45],[198.07,-59.92,4.6,-0.08],[198.01,-37.8,4.85,0.7],[197.97,27.88,4.26,0.57],[198.56,-59.1,4.92,0.48],[198.81,-67.89,4.8,-0.08],[198.43,40.15,4.92,1.06],[199.3,-66.78,4.87,1.5],[199.4,5.47,4.8,1.67],[199.39,40.57,4.73,0.3],[199.6,-18.31,4.74,0.71],[199.73,-23.17,3.0,0.92],[200.15,-36.71,2.75,0.04],[200.66,-60.99,4.53,-0.13],[201.0,-64.54,4.53,0.85],[200.98,54.93,2.27,0.02],[200.98,54.92,3.95,0.13],[201.3,-11.16,0.98,-0.23],[201.31,54.99,4.01,0.16],[201.86,-15.97,4.76,1.09],[202.11,13.78,4.98,0.71],[202.43,-23.28,4.97,1.6],[202.76,-39.41,3.88,1.17],[202.99,-6.26,4.69,1.62],[203.53,3.66,4.94,0.03],[203.67,-0.6,3.37,0.11],[203.7,37.18,4.98,0.4],[203.61,49.02,4.7,0.12],[204.37,36.29,4.82,0.23],[204.97,-53.47,2.3,-0.22],[205.18,54.68,4.66,1.64],[206.42,-33.04,4.23,0.38],[206.66,-51.43,4.65,0.96],[206.82,17.46,4.5,0.48],[207.38,-41.69,3.41,-0.22],[206.88,49.31,1.86,-0.19],[207.36,-34.45,4.19,1.5],[207.4,-42.47,3.04,-0.17],[207.47,-18.13,4.97,1.06],[207.37,15.8,4.07,1.52],[207.43,21.26,4.91,1.43],[207.96,-32.99,4.56,-0.13],[207.95,34.44,4.74,1.66],[208.3,-31.93,4.73,-0.14],[207.86,64.72,4.65,1.58],[208.88,-47.29,2.55,-0.22],[208.67,18.4,2.68,0.58],[209.41,-63.69,4.71,1.11],[209.57,-42.1,3.83,-0.21],[209.67,-44.8,3.87,-0.2],[210.43,-45.6,4.34,0.6],[210.41,1.54,4.26,0.1],[210.96,-60.37,0.61,-0.23],[211.51,-41.18,4.36,-0.19],[211.59,-26.68,3.27,1.12],[211.67,-36.37,2.06,1.01],[211.1,64.38,3.65,-0.05],[212.48,-53.44,4.75,0.94],[212.71,-16.3,4.91,1.72],[214.56,-81.01,4.91,0.25],[212.6,25.09,4.83,0.54],[213.22,-10.27,4.19,1.33],[212.21,77.55,4.82,1.36],[213.37,51.79,6.69,0.39],[213.37,51.79,4.54,0.2],[214.0,-6.0,4.08,0.52],[216.73,-83.67,4.32,1.31],[213.92,19.18,-0.04,1.23],[214.04,51.37,4.75,0.2],[214.1,46.09,4.18,0.08],[214.85,-46.06,3.55,-0.18],[215.08,-56.39,4.33,0.12],[214.78,-13.37,4.52,0.13],[214.5,35.51,4.81,1.06],[215.18,-45.19,4.77,0.31],[215.14,-37.89,4.05,-0.03],[214.94,16.31,4.86,1.23],[215.65,-58.46,4.92,0.86],[215.76,-39.51,4.42,-0.18],[215.77,-27.75,4.77,1.31],[216.53,-45.22,4.56,-0.15],[216.55,-45.38,4.35,0.43],[216.3,51.85,4.05,0.5],[217.04,-29.49,4.97,-0.07],[217.05,-2.23,4.81,0.7],[218.15,-50.46,4.42,-0.19],[217.96,30.37,3.58,1.3],[216.88,75.7,4.25,1.44],[218.02,38.31,3.03,0.19],[218.88,-42.16,2.31,-0.19],[218.67,29.75,4.46,0.36],[219.47,-49.43,4.05,-0.15],[219.9,-60.84,-0.01,0.71],[219.9,-60.84,1.33,0.88],[220.63,-64.98,3.19,0.24],[220.48,-47.39,2.3,-0.2],[221.97,-79.04,3.83,1.43],[220.49,-37.79,4.0,-0.17],[220.18,16.42,4.94,-0.03],[220.29,13.73,4.83,null],[220.29,13.73,4.43,0.05],[220.41,8.16,4.86,1.0],[220.91,-35.17,4.05,1.35],[220.76,-5.66,3.88,0.38],[221.25,-35.19,4.92,0.01],[220.86,26.53,4.81,1.66],[221.5,-25.44,4.94,0.35],[221.31,16.96,4.6,0.98],[221.25,27.07,2.7,0.97],[221.56,1.89,3.72,-0.01],[222.57,-27.96,4.41,1.4],[222.91,-43.58,4.32,-0.15],[222.72,-16.04,2.75,0.15],[222.75,-2.3,4.94,0.98],[222.85,19.1,4.55,0.76],[222.68,74.16,2.08,1.47],[224.3,-4.35,4.49,0.32],[224.63,-43.13,2.68,-0.22],[224.79,-42.1,3.13,-0.2],[225.24,-8.52,4.92,0.0],[224.4,65.93,4.6,1.59],[225.53,25.01,4.81,1.5],[225.72,2.09,4.4,1.04],[225.49,40.39,3.5,0.97],[226.02,-25.28,3.29,1.7],[226.28,-47.05,4.72,-0.14],[226.28,-47.05,4.82,null],[226.11,26.95,4.54,1.24],[225.95,47.65,4.76,0.65],[227.21,-45.28,4.05,-0.18],[226.83,24.87,4.93,0.43],[227.98,-48.74,3.87,-0.05],[228.07,-52.1,3.41,0.92],[228.21,-44.5,4.82,-0.17],[228.06,-19.79,4.54,-0.08],[228.66,-31.52,4.91,0.37],[229.41,-63.61,4.86,1.25],[229.38,-58.8,4.07,0.09],[229.73,-68.68,2.89,0.0],[228.88,33.31,3.47,0.95],[229.63,-47.88,4.27,-0.08],[229.25,-9.38,2.61,-0.11],[229.46,-30.15,4.34,1.1],[230.34,-40.65,3.22,-0.22],[230.53,-47.93,5.0,0.5],[230.84,-59.32,4.51,0.19],[230.45,-36.26,3.56,1.54],[230.67,-44.69,3.37,-0.18],[230.79,-36.86,4.54,-0.15],[231.05,-10.32,4.94,0.44],[231.33,-38.73,4.6,0.0],[231.12,37.38,4.31,0.31],[230.18,71.83,3.05,0.05],[231.23,58.97,3.29,1.16],[231.96,29.11,3.68,0.28],[234.18,-66.32,4.11,1.17],[233.79,-41.17,2.78,-0.2],[233.54,-10.06,4.62,1.01],[233.23,31.36,4.14,-0.13],[233.97,-44.96,4.54,-0.18],[233.88,-14.79,3.91,1.01],[233.7,10.54,3.8,0.26],[233.7,10.54,3.8,0.26],[233.67,26.71,2.23,-0.02],[234.26,-28.13,3.58,1.38],[234.51,-42.57,4.33,1.42],[234.66,-29.78,3.66,-0.17],[234.94,-34.41,4.67,0.99],[235.07,-23.82,4.96,1.33],[235.3,-44.66,4.64,0.4],[232.85,77.35,4.96,1.58],[235.49,-19.68,4.74,1.57],[235.67,-34.71,4.75,-0.14],[235.39,19.67,4.52,0.04],[235.69,26.3,3.84,0.0],[236.07,6.43,2.65,1.17],[236.55,15.42,3.67,0.06],[236.61,7.35,4.43,0.6],[237.19,18.14,4.09,1.62],[237.41,-3.43,3.53,-0.04],[237.74,-33.63,3.95,-0.04],[237.74,-25.75,4.64,-0.05],[237.4,26.07,4.63,0.8],[237.7,4.48,3.71,0.15],[238.79,-63.43,2.85,0.29],[237.82,20.98,4.76,1.54],[237.81,35.66,4.82,1.0],[236.01,77.79,4.32,0.04],[238.4,-25.33,4.59,-0.07],[238.46,-16.73,4.15,1.02],[238.17,42.45,4.62,0.56],[239.22,-29.21,3.88,-0.2],[239.11,15.66,3.85,0.48],[239.55,-14.28,4.88,-0.1],[239.88,-41.74,4.99,1.0],[239.71,-26.11,2.89,-0.19],[239.4,26.88,4.15,1.23],[240.03,-38.4,3.41,-0.22],[240.08,-22.62,2.32,-0.12],[239.88,25.92,2.0,0.1],[239.45,54.75,4.95,0.26],[240.88,-57.78,4.63,0.24],[240.8,-49.23,4.65,0.92],[240.85,-38.6,4.89,-0.14],[240.84,-25.87,5.0,1.22],[240.36,29.85,4.99,-0.07],[240.57,22.8,4.83,0.07],[241.09,-11.37,4.77,0.47],[241.62,-45.17,4.72,0.23],[240.7,46.04,4.76,-0.11],[241.36,-19.81,2.62,-0.07],[241.36,-19.8,4.92,-0.02],[240.47,58.57,4.01,0.52],[241.65,-36.8,4.23,-0.17],[241.7,-20.67,3.96,-0.04],[241.85,-20.87,4.32,0.84],[242.02,17.05,5.0,0.95],[242.24,36.49,4.76,1.01],[245.09,-78.7,4.68,1.69],[242.19,44.93,4.26,-0.07],[243.37,-54.63,4.94,1.04],[243.0,-19.46,4.01,0.04],[243.08,-27.93,4.59,-0.16],[243.86,-63.69,3.85,1.11],[243.0,-10.06,4.94,0.09],[243.59,-3.69,2.74,1.58],[244.25,-50.07,4.99,0.8],[244.57,-28.61,4.78,0.02],[244.96,-50.16,4.02,1.08],[244.58,-4.69,3.24,0.96],[245.16,-24.17,4.55,0.84],[245.3,-25.59,2.89,0.13],[244.94,46.31,3.89,-0.15],[245.52,1.03,4.82,0.34],[245.48,19.15,3.75,0.27],[247.12,-70.08,4.91,0.55],[248.36,-78.9,3.89,0.91],[245.52,30.89,4.85,0.97],[246.03,-20.04,4.5,1.01],[246.4,-23.45,5.02,0.24],[246.8,-47.55,4.47,-0.07],[244.38,75.76,4.95,0.37],[246.35,14.03,4.57,0.0],[246.76,-18.46,4.42,0.28],[246.95,-8.37,4.63,0.17],[246.0,61.51,2.74,0.91],[247.35,-26.43,0.96,1.83],[247.55,-25.12,4.79,-0.11],[247.85,-34.7,4.23,-0.16],[247.78,-16.61,4.28,0.92],[247.56,21.49,2.77,0.94],[247.73,1.98,3.82,0.01],[248.03,-21.47,4.45,0.13],[248.52,-44.05,4.94,0.05],[248.15,11.49,4.84,1.49],[247.0,68.77,5.0,-0.06],[250.77,-77.52,4.24,1.06],[248.97,-28.22,2.82,-0.25],[249.09,-35.26,4.16,1.57],[248.53,42.44,4.2,-0.01],[249.29,-10.57,2.56,0.02],[250.39,-17.74,4.96,1.11],[249.69,48.93,4.9,1.55],[250.32,31.6,2.81,0.65],[252.17,-69.03,1.92,1.44],[250.72,38.92,3.53,0.92],[250.23,64.59,4.83,1.22],[252.45,-59.04,3.76,1.57],[251.32,56.78,4.85,0.38],[252.54,-34.29,2.29,1.15],[252.46,-10.78,4.65,0.47],[252.97,-38.05,3.08,-0.2],[253.08,-38.02,3.57,-0.21],[252.31,45.98,4.82,0.09],[253.5,-42.36,4.73,0.49],[253.65,-42.36,3.62,1.37],[253.5,10.17,4.38,-0.08],[254.65,-55.99,3.13,1.6],[254.9,-53.16,4.06,1.45],[254.42,9.38,3.2,1.15],[254.01,65.13,4.89,0.48],[255.27,-4.22,4.82,1.48],[251.49,82.04,4.23,0.89],[255.07,30.93,3.92,-0.01],[256.21,-34.12,4.87,0.26],[255.78,14.09,4.98,1.6],[256.34,12.74,4.91,0.12],[257.59,-15.72,2.43,0.06],[258.04,-43.24,3.33,0.41],[257.2,65.71,3.17,-0.12],[258.66,14.39,3.48,1.44],[258.76,24.84,3.14,0.08],[259.15,-0.45,4.73,1.14],[260.5,-67.77,4.78,1.21],[258.76,36.81,3.16,1.44],[259.33,33.1,4.82,-0.17],[259.42,37.29,4.65,0.05],[260.25,-21.11,4.39,0.39],[260.21,-12.85,4.33,0.03],[260.08,18.06,5.0,1.62],[260.5,-25.0,3.27,-0.22],[261.32,-55.53,2.85,1.46],[261.35,-56.38,3.34,-0.13],[260.92,37.15,4.52,-0.03],[261.59,-24.18,4.17,0.28],[261.84,-29.87,4.29,0.4],[261.66,-5.09,4.54,0.39],[261.63,4.14,4.34,1.5],[262.77,-60.68,3.62,-0.1],[262.69,-37.3,2.69,-0.22],[262.96,-49.88,2.95,-0.17],[262.85,-23.96,4.81,0.0],[262.68,26.11,4.41,1.44],[263.4,-37.1,1.63,-0.22],[262.61,52.3,2.79,0.98],[263.91,-46.51,4.59,-0.03],[264.14,-38.64,4.29,1.09],[264.33,-43.0,1.87,0.4],[263.04,55.18,4.88,0.26],[263.07,55.17,4.87,0.28],[263.73,12.56,2.08,0.15],[264.4,-15.4,3.54,0.26],[264.46,-8.12,4.62,0.11],[265.1,-49.42,4.77,0.4],[265.62,-39.03,2.41,-0.22],[265.35,-12.88,4.26,0.08],[266.43,-64.72,3.62,1.19],[264.87,46.01,3.8,-0.18],[265.86,-21.68,4.87,0.47],[264.24,68.76,4.8,0.43],[265.87,4.57,2.77,1.16],[266.9,-40.13,3.03,0.51],[266.89,-27.83,4.54,0.8],[266.61,27.72,3.42,0.75],[267.29,-31.7,4.83,-0.04],[266.97,2.71,3.75,0.04],[267.46,-37.04,3.21,1.17],[267.55,-40.09,4.81,0.26],[265.48,72.15,4.58,0.42],[269.2,-44.34,4.86,1.21],[269.45,-41.72,4.88,1.65],[268.38,56.87,3.75,1.18],[269.06,37.25,3.86,1.35],[269.76,-9.77,3.34,0.99],[269.95,-23.82,4.76,-0.04],[269.44,29.25,3.7,0.94],[269.15,51.49,2.23,1.52],[269.63,30.19,4.41,0.39],[270.12,-3.69,4.62,0.38],[270.07,4.37,4.64,-0.03],[270.01,16.75,4.67,1.26],[270.16,2.93,3.97,0.02],[270.44,1.31,4.45,0.02],[270.38,21.6,4.96,0.12],[270.77,-8.18,5.24,0.38],[271.26,-29.58,4.69,0.78],[271.66,-50.09,3.66,-0.08],[272.14,-63.67,4.35,0.22],[271.45,-30.42,2.99,1.0],[271.36,2.5,4.03,0.86],[272.02,-28.46,4.57,0.94],[271.83,8.73,4.64,0.96],[271.84,9.56,3.73,0.12],[271.89,28.76,3.83,-0.03],[272.81,-45.95,4.53,1.01],[272.19,20.81,4.36,-0.16],[263.05,86.59,4.36,0.02],[271.87,43.46,5.0,0.91],[272.93,-23.7,4.98,1.05],[273.44,-21.06,3.86,0.23],[272.98,31.41,4.97,1.65],[274.41,-36.76,3.11,1.56],[274.51,-27.04,4.65,1.66],[275.81,-61.49,4.36,1.48],[275.25,-29.83,2.7,1.38],[275.22,3.38,4.86,0.91],[275.07,21.96,4.95,1.59],[275.33,-2.9,3.26,0.94],[274.97,36.06,4.33,1.17],[276.04,-34.38,1.85,-0.03],[275.91,-8.93,4.68,0.95],[275.92,21.77,3.84,1.18],[276.34,-20.54,4.81,1.31],[276.74,-45.97,3.51,-0.17],[277.21,-49.07,4.13,1.02],[276.99,-25.42,2.81,1.04],[277.84,-62.28,4.64,-0.11],[275.19,71.34,4.22,-0.1],[275.98,58.8,4.98,0.08],[275.26,72.73,3.57,0.49],[277.3,-14.57,4.7,0.06],[277.94,-45.91,4.96,-0.11],[276.5,65.56,4.82,1.19],[278.38,-42.31,4.64,1.01],[278.8,-8.24,3.85,1.33],[278.14,57.05,4.77,0.61],[280.76,-71.43,4.01,1.14],[279.23,38.78,0.03,0.0],[281.36,-64.87,4.79,0.2],[280.57,-9.05,4.72,0.35],[281.08,-35.64,4.87,-0.18],[280.88,-8.28,4.9,1.12],[281.41,-26.99,3.17,-0.11],[281.1,39.61,5.37,null],[281.19,37.61,4.36,0.19],[281.42,20.55,4.19,0.46],[281.79,-4.75,4.22,1.1],[281.52,26.66,4.83,1.2],[282.4,-43.43,5.61,-0.08],[281.76,18.18,4.36,0.13],[283.05,-62.19,4.22,-0.14],[282.52,33.36,3.45,0.0],[284.24,-67.23,4.44,0.71],[283.54,-22.75,4.83,1.41],[283.78,-22.67,4.99,1.33],[283.82,-26.3,2.02,-0.22],[282.8,59.39,4.66,1.19],[283.69,22.64,4.59,0.78],[284.62,-52.94,4.87,-0.05],[283.31,50.71,4.92,0.9],[283.63,36.9,4.3,1.68],[284.06,4.2,4.62,0.17],[284.06,4.2,4.98,0.2],[284.27,-5.85,4.83,1.08],[284.43,-21.11,3.51,1.18],[284.68,-37.11,4.87,0.41],[283.83,43.95,4.04,1.59],[284.91,15.07,4.02,1.08],[284.74,32.69,3.24,-0.05],[283.6,71.3,4.82,1.15],[285.78,-42.1,4.75,-0.02],[285.0,32.15,4.93,1.47],[285.42,-5.74,4.02,1.09],[285.65,-29.88,2.6,0.08],[286.17,-21.74,3.77,1.01],[286.6,-37.06,4.93,0.52],[286.6,-37.06,4.99,0.52],[286.74,-27.67,3.32,1.19],[286.35,13.86,2.99,0.01],[286.56,-4.88,3.44,-0.09],[287.09,-40.5,4.59,1.09],[287.37,-37.9,4.11,0.04],[287.51,-39.34,4.11,1.2],[287.44,-21.02,2.89,0.35],[288.88,-25.26,4.85,0.56],[288.44,39.15,4.39,-0.15],[289.41,-18.95,4.96,1.02],[289.05,21.39,4.77,-0.05],[288.48,57.71,4.99,1.16],[288.14,67.66,3.07,1.0],[289.09,38.13,4.36,1.26],[289.28,53.37,3.77,0.96],[290.66,-44.46,4.01,-0.1],[290.42,-17.85,3.93,0.22],[290.43,-15.96,4.61,0.1],[290.81,-44.8,4.29,0.34],[290.97,-40.62,3.97,-0.1],[288.89,73.36,4.45,1.25],[291.32,-24.51,5.03,0.23],[290.17,65.71,4.59,0.02],[291.03,29.62,4.97,-0.1],[291.37,3.11,3.36,0.32],[291.63,0.34,4.66,0.6],[292.18,24.66,4.44,1.5],[292.68,27.96,3.08,1.13],[292.43,51.73,3.79,0.14],[293.8,-48.1,4.9,1.09],[292.94,34.45,4.74,-0.14],[293.52,7.38,4.45,1.17],[293.65,19.77,5.0,-0.09],[294.18,-24.88,4.6,-0.07],[294.22,-7.03,4.95,0.0],[294.18,-1.29,4.36,-0.08],[293.09,69.66,4.68,0.79],[294.11,50.22,4.48,0.38],[294.84,30.15,4.69,0.97],[295.02,18.01,4.37,0.78],[295.26,17.48,4.37,1.05],[296.59,-19.76,4.86,0.93],[296.07,37.35,4.89,0.95],[296.56,10.61,2.72,1.52],[296.24,45.13,2.87,-0.03],[296.61,33.73,4.99,0.47],[296.85,18.53,3.82,1.41],[297.24,19.14,5.0,0.1],[297.7,8.87,0.77,0.22],[297.64,32.91,4.23,1.82],[297.77,22.61,4.95,-0.14],[298.12,1.01,3.9,0.89],[298.82,-41.87,4.13,1.08],[297.04,70.27,3.83,0.89],[300.15,-72.91,3.96,-0.03],[298.37,24.08,4.58,-0.06],[298.56,8.46,4.71,1.05],[298.96,-26.3,4.7,0.75],[298.83,6.41,3.71,0.86],[299.24,-27.17,4.52,1.46],[298.97,38.49,4.94,-0.08],[299.08,35.08,3.89,1.02],[299.74,-26.2,4.83,0.9],[298.91,52.44,4.92,0.12],[299.93,-35.28,4.37,-0.15],[298.98,58.85,4.96,1.59],[299.69,19.49,3.47,1.57],[300.66,-27.71,4.58,1.65],[300.89,-37.94,4.77,1.41],[300.28,27.75,4.64,0.18],[301.08,-32.06,4.99,1.21],[302.18,-66.18,3.56,0.76],[301.85,-52.88,4.94,1.62],[300.7,67.87,4.51,1.32],[302.36,36.84,4.93,-0.13],[302.83,-0.82,3.23,-0.07],[303.57,15.2,4.95,0.08],[303.32,46.82,4.83,0.09],[303.41,46.74,3.79,1.28],[303.63,36.81,4.97,0.14],[303.82,25.59,4.78,-0.18],[303.35,56.57,4.3,0.11],[303.94,27.81,4.52,1.26],[304.41,-12.51,4.24,1.07],[302.22,77.71,4.39,-0.05],[303.87,47.71,3.98,1.52],[304.51,-12.54,3.57,0.94],[304.45,38.03,4.81,0.42],[305.17,-12.76,4.76,-0.05],[305.25,-14.78,3.08,0.79],[306.41,-56.73,1.94,-0.2],[305.56,40.26,2.2,0.68],[305.97,32.19,4.43,1.33],[307.21,-17.81,4.78,0.38],[307.41,-2.89,4.91,1.15],[307.35,30.37,4.01,0.4],[307.51,48.95,4.95,-0.09],[308.89,-60.58,4.76,0.28],[307.4,62.99,4.22,0.2],[308.3,11.3,4.03,-0.13],[309.4,-61.53,4.88,0.43],[308.48,35.25,4.61,1.6],[309.39,-47.29,3.11,1.0],[308.83,14.67,4.68,0.11],[309.18,-2.55,4.89,1.6],[309.39,14.6,3.63,0.44],[309.58,-1.11,4.32,0.95],[309.63,21.2,4.82,-0.02],[309.91,15.91,3.77,-0.06],[311.24,-66.2,3.42,0.16],[311.01,-51.92,4.51,0.27],[310.36,45.28,1.25,0.09],[310.86,15.07,4.43,0.32],[311.52,-25.27,4.14,0.43],[311.22,25.27,4.91,1.18],[311.42,30.72,4.22,1.05],[312.12,-43.99,5.11,0.35],[311.66,16.12,5.14,0.49],[311.66,16.12,4.27,1.04],[311.55,33.97,2.46,1.03],[311.92,-9.5,3.77,0.0],[311.93,-5.03,4.42,1.65],[312.37,-46.23,4.89,1.52],[311.34,57.58,4.51,0.54],[311.8,34.37,4.92,1.32],[311.32,61.84,3.43,0.92],[311.85,36.49,4.53,-0.11],[312.49,-33.78,4.9,1.0],[312.23,46.11,4.84,0.41],[312.96,-26.92,4.11,1.64],[313.7,-58.45,3.65,1.25],[313.16,-8.98,4.73,0.32],[313.03,27.1,4.59,0.83],[313.31,44.39,4.78,-0.14],[314.29,41.17,3.94,0.02],[315.32,-32.26,4.67,0.89],[314.96,47.52,4.74,-0.05],[316.1,-19.86,4.84,0.17],[316.49,-17.23,4.07,-0.01],[316.23,43.93,3.72,1.65],[316.78,-25.01,4.5,1.61],[316.65,47.65,4.55,1.57],[317.4,-11.37,4.51,0.94],[317.59,10.13,4.69,0.26],[318.23,30.23,3.2,0.99],[318.62,10.01,4.49,0.5],[318.7,38.05,3.72,0.39],[318.96,5.25,3.92,0.53],[319.48,-32.17,4.71,0.06],[319.97,-53.45,4.39,0.19],[319.35,39.39,4.23,0.12],[319.48,34.9,4.43,-0.11],[320.19,-40.81,4.82,0.02],[319.61,43.95,5.0,-0.01],[319.65,62.59,2.44,0.22],[320.56,-16.83,4.28,0.9],[320.52,19.8,4.08,1.11],[321.61,-65.37,4.22,0.49],[321.67,-22.41,3.74,1.0],[322.18,-21.81,4.51,0.91],[322.49,23.64,4.57,1.62],[322.89,-5.57,2.91,0.83],[322.16,70.56,3.23,-0.22],[323.5,45.59,4.02,0.89],[325.37,-77.39,3.76,1.0],[323.69,38.53,4.9,1.08],[324.27,-19.47,4.68,-0.17],[324.44,-7.85,4.69,0.17],[325.02,-16.66,3.68,0.32],[324.48,62.08,4.73,0.3],[325.66,-18.87,4.73,0.88],[325.52,51.19,4.67,-0.12],[326.24,-33.03,4.34,-0.05],[326.05,9.88,2.39,1.53],[326.04,28.74,4.73,0.48],[326.13,17.35,4.34,1.17],[326.16,25.64,4.13,0.43],[325.88,58.78,4.08,2.35],[325.48,71.31,4.56,1.1],[326.76,-16.13,2.87,0.29],[326.93,-30.9,5.01,0.04],[326.36,61.12,4.29,0.52],[326.7,49.31,4.23,-0.12],[328.48,-37.37,3.01,-0.12],[329.48,-54.99,4.4,0.28],[329.16,63.63,4.91,1.77],[330.84,-56.79,4.69,1.06],[330.83,-2.16,4.69,-0.06],[331.53,-39.54,4.46,1.37],[331.42,5.06,4.84,1.44],[331.45,-0.32,2.96,0.98],[330.95,64.63,4.29,0.34],[331.61,-13.87,4.27,-0.07],[332.06,-46.96,1.74,-0.13],[331.75,25.34,3.76,0.44],[332.1,-32.99,4.5,0.05],[332.11,-34.04,4.99,1.48],[332.54,-32.55,4.92,0.48],[332.55,6.2,3.53,0.08],[332.5,33.18,4.29,0.46],[332.71,58.2,3.35,1.57],[332.45,72.34,4.79,0.92],[333.47,39.72,4.49,1.39],[333.9,-41.35,4.79,0.8],[333.76,57.04,4.19,0.28],[333.99,37.75,4.13,1.46],[334.21,-7.78,4.16,0.98],[334.63,-60.26,2.86,1.39],[335.41,-1.39,3.84,-0.05],[335.33,28.33,4.81,0.0],[335.26,46.54,4.57,-0.1],[335.89,52.23,4.43,1.02],[336.32,1.38,4.66,-0.03],[336.83,-64.97,4.48,-0.03],[336.13,49.48,4.57,0.09],[336.96,4.7,4.79,1.05],[337.32,-43.5,3.97,1.03],[337.21,-0.02,4.59,null],[337.21,-0.02,4.42,0.38],[337.44,-43.75,4.11,1.57],[337.29,58.42,3.75,0.6],[337.38,47.71,4.36,1.68],[337.66,-10.68,4.82,-0.06],[337.88,-32.35,4.29,0.01],[337.62,43.12,4.51,-0.09],[338.25,-61.98,4.81,1.61],[337.82,50.28,3.77,0.01],[338.84,-0.12,4.02,-0.09],[339.34,51.55,4.63,0.24],[339.82,39.05,4.88,-0.2],[340.16,-27.04,4.17,-0.11],[341.51,-81.38,4.15,0.2],[340.13,44.28,4.46,1.33],[340.37,10.83,3.4,-0.09],[340.67,-46.88,2.1,1.6],[340.44,29.31,4.79,-0.01],[340.87,-41.41,4.85,1.03],[340.9,-18.83,4.69,1.37],[340.75,30.22,2.94,0.86],[341.41,-53.5,4.85,1.18],[341.67,12.17,4.19,0.5],[341.63,23.57,3.95,1.07],[342.14,-51.32,3.49,0.08],[342.4,-13.59,4.01,1.57],[342.5,24.6,3.48,0.93],[342.42,66.2,3.52,1.05],[343.13,-32.88,4.46,-0.04],[343.15,-7.58,3.74,1.64],[343.01,43.31,4.94,1.56],[341.87,83.15,4.74,1.26],[343.66,-15.82,3.27,0.05],[343.81,8.82,4.9,0.0],[343.99,-32.54,4.21,0.97],[344.11,49.73,4.95,1.78],[344.41,-29.62,1.16,0.09],[345.22,-52.75,4.12,0.98],[343.6,84.35,4.71,1.43],[345.02,56.95,5.0,1.42],[345.48,42.33,3.62,-0.09],[345.97,3.82,4.53,-0.12],[345.94,28.08,2.42,1.67],[346.05,50.05,4.65,1.06],[346.19,15.21,2.49,-0.04],[346.72,-43.52,4.28,0.42],[346.67,-23.74,4.47,0.9],[346.75,9.41,4.52,1.57],[346.78,25.47,4.76,1.34],[346.65,59.42,4.85,-0.03],[347.36,-21.17,3.66,1.22],[347.48,-22.46,4.69,0.65],[346.97,75.39,4.41,0.8],[347.59,-45.25,3.9,1.02],[348.14,49.41,4.52,0.29],[348.58,-6.05,4.22,1.56],[348.97,-9.09,4.21,1.11],[349.36,-58.24,3.99,0.4],[349.29,3.28,3.69,0.92],[349.48,-9.18,4.39,-0.15],[349.44,49.02,4.85,1.67],[349.71,-32.53,4.41,1.13],[349.74,-9.61,4.98,-0.02],[349.66,68.11,4.75,0.84],[350.09,5.38,5.05,1.2],[350.16,23.74,4.6,0.17],[350.74,-20.1,3.97,1.1],[351.21,62.28,4.98,1.68],[351.35,23.4,4.4,0.61],[351.51,-20.64,4.39,1.47],[351.73,1.26,4.94,0.03],[351.99,6.38,4.28,1.07],[352.29,12.76,4.55,0.94],[352.51,58.55,4.91,-0.12],[353.24,-37.82,4.37,-0.09],[353.32,-20.91,4.71,0.02],[353.49,31.33,4.98,1.38],[353.77,-42.62,4.71,0.08],[354.46,-45.49,4.74,0.08],[354.39,46.46,3.82,1.01],[354.53,43.27,4.29,-0.1],[354.95,-14.22,5.0,0.24],[354.99,5.63,4.13,0.51],[354.84,77.63,3.21,1.03],[355.1,44.33,4.14,-0.08],[355.44,-17.82,4.82,0.82],[355.51,1.78,4.5,0.2],[355.68,-14.54,4.49,-0.04],[356.0,29.36,4.93,0.95],[356.51,46.42,4.95,1.11],[356.6,3.49,5.04,2.6],[356.76,58.65,4.87,1.11],[357.23,-28.13,4.57,0.01],[358.6,57.5,4.54,1.22],[359.4,-64.3,5.0,0.06],[359.44,25.14,4.66,1.59],[359.6,51.39,4.8,1.83],[359.67,-3.56,4.86,0.93],[359.75,55.76,4.88,-0.07],[359.83,6.86,4.01,0.42],[359.98,-65.58,4.5,-0.08],[0.4,-77.07,4.78,1.27],[0.49,-6.01,4.41,1.63],[0.94,-17.34,4.55,-0.05],[1.13,-10.51,4.94,1.63]],"n":{"68":"Polaris","77":"Achernar","279":"Aldebaran","331":"Capella","332":"Rigel","398":"Betelgeuse","435":"Canopus","455":"Sirius","526":"Procyon","536":"Pollux","703":"Regulus","922":"Spica","972":"Arcturus","1151":"Antares","1302":"Vega","1390":"Altair","1453":"Deneb","1596":"Fomalhaut"},"c":[{"id":"And","n":"Andromeda","en":"Andromeda","hi":"देवयानी","r":1,"p":[0.75,43],"l":[[106,51,24,1],[44,33,23,24,22,1640,1600],[1640,1644,1639],[51,43,37,50,75],[1644,1649]]},{"id":"Ant","n":"Antlia","en":"Air Pump","hi":"वाताकर्षक","r":3,"p":[156,-36],"l":[[664,724,760]]},{"id":"Aps","n":"Apus","en":"Bird of Paradise","hi":"कपोत","r":3,"p":[240,-74],"l":[[1001,1123,1161,1141]]},{"id":"Aqr","n":"Aquarius","en":"Aquarius","hi":"कुंभ","r":2,"p":[337.5,-5],"l":[[1462,1473,1503,1532,1550,1560,1569,1589,1619,1610],[1503,1534],[1532,1548],[1560,1554],[1626,1619,1645]]},{"id":"Aql","n":"Aquila","en":"Eagle","hi":"गरुड","r":1,"p":[291,8],"l":[[1385,1390,1400,1417,1393,1366,1343,1390,1366,1344]]},{"id":"Ara","n":"Ara","en":"Altar","hi":"पीठ","r":3,"p":[258,-56],"l":[[1207,1213,1172,1182,1183,1215,1206]]},{"id":"Ari","n":"Aries","en":"Ram","hi":"मेष","r":1,"p":[42,22],"l":[[147,109,93,90]]},{"id":"Aur","n":"Auriga","en":"Charioteer","hi":"सारथी","r":1,"p":[82.5,37],"l":[[403,331,317,303,349,405,403,399,331,308,310]]},{"id":"Boo","n":"Boötes","en":"Herdsman","hi":"भूतप","r":1,"p":[223.5,35],"l":[[938,951,972,991,993,1028,1044,1013,972,1004],[993,974,968,987,974]]},{"id":"Cae","n":"Caelum","en":"Graving tool","hi":"टंक","r":3,"p":[73.5,-42],"l":[[275,289,290,318]]},{"id":"Cam","n":"Camelopardalis","en":"Giraffe","hi":"करभ","r":2,"p":[84,72],"l":[[301,307,293,214,216,191],[293,419,458]]},{"id":"Cnc","n":"Cancer","en":"Crab","hi":"कर्क","r":2,"p":[128.25,27],"l":[[622,604,599,607],[604,576]]},{"id":"CVn","n":"Canes Venatici","en":"Hunting Dogs","hi":"श्याम शबल","r":2,"p":[192,43],"l":[[892,862]]},{"id":"CMa","n":"Canis Major","en":"Great Dog","hi":"बृहद् लुब्धक","r":1,"p":[97.5,-26],"l":[[432,455,479,482,476,475,429],[508,482],[455,473,480,468,473]]},{"id":"CMi","n":"Canis Minor","en":"Little Dog","hi":"लघु लुब्धक","r":2,"p":[109.5,5],"l":[[526,510]]},{"id":"Cap","n":"Capricornus","en":"Capricorn","hi":"मकर","r":2,"p":[315,-22],"l":[[1425,1431,1435,1455,1471,1500,1521,1510,1497,1480,1425]]},{"id":"Car","n":"Carina","en":"Keel","hi":"नौकातल","r":1,"p":[144,-66],"l":[[448,435,647,709,748,735,710,650,581,553,567,612,650],[748,771,774,776,773,758,735]]},{"id":"Cas","n":"Cassiopeia","en":"Cassiopeia","hi":"शर्मिष्ठा","r":1,"p":[354,55.5],"l":[[87,65,41,25,2]]},{"id":"Cen","n":"Centaurus","en":"Centaur","hi":"नरतुरंग","r":1,"p":[199.5,-40],"l":[[787,830,856,871,934,950,942,939,960,994,1023],[939,917],[997,934,957],[856,833,797]]},{"id":"Cep","n":"Cepheus","en":"Cepheus","hi":"वृषपर्वा","r":2,"p":[337.5,71],"l":[[1440,1467,1496,1519,1546,1542,1562,1587,1643,1504,1496],[1504,1587]]},{"id":"Cet","n":"Cetus","en":"Whale","hi":"तिमिंगिल","r":1,"p":[28.5,-5],"l":[[138,128,124,142,161,165,138,130,119,86,83,29,10,49,64,86]]},{"id":"Cha","n":"Chamaeleon","en":"Chamaeleon","hi":"वायुभक्ष","r":3,"p":[189,-81],"l":[[583,743,753,840,823,743]]},{"id":"Cir","n":"Circinus","en":"Compass","hi":"कर्काटक","r":3,"p":[217.5,-67],"l":[[1042,999,1050]]},{"id":"Col","n":"Columba","en":"Dove","hi":"पारावत","r":3,"p":[85.5,-39],"l":[[433,394,378,359],[394,409]]},{"id":"Com","n":"Coma Berenices","en":"Berenice's Hair","hi":"अरुंधती केश","r":3,"p":[193.5,24],"l":[[905,908,854]]},{"id":"CrA","n":"Corona Austrina","en":"Southern Crown","hi":"दक्षिण मुकुट","r":3,"p":[282,-40],"l":[[1330,1340,1346,1347,1345,1335,1313,1298]]},{"id":"CrB","n":"Corona Borealis","en":"Northern Crown","hi":"उत्तर मुकुट","r":2,"p":[238.5,32],"l":[[1063,1059,1068,1079,1087,1101,1110]]},{"id":"Crv","n":"Corvus","en":"Crow","hi":"ध्वांक्ष","r":3,"p":[186,-19.5],"l":[[831,832,836,857,863,832]]},{"id":"Crt","n":"Crater","en":"Cup","hi":"चषक","r":3,"p":[174.75,-15],"l":[[801,792,785,761,775,789,793,805,822],[785,793]]},{"id":"Cru","n":"Crux","en":"Cross","hi":"त्रिशंकु","r":2,"p":[193.5,-62],"l":[[881,834],[850,858]]},{"id":"Cyg","n":"Cygnus","en":"Swan","hi":"हंस","r":1,"p":[307.5,50],"l":[[1486,1461,1433,1386,1370,1356],[1453,1433,1403,1369]]},{"id":"Del","n":"Delphinus","en":"Dolphin","hi":"तिमि","r":3,"p":[309,6],"l":[[1441,1447,1450,1459,1454,1447]]},{"id":"Dor","n":"Dorado","en":"Goldfish","hi":"असिदंष्ट्र","r":3,"p":[76.5,-64],"l":[[254,283,369,388,406,369,322,283]]},{"id":"Dra","n":"Draco","en":"Dragon","hi":"कालेय","r":2,"p":[268.5,64],"l":[[1246,1251,1219,1224,1246,1354,1292,1194,1150,1117,1058,961,864,796],[1292,1294],[1354,1395]]},{"id":"Equ","n":"Equuleus","en":"Colt","hi":"अश्वमुख","r":3,"p":[320.25,11.5],"l":[[1489,1487,1485]]},{"id":"Eri","n":"Eridanus","en":"Eridanus","hi":"यमुना","r":1,"p":[52.5,-18],"l":[[321,291,281,242,232,218,210,199,155,141,143,168,186,201,220,282,266,257,224,203,187,162,134,125,118,96,77]]},{"id":"For","n":"Fornax","en":"Furnace","hi":"अश्मंत","r":3,"p":[40.5,-28],"l":[[177,149,108]]},{"id":"Gem","n":"Gemini","en":"Twins","hi":"मिथुन","r":1,"p":[107.25,23.5],"l":[[422,430,452,484,518,536,520,500,478,442,454],[500,496]]},{"id":"Gru","n":"Grus","en":"Crane","hi":"बक","r":3,"p":[342,-41.5],"l":[[1597,1584,1576,1561,1535,1576],[1558,1545,1530,1525]]},{"id":"Her","n":"Hercules","en":"Hercules","hi":"शौरि","r":2,"p":[253.5,35],"l":[[1139,1155,1168,1170,1164,1137,1124,1095],[1168,1188],[1170,1199],[1247,1208,1199,1188,1196,1238,1250,1268],[1195,1155]]},{"id":"Hor","n":"Horologium","en":"Clock","hi":"कालयंत्र","r":3,"p":[51,-52],"l":[[251,140,129,137,171,164]]},{"id":"Hya","n":"Hydra","en":"Sea Serpent","hi":"वासुकि","r":2,"p":[150,-22],"l":[[610,614,601,591,589,610,618,644,679,659,690,705,721,754,798,820,916,959,1015]]},{"id":"Hyi","n":"Hydrus","en":"Hydrus","hi":"अलगर्द","r":3,"p":[34.5,-72],"l":[[12,227,139,121,98,103]]},{"id":"Ind","n":"Indus","en":"Indian","hi":"यम","r":3,"p":[318,-55.5],"l":[[1444,1452,1472,1526,1491,1444]]},{"id":"Lac","n":"Lacerta","en":"Lizard","hi":"सरठ","r":3,"p":[342,47],"l":[[1553,1568,1563,1552,1566,1574,1563,1556,1553],[1566,1544,1547]]},{"id":"Leo","n":"Leo","en":"Lion","hi":"सिंह","r":1,"p":[159,15],"l":[[703,700,712,777,814,778,703],[712,707,691,685]]},{"id":"LMi","n":"Leo Minor","en":"Little Lion","hi":"लघु सिंह","r":3,"p":[157.5,30],"l":[[699,720,756,722,699,672]]},{"id":"Lep","n":"Lepus","en":"Hare","hi":"शशक","r":3,"p":[88.5,-25],"l":[[415,401,382,360,329,319,352,380,392],[330,329,339]]},{"id":"Lib","n":"Libra","en":"Balance","hi":"तुळ","r":2,"p":[231,-26],"l":[[1029,1017,1046,1065,1069,1071],[1017,1065]]},{"id":"Lup","n":"Lupus","en":"Wolf","hi":"वृक","r":3,"p":[228.75,-35],"l":[[1085,1072,1051,1048,1022,1000,1037,1045,1052,1061,1102,1118],[1048,1061]]},{"id":"Lyn","n":"Lynx","en":"Lynx","hi":"गवय","r":3,"p":[121.5,49],"l":[[425,465,506,578,625,648,651]]},{"id":"Lyr","n":"Lyra","en":"Lyre","hi":"स्वरमंडळ","r":2,"p":[279,30],"l":[[1309,1308,1302,1309,1325,1333,1316,1309]]},{"id":"Men","n":"Mensa","en":"Mensa","hi":"त्रिकुट","r":3,"p":[82.5,-80],"l":[[427,377,314,324]]},{"id":"Mic","n":"Microscopium","en":"Microscope","hi":"सूक्ष्मदर्शी","r":3,"p":[316.5,-37],"l":[[1469,1458,1494,1490,1477,1469]]},{"id":"Mon","n":"Monoceros","en":"Unicorn","hi":"शृंगाश्व","r":2,"p":[114.75,-6],"l":[[533,564,487,437,424],[487,457,434,439,449]]},{"id":"Mus","n":"Musca","en":"Fly","hi":"मक्षिका","r":3,"p":[195,-73],"l":[[809,839,867,878,895,860,867]]},{"id":"Nor","n":"Norma","en":"Level","hi":"रेखाटणी","r":3,"p":[243,-52],"l":[[1113,1145,1133,1107,1113]]},{"id":"Oct","n":"Octans","en":"Octant","hi":"अष्टक","r":3,"p":[300,-80],"l":[[971,1573,1506,971]]},{"id":"Oph","n":"Ophiuchus","en":"Ophiuchus","hi":"भुजंगधारी","r":2,"p":[258,3],"l":[[1248,1240,1235,1225,1184,1156,1130,1134,1165,1192],[1184,1165,1154,1148,1143,1144],[1235,1192,1205,1210]]},{"id":"Ori","n":"Orion","en":"Orion","hi":"मृग","r":1,"p":[84,13],"l":[[416,396,413,418,410,398,348,302],[306,300,297,294,295,302,304,316,323],[332,346,357,348,362,398,374,384],[374,366,357]]},{"id":"Pav","n":"Pavo","en":"Peacock","hi":"मयुर","r":2,"p":[297,-62],"l":[[1432,1451,1413,1315,1278,1262,1231,1301,1396,1451,1499]]},{"id":"Peg","n":"Pegasus","en":"Pegasus","hi":"उच्चै:श्रवा","r":1,"p":[334.5,16],"l":[[1541,1580,1602,1,5,1604,1582,1575,1540,1515],[1604,1602,1586,1583,1536,1518]]},{"id":"Per","n":"Perseus","en":"Perseus","hi":"ययाती","r":1,"p":[66,45],"l":[[207,225,231,230,209,204,200,188,166,145,152,173,174,172,175,169,156,158,172],[238,244,241,204],[173,135,81]]},{"id":"Phe","n":"Phoenix","en":"Phoenix","hi":"जटायू","r":2,"p":[16.5,-43],"l":[[13,48,69,72,52,48,3,13]]},{"id":"Pic","n":"Pictor","en":"Painter","hi":"चित्रफलक","r":3,"p":[82.5,-50],"l":[[462,395,389]]},{"id":"Psc","n":"Pisces","en":"Fishes","hi":"मीन","r":2,"p":[19.5,15],"l":[[56,55,61,56,54,71,84,104,92,80,70,57,47,36,1659,1642,1631,1624,1618,1630,1646,1650,1642],[1618,1601]]},{"id":"PsA","n":"Piscis Austrinus","en":"Southern Fish","hi":"दक्षिण मत्स्य","r":2,"p":[333,-29],"l":[[1572,1596,1594,1588,1565,1537,1514,1522,1537,1572]]},{"id":"Pup","n":"Puppis","en":"Poop Deck","hi":"नौका अरित्र","r":2,"p":[111,-46],"l":[[448,499,522,530,543,551,563,561,567],[543,542,538,522]]},{"id":"Pyx","n":"Pyxis","en":"Compass","hi":"दिग्दर्शक","r":3,"p":[132,-24],"l":[[561,595,606,616]]},{"id":"Ret","n":"Reticulum","en":"Net","hi":"जाल","r":3,"p":[55.5,-61],"l":[[253,260,235,221,253]]},{"id":"Sge","n":"Sagitta","en":"Arrow","hi":"शर","r":3,"p":[291,18],"l":[[1381,1388,1408],[1382,1388]]},{"id":"Sgr","n":"Sagittarius","en":"Archer","hi":"धनु","r":1,"p":[292.5,-34],"l":[[1276,1284,1279,1290,1274],[1357,1361,1338,1307,1290],[1394,1406,1399,1375,1363,1349,1320,1307,1279,1263,1284,1338,1342,1320,1339,1348,1351,1358,1359],[1339,1329,1318,1320]]},{"id":"Sco","n":"Scorpius","en":"Scorpion","hi":"वृश्चिक","r":1,"p":[249,-38],"l":[[1100,1103,1115],[1103,1136,1151,1162,1174,1176,1180,1193,1222,1236,1229,1218]]},{"id":"Scl","n":"Sculptor","en":"Sculptor","hi":"पाषाणकुट्टक","r":3,"p":[1.5,-33],"l":[[45,1652,1621,1634]]},{"id":"Sct","n":"Scutum","en":"Shield","hi":"फलक","r":3,"p":[282,-12.5],"l":[[1299,1311,1304,1295,1299]]},{"id":"Ser","n":"Serpens Cauda","en":"Serpent","hi":"भुजंग","r":3,"p":[280.5,3],"l":[[1081,1078,1083,1097,1081,1067,1080,1088,1130]]},{"id":"Ser","n":"Serpens Cauda","en":"Serpent","hi":"भुजंग","r":3,"p":[280.5,3],"l":[[1192,1226,1248,1259,1282,1326]]},{"id":"Sex","n":"Sextans","en":"Sextant","hi":"षडंश","r":3,"p":[157.5,-7],"l":[[702,692,728,729]]},{"id":"Tau","n":"Taurus","en":"Bull","hi":"वृषभ","r":1,"p":[54,15],"l":[[368,279,272,256,261,270,349],[256,233,192,236],[192,189,202]]},{"id":"Tel","n":"Telescopium","en":"Telescope","hi":"दूरदर्शी","r":3,"p":[277.5,-54],"l":[[1269,1288,1289]]},{"id":"Tri","n":"Triangulum","en":"Triangle","hi":"त्रिकोण","r":3,"p":[27,34],"l":[[88,111,117,88]]},{"id":"TrA","n":"Triangulum Australe","en":"Southern Triangle","hi":"दक्षिण त्रिकोण","r":2,"p":[240,-67.5],"l":[[1169,1089,1043,1169]]},{"id":"Tuc","n":"Tucana","en":"Toucan","hi":"कारंडव","r":3,"p":[348,-64],"l":[[1549,1617,18,11,1660,1555,1549]]},{"id":"UMa","n":"Ursa Major","en":"Big Dipper","hi":"सप्तर्षी","r":1,"p":[165,48],"l":[[835,768,765,821,835,890,920,940],[821,808,783,782],[808,772,715],[772,708],[768,662,584,687,765],[765,689,667,620],[628,667]]},{"id":"UMi","n":"Ursa Minor","en":"Little Dipper","hi":"लघु ऋक्ष","r":2,"p":[226.5,68],"l":[[1092,1146,1057,1020,1092,1187,1271,68]]},{"id":"Vel","n":"Vela","en":"Sails","hi":"नौ-शीर्ष","r":2,"p":[143.25,-46],"l":[[612,658,696,751,706,669,637,567]]},{"id":"Vir","n":"Virgo","en":"Virgin","hi":"कन्या","r":1,"p":[199.5,-4],"l":[[807,817,843,873,904,922,970,1008],[898,891,873],[904,930,956,1014]]},{"id":"Vol","n":"Volans","en":"Flying Fish","hi":"तिमि","r":3,"p":[111,-73],"l":[[632,586,570,504,489,570,632]]},{"id":"Vul","n":"Vulpecula","en":"Little Fox","hi":"जंबुक","r":3,"p":[295.5,21],"l":[[1352,1368,1397,1411,1424]]}]};
+function setSky(d){if(d&&Array.isArray(d.s)&&Array.isArray(d.c)){SKY=d;skyState='ok';prepSky();if(d.about)$('skyAbout').textContent=d.about}else{skyState='fail';toast('The star catalogue could not load, so only the Moon, planets and brightest stars are shown.',6000)}
+  refresh(true);if(S.mode==='walk')walkSky()}
+if(SKY_INLINE)setSky(SKY_INLINE);else fetch('data/sky.json').then(r=>r.ok?r.json():null).then(d=>setSky(d)).catch(()=>setSky(null));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&WK.playing)setPlaying(false)});
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=sky-guide.html&amp;title=Mistake%20on%20sky-guide.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

@@ -1,0 +1,771 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Star Party Kit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style id="pageSize">@page{size:A4 portrait;margin:12mm}</style>
+<style>
+/* Layout: a three-step builder for hosting a sky evening. 1 where and when (with a month of nights scored by Moon,
+   darkness and planets), 2 who's coming, 3 the kit itself: six printable pages previewed live, one Print button.
+   Everything is worked out on the phone; nothing is stored or sent. Dark on screen, white on paper. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8d9aab;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--moon:#f6eed6;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;background:transparent}*{box-sizing:border-box}
+.wrap{max-width:1180px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,7vw,68px);line-height:.92;margin:4px 0 10px;text-transform:uppercase;letter-spacing:.01em}
+h1 span{color:var(--gold)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(21px,3vw,26px);margin:0;text-transform:uppercase;letter-spacing:.03em}
+h3{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:16px 0 8px}
+p{margin:0 0 10px;max-width:72ch;color:#c3ccd6}a{color:var(--met)}
+.lead{font-size:17px;color:#d8e0e8;max-width:60ch;margin:0}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--dim);min-width:0;font-weight:500;letter-spacing:.02em}
+select,input[type=date],input[type=time],input[type=text]{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid #2a384b;border-radius:6px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+input[type=date],input[type=time]{color-scheme:dark}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+button:hover{border-color:var(--gold)}button:active{transform:translateY(1px)}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button.go:hover{background:#f1d184}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+
+/* the night behind the page */
+.skybg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 70% -10%,#1a1633 0,#0a1024 38%,#04060b 70%)}
+.skybg i{position:absolute;inset:0;animation:tw 7s ease-in-out infinite alternate}
+.skybg i:nth-child(1){background-image:radial-gradient(circle at 23px 41px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 141px 17px,#cfe3ff 0 .8px,transparent 1.4px),radial-gradient(circle at 88px 133px,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 177px 96px,#ffe9c4 0 .8px,transparent 1.4px),radial-gradient(circle at 52px 182px,#fff 0 .7px,transparent 1.3px);background-size:211px 197px;opacity:.45}
+.skybg i:nth-child(2){background-image:radial-gradient(circle at 61px 29px,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 211px 77px,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 131px 201px,#ffe9c4 0 .9px,transparent 1.5px),radial-gradient(circle at 239px 223px,#fff 0 .8px,transparent 1.4px);background-size:263px 241px;animation-duration:9s;animation-delay:-3s;opacity:.3}
+@keyframes tw{from{opacity:.12}to{opacity:.55}}
+
+/* the builder: steps on the left, the kit on the right */
+.builder{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:940px){.builder{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;flex-direction:column;gap:18px;min-width:0}
+.step{position:relative;overflow:hidden}
+.step::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--gold),transparent 70%);opacity:.7}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--display);color:#1a1206;background:var(--gold);box-shadow:0 0 0 4px #e8c46a22,0 0 24px #e8c46a44}
+.sh p{margin:0;font-size:13px;color:var(--dim)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+#placeTxt{margin:6px 0 0}
+
+/* best nights: a month of nights, each scored */
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px}
+.mhead h3{margin:0;color:var(--ink);font-size:15px}
+.mhead button{min-width:44px;padding:6px 10px;font-size:18px;line-height:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.cal .wd{font:600 11px var(--display);letter-spacing:.12em;color:var(--dim);text-align:center;padding-bottom:2px}
+.cal button{width:100%;min-height:58px;padding:5px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:8px;background:#0e1520;border-color:#1f2a38;font:600 14px var(--display);letter-spacing:.02em;position:relative;overflow:hidden}
+.cal button svg{width:20px;height:20px;display:block}
+.cal button .bar{position:absolute;left:4px;right:4px;bottom:3px;height:3px;border-radius:2px;background:#1f2a38}
+.cal button .bar i{display:block;height:100%;border-radius:2px;background:var(--c,#8d9aab)}
+.cal button .sc{font:500 10.5px var(--body);color:var(--dim)}
+.cal button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:#1a1a14}
+.cal button.best::after{content:"★";position:absolute;top:2px;right:4px;font-size:10px;color:var(--gold)}
+.cal button:disabled{opacity:.32}
+.cal .pad{min-height:58px}
+.cal .mdk{fill:#26324b}.cal .mlt{fill:#f6eed6}
+.bestline{margin:10px 0 0;font-size:13.5px;color:#d6dde5}
+.bestline b{color:var(--gold);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--dim);margin:8px 0 0}
+.key i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
+
+/* segmented choices */
+fieldset.seg{border:0;margin:0 0 14px;padding:0;min-width:0}
+fieldset.seg legend{font-size:12.5px;color:var(--dim);font-weight:500;margin-bottom:6px;padding:0}
+.segs{display:flex;flex-wrap:wrap;gap:6px}
+.segs label{flex:1 1 0;min-width:0;position:relative}
+.segs input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.segs span{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:44px;padding:6px 8px;border:1px solid #2a384b;border-radius:6px;background:var(--panel2);font:600 14px var(--display);letter-spacing:.05em;text-transform:uppercase;color:#c3ccd6;transition:all .15s}
+.segs input:checked+span{border-color:var(--gold);color:#1a1206;background:var(--gold)}
+.segs input:focus-visible+span{outline:2px solid var(--met);outline-offset:2px}
+.segs label:hover span{border-color:var(--gold)}
+details.more{margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
+details.more>summary{cursor:pointer;font:600 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--met);list-style:none;min-height:32px;display:flex;align-items:center}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #33445a;border-radius:50%;margin-right:8px;font-size:13px}
+details.more[open]>summary::before{content:"−"}
+.morebox{display:grid;gap:10px;padding:8px 0 2px}
+
+/* the kit */
+.kit{position:sticky;top:64px}
+@media (max-width:940px){.kit{position:static}}
+.kitsum{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.tabs button{flex:none;min-height:40px;padding:6px 12px;font-size:13.5px;border-radius:20px;background:#0e1520;border-color:#24324a;color:#c3ccd6;display:flex;align-items:center;gap:7px}
+.tabs button b{font:700 11px var(--body);width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#1f2a38;color:var(--dim)}
+.tabs button[aria-selected="true"]{border-color:var(--gold);color:var(--ink);background:#1a1a14}
+.tabs button[aria-selected="true"] b{background:var(--gold);color:#1a1206}
+.tabs button.off{opacity:.45;text-decoration:line-through}
+.paper{margin-top:6px;border-radius:10px;background:linear-gradient(180deg,#0f1826,#0b121d);border:1px solid #24324a;box-shadow:0 24px 60px #000a;padding:22px;min-height:420px;position:relative}
+.pg{display:none;animation:fade .25s ease}
+.pg.on{display:block}
+@media (max-width:520px){.paper{padding:14px}.tl li{grid-template-columns:56px minmax(0,1fr);gap:0 10px}.tl .tm{font-size:15px}}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pgk{font:600 11.5px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;justify-content:space-between;gap:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button.big{font-size:20px;min-height:56px;flex:1 1 220px;border-radius:8px;letter-spacing:.08em;box-shadow:0 0 30px #e8c46a33}
+.acts button:not(.big){flex:1 1 160px}
+#kmsg{min-height:1.4em;margin:8px 0 0;font-size:13.5px;color:#dfe6ee}
+.comp{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center;font-size:13.5px;color:var(--dim)}
+.comp a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid #24324a;border-radius:18px;text-decoration:none;color:var(--met);background:#0e1520}
+.comp a:hover{border-color:var(--met)}
+.chk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media (max-width:420px){.chk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chk label{display:flex;gap:6px;align-items:center;font-size:13px;color:#c3ccd6;min-height:32px}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+
+/* --- the pages (screen: night paper; print: white) --- */
+.pg h3.pt{font:700 clamp(24px,4vw,34px)/1 var(--display);text-transform:uppercase;margin:0 0 4px;color:#fff6dc;letter-spacing:.02em}
+.pg .pl{margin:0 0 14px;color:#aeb9c6;font-size:14px}
+.pg h4.sh4{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:16px 0 8px}
+.pg .hi{font-size:.92em;color:#d9c48f;font-weight:400;margin-left:4px}
+#post{display:block;width:100%;max-width:460px;height:auto;aspect-ratio:1080/1350;border-radius:6px;margin:0 auto;box-shadow:0 18px 50px #000a,0 0 0 1px #24324a;background:#060a14}
+.prt{display:none}
+/* run sheet: a timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:0 14px;padding:10px 0;border-top:1px solid #1f2a38;break-inside:avoid}
+.tl li:first-child{border-top:0}
+.tl .tm{font:700 17px/1.1 var(--display);color:var(--gold);text-align:right}
+.tl .tm small{display:block;font:500 11.5px var(--body);color:var(--dim);margin-top:3px}
+.tl .tt{font:700 17px/1.2 var(--display);text-transform:uppercase;letter-spacing:.03em;color:#fff6dc;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.tl .tt .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-size:12.5px;padding:0 4px}
+.tl .tt .tool{font:600 10.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#9ee7ff;border:1px solid #2c4a5c;border-radius:10px;padding:1px 7px}
+.tl .wh{font-size:13.5px;color:#9ee7ff;margin:3px 0 0}
+.tl .say{font-size:14px;color:#d6dde5;margin:3px 0 0;max-width:68ch}
+.tl .say::before{content:"Say: ";font-weight:600;color:var(--gold)}
+.tl li.soft .tt{color:#c3ccd6}.tl li.soft .say::before{content:""}
+/* sky map */
+.smap{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.smap .sky{fill:#0a1222;stroke:#e8c46a;stroke-width:2}
+.smap .alt{fill:none;stroke:#2a3a55;stroke-width:1;stroke-dasharray:3 6}
+.smap .cl{stroke:#5d8fc4;stroke-width:1.3;opacity:.55;fill:none}
+.smap .st{fill:#e9eefc}
+.smap .cn{font:600 18px var(--display);letter-spacing:.12em;fill:#7fa6d8;text-transform:uppercase}
+.smap .cd{font:700 26px var(--display);fill:#e8c46a}
+.smap .pn{font:600 20px var(--display);letter-spacing:.06em;fill:#ffd27a}
+.smap .pd{fill:#ffd27a;stroke:#0a1222;stroke-width:1.5}
+.smap .tg{fill:none;stroke:#ff9a6b;stroke-width:2.2}
+.smap .tn{font:700 15px var(--body);fill:#1a0d06}
+.smap .tb{fill:#ff9a6b}
+.smap .mdk{fill:#1c2540}.smap .mlt{fill:#f6eed6}
+.legend{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:13.5px;color:#d6dde5}
+@media (max-width:520px){.legend{grid-template-columns:minmax(0,1fr)}}
+.legend li{display:flex;gap:8px;align-items:baseline;min-width:0}
+.legend b{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ff9a6b;color:#1a0d06;font-size:11.5px}
+.hold{font-size:13px;color:#aeb9c6;text-align:center;margin:8px 0 0}
+/* moon page */
+.mgrid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mgrid svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.mgrid .mdk{fill:#18213a}.mgrid .mlt{fill:#f6eed6}.mgrid .mri{fill:none;stroke:#f6eed655;stroke-width:1.5}.mgrid .mar{fill:#00000030}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0}
+.facts div{background:#0b1220;border:1px solid #1f2a38;border-radius:6px;padding:7px 10px;min-width:0}
+.facts dt{font:600 11.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.facts dd{margin:2px 0 0;font-size:14px;color:var(--ink)}
+.looks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.looks li{font-size:14px;color:#d6dde5;padding-left:26px;position:relative;max-width:70ch}
+.looks li::before{content:attr(data-i);position:absolute;left:0;top:0;font:600 10px var(--body);color:#9ee7ff;border:1px solid #2c4a5c;border-radius:8px;padding:0 4px;letter-spacing:.04em}
+.nomoon{border:1px dashed #3a4a66;border-radius:10px;padding:16px;text-align:center}
+.nomoon b{display:block;font:700 24px var(--display);text-transform:uppercase;color:#fff6dc;margin-bottom:4px}
+/* worksheet */
+.ws-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:0 0 12px}
+.line{border-bottom:1.5px solid #3a4a66;min-height:30px;font-size:12.5px;color:var(--dim);display:flex;align-items:flex-end;padding-bottom:2px}
+.spot{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.spot{grid-template-columns:minmax(0,1fr)}}
+.spot li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;border:1px solid #1f2a38;border-radius:8px;padding:8px 10px;break-inside:avoid}
+.spot .bx{width:24px;height:24px;border:2px solid #e8c46a;border-radius:5px}
+.spot b{display:block;font:700 16px/1.15 var(--display);text-transform:uppercase;color:#fff6dc;letter-spacing:.03em}
+.spot span{font-size:12.5px;color:#aeb9c6}
+.draw{margin-top:12px;border:2px dashed #3a4a66;border-radius:12px;min-height:220px;padding:10px 12px;font:600 14px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);position:relative}
+.draw.circle::after{content:"";position:absolute;left:50%;top:56%;width:150px;height:150px;transform:translate(-50%,-50%);border:1.5px solid #3a4a66;border-radius:50%}
+.q{margin-top:12px;border:1px solid #1f2a38;border-radius:10px;padding:10px 12px}
+.q p{margin:0 0 6px;color:#fff6dc;font-weight:500}
+/* checklist */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h5{font:700 15px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cols li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:13.5px;color:#d6dde5;break-inside:avoid}
+.cols li::before{content:"";width:16px;height:16px;border:1.5px solid #8d9aab;border-radius:3px;margin-top:2px}
+.cols .safe li::before{border-color:#ff9a6b}
+.pfoot{margin:14px 0 0;font-size:11.5px;color:var(--dim);border-top:1px solid #1f2a38;padding-top:8px}
+.empty{padding:40px 10px;text-align:center;color:var(--dim)}
+.empty b{display:block;font:700 22px var(--display);text-transform:uppercase;color:#fff6dc;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.skybg i{opacity:.4}}
+
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  body>*:not(.wrap){display:none!important}
+  .wrap{display:block;padding:0;max-width:none}
+  .wrap>*:not(main){display:none!important}main>*:not(.builder){display:none!important}
+  .builder{display:block}.steps{display:none!important}
+  .kit{position:static;background:#fff;border:0;padding:0}.kit>*:not(.paper){display:none!important}
+  .paper{background:#fff;border:0;box-shadow:none;padding:0;min-height:0;border-radius:0}
+  .pg{display:block!important;animation:none;color:#000;break-after:page;page-break-after:always;max-height:none}
+  .pg.off{display:none!important}
+  .pg.lastp{break-after:auto;page-break-after:auto}
+  .pgk{color:#555;border-bottom:1px solid #999;padding-bottom:4px}
+  .pg h3.pt,.pg .pl,.pg p,.pg li,.pg dd,.pg b,.pg span,.tl .tt,.spot b,.nomoon b,.q p{color:#000!important}
+  .pg .hi{color:#444!important}
+  .scr{display:none!important}.prt{display:block!important;width:100%;height:auto;max-height:250mm;object-fit:contain;margin:0 auto}
+  .tl li{border-top:1px solid #bbb;padding:3px 0;grid-template-columns:17mm minmax(0,1fr);line-height:1.28}.pg h3.pt{font-size:22pt}.pg .pl{margin-bottom:6px}
+  .tl .tm{color:#000}.tl .tm small,.tl .wh{color:#333!important}.tl .say,.tl .wh{font-size:9pt;margin:1px 0 0}.tl .wh{display:inline}.tl .wh+.say{display:inline;margin-left:4px}.tl .tm{font-size:11pt}.tl .say::before{color:#000}
+  .tl .tt{font-size:12.5pt}.tl .tt .n{border-color:#000;color:#000}.tl .tt .tool{color:#000;border-color:#666}
+  .smap{max-width:168mm}
+  .smap .sky{fill:#fff;stroke:#000}.smap .alt{stroke:#bbb}.smap .cl{stroke:#777;opacity:1}.smap .st{fill:#000}.smap .cn{fill:#555}
+  .smap .cd{fill:#000}.smap .pn{fill:#000}.smap .pd{fill:#000;stroke:#fff}.smap .tg{stroke:#000;stroke-dasharray:5 3}.smap .tb{fill:#000}.smap .tn{fill:#fff}
+  .smap .mdk{fill:#ddd}.smap .mlt{fill:#fff;stroke:#000;stroke-width:1}
+  .legend{font-size:9.5pt}.legend b{background:#000;color:#fff!important}.hold{color:#333}
+  .mgrid .mdk{fill:#cfd3da}.mgrid .mlt{fill:#fff}.mgrid .mri{stroke:#000}.mgrid .mar{fill:#00000018}
+  .facts div{background:#fff;border-color:#999}.facts dt{color:#333}
+  .looks li::before{color:#000;border-color:#666}
+  .nomoon{border-color:#666}
+  .line{border-color:#000;color:#333}.spot li{border-color:#999}.spot .bx{border-color:#000}.spot span{color:#333!important}
+  .draw{border-color:#666;color:#333;min-height:95mm}.draw.circle::after{border-color:#999;width:60mm;height:60mm}
+  .q{border-color:#999}
+  .cols{grid-template-columns:1fr 1fr}.cols h5{color:#000}.cols li::before,.cols .safe li::before{border-color:#000}.cols .safe{grid-column:1/-1}
+  .pfoot{color:#444;border-color:#999}
+  .pg.long .tl li{padding:2px 0;line-height:1.22}.pg.long .tl .say,.pg.long .tl .wh{font-size:8.4pt}.pg.long h3.pt{font-size:19pt}.pg.long .pfoot{margin-top:6px}
+  .pg.long .draw{min-height:62mm}.pg.long .spot li{padding:5px 8px}.pg.long .q{margin-top:8px}
+}
+</style>
+
+<div class="skybg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · For teachers and hosts</div>
+  <h1>Star Party <span>Kit</span></h1>
+  <p class="lead">Host a sky evening for a class, a family or your community. Pick a good night, say who is coming, and print a kit made for that exact sky.</p>
+</header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Want to show a group the night sky? Pick a night, say who is coming, and this page makes everything you need to print: a poster, a plan for the evening, a sky map and pages for the children.</p><p class="gs-try"><b>Try this first:</b> Tap one of the nights with a <b>★</b> in step 1, then press <b>Print the kit</b>.</p><ul><li>The best nights have no bright Moon: moonlight hides the faint stars.</li><li>The plan only uses sights that are well above the trees and roofs, at least 15° up, for that exact time and place.</li><li>Give everyone 15 to 20 minutes in the dark before looking for faint stars: eyes need that long to adjust.</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+
+<main>
+<div class="builder">
+<div class="steps">
+<section class="card step" aria-labelledby="s1-h">
+  <div class="sh"><span class="num" aria-hidden="true">1</span><div><h2 id="s1-h">Where and when</h2><p>Tap a night: the brightest bars are the darkest skies.</p></div></div>
+  <label class="f">Place<select id="city"></select></label>
+  <p class="sub" id="placeTxt" hidden></p>
+  <div class="row2">
+    <label class="f">Date<input type="date" id="date"></label>
+    <label class="f">Start time<input type="time" id="time" step="300"></label>
+  </div>
+  <p class="sub" id="darkTxt" style="margin:6px 0 0"></p>
+  <div class="mhead"><button type="button" id="mPrev" aria-label="Previous month">‹</button><h3 id="mName" aria-live="polite">Best nights</h3><button type="button" id="mNext" aria-label="Next month">›</button></div>
+  <div class="cal" id="cal" role="group" aria-label="Nights of the month, scored for a sky evening"></div>
+  <p class="bestline" id="bestTxt"></p>
+  <div class="key" aria-hidden="true"><span><i style="background:var(--ok)"></i>Great</span><span><i style="background:var(--gold)"></i>Good</span><span><i style="background:#8d9aab"></i>Bright Moon or twilight</span><span>★ best three</span></div>
+  <details class="more"><summary>More options</summary><div class="morebox">
+    <label class="f">How long is the evening?<select id="dur"><option value="60">1 hour</option><option value="90" selected>1½ hours</option><option value="120">2 hours</option><option value="150">2½ hours</option></select></label>
+  </div></details>
+</section>
+
+<section class="card step" aria-labelledby="s2-h">
+  <div class="sh"><span class="num" aria-hidden="true">2</span><div><h2 id="s2-h">Who's coming</h2><p>The plan, talks and pages adapt to your group.</p></div></div>
+  <fieldset class="seg"><legend>Your group</legend><div class="segs">
+    <label><input type="radio" name="aud" value="kids" checked><span>Kids</span></label>
+    <label><input type="radio" name="aud" value="mixed"><span>Mixed ages</span></label>
+    <label><input type="radio" name="aud" value="adults"><span>Adults</span></label></div></fieldset>
+  <fieldset class="seg"><legend>How many people</legend><div class="segs">
+    <label><input type="radio" name="grp" value="8"><span>Up to 10</span></label>
+    <label><input type="radio" name="grp" value="25" checked><span>10 to 40</span></label>
+    <label><input type="radio" name="grp" value="60"><span>40 or more</span></label></div></fieldset>
+  <fieldset class="seg"><legend>Telescope</legend><div class="segs">
+    <label><input type="radio" name="scope" value="0" checked><span>Eyes and binoculars</span></label>
+    <label><input type="radio" name="scope" value="1"><span>We have a telescope</span></label></div></fieldset>
+  <fieldset class="seg" style="margin:0"><legend>Names</legend><div class="segs">
+    <label><input type="radio" name="lang" value="en"><span>English</span></label>
+    <label><input type="radio" name="lang" value="hi" checked><span>English + <span lang="hi" style="all:unset">हिन्दी</span></span></label></div></fieldset>
+  <details class="more" style="margin-top:14px"><summary>More options</summary><div class="morebox">
+    <label class="f">Event name (on the poster)<input type="text" id="ename" maxlength="40" autocomplete="off" placeholder="A Night Under the Stars"></label>
+    <label class="f">Venue (optional)<input type="text" id="venue" maxlength="40" autocomplete="off" placeholder="School playground"></label>
+  </div></details>
+</section>
+</div>
+
+<section class="card kit" aria-labelledby="s3-h">
+  <div class="sh"><span class="num" aria-hidden="true">3</span><div><h2 id="s3-h">Your kit</h2><p>Six pages, each worked out for that night's real sky.</p></div></div>
+  <p class="kitsum" id="kitSum" aria-live="polite">Working out the sky…</p>
+  <div class="tabs" role="tablist" aria-label="Pages of the kit" id="tabs"></div>
+  <div class="paper" id="paper">
+    <div class="pg" id="pg-poster" role="tabpanel" aria-labelledby="tab-poster" tabindex="0">
+      <p class="pgk"><span>Page 1 · Poster</span><span>Also saves as an image for WhatsApp</span></p>
+      <canvas id="post" class="scr" width="1080" height="1350" role="img" aria-label="Event poster, being drawn"></canvas>
+      <img id="postPrint" class="prt" alt="Event poster for printing">
+      <p class="sub scr" id="postTxt" style="margin:10px 0 0;text-align:center"></p>
+    </div>
+    <div class="pg" id="pg-run" role="tabpanel" aria-labelledby="tab-run" tabindex="0"></div>
+    <div class="pg" id="pg-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0"></div>
+    <div class="pg" id="pg-moon" role="tabpanel" aria-labelledby="tab-moon" tabindex="0"></div>
+    <div class="pg" id="pg-ws" role="tabpanel" aria-labelledby="tab-ws" tabindex="0"></div>
+    <div class="pg" id="pg-list" role="tabpanel" aria-labelledby="tab-list" tabindex="0"></div>
+  </div>
+  <div class="acts">
+    <button type="button" class="go big" id="bPrint">Print the kit</button>
+    <button type="button" id="bPoster">Save poster as image</button>
+    <button type="button" id="bShare" hidden>Share poster</button>
+  </div>
+  <p id="kmsg" role="status"></p>
+  <details class="more"><summary>More options</summary><div class="morebox">
+    <fieldset class="seg" style="margin:0"><legend>Paper</legend><div class="segs">
+      <label><input type="radio" name="paper" value="A4" checked><span>A4</span></label>
+      <label><input type="radio" name="paper" value="letter"><span>US Letter</span></label></div></fieldset>
+    <fieldset class="seg" style="margin:0"><legend>Pages to print</legend><div class="chk" id="incl"></div></fieldset>
+  </div></details>
+  <p class="comp"><span>On the night:</span><a id="lGuide" href="sky-guide.html">Sky Guide</a><a id="lBingo" href="sky-games.html">Sky Bingo</a><a href="tonight.html">Tonight's sky</a></p>
+</section>
+</div>
+
+<details class="gx card"><summary>For experts: Checks, sources and how it works</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:10px"><table id="partychk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <h3>How the night is scored</h3>
+  <p>Each night is sampled every 15 minutes through your event. Moonlight (the Moon's lit fraction, weighted by how high it is) counts for 55%, darkness (how far the Sun is below the horizon, full marks at 18°) for 30%, and bright planets 15° or more up in a dark sky for 15%. A new-Moon night therefore beats a full-Moon night with the same planets. Clouds are not forecast here: check the weather on the day with <a href="tonight.html">Tonight's sky</a>.</p>
+  <h3>How the plan is made</h3>
+  <p>After a welcome and 15–20 minutes for eyes to adapt, the rest of the evening is split into equal slots. For each slot the page picks the sight that is at least 15° up for the whole slot, in a dark enough sky, and scores it by how good a sight it is plus how soon it sinks; a bright Moon is kept for last so it does not spoil dark-adapted eyes. Faint galaxies and clusters are left out while a bright Moon is up. A fist held at arm's length covers about 10° of sky.</p>
+  <h3>Sources</h3>
+  <p class="sub">Golapada runs no model of its own: everything is calculated in your browser from published formulas. Moon: the main terms of ELP-2000/82 (Jean Meeus, <i>Astronomical Algorithms</i>, 2nd ed., ch. 47), as in the <a href="kundli.html">Kundli Lab</a>; new and full Moon times from the Moon–Sun angle, matching NASA's phase table to a few minutes. Sun: the same panchang engine as <a href="moon-diary.html">Moon Diary</a>. Planets: E. M. Standish and J. G. Williams (JPL), "Approximate Positions of the Planets", well under a degree for the bright planets. Stars: <span id="skyAbout">Yale Bright Star Catalogue 5th rev. ed. (public domain); figures and constellation names from d3-celestial by Olaf Frohn (BSD 3-Clause).</span> Star and cluster positions are for the year 2000 (they shift by well under half a degree by now). Distances and facts in the talk lines are standard reference values (NASA and ESA fact sheets, the Hipparcos and Gaia catalogues). Hindi names are the usual Indian names (nakshatra and rashi names where they exist). Positions ignore refraction and hills; treat times as good to a few minutes and heights to about a degree.</p>
+</details>
+</main>
+
+<footer class="card">
+  <b>Kept on your phone:</b> nothing. The kit is made in your browser each time and is not saved or sent anywhere. The page reads the place saved in <a href="me.html">My Space</a>, if any, and never changes it. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the Moon (Kundli Lab, ELP-2000/82 main terms, Meeus ch. 47), the panchang engine and the planets, written in by build_site.py ----
+/*golapada-moon*/
+/*golapada-panchang*/
+/*golapada-lib:planets*/
+// ---- Star Party maths: pure functions, no page needed (the checks table and the node tests run these) ----
+const SP=(()=>{
+'use strict';
+const D=Math.PI/180,DAY=864e5,MIN=6e4,norm=a=>((a%360)+360)%360,pad=n=>String(n).padStart(2,'0');
+const gmst=t=>norm(280.46061837+360.98564736629*(GP.jdUT(t)-2451545));
+// right ascension and declination (degrees) to altitude and azimuth (degrees, azimuth from north through east)
+function altaz(ra,dec,t,lat,lon){const H=(gmst(t)+lon-ra)*D,la=lat*D,dc=dec*D;
+  const alt=Math.asin(Math.sin(la)*Math.sin(dc)+Math.cos(la)*Math.cos(dc)*Math.cos(H));
+  const az=norm(Math.atan2(-Math.sin(H)*Math.cos(dc),Math.cos(la)*Math.sin(dc)-Math.sin(la)*Math.cos(dc)*Math.cos(H))/D);return {alt:alt/D,az}}
+// the Moon: apparent place, height seen from the ground (parallax about 0.95 deg), phase
+function moonAt(t,lat,lon){const j=GP.jdTT(t),m=moonApparent(j),T=(j-2451545)/36525,eps=(23.4392911-0.0130042*T)*D,l=m.lon*D,b=m.lat*D;
+  const ra=norm(Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l))/D),dec=Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l))/D;
+  const h=altaz(ra,dec,t,lat,lon),el=GP.elong(t);return {ra,dec,alt:h.alt-0.95*Math.cos(h.alt*D),az:h.az,el,k:(1-Math.cos(el*D))/2,wax:el<180,mag:-12}}
+function planetAt(n,t,lat,lon){const p=planet(n,GP.jdTT(t)),ra=norm(p.ra/D),dec=p.dec/D,h=altaz(ra,dec,t,lat,lon);return {ra,dec,mag:p.mag,alt:h.alt,az:h.az}}
+const sunAlt=(t,lat,lon)=>GP.sunAlt(t,lat,lon);
+
+// ---- what to show: [id, name, Hindi, kind, RA deg, Dec deg (J2000), magnitude, tool, appeal 0-100, darkest Sun height needed, talk line, extra] ----
+// tool: eye, bino (binoculars help), scope (needs a telescope). faint: left out while a bright Moon is up.
+const C=(id,n,hi,kind,ra,dec,mag,tool,ap,dark,say,x)=>Object.assign({id,n,hi,kind,ra,dec,mag,tool,ap,dark,say},x||{});
+const CAT=[
+ C('moon','The Moon','चंद्रमा','moon',0,0,-12,'eye',96,-2,''),
+ C('jupiter','Jupiter','बृहस्पति','planet',0,0,-2.2,'eye',97,-4,'Jupiter is the biggest planet: more than 1,300 Earths would fit inside. Steady binoculars show up to four of its moons as tiny dots in a line.',{scopeSay:'In the telescope look for two dark cloud belts and the four big moons first seen by Galileo in 1610.'}),
+ C('saturn','Saturn','शनि','planet',0,0,0.7,'eye',92,-5,'Saturn looks like a steady, creamy star. Its rings are ice and rock, wider than 20 Earths side by side but mostly less than a kilometre thick.',{scopeSay:'In the telescope the rings are easy. Let everyone take a turn: for many people it is the sight of a lifetime.'}),
+ C('venus','Venus','शुक्र','planet',0,0,-4,'eye',90,-2,'Venus is the brightest planet. It shines so brightly because thick white clouds reflect most of the sunlight that falls on it.',{scopeSay:'In the telescope Venus shows a phase, like a tiny Moon. Galileo saw this too: it proved Venus goes round the Sun.'}),
+ C('mars','Mars','मंगल','planet',0,0,0.5,'eye',86,-5,'Mars looks orange because its dust is rich in iron oxide, rust. Robots are driving over that dust right now.',{scopeSay:'In the telescope look for a white polar ice cap and dark markings; Mars is small, so be patient.'}),
+ C('mercury','Mercury','बुध','planet',0,0,0,'eye',66,-4,'Mercury is the closest planet to the Sun and never strays far from it, so it is only ever seen low in twilight. Many people have never seen it: tick it off!'),
+ C('orion','Orion, the Hunter','मृग','group',84,0,0.4,'eye',90,-8,'Three stars in a row make Orion\'s belt. Orange Betelgeuse, at one shoulder, is a giant star near the end of its life; blue-white Rigel, at the opposite knee, is young and very hot.'),
+ C('uma','The Saptarishi (Big Dipper)','सप्तर्षि','group',185,56,1.8,'eye',84,-10,'Seven bright stars make the Saptarishi, the seven sages. The two stars at the end of the bowl point to the Pole Star.'),
+ C('sco','Scorpius, the Scorpion','वृश्चिक','group',253,-30,1.0,'eye',86,-9,'Scorpius really looks like a scorpion, with a long curved tail. Red Antares, its heart, is a giant star hundreds of times wider than the Sun.'),
+ C('cru','The Southern Cross','त्रिशंकु','group',187,-60,0.8,'eye',80,-9,'The Southern Cross is the smallest of all 88 constellations. Its long arm points towards the south pole of the sky.'),
+ C('tri','The Summer Triangle','','group',296,31,0.0,'eye',70,-9,'Vega, Deneb and Altair make a huge triangle. Deneb looks the faintest, yet it is a giant well over a thousand light years away: far brighter than the other two.',{hiSay:'Vega is Abhijit and Altair is Shravana.'}),
+ C('leo','Leo, the Lion','सिंह','group',160,17,1.4,'eye',62,-10,'A backwards question mark, the Sickle, makes the Lion\'s head. Regulus (Magha) sits at the bottom of it.'),
+ C('tau','Taurus and the Hyades','वृषभ','group',67,16,0.9,'eye',74,-9,'Orange Aldebaran (Rohini) is the Bull\'s eye, in a V of stars called the Hyades, a star cluster about 150 light years away.'),
+ C('sgr','The Teapot in Sagittarius','धनु','group',283,-28,1.8,'eye',70,-12,'Eight stars of Sagittarius make a teapot. The "steam" rising from its spout is the brightest part of the Milky Way, towards the centre of our galaxy.',{faint:1}),
+ C('cas','Cassiopeia','शर्मिष्ठा','group',14,60,2.2,'eye',64,-11,'Five stars make a big W (or M). It sits on the other side of the Pole Star from the Saptarishi, so one of the two is always up.'),
+ C('peg','The Great Square of Pegasus','उच्चै:श्रवा','group',347,23,2.4,'eye',52,-12,'Four stars make a big square. Count the fainter stars you can see inside it: four or five means a fairly dark sky.',{faint:1}),
+ C('sirius','Sirius','व्याध','star',101.29,-16.72,-1.46,'eye',80,-5,'Sirius is the brightest star of the night, 8.6 light years away. Low down it flashes many colours: that is our air bending its light, not the star.'),
+ C('canopus','Canopus','अगस्त्य','star',95.99,-52.70,-0.74,'eye',72,-6,'Canopus, Agastya in India, is the second-brightest star. It is about 310 light years away, so it must be thousands of times brighter than the Sun.'),
+ C('arcturus','Arcturus','स्वाति','star',213.92,19.18,-0.05,'eye',66,-6,'Arcturus is an orange giant 37 light years away. Follow the curve of the Saptarishi\'s handle and "arc to Arcturus".'),
+ C('capella','Capella','ब्रह्महृदय','star',79.17,46.00,0.08,'eye',58,-6,'Capella looks like one yellow star, but it is two giant stars circling each other, 43 light years away.'),
+ C('acen','Alpha Centauri','','star',219.90,-60.83,-0.27,'eye',74,-6,'Alpha Centauri is the nearest star system to the Sun, 4.4 light years away. Its light left it about four and a half years ago.'),
+ C('spica','Spica','चित्रा','star',201.30,-11.16,0.97,'eye',54,-8,'Spica, Chitra in India, is a hot blue-white star about 250 light years away, in Virgo.'),
+ C('pollux','Castor and Pollux, the Twins','पुनर्वसु','star',116.33,28.03,1.14,'eye',60,-8,'Two bright stars side by side are the heads of the Twins. Pollux, the orange one, is 34 light years away and has a planet of its own.'),
+ C('procyon','Procyon','','star',114.83,5.22,0.34,'eye',46,-6,'Procyon, the Little Dog star, is one of our near neighbours, just over 11 light years away.'),
+ C('fomalhaut','Fomalhaut','','star',344.41,-29.62,1.16,'eye',44,-8,'Fomalhaut shines alone in an empty part of the sky, 25 light years away. A ring of dust circles it, like a young solar system.'),
+ C('polaris','The Pole Star','ध्रुव','star',37.95,89.26,2.0,'eye',74,-10,'Polaris, Dhruva, hardly moves while the whole sky turns around it. Its height above your horizon is almost the same as your latitude.'),
+ C('pleiades','The Pleiades','कृत्तिका','deep',56.75,24.12,1.6,'eye',88,-10,'The Pleiades (Krittika) is a family of young stars, about 440 light years away. Most people see six or seven; binoculars show dozens.'),
+ C('m42','The Orion Nebula','','deep',83.82,-5.39,4.0,'bino',80,-12,'Below Orion\'s belt is a fuzzy patch: the Orion Nebula, a cloud of gas 1,300 light years away where new stars are being born.'),
+ C('mizar','Mizar and Alcor','वसिष्ठ और अरुंधती','deep',200.98,54.93,2.2,'eye',72,-12,'At the bend of the Saptarishi\'s handle is a pair of stars, Vasishtha and Arundhati. Seeing the faint one beside the bright one is an old eye test.'),
+ C('m31','The Andromeda Galaxy','','deep',10.68,41.27,3.4,'bino',70,-15,'That faint smudge is a whole galaxy of hundreds of billions of stars. Its light set off 2.5 million years ago: the farthest thing you can see with your own eyes.',{faint:1}),
+ C('m44','The Beehive Cluster','','deep',130.1,19.67,3.7,'bino',60,-14,'A misty patch to the eye, a swarm of stars in binoculars: the Beehive, about 600 light years away, in Cancer (Pushya).',{faint:1}),
+ C('dbl','The Double Cluster','','deep',34.75,57.13,4.3,'bino',60,-14,'Two star clusters side by side in Perseus, each with hundreds of stars, about 7,500 light years away.',{faint:1}),
+ C('omcen','Omega Centauri','','deep',201.7,-47.48,3.9,'bino',70,-14,'It looks like a fuzzy star, but Omega Centauri is a ball of about 10 million stars, the biggest such cluster in our galaxy.',{faint:1}),
+ C('m8','The Lagoon Nebula','','deep',270.9,-24.38,6.0,'bino',56,-15,'Just above the Teapot\'s spout glows the Lagoon Nebula, a cloud of gas and new stars about 4,000 light years away.',{faint:1}),
+ C('m13','The Hercules Cluster','','deep',250.42,36.46,5.8,'scope',62,-15,'A ball of several hundred thousand very old stars, 22,000 light years away. In the telescope the edge breaks up into single stars.',{faint:1}),
+ C('albireo','Albireo','','deep',292.68,27.96,3.1,'scope',66,-12,'Albireo, the head of the Swan, looks like one star to the eye. In the telescope it splits into a gold star and a blue one.')];
+const BYID=Object.fromEntries(CAT.map(c=>[c.id,c]));
+function where(c,t,lat,lon){return c.kind==='moon'?moonAt(t,lat,lon):c.kind==='planet'?planetAt(c.id,t,lat,lon):altaz(c.ra,c.dec,t,lat,lon)}
+
+// ---- words ----
+const DIR16=['north','north-north-east','north-east','east-north-east','east','east-south-east','south-east','south-south-east','south','south-south-west','south-west','west-south-west','west','west-north-west','north-west','north-north-west'];
+const dir=az=>DIR16[Math.round(norm(az)/22.5)%16];
+const fists=alt=>Math.max(1,Math.round(alt/10));
+function lookWords(p){if(p.alt>=75)return 'almost straight overhead';const f=fists(p.alt);return `${p.alt<30?'low ':p.alt>=55?'high ':''}in the ${dir(p.az)}, ${Math.round(p.alt)}° up (about ${f} fist${f>1?'s':''})`}
+function phaseName(el){if(el<6||el>354)return 'New Moon';if(Math.abs(el-90)<6)return 'First quarter';if(Math.abs(el-180)<6)return 'Full Moon';if(Math.abs(el-270)<6)return 'Last quarter';
+  return el<90?'Waxing crescent':el<180?'Waxing gibbous':el<270?'Waning gibbous':'Waning crescent'}
+function moonSay(el){const k=(1-Math.cos(el*D))/2;
+  if(el<60||el>300)return 'A thin crescent Moon. Look at its dark part: it glows faintly grey. That is earthshine, sunlight bounced off Earth onto the Moon and back to us.';
+  if(k<0.75)return 'Half of the Moon looks lit tonight. Along the line between light and dark, craters throw long shadows: binoculars show them clearly.';
+  if(k<0.97)return 'A bright, nearly full Moon, about 384,000 km away. The dark patches are old lava plains; in India they are often seen as a hare, so the Moon is called Shashank.';
+  return 'A full Moon: it is opposite the Sun, so we see the whole sunlit half. The dark patches are plains of old lava; the bright streaks are rays splashed out by the crater Tycho.'}
+const BANNED=['will bri'+'ng','lu'+'ck','desti'+'ny','you will fi'+'nd','fortu'+'ne','ausp'+'icious','fa'+'te ','omen'];
+
+// ---- time: a night is named by its evening; a start before noon belongs to the morning after ----
+const kp=k=>k.split('-').map(Number);
+const addDays=(k,n)=>{const [y,m,d]=kp(k);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+const keyOf=(tz,t)=>{const p=GP.parts(tz,t);return `${p.y}-${pad(p.m)}-${pad(p.d)}`};
+function startOf(tz,key,hm){const [y,m,d]=kp(key),[h,mi]=hm.split(':').map(Number);return GP.fromLocal(tz,y,m,d+(h<12?1:0),h,mi)}
+// the moment the evening sky is dark enough to start (Sun 12 deg down), rounded up to 15 minutes, as "HH:MM"
+function suggestStart(tz,key,lat,lon){const [y,m,d]=kp(key);let t=GP.fromLocal(tz,y,m,d,15,0);const b=GP.fromLocal(tz,y,m,d,23,55);
+  for(;t<=b;t+=5*MIN)if(sunAlt(t,lat,lon)<=-12){const p=GP.parts(tz,t),mm=Math.ceil((p.h*60+p.mi)/15)*15,h=Math.floor(mm/60)%24;return {hm:`${pad(h)}:${pad(mm%60)}`,t}}
+  return {hm:'21:00',t:null}}
+
+// ---- how good a night is: moonlight 55%, darkness 30%, bright planets 15% ----
+const BRIGHT=['venus','mars','jupiter','saturn','mercury'];
+function nightScore(o,key){const t0=startOf(o.tz,key,o.hm),n=Math.max(2,Math.round(o.dur/15));let ml=0,dk=0;const pv=new Set();let mk=0;
+  for(let i=0;i<=n;i++){const t=t0+o.dur*MIN*i/n,s=sunAlt(t,o.lat,o.lon),m=moonAt(t,o.lat,o.lon);if(i===0)mk=m.k;
+    ml+=m.alt>0?m.k*Math.min(1,0.4+m.alt/40):0;dk+=Math.max(0,Math.min(1,(-s-6)/12));
+    if(s<-6)for(const p of BRIGHT)if(!pv.has(p)&&planetAt(p,t,o.lat,o.lon).alt>=15)pv.add(p)}
+  ml/=n+1;dk/=n+1;const pc=[...pv].reduce((a,p)=>a+(p==='mercury'?0.5:1),0);
+  return {key,score:Math.round(100*(0.55*(1-ml)+0.30*dk+0.15*Math.min(1,pc/2))),moon:ml,dark:dk,k:mk,planets:[...pv]}}
+function monthScores(o,y,m){const n=new Date(Date.UTC(y,m,0)).getUTCDate(),out=[];for(let d=1;d<=n;d++)out.push(nightScore(o,`${y}-${pad(m)}-${pad(d)}`));return out}
+
+// ---- the plan: setup, welcome, eyes adapting, one sight per slot, a closing activity ----
+const LEN={kids:7,mixed:8,adults:9},MAXN={kids:6,mixed:7,adults:8};
+function plan(o){const {lat,lon}=o,t0=o.t0,end=t0+o.dur*MIN,welcome=5,adapt=o.aud==='kids'?15:20,close=o.aud==='kids'?12:10;
+  const ts=t0+(welcome+adapt)*MIN,tc=end-close*MIN,memo=new Map();
+  const pos=(c,t)=>{const k=c.id+'|'+t;if(!memo.has(k))memo.set(k,where(c,t,lat,lon));return memo.get(k)};
+  const sunM=new Map(),sun=t=>{if(!sunM.has(t))sunM.set(t,sunAlt(t,lat,lon));return sunM.get(t)};
+  const moon=t=>pos(BYID.moon,t),glare=t=>{const m=moon(t);return m.alt>0?m.k:0};
+  const ap=c=>c.ap+(o.scope&&(c.tool==='scope'||c.kind==='deep'||c.id==='saturn')?10:0)+(o.scope&&c.id==='jupiter'?4:0);
+  const elig=CAT.filter(c=>(o.scope||c.tool!=='scope')&&!(o.aud==='kids'&&(ap(c)<60||c.faint)));
+  const span=(tc-ts)/MIN,base=LEN[o.aud]+(o.scope?Math.min(6,Math.ceil(o.group/8)):0);
+  const n=Math.max(1,Math.min(MAXN[o.aud],Math.floor(span/base))),L=Math.floor(span/n);
+  const okAt=(c,s,e)=>{for(const t of [s,(s+e)/2,e])if(pos(c,t).alt<15)return false;if(sun(s)>c.dark)return false;
+    if(c.kind==='moon'){const m=moon(s);if(m.el<12||m.el>348)return false}
+    if(c.faint&&glare(s)>0.5)return false;return true};
+  const rows=[],used=new Set(),sights=[];
+  rows.push({kind:'setup',t:t0-30*MIN,min:30,title:'Arrive and set up',say:o.scope?'Put the telescope out now so it cools to the air, and line up its finder on something bright while there is still light. Walk the site: mark trip hazards and lay the mats.':'Walk the site while there is still light: mark trip hazards, lay the mats in a circle, agree a meeting point and switch off any lights you can.'});
+  rows.push({kind:'welcome',t:t0,min:welcome,title:'Welcome and safety',say:`Red torches only, stay with your buddy, and stay where you can see the group. ${sun(t0)>-1?'The Sun is not down yet: nobody points binoculars or a telescope anywhere near it.':'Never look at the Sun, even at sunset, and never with binoculars or a telescope.'}`});
+  // the brightest thing up while eyes adapt
+  let br=null;for(const c of CAT){if(!(c.kind==='planet'||c.kind==='star'||c.kind==='moon'))continue;const p=pos(c,t0+welcome*MIN),m=c.kind==='planet'?p.mag:c.mag;if(p.alt>=10&&(!br||m<br.m))br={c,m,p}}
+  rows.push({kind:'adapt',t:t0+welcome*MIN,min:adapt,title:'Let your eyes adapt',say:`Lights off and phones away: eyes take ${adapt} minutes or more to see faint stars. ${o.aud==='kids'?'Play "first star": who can spot a new star appearing?':'Count the stars you can see inside a circle made with finger and thumb, now and again at the end.'}${br?` The brightest thing up is ${br.c.n.replace(/^The /,'the ')}, ${lookWords(br.p)}.`:''}`});
+  for(let i=0;i<n;i++){const s=ts+i*L*MIN,e=s+L*MIN,last=i===n-1;let best=null;
+    for(const c of elig){if(used.has(c.id)||!okAt(c,s,e))continue;let sc=ap(c);
+      // sinking soon: see it now
+      let u=null;for(let t=e+5*MIN;t<=tc;t+=5*MIN)if(pos(c,t).alt<15){u=t;break}
+      if(u!=null)sc+=30*(1-(u-e)/Math.max(1,tc-e));
+      // much higher later: wait
+      let mx=pos(c,s).alt;for(let t=s+10*MIN;t<=tc;t+=10*MIN)mx=Math.max(mx,pos(c,t).alt);if(mx-pos(c,s).alt>20)sc-=(mx-pos(c,s).alt-20)*0.5;
+      // a bright Moon spoils dark-adapted eyes: keep it for the end
+      if(c.kind==='moon'&&moon(s).k>0.35&&!last&&u==null)sc-=60;
+      if(!best||sc>best.sc)best={c,sc}}
+    if(!best){rows.push({kind:'free',t:s,min:L,title:'Free look',say:'Go back to a favourite, or lie back and watch for meteors and satellites.'});continue}
+    const c=best.c,p=pos(c,(s+e)/2);used.add(c.id);sights.push(c.id);
+    let say=c.kind==='moon'?moonSay(moon(s).el):c.say;if(o.scope&&c.scopeSay)say+=' '+c.scopeSay;
+    rows.push({kind:'sight',id:c.id,num:sights.length,t:s,min:L,title:c.n,hi:c.hi,tool:c.tool==='scope'?'telescope':c.tool==='bino'?'binoculars':'eyes',alt:p.alt,az:p.az,altS:pos(c,s).alt,altE:pos(c,e).alt,look:lookWords(p),say})}
+  rows.push({kind:'close',t:tc,min:close,title:o.aud==='kids'?'Sky Bingo and drawing':'Favourites and a sky count',say:o.aud==='kids'?'Hand out the worksheets: tick every sight you saw and draw one. Then everyone says their favourite, in one word.':'Go round the group: everyone names a favourite sight. Then count the stars inside your finger circle again: how many more can you see now?'});
+  rows.push({kind:'end',t:end,min:0,title:'Lights on, head count, home',say:'Count heads before anyone leaves, and hand each child to a grown-up.'});
+  return {rows,sights,ts,tc,end,L,n}}
+
+// ---- the Moon for the Moon page: phase at the start, whether it is up, rise and set that night ----
+function moonNight(o){const {lat,lon,t0}=o,end=t0+o.dur*MIN,m0=moonAt(t0,lat,lon),mid=moonAt((t0+end)/2,lat,lon),m1=moonAt(end,lat,lon);
+  const a=t0-6*36e5,b=t0+14*36e5,f=t=>moonAt(t,lat,lon).alt+0.3,ev=[];let p=f(a);
+  for(let t=a+10*MIN;t<=b;t+=10*MIN){const q=f(t);if((p>0)!==(q>0)){let lo=t-10*MIN,hi=t;const up=q>0;for(let i=0;i<10;i++){const md=(lo+hi)/2;(f(md)>0)===up?hi=md:lo=md}ev.push({kind:up?'rise':'set',t:(lo+hi)/2,az:moonAt((lo+hi)/2,lat,lon).az})}p=q}
+  const upAny=[m0,mid,m1].some(x=>x.alt>3),hid=m0.el<15||m0.el>345;
+  return {k:m0.k,el:m0.el,wax:m0.wax,name:phaseName(m0.el),age:m0.el/12.19,m0,mid,m1,ev,show:upAny&&!hid}}
+function moonLooks(el){const L=[];const k=(1-Math.cos(el*D))/2;
+  L.push(['eye','The dark patches, or maria ("seas"), are plains of old lava. In India they are often seen as a hare.']);
+  if(el<60||el>300)L.push(['eye','Earthshine: the dark part of the Moon glows a faint grey, lit by sunlight bouncing off Earth.']);
+  if(k<0.9){L.push(['bino','The terminator, the line between lunar day and night. Craters there have long shadows and look deep.']);
+    L.push(['scope','Mountain peaks just past the terminator catch the sunlight first, like bright islands in the dark.'])}
+  if(el>20&&el<120)L.push(['bino','Mare Crisium, a small dark oval near the Moon\'s lit edge.']);
+  if(el>100&&el<200||el>200&&el<260)L.push(['bino','The crater Copernicus, 93 km wide, with bright rays around it.']);
+  if(k>0.8)L.push(['bino','Long bright rays splashed out from the crater Tycho, in the southern highlands.']);
+  if(k>0.95)L.push(['scope','A full Moon is dazzling in a telescope: use a Moon filter or a low power, and look near the edge.']);
+  return L}
+// ---- the one question on the worksheet ----
+function question(ids){const has=x=>ids.includes(x);
+  if(has('orion'))return 'What colour is Betelgeuse, Orion\'s shoulder? And Rigel, his knee? Which do you think is hotter?';
+  if(has('moon'))return 'Which side of the Moon was lit: left or right? Draw where the Sun must be.';
+  const pl=ids.filter(x=>BYID[x]&&BYID[x].kind==='planet'),st=ids.filter(x=>BYID[x]&&(BYID[x].kind==='star'));
+  if(pl.length&&st.length)return `Which twinkled more: ${BYID[pl[0]].n} or ${BYID[st[0]].n}? Why do you think so?`;
+  if(has('pleiades'))return 'How many stars could you count in the Pleiades? Did binoculars show more?';
+  return 'How many stars could you see inside your finger circle at the start, and how many at the end?'}
+
+// ---- checks on fixed inputs ----
+function scenarios(){return [
+  {n:'Delhi, 31 Dec 2026, 6:30 pm, mixed, telescope',lat:28.61,lon:77.21,tz:'Asia/Kolkata',key:'2026-12-31',hm:'18:30',dur:120,aud:'mixed',group:25,scope:1},
+  {n:'Bengaluru, 9 Jan 2027, 7:00 pm, kids',lat:12.97,lon:77.59,tz:'Asia/Kolkata',key:'2027-01-09',hm:'19:00',dur:90,aud:'kids',group:25,scope:0},
+  {n:'Sydney, 15 Jun 2027, 7:00 pm, kids',lat:-33.87,lon:151.21,tz:'Australia/Sydney',key:'2027-06-15',hm:'19:00',dur:90,aud:'kids',group:8,scope:0},
+  {n:'London, 20 Mar 2027, 8:30 pm, adults, telescope',lat:51.51,lon:-0.13,tz:'Europe/London',key:'2027-03-20',hm:'20:30',dur:150,aud:'adults',group:8,scope:1},
+  {n:'Nairobi, 12 Aug 2027, 7:30 pm, adults',lat:-1.29,lon:36.82,tz:'Africa/Nairobi',key:'2027-08-12',hm:'19:30',dur:120,aud:'adults',group:60,scope:0}]}
+function runSheetOK(sc){const o={...sc,t0:startOf(sc.tz,sc.key,sc.hm)},P=plan(o),bad=[];let last=-Infinity;
+  for(const r of P.rows){if(r.t<last)bad.push('out of order');last=r.t;if(r.kind!=='sight')continue;const c=BYID[r.id];
+    for(let t=r.t;t<=r.t+r.min*MIN;t+=MIN){const a=where(c,t,o.lat,o.lon).alt;if(a<15){bad.push(`${c.n} ${a.toFixed(1)}°`);break}}
+    if(r.t<o.t0||r.t+r.min*MIN>P.end)bad.push(`${c.n} outside the event`)}
+  return {P,bad,o}}
+function checks(){const rows=[],ok=(c,e,v,p)=>rows.push([c,e,v,!!p]);
+  // new Moon vs full Moon in the same month
+  const o={lat:28.61,lon:77.21,tz:'Asia/Kolkata',hm:'19:00',dur:90},ms=monthScores(o,2027,1),lo=ms.reduce((a,b)=>b.k<a.k?b:a),hi=ms.reduce((a,b)=>b.k>a.k?b:a);
+  ok('Best nights: the new-Moon night outranks the full-Moon night (Delhi, January 2027, 7 pm)','new Moon scores higher',`${lo.key} (${Math.round(lo.k*100)}% lit) scores ${lo.score}; ${hi.key} (${Math.round(hi.k*100)}% lit) scores ${hi.score}`,lo.score>hi.score&&lo.k<0.05&&hi.k>0.95);
+  const rank=[...ms].sort((a,b)=>b.score-a.score),ri=k=>rank.findIndex(x=>x.key===k)+1;
+  ok('…and the full-Moon night ranks in the bottom five of the month','bottom 5',`rank ${ri(hi.key)} of ${ms.length}`,ri(hi.key)>ms.length-5);
+  const ny=GP.prevNewMoon(Date.UTC(2027,0,10)),dm=(ny-Date.UTC(2027,0,7,20,24))/MIN;
+  ok('New Moon of January 2027 (NASA: 7 Jan, 20:24 UT)','within 5 minutes',`${new Date(ny).toISOString().slice(0,16).replace('T',' ')} UT (${dm>0?'+':''}${dm.toFixed(1)} min)`,Math.abs(dm)<=5);
+  let all=0,badAll=[],few=[];for(const sc of scenarios()){const r=runSheetOK(sc);all+=r.P.sights.length;badAll.push(...r.bad.map(b=>sc.n+': '+b));if(r.P.sights.length<3)few.push(sc.n)}
+  ok('Run sheets use only sights 15° or more up for their whole slot (5 places and dates, checked minute by minute)','all above 15°, in order, inside the event',badAll.length?badAll[0]:`${all} sights, all above 15°`,!badAll.length);
+  ok('Every test run sheet has at least three sights','3 or more each',few.length?few.join('; '):'yes',!few.length);
+  const dl=runSheetOK(scenarios()[0]),faintWithMoon=dl.P.rows.filter(r=>r.kind==='sight'&&BYID[r.id].faint&&where(BYID.moon,r.t,dl.o.lat,dl.o.lon).alt>0&&where(BYID.moon,r.t,dl.o.lat,dl.o.lon).k>0.5);
+  ok('No faint galaxy or cluster is planned while a bright Moon is up (Delhi test)','none',faintWithMoon.length?faintWithMoon.map(r=>r.title).join(', '):'none',!faintWithMoon.length);
+  const sy=runSheetOK(scenarios()[2]),south=sy.P.sights.some(id=>['cru','acen','sco','omcen','canopus'].includes(id)),noUMa=!sy.P.sights.includes('polaris');
+  ok('Sydney in June gets southern sights and never the Pole Star','a southern sight; no Pole Star',`${sy.P.sights.join(', ')}`,south&&noUMa);
+  const m=moonAt(Date.UTC(2026,11,24,1,28),28.61,77.21);ok('Moon at the full Moon of 24 Dec 2026, 01:28 UT','more than 99% lit',`${(m.k*100).toFixed(2)}% lit`,m.k>0.99);
+  const ss=suggestStart('Asia/Kolkata','2026-12-31',28.61,77.21);ok('Suggested start in Delhi on 31 Dec 2026 (Sun 12° down at about 6:20 pm)','18:30',ss.hm,ss.hm==='18:30');
+  const pj=planetAt('jupiter',Date.UTC(2027,1,11),28.61,77.21),sr=(()=>{const j=GP.jdTT(Date.UTC(2027,1,11)),l=GP.sunLon(j)*D,e=23.439*D;return norm(Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l))/D)})(),dj=Math.abs(norm(pj.ra-sr)-180);
+  ok('Jupiter at its opposition of 11 Feb 2027: opposite the Sun','right ascension 180° ± 6° from the Sun\'s',`${norm(pj.ra-sr).toFixed(1)}° from the Sun, magnitude ${pj.mag.toFixed(1)}`,dj<6&&pj.mag<-2);
+  const lines=CAT.map(c=>c.say+' '+(c.scopeSay||'')).concat([0,45,90,150,180,240,300].map(moonSay),[30,90,180,270].flatMap(e=>moonLooks(e).map(x=>x[1]))),bw=lines.filter(l=>BANNED.some(b=>l.toLowerCase().includes(b)));
+  ok('Talk lines: facts only, no fortune-telling words','none',bw.length?bw[0].slice(0,60):`none in ${lines.length} lines`,!bw.length);
+  return rows}
+return {D,DAY,MIN,norm,altaz,moonAt,planetAt,sunAlt,CAT,BYID,where,dir,fists,lookWords,phaseName,moonSay,moonLooks,question,keyOf,addDays,startOf,suggestStart,nightScore,monthScores,plan,moonNight,scenarios,runSheetOK,checks,BANNED}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=SP.D,MIN=SP.MIN;
+/*golapada-lib:place*/
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+const place=()=>{const c=CITIES[+$('city').value]||CITIES[0];return {n:String(c[0]).replace(/\s*\(.*\)$/,''),lat:+c[1],lon:+c[2],tz:gpOkTZ(c[3])?c[3]:'UTC'}};
+const radio=n=>{const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:''};
+// companions: plain links to the pages used on the night
+
+
+// ---- formatting ----
+const fmtTime=(t,tz)=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(t).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
+const fmtLong=(t,tz)=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(t);
+const keyDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(Date.UTC(y,m-1,d,12))};
+const esc=gpEsc;
+const HI=()=>radio('lang')==='hi';
+const nm=(n,hi)=>esc(n)+(HI()&&hi?`<span class="hi" lang="hi">${esc(hi)}</span>`:'');
+
+// ---- state ----
+let P=place(),O=null,K=null,MONTH=null,SCORES=[],timeTouched=false,SKY=null;
+const todayKey=()=>{const p=GP.parts(P.tz,Date.now());const k=`${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`;return p.h<6?SP.addDays(k,-1):k};
+$('date').value=todayKey();
+function setSuggested(){const s=SP.suggestStart(P.tz,$('date').value,P.lat,P.lon);if(!timeTouched)$('time').value=s.hm;
+  $('darkTxt').textContent=s.t?`Dark enough from about ${fmtTime(s.t,P.tz)} (the Sun 12° below the horizon).`:'The sky does not get properly dark this evening here: start as late as you can.'}
+function opts(){const key=$('date').value||todayKey(),hm=/^\d\d:\d\d/.test($('time').value)?$('time').value.slice(0,5):'19:00';
+  return {...P,key,hm,dur:+$('dur').value||90,aud:radio('aud')||'kids',group:+radio('grp')||25,scope:radio('scope')==='1'?1:0,t0:SP.startOf(P.tz,key,hm),ename:cleanT($('ename').value),venue:cleanT($('venue').value)}}
+const cleanT=s=>String(s||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,40);
+
+// ---- step 1: the month of nights ----
+const svgMoon=(r,k,wax,south)=>{const e=(r*Math.abs(2*k-1)).toFixed(2),sw=k>=0.5?1:0;return `<circle r="${r}" class="mdk"/><path class="mlt" d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${e} ${r} 0 0 ${sw} 0 ${-r}Z"${wax===south?' transform="scale(-1,1)"':''}/>`};
+const scCol=s=>s>=75?'var(--ok)':s>=55?'var(--gold)':'#8d9aab';
+function renderMonth(){const [y,m]=MONTH,o=opts(),tk=todayKey();SCORES=SP.monthScores(o,y,m);
+  $('mName').textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}).format(Date.UTC(y,m-1,15));
+  const fut=SCORES.filter(s=>s.key>=tk),top=new Set([...fut].sort((a,b)=>b.score-a.score).slice(0,3).map(s=>s.key)),lead=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,south=P.lat<0;
+  let h=['M','T','W','T','F','S','S'].map(d=>`<div class="wd" aria-hidden="true">${d}</div>`).join('')+'<div class="pad" aria-hidden="true"></div>'.repeat(lead);
+  for(const s of SCORES){const d=+s.key.slice(8),past=s.key<tk,ph=SP.moonAt(SP.startOf(o.tz,s.key,o.hm),o.lat,o.lon);
+    const lab=`${keyDay(s.key)}: score ${s.score} of 100, Moon ${Math.round(s.k*100)}% lit${s.planets.length?', '+s.planets.length+' bright planet'+(s.planets.length>1?'s':''):''}${top.has(s.key)?', one of the best three':''}${past?' (past)':''}`;
+    h+=`<button type="button" data-k="${s.key}" class="${top.has(s.key)?'best':''}" aria-pressed="${s.key===o.key}" aria-label="${esc(lab)}"${past?' disabled':''}><span aria-hidden="true">${d}</span><svg viewBox="-11 -11 22 22" aria-hidden="true">${svgMoon(9,ph.k,ph.wax,south)}</svg><span class="sc" aria-hidden="true">${s.score}</span><span class="bar" aria-hidden="true"><i style="width:${s.score}%;--c:${scCol(s.score)}"></i></span></button>`}
+  $('cal').innerHTML=h;
+  const bl=[...fut].sort((a,b)=>b.score-a.score).slice(0,3);
+  $('bestTxt').innerHTML=bl.length?`Best ahead this month: ${bl.map(s=>`<b>${esc(keyDay(s.key))}</b> (${s.score}${s.k<0.1?', no Moon':''})`).join(', ')}.`:'This month is over: look at the next one.';
+  const [ty,tm]=tk.split('-').map(Number);$('mPrev').disabled=y<ty||(y===ty&&m<=tm)}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;$('date').value=b.dataset.k;setSuggested();renderMonth();build();const nb=$('cal').querySelector(`button[data-k="${b.dataset.k}"]`);if(nb)nb.focus()});
+const shiftMonth=d=>{let [y,m]=MONTH;m+=d;if(m<1){m=12;y--}if(m>12){m=1;y++}MONTH=[y,m];renderMonth()};
+$('mPrev').addEventListener('click',()=>shiftMonth(-1));$('mNext').addEventListener('click',()=>shiftMonth(1));
+
+// ---- step 3: the kit ----
+const PAGES=[['poster','Poster'],['run','Run sheet'],['map','Sky map'],['moon','Moon'],['ws','Worksheet'],['list','Checklist']];
+let TAB='poster';const INCL=new Set(PAGES.map(p=>p[0]));
+$('tabs').innerHTML=PAGES.map(([id,n],i)=>`<button type="button" role="tab" id="tab-${id}" aria-controls="pg-${id}" aria-selected="${id===TAB}" tabindex="${id===TAB?0:-1}"><b aria-hidden="true">${i+1}</b>${n}</button>`).join('');
+$('incl').innerHTML=PAGES.map(([id,n])=>`<label><input type="checkbox" value="${id}" checked>${n}</label>`).join('');
+function showTab(id,focus){TAB=id;for(const [p] of PAGES){const t=$('tab-'+p),on=p===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('pg-'+p).classList.toggle('on',on)}if(focus)$('tab-'+id).focus()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)showTab(b.id.slice(4))});
+$('tabs').addEventListener('keydown',e=>{const i=PAGES.findIndex(p=>p[0]===TAB);let j=null;if(e.key==='ArrowRight')j=(i+1)%PAGES.length;else if(e.key==='ArrowLeft')j=(i+PAGES.length-1)%PAGES.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=PAGES.length-1;if(j!=null){e.preventDefault();showTab(PAGES[j][0],true)}});
+$('incl').addEventListener('change',()=>{INCL.clear();$('incl').querySelectorAll('input:checked').forEach(i=>INCL.add(i.value));markIncl()});
+function markIncl(){let last=null;for(const [p] of PAGES){const on=INCL.has(p);$('pg-'+p).classList.toggle('off',!on);$('pg-'+p).classList.remove('lastp');$('tab-'+p).classList.toggle('off',!on);if(on)last=p}if(last)$('pg-'+last).classList.add('lastp');$('bPrint').disabled=!INCL.size}
+
+function eventLine(o){const end=o.t0+o.dur*MIN;return `${fmtLong(o.t0,o.tz)} · ${fmtTime(o.t0,o.tz)} – ${fmtTime(end,o.tz)} · ${esc([o.venue,o.n].filter(Boolean).join(', '))}`}
+const title=o=>o.ename||'A Night Under the Stars';
+const foot=o=>`<p class="pfoot">Star Party Kit from Golapada · worked out for ${esc(o.n)} (${o.lat.toFixed(2)}°, ${o.lon.toFixed(2)}°) · sky positions calculated in the browser from published formulas</p>`;
+
+function build(){const o=opts();O=o;const pl=SP.plan(o),mn=SP.moonNight(o);K={o,pl,mn,tm:mapTime(o,pl)};
+  const sights=pl.rows.filter(r=>r.kind==='sight'),t0=o.t0;
+  $('kitSum').textContent=sights.length?`${keyDay(o.key)} · ${fmtTime(t0,o.tz)} · ${o.n} · ${sights.length} sight${sights.length>1?'s':''}`:`${keyDay(o.key)} · ${fmtTime(t0,o.tz)} · ${o.n}`;
+  renderRun();renderMap();renderMoon();renderWS();renderList();drawPoster($('post').getContext('2d'),1080,1350,'dark');soonPrint();markIncl()}
+// the map is drawn for the middle of the sights
+function mapTime(o,pl){const s=pl.rows.filter(r=>r.kind==='sight');if(!s.length)return o.t0+30*MIN;const t=(s[0].t+s[s.length-1].t+s[s.length-1].min*MIN)/2;return Math.round(t/(5*MIN))*5*MIN}
+
+function noSights(o){const s=SP.sunAlt(o.t0,o.lat,o.lon);return `<div class="empty"><b>${s>-6?'The sky is still light then':'Nothing high enough then'}</b>${s>-6?'At that time the Sun is only '+Math.round(-s)+'° below the horizon, or still up. Pick a later start time in step 1.':'Try another start time or night.'}</div>`}
+function renderRun(){const {o,pl}=K,tz=o.tz,sig=pl.rows.filter(r=>r.kind==='sight');
+  let h=`<p class="pgk"><span>Page 2 · Host's run sheet</span><span>${esc(o.aud==='kids'?'Kids':o.aud==='mixed'?'Mixed ages':'Adults')} · about ${o.group} people${o.scope?' · telescope':''}</span></p><h3 class="pt">${esc(title(o))}</h3><p class="pl">${eventLine(o)}</p>`;
+  if(!sig.length)h+=noSights(o);
+  h+='<ol class="tl">'+pl.rows.map(r=>{const s=r.kind==='sight';return `<li class="${s?'':'soft'}"><div class="tm">${fmtTime(r.t,tz)}<small>${r.min?r.min+' min':''}</small></div><div><div class="tt">${s?`<span class="n">${r.num}</span>`:''}<span>${s?nm(r.title,r.hi):esc(r.title)}</span>${s?`<span class="tool">${r.tool}</span>`:''}</div>${s?`<p class="wh">Look ${esc(r.look)}</p>`:''}<p class="say">${esc(r.say)}</p></div></li>`}).join('')+'</ol>';
+  $('pg-run').innerHTML=h+foot(o);$('pg-run').classList.toggle('long',sig.length>6)}
+
+// ---- the sky map: the whole sky as a circle, north at the top and east on the left, to hold over your head ----
+function proj(alt,az,R,cx,cy){const r=(90-alt)/90*R,a=az*D;return [cx-r*Math.sin(a),cy-r*Math.cos(a)]}
+function renderMap(){const {o,pl,tm}=K,R=430,cx=500,cy=500,sig=pl.rows.filter(r=>r.kind==='sight');let s='';
+  s+=`<circle class="sky" cx="${cx}" cy="${cy}" r="${R}"/>`;for(const a of [30,60])s+=`<circle class="alt" cx="${cx}" cy="${cy}" r="${(90-a)/90*R}"/>`;
+  let nst=0;if(SKY){const H=SKY.s.map(x=>SP.altaz(x[0],x[1],tm,o.lat,o.lon));
+    for(const c of SKY.c){if(c.r>2)continue;for(const l of c.l){let d='',pen=false;for(const i of l){const h=H[i];if(!h||h.alt<0){pen=false;continue}const [x,y]=proj(h.alt,h.az,R,cx,cy);d+=(pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);pen=true}if(d)s+=`<path class="cl" d="${d}"/>`}}
+    SKY.s.forEach((x,i)=>{const h=H[i];if(x[2]>4.6||h.alt<0)return;const [px,py]=proj(h.alt,h.az,R,cx,cy);nst++;s+=`<circle class="st" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${Math.max(0.9,3.6-x[2]*0.62).toFixed(2)}"/>`});
+    for(const c of SKY.c){if(c.r!==1)continue;const h=SP.altaz(c.p[0],c.p[1],tm,o.lat,o.lon);if(h.alt<12)continue;const [x,y]=proj(h.alt,h.az,R,cx,cy);s+=`<text class="cn" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle">${esc(c.n)}</text>`}}
+  for(const p of ['mercury','venus','mars','jupiter','saturn']){const h=SP.planetAt(p,tm,o.lat,o.lon);if(h.alt<0)continue;const [x,y]=proj(h.alt,h.az,R,cx,cy);s+=`<circle class="pd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"/><text class="pn" x="${(x+11).toFixed(0)}" y="${(y+5).toFixed(0)}">${esc(SP.BYID[p].n)}</text>`}
+  const m=SP.moonAt(tm,o.lat,o.lon);if(m.alt>0){const [x,y]=proj(m.alt,m.az,R,cx,cy);s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${svgMoon(15,m.k,m.wax,o.lat<0)}</g><text class="pn" x="${(x+20).toFixed(0)}" y="${(y+5).toFixed(0)}">Moon</text>`}
+  for(const r of sig){const c=SP.BYID[r.id],h=SP.where(c,tm,o.lat,o.lon);if(h.alt<0)continue;const [x,y]=proj(h.alt,h.az,R,cx,cy),rr=c.kind==='group'?46:c.kind==='moon'?24:18,a=-0.75;
+    const bx=x+rr*Math.cos(a)*1.0,by=y+rr*Math.sin(a)*1.0;s+=`<circle class="tg" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}"/><circle class="tb" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="12"/><text class="tn" x="${bx.toFixed(1)}" y="${(by+5).toFixed(1)}" text-anchor="middle">${r.num}</text>`}
+  for(const [l,az] of [['N',0],['E',90],['S',180],['W',270]]){const [x,y]=proj(-9,az,R,cx,cy);s+=`<text class="cd" x="${x.toFixed(0)}" y="${(y+9).toFixed(0)}" text-anchor="middle">${l}</text>`}
+  const lab=`Sky map for ${fmtTime(tm,o.tz)} over ${o.n}: ${nst} stars, the planets${m.alt>0?', the Moon':''} and ${sig.length} numbered sights circled. North is at the top and east on the left, as when you hold it over your head.`;
+  $('pg-map').innerHTML=`<p class="pgk"><span>Page 3 · Sky map</span><span>${esc(fmtTime(tm,o.tz))}, ${esc(keyDay(o.key))}</span></p><h3 class="pt">The sky at ${esc(fmtTime(tm,o.tz))}</h3><p class="pl">Over ${esc(o.n)}. The edge of the circle is the horizon; the centre is straight overhead.</p>
+   <svg class="smap" viewBox="0 0 1000 1000" role="img" aria-label="${esc(lab)}">${s}</svg><p class="hold">Hold it over your head with N towards north: east is then on your left.${SKY?'':' (Stars are still loading.)'}</p>
+   <ul class="legend">${sig.map(r=>`<li><b>${r.num}</b><span>${nm(r.title,r.hi)} · ${esc(fmtTime(r.t,o.tz))}</span></li>`).join('')}</ul>${foot(o)}`;
+  $('pg-map').dataset.stars=nst}
+
+// ---- the Moon page ----
+function moonSVG(k,wax,south,r){const e=(r*Math.abs(2*k-1)).toFixed(2),sw=k>=0.5?1:0;
+  const mar=[[-.25,-.35,.2,.16],[.12,-.3,.13,.1],[.3,-.05,.14,.12],[-.45,.05,.22,.2],[.05,.1,.1,.08],[-.1,.4,.12,.1]].map(([x,y,a,b])=>`<ellipse class="mar" cx="${x*r}" cy="${y*r}" rx="${a*r}" ry="${b*r}"/>`).join('');
+  return `<svg viewBox="${-r-6} ${-r-6} ${2*r+12} ${2*r+12}" aria-hidden="true"><defs><clipPath id="mclip"><path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${e} ${r} 0 0 ${sw} 0 ${-r}Z"${wax===south?' transform="scale(-1,1)"':''}/></clipPath></defs><circle r="${r}" class="mdk"/><g clip-path="url(#mclip)"><circle r="${r}" class="mlt"/>${mar}</g><circle r="${r}" class="mri"/></svg>`}
+function renderMoon(){const {o,mn}=K,tz=o.tz,south=o.lat<0;let h=`<p class="pgk"><span>Page 4 · The Moon</span><span>${esc(keyDay(o.key))}</span></p>`;
+  const ev=mn.ev.map(e=>`${e.kind==='rise'?'Rises':'Sets'} ${fmtTime(e.t,tz)} (${SP.dir(e.az)})`).join(' · ')||(mn.m0.alt>0?'Up all evening':'Not up this evening');
+  const during=mn.show?[mn.m0,mn.mid,mn.m1].map(x=>x.alt>3?Math.round(x.alt)+'°':'down').join(' → '):'';
+  if(mn.show){h+=`<h3 class="pt">${esc(mn.name)}</h3><p class="pl">${Math.round(mn.k*100)}% lit, about ${mn.age.toFixed(0)} days after new Moon</p>
+    <div class="mgrid">${moonSVG(mn.k,mn.wax,south,100)}<div><dl class="facts"><div><dt>Lit</dt><dd>${Math.round(mn.k*100)}%, ${mn.wax?'growing':'shrinking'}</dd></div><div><dt>Height in your event</dt><dd>${esc(during)}</dd></div><div style="grid-column:1/-1"><dt>Rise and set</dt><dd>${esc(ev)}</dd></div><div style="grid-column:1/-1"><dt>Where at the start</dt><dd>${mn.m0.alt>3?esc(SP.lookWords(mn.m0)):'Not up yet'}</dd></div></dl></div></div>
+    <h4 class="sh4">What to look for</h4><ul class="looks">${SP.moonLooks(mn.el).filter(x=>o.scope||x[0]!=='scope').map(([t,s])=>`<li data-i="${t==='bino'?'BINOCULARS':t==='scope'?'TELESCOPE':'EYES'}">${esc(s)}</li>`).join('')}</ul>
+    ${mn.k>0.6?'<p class="pl" style="margin-top:12px">A bright Moon hides faint stars, so the run sheet shows it last.</p>':''}`}
+  else{h+=`<h3 class="pt">No Moon tonight</h3><p class="pl">${esc(mn.name)}, ${Math.round(mn.k*100)}% lit · ${esc(ev)}</p><div class="mgrid">${moonSVG(Math.max(mn.k,0.001),mn.wax,south,100)}<div class="nomoon"><b>Great for faint stars</b>The Moon is ${mn.el<15||mn.el>345?'too close to the Sun to see':'below the horizon'} during your event, so the sky is as dark as it gets here. This is the night for the Milky Way, star clusters and counting faint stars.</div></div>`}
+  $('pg-moon').innerHTML=h+foot(o)}
+
+// ---- the worksheet ----
+const wsLook=r=>r.alt>=75?'Look straight up':`Look ${SP.dir(r.az)}, ${SP.fists(r.alt)} fist${SP.fists(r.alt)>1?'s':''} up`;
+function renderWS(){const {o,pl,mn}=K,sig=pl.rows.filter(r=>r.kind==='sight'),ids=sig.map(r=>r.id);
+  const moonUp=ids.includes('moon');
+  $('pg-ws').innerHTML=`<p class="pgk"><span>Page 5 · Worksheet</span><span>${esc(keyDay(o.key))}</span></p><h3 class="pt">My sky log</h3>
+   <div class="ws-top"><div class="line">Name</div><div class="line">Date</div></div>
+   <h4 class="sh4" style="margin-top:4px">Spot it, tick it</h4><ul class="spot">${sig.length?sig.map(r=>`<li><span class="bx" aria-hidden="true"></span><div><b>${nm(r.title,r.hi)}</b><span>${esc(wsLook(r))} · ${esc(fmtTime(r.t,o.tz))}</span></div></li>`).join(''):'<li><span class="bx" aria-hidden="true"></span><div><b>The first star</b><span>Who sees it first?</span></div></li>'}</ul>
+   <div class="draw${moonUp?' circle':''}">${moonUp?'Draw the Moon as you see it':'Draw your favourite star pattern: dots first, then join them'}</div>
+   <div class="q"><p>${esc(SP.question(ids))}</p><div class="line"></div><div class="line"></div></div>${foot(o)}`;$('pg-ws').classList.toggle('long',sig.length>6)}
+
+// ---- the checklist ----
+function renderList(){const {o}=K,kids=o.aud!=='adults',g=o.group;
+  const bring=['Red torches (or red cellophane over a torch): white light undoes dark-adapted eyes',`Mats or old blankets: about ${Math.ceil(g/2)} for ${g} people`,'Warm layers, even on a mild evening: you will be sitting still','Water, and a snack that is not noisy to unwrap','Insect repellent and a small first-aid kit','This kit, printed, and pencils for the worksheets','Binoculars, if anyone has them (7×50 or 10×50 are ideal)'];
+  if(o.scope)bring.push('The telescope, its eyepieces and a step stool for small people');if(o.aud!=='kids')bring.push('Chairs for elders and anyone who cannot sit on the ground');
+  const before=['Permission from the school, temple, society or land owner',kids?'Tell parents the pick-up time and the meeting point':'Send everyone the poster with the time and place','Check the cloud forecast on the day; keep a back-up night','Visit the site in daylight: flat, safe, away from streetlights','Plan where cars park, with headlights pointed away'];
+  const safe=['Never look at the Sun, even at sunset, and never with binoculars or a telescope',kids?`Stay together in the dark: buddy pairs, and one adult for every 8 children (about ${Math.ceil(g/8)} adults)`:'Stay together in the dark, and tell someone before you wander off','Count heads at the start and before anyone leaves','Keep away from water, drops and roads; walk, never run','Phones on the dimmest, reddest screen setting'];
+  const ul=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+  $('pg-list').innerHTML=`<p class="pgk"><span>Page 6 · Checklist</span><span>For the host</span></p><h3 class="pt">Host's checklist</h3><p class="pl">${eventLine(o)}</p>
+   <div class="cols"><div><h5>Bring</h5>${ul(bring)}</div><div><h5>Before the night</h5>${ul(before)}</div><div class="safe"><h5>Safety</h5>${ul(safe)}</div></div>${foot(o)}`}
+
+// ---- the poster: drawn on a canvas; dark for sharing, white for printing ----
+const SANS='"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',DISP='"Saira Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif';
+const rnd=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+function fitFont(g,text,weight,family,maxPx,maxW){let px=maxPx;do{g.font=`${weight} ${px}px ${family}`;if(g.measureText(text).width<=maxW)break;px-=2}while(px>18);return px}
+function spark(g,x,y,s,col){g.save();g.fillStyle=col;g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);g.quadraticCurveTo(x,y,x,y-s);g.fill();g.restore()}
+function highlights(){const {o,pl}=K,s=pl.rows.filter(r=>r.kind==='sight');return [...s].sort((a,b)=>SP.BYID[b.id].ap-SP.BYID[a.id].ap).slice(0,3)}
+function drawPoster(g,W,H,theme){if(!K)return;const {o,tm}=K,dark=theme==='dark',S=W/1080,tz=o.tz;g.setTransform(S,0,0,S,0,0);const w=1080,h=1350,cx=540;
+  const ink=dark?'#f6ecd4':'#0b1430',gold=dark?'#e8c46a':'#a87a12',soft=dark?'#cbb889':'#44506a';
+  if(dark){const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#101a3c');bg.addColorStop(.55,'#070c1c');bg.addColorStop(1,'#03060f');g.fillStyle=bg}else g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
+  const r0=rnd(+o.key.replace(/-/g,''));if(dark)for(let i=0;i<420;i++){g.fillStyle=`rgba(246,236,212,${r0()*.16})`;g.fillRect(r0()*w,r0()*h,1.4,1.4)}
+  g.strokeStyle=gold;g.globalAlpha=.85;g.lineWidth=3;g.strokeRect(30,30,w-60,h-60);g.lineWidth=1;g.strokeRect(42,42,w-84,h-84);g.globalAlpha=1;
+  for(const [x,y] of [[42,42],[w-42,42],[42,h-42],[w-42,h-42]]){g.fillStyle=dark?'#060a16':'#fff';g.beginPath();g.arc(x,y,9,0,7);g.fill();spark(g,x,y,13,gold)}
+  g.textAlign='center';g.fillStyle=gold;g.font=`600 24px ${DISP}`;if('letterSpacing' in g)g.letterSpacing='8px';g.fillText('YOU ARE INVITED TO A STAR PARTY',cx,112);if('letterSpacing' in g)g.letterSpacing='0px';
+  const t=title(o).toUpperCase(),px=fitFont(g,t,700,DISP,96,w-170);g.fillStyle=ink;g.font=`700 ${px}px ${DISP}`;g.fillText(t,cx,200);
+  // the sky dome
+  const R=240,cy=500;g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();
+  const dg=g.createRadialGradient(cx,cy-40,20,cx,cy,R);if(dark){dg.addColorStop(0,'#18264d');dg.addColorStop(1,'#080e22')}else{dg.addColorStop(0,'#eef2f9');dg.addColorStop(1,'#dfe6f2')}g.fillStyle=dg;g.fillRect(cx-R,cy-R,2*R,2*R);
+  if(SKY){const Hs=SKY.s.map(x=>SP.altaz(x[0],x[1],tm,o.lat,o.lon));g.strokeStyle=dark?'rgba(126,166,220,.45)':'rgba(40,60,110,.35)';g.lineWidth=1.4;
+    for(const c of SKY.c){if(c.r>2)continue;for(const l of c.l){g.beginPath();let pen=false;for(const i of l){const hh=Hs[i];if(!hh||hh.alt<0){pen=false;continue}const [x,y]=proj(hh.alt,hh.az,R,cx,cy);pen?g.lineTo(x,y):g.moveTo(x,y);pen=true}g.stroke()}}
+    SKY.s.forEach((x,i)=>{const hh=Hs[i];if(x[2]>4.8||hh.alt<0)return;const [px2,py]=proj(hh.alt,hh.az,R,cx,cy);g.fillStyle=dark?'#f4f6ff':'#0b1430';g.globalAlpha=Math.min(1,1.2-x[2]*0.14);g.beginPath();g.arc(px2,py,Math.max(.8,3.2-x[2]*.55),0,7);g.fill()});g.globalAlpha=1}
+  for(const p of ['venus','mars','jupiter','saturn','mercury']){const hh=SP.planetAt(p,tm,o.lat,o.lon);if(hh.alt<0)continue;const [x,y]=proj(hh.alt,hh.az,R,cx,cy);g.fillStyle=dark?'#ffd27a':'#a06a00';g.beginPath();g.arc(x,y,6.5,0,7);g.fill();g.font=`600 20px ${DISP}`;g.textAlign='left';g.fillText(SP.BYID[p].n.toUpperCase(),x+11,y+7)}
+  const m=SP.moonAt(tm,o.lat,o.lon);if(m.alt>0){const [x,y]=proj(m.alt,m.az,R,cx,cy);g.fillStyle=dark?'#fbf4de':'#fff';g.strokeStyle=dark?'#fbf4de':'#0b1430';g.lineWidth=1.5;g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke()}
+  g.restore();g.strokeStyle=gold;g.lineWidth=2.5;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+  g.font=`700 24px ${DISP}`;g.fillStyle=gold;g.textAlign='center';for(const [l,az] of [['N',0],['E',90],['S',180],['W',270]]){const [x,y]=proj(-8,az,R,cx,cy);g.fillText(l,x,y+9)}
+  // when and where
+  const end=o.t0+o.dur*MIN;g.fillStyle=ink;g.font=`600 44px ${DISP}`;g.fillText(new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(o.t0).toUpperCase(),cx,830,w-160);
+  g.font=`500 32px ${SANS}`;g.fillStyle=soft;g.fillText(`${fmtTime(o.t0,tz)} – ${fmtTime(end,tz)} · ${[o.venue,o.n].filter(Boolean).join(', ')}`,cx,876,w-160);
+  // what you'll see
+  g.strokeStyle=gold;g.globalAlpha=.5;g.lineWidth=1;g.beginPath();g.moveTo(150,914);g.lineTo(w-150,914);g.stroke();g.globalAlpha=1;
+  g.font=`600 22px ${DISP}`;if('letterSpacing' in g)g.letterSpacing='7px';g.fillStyle=gold;g.fillText('WHAT YOU WILL SEE',cx,956);if('letterSpacing' in g)g.letterSpacing='0px';
+  const hl=highlights();let y=1012;
+  if(!hl.length){g.font=`400 28px ${SANS}`;g.fillStyle=ink;g.fillText('Stars, a dark sky and good company',cx,y)}
+  for(const r of hl){g.textAlign='center';g.font=`700 40px ${DISP}`;g.fillStyle=ink;const hi=HI()&&r.hi?'  '+r.hi:'';g.fillText(r.title.toUpperCase()+hi,cx,y,w-180);
+    g.font=`400 23px ${SANS}`;g.fillStyle=soft;g.fillText(`${r.look.replace(/ \(about.*\)$/,'').replace(/^./,c=>c.toUpperCase())} · ${fmtTime(r.t,tz)}`,cx,y+32,w-180);y+=80}
+  g.font=`500 20px ${SANS}`;g.fillStyle=soft;g.fillText('Bring a warm layer, a mat and a red torch · free for all ages',cx,h-84,w-160);
+  g.font=`400 15px ${SANS}`;g.globalAlpha=.8;g.fillText('golapada · Star Party Kit · sky worked out for this place and time',cx,h-62,w-160);g.globalAlpha=1;
+  if(g.canvas.id==='post'){$('post').setAttribute('aria-label',`Event poster: ${title(o)}, ${fmtLong(o.t0,tz)}, ${fmtTime(o.t0,tz)} to ${fmtTime(end,tz)}, ${[o.venue,o.n].filter(Boolean).join(', ')}. What you will see: ${hl.map(r=>r.title).join(', ')||'stars'}. A round map of the sky for that time is in the middle.`);
+    $('postTxt').textContent=hl.length?`Highlights: ${hl.map(r=>r.title).join(' · ')}`:''}}
+// the white poster for printing, made at twice the size so it prints sharp
+let pT=0;const soonPrint=()=>{clearTimeout(pT);pT=setTimeout(makePrint,350)};
+function makePrint(){const c=document.createElement('canvas');c.width=2160;c.height=2700;drawPoster(c.getContext('2d'),2160,2700,'light');try{$('postPrint').src=c.toDataURL('image/png')}catch(e){}}
+
+// ---- printing and saving ----
+const PAPER={A4:'A4 portrait',letter:'letter portrait'};
+function setPaper(){$('pageSize').textContent=`@page{size:${PAPER[radio('paper')]||'A4 portrait'};margin:12mm}`}
+$('bPrint').addEventListener('click',async()=>{clearTimeout(pT);makePrint();try{await $('postPrint').decode()}catch(e){}$('kmsg').textContent='Opening the print dialog. Choose "Save as PDF" to keep a copy.';window.print()});
+window.addEventListener('beforeprint',()=>{if(!$('postPrint').src)makePrint()});
+const fileName=()=>`golapada-star-party-${O.key}.png`;
+const blob=()=>new Promise(res=>$('post').toBlob(res,'image/png'));
+$('bPoster').addEventListener('click',async()=>{const b=await blob();if(!b){$('kmsg').textContent='This browser could not make the picture.';return}
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('kmsg').textContent=`Saved ${fileName()} (1080 × 1350), ready for WhatsApp.`});
+try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}))$('bShare').hidden=false}catch(e){}
+$('bShare').addEventListener('click',async()=>{const b=await blob();if(!b)return;try{await navigator.share({files:[new File([b],fileName(),{type:'image/png'})],title:title(O)})}catch(e){if(e&&e.name!=='AbortError')$('kmsg').textContent='Sharing did not work here; use Save poster as image instead.'}});
+
+// ---- wiring ----
+let bT=0;const soon=()=>{clearTimeout(bT);bT=setTimeout(build,120)};
+const toMonth=()=>{let [y,m,d]=($('date').value||todayKey()).split('-').map(Number);const n=new Date(Date.UTC(y,m,0)).getUTCDate();if(n-d<6){m++;if(m>12){m=1;y++}}MONTH=[y,m]};
+$('city').addEventListener('change',()=>{$('placeTxt').hidden=true;P=place();setSuggested();renderMonth();build()});
+$('date').addEventListener('change',()=>{if(!/^\d{4}-\d\d-\d\d$/.test($('date').value))return;toMonth();setSuggested();renderMonth();build()});
+$('time').addEventListener('change',()=>{timeTouched=true;renderMonth();build()});
+$('dur').addEventListener('change',()=>{renderMonth();build()});
+document.querySelectorAll('input[name=aud],input[name=grp],input[name=scope],input[name=lang]').forEach(i=>i.addEventListener('change',build));
+document.querySelectorAll('input[name=paper]').forEach(i=>i.addEventListener('change',setPaper));
+$('ename').addEventListener('input',soon);$('venue').addEventListener('input',soon);
+
+setSuggested();toMonth();renderMonth();build();showTab('poster');
+// stars: written in by build_site.py, else fetched from the site
+const SKY_INLINE=/*golapada-data:sky*/null;
+const setSky=d=>{if(!d||!Array.isArray(d.s)||!Array.isArray(d.c))return;SKY=d;build();if(d.about)$('skyAbout').textContent=d.about};
+const fontsIn=(document.fonts?Promise.all([`700 96px "Saira Condensed"`,`600 24px "Saira Condensed"`,`400 28px "IBM Plex Sans"`].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>document.fonts.ready):Promise.resolve()).catch(()=>null);
+const skyIn=SKY_INLINE?Promise.resolve(setSky(SKY_INLINE)):fetch('data/sky.json').then(r=>r.ok?r.json():null).then(setSky).catch(()=>null);
+
+// ---- checks table ----
+const tb=document.querySelector('#partychk tbody'),row=([c,e,v,p])=>`<tr><td>${esc(c)}</td><td>${esc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${esc(v)}</td></tr>`;
+let rows;try{rows=SP.checks()}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+tb.innerHTML=rows.map(row).join('');
+Promise.all([fontsIn,skyIn]).then(()=>{build();requestAnimationFrame(()=>{const live=[];
+  const pgs=PAGES.filter(([p])=>$('pg-'+p).innerHTML.trim().length>80).length;live.push(['The kit has all six pages','6',`${pgs}`,pgs===6]);
+  try{const px=$('post').getContext('2d').getImageData(30,400,1,1).data;live.push(['Poster canvas','1080 × 1350, gold frame drawn',`${$('post').width} × ${$('post').height}, frame pixel rgb(${px[0]},${px[1]},${px[2]})`,$('post').width===1080&&$('post').height===1350&&px[0]>150])}catch(e){live.push(['Poster canvas','1080 × 1350, frame drawn',String(e),false])}
+  const ns=+($('pg-map').dataset.stars||0);live.push(['Sky map draws the stars above the horizon',SKY?'more than 150':'the star list could not load here, so only planets',SKY?`${ns} stars`:'no star list',SKY?ns>150:true]);
+  const sig=K.pl.rows.filter(r=>r.kind==='sight'),bad=sig.filter(r=>r.altS<15||r.altE<15);live.push(['Your run sheet, as shown: every sight 15° or more up at the start and end of its slot',`${sig.length} sights`,bad.length?bad.map(r=>r.title+' '+Math.min(r.altS,r.altE).toFixed(0)+'°').join(', '):`${sig.length} sights, all above 15°`,!bad.length]);
+  const sw=document.documentElement.scrollWidth-document.documentElement.clientWidth;live.push(['No sideways scrolling at this width','0 px',`${sw} px at ${document.documentElement.clientWidth} px wide`,sw<=1]);
+  tb.insertAdjacentHTML('beforeend',live.map(row).join(''))})});
+})();
+</script>

@@ -39,6 +39,8 @@ Golapada today is free and non-commercial. Nothing here is legal advice; re-chec
 | **USNO Astronomical Applications** (seasons and rise/set) | Reference values for sky-year.html's self-checks only; the page never contacts it | US government; public domain | Named in the footer | No change expected |
 | **Traditional full Moon names** (as listed by the Old Farmer's Almanac) | Full Moon names in sky-year.html | Names are facts, not copyrightable | Credited on the page | No change expected |
 | **Star Walk 2027 astronomy calendar; Drik Panchang and PanchangBodh 2027 Purnima lists** | Reference values for sky-year.html's self-checks only, no content copied | Cited as references | Named in the footer | No change expected |
+| **Lieske et al. 1977** (IAU 1976 precession angles) | Moving star positions to the chosen date in postcard.html's "A night to remember" mode | Published formulas | Cited on the page | No change expected |
+| **World Magnetic Model** (NOAA/NCEI and BGS), rounded values | Rough magnetic-to-true-north correction for the compass in sky-guide.html | US government / public; values rounded and stated as rough | Named on the page | No change expected |
 | **Waugh, Sundials: Their Theory and Construction** (Dover 1973) | The standard sundial hour-line formulas in sundial.html (method only) | Formulas are not copyrightable | Cited in the footer | No change expected |
 | **UNESCO World Heritage listing 1338** (Jantar Mantar, Jaipur) | Samrat Yantra facts in sundial.html | Factual listing | Cited on the page | No change expected |
 | Galileo, *Sidereus Nuncius* (1610), Carlos translation 1880 on Wikisource | Galileo's nightly counts of Jupiter's moons | Public domain | Linked in the footer | No change |
