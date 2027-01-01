@@ -1,0 +1,634 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>The Cosmic Calendar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the whole history of the universe squeezed into one calendar year (Carl Sagan's idea, redone with today's ages).
+   First, today's date on the cosmic calendar with a live cosmic clock and today's timetable; then a zoomable line from the
+   whole year down to the last second; the year as a ring you can tap; your own life as a slice of the last second; a poster.
+   Everything is worked out on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--beam:#ffe9a8;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 4px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+input[type=range]{padding:0;accent-color:var(--gold);background:transparent;border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button.sm{min-height:38px;padding:5px 11px;font-size:13.5px}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--beam);background:#1c1709}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+/* today */
+.today{background:radial-gradient(130% 120% at 100% 0%,#1a1440 0%,#0b1017 55%);border-color:#2f2a5a}
+.cdate{font:700 clamp(40px,10vw,76px)/.92 var(--display);text-transform:uppercase;color:var(--beam);margin:4px 0 2px;overflow-wrap:anywhere}
+.cwin{font:600 clamp(18px,3.6vw,24px)/1.2 var(--display);color:var(--ink);margin:0 0 8px}
+.era{display:inline-block;font:600 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:3px;margin:0 6px 6px 0;color:#0a0d14}
+.big{font-size:16.5px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.stat{background:#0c1220;border:1px solid var(--line);border-radius:5px;padding:8px 10px;min-width:0}
+.stat b{display:block;font:700 22px/1.1 var(--display);color:var(--met);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat span{font-size:12.5px;color:var(--dim)}
+.clock{font:700 clamp(24px,5.5vw,36px)/1.05 var(--display);font-variant-numeric:tabular-nums;color:var(--gold);margin:4px 0;overflow-wrap:anywhere}
+ol.ev{list-style:none;margin:8px 0 0;padding:0}
+ol.ev li{padding:9px 0 9px 12px;border-bottom:1px solid var(--line);border-left:3px solid #33445a;margin-bottom:2px}
+ol.ev li.hit{border-left-color:var(--gold);background:#141008}
+ol.ev .t{font:600 14px var(--display);letter-spacing:.04em;color:var(--gold);text-transform:uppercase;font-variant-numeric:tabular-nums}
+ol.ev b{display:block;font-size:16px;color:var(--ink)}
+ol.ev .a{font-size:13.5px;color:var(--met)}
+ol.ev .w{display:block;font-size:14px;color:#c3ccd6;margin-top:2px}
+ol.ev .s{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+ol.ev .rt{display:block;font-size:13px;color:var(--ok);margin-top:2px}
+ol.ev .rt.past{color:var(--dim)}
+ol.tt li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:0 10px;padding:6px 0 6px 10px;align-items:baseline}
+ol.tt b{display:block;font-size:15px}ol.tt .rt{display:inline;margin-left:4px}ol.tt .a{font-size:12.5px}
+ol.tt li.sub{display:block}
+/* zoom */
+#line{display:block;width:100%;height:620px;background:linear-gradient(180deg,#070a18,#04060b);border-radius:6px;border:1px solid var(--line);touch-action:pan-y}
+@media (max-width:520px){#line{height:560px}}
+.zb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:8px 0}
+.zb button{padding:6px 8px;font-size:13.5px;min-height:40px}
+#ring{display:block;width:100%;max-width:520px;aspect-ratio:1/1;margin:0 auto;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--dim);margin:8px 0 0;padding:0;list-style:none}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.life{font:700 clamp(30px,7vw,52px)/1 var(--display);color:var(--beam);font-variant-numeric:tabular-nums;margin:6px 0;overflow-wrap:anywhere}
+#poster{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1080/1350;border-radius:6px;border:1px solid var(--line);margin:0 auto}
+.hero{font-size:16px;color:var(--ink);background:linear-gradient(90deg,#1c1709,#0e1420);border:1px solid #57461b;border-radius:8px;padding:12px 14px;margin:10px 0 0}
+.hero b{color:var(--beam)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" class="on" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">The Cosmic Calendar</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a><a href="sundial.html" data-k="Make Your Own Sundial">Make a sundial</a><a href="time-capsule.html">Sky Time Capsule</a><a href="cosmic-calendar.html" aria-current="page">The Cosmic Calendar</a><a href="sky-year.html">Your Sky Year</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · The Cosmic Calendar</div>
+  <h1>The Cosmic Calendar</h1>
+  <p>Squeeze the whole 13.8-billion-year story of the universe into a single calendar year. The Big Bang is the first moment of 1 January. The Sun and Earth turn up in early September, the dinosaurs at Christmas, and all of human history fits into the last few seconds before midnight on 31 December. The idea was made famous by the astronomer Carl Sagan; the ages here are today's best measurements.</p>
+</header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Imagine the whole history of the universe, all 13.8 billion years, squeezed into one year on a calendar. The Big Bang happens just after midnight on 1 January, and today's world arrives at midnight on 31 December.</p><p class="gs-try"><b>Try this first:</b> Look at <b>Today on the Cosmic Calendar</b> to see what the universe was doing on today's date, then press <b>Last second</b> to zoom into the very end of the year.</p><ul><li>On this calendar one day is almost 38 million years, and one second is more than 400 years.</li><li>The Sun and Earth only arrive in early September. The dinosaurs come at Christmas and are gone on 30 December.</li><li>All of human history, from the pyramids to Chandrayaan-3, fits into the last few seconds before midnight. Your whole life is a tiny slice of the very last second.</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+
+<main style="display:contents">
+<section class="card today" aria-labelledby="today-h">
+  <div class="eyebrow" id="todayK">Today on the Cosmic Calendar</div>
+  <h2 id="today-h" class="sr">Today on the Cosmic Calendar</h2>
+  <div class="two">
+    <div>
+      <p class="cdate" id="cDate"></p>
+      <p class="cwin" id="cWin"></p>
+      <div id="cEras"></div>
+      <div id="cMain"></div>
+      <div class="stats" id="cStats"></div>
+      <div class="row" style="margin-top:6px">
+        <button type="button" class="sm" id="dPrev" aria-label="Previous day">◂ Day before</button>
+        <button type="button" class="sm" id="dToday">Back to today</button>
+        <button type="button" class="sm" id="dNext" aria-label="Next day">Day after ▸</button>
+      </div>
+      <div class="row" style="margin-top:8px;align-items:end">
+        <label class="f" for="dPick" style="flex:1 1 180px">Jump to any date of the year<input type="date" id="dPick"></label>
+      </div>
+    </div>
+    <div>
+      <h3 id="clockH">The cosmic clock, right now</h3>
+      <p class="clock" id="clock" aria-live="off"></p>
+      <p class="sub" id="clockTxt"></p>
+      <h3 style="margin-top:12px" id="ttH">Today's timetable</h3>
+      <p class="sub" id="ttSub"></p>
+      <ol class="ev tt" id="tt"></ol>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="go" id="collect">Collect today's moment</button>
+      </div>
+      <p class="sub" id="collTxt" role="status" style="margin-top:6px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="zoom-h">
+  <h2 id="zoom-h">Zoom into the last day</h2>
+  <p>The whole year first. Then dive: into December, into the last day, the last hour, the last minute, and finally the last second, where everything from Galileo to Chandrayaan-3 happens. Each step is many times closer than the one before.</p>
+  <div class="zb" role="group" aria-label="Zoom level">
+    <button type="button" data-z="0" aria-pressed="true">Whole year</button>
+    <button type="button" data-z="1" aria-pressed="false">December</button>
+    <button type="button" data-z="2" aria-pressed="false">31 December</button>
+    <button type="button" data-z="3" aria-pressed="false">Last hour</button>
+    <button type="button" data-z="4" aria-pressed="false">Last minute</button>
+    <button type="button" data-z="5" aria-pressed="false">Last second</button>
+  </div>
+  <label class="f" for="zs">Zoom smoothly: slide right to go closer to midnight<input type="range" id="zs" min="0" max="5" step="0.01" value="0"></label>
+  <p class="sub" id="zCap" style="margin:6px 0"></p>
+  <canvas id="line" role="img" aria-label="The cosmic calendar line" tabindex="0"></canvas>
+  <p class="cap sub" style="margin-top:6px">Tap a moment on the line to read about it. Coloured bars on the left show the age of the Earth's rocks (from the international geological chart); a faint bar beside a dot shows how uncertain its date is.</p>
+  <div id="pick" aria-live="polite"></div>
+  <h3 style="margin-top:12px" id="inViewH">Moments in view</h3>
+  <ol class="ev" id="inView"></ol>
+</section>
+
+<section class="card" aria-labelledby="ring-h">
+  <h2 id="ring-h">The year as a ring</h2>
+  <p>All 365 days, coloured by what was going on. Tap any day to put it at the top of the page. Gold dots on the inside are the days you have collected.</p>
+  <canvas id="ring" role="img" aria-label="The cosmic year as a ring"></canvas>
+  <ul class="legend" id="legend"></ul>
+  <p class="sub" id="ringTxt" style="margin-top:8px"></p>
+</section>
+
+<section class="card" aria-labelledby="life-h">
+  <h2 id="life-h">Your whole life, so far</h2>
+  <p id="lifeFrom" class="sub"></p>
+  <label class="f" for="by">Year you were born<input type="range" id="by" min="1920" max="2026" step="1" value="2000"></label>
+  <p class="life" id="life"></p>
+  <p class="big" id="lifeTxt"></p>
+  <p class="note" id="lifeNote"></p>
+</section>
+
+<section class="card" aria-labelledby="po-h">
+  <h2 id="po-h">Save as poster</h2>
+  <p>The day at the top of the page as a portrait picture (1080 × 1350), made on this phone.</p>
+  <canvas id="poster" width="1080" height="1350" role="img" aria-label="Poster of the chosen day"></canvas>
+  <p class="sub" id="posterTxt" style="margin-top:6px"></p>
+  <div class="row" style="margin-top:8px"><button type="button" class="go" id="pSave">Save as poster</button><button type="button" id="pShare" hidden>Share</button></div>
+  <p class="sub" id="pMsg" role="status" style="margin-top:6px"></p>
+</section>
+</main>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="cosmicchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows with fixed inputs run the page's own maths; the rest test today's numbers. None need the network.</p>
+</details>
+
+<details class="gx card"><summary>For experts: How far to trust it</summary>
+  <p class="note">The mapping is a straight line: the calendar year holds 365 days of 86,400 seconds, and the Big Bang is 13.787 billion years ago (Planck 2018). So one cosmic day is 37.77 million years, one cosmic hour 1.574 million years, one cosmic minute 26,231 years and one cosmic second 437.2 years. A real year of your life is 2.3 thousandths of a cosmic second. The ±0.020 billion-year uncertainty in the age of the universe moves an event by less than half a cosmic day, and much less for recent ones.</p>
+  <p class="note">Each event's age is the one its source gives; where the experts disagree widely (the first life, the first stars, the Moon-forming impact, India meeting Asia) the range is shown and the dot sits at a central value. Dates for fossils and rocks come mostly from radioactive clocks in the rocks (uranium–lead, argon–argon), and the period boundaries from the International Chronostratigraphic Chart. Human-history dates are counted back from this moment in years of 365.25 days; for the ancient ones (Mehrgarh, the first writing, the pyramids) the "c." means give or take a century or two.</p>
+  <p class="note">The size of the universe and the temperature of its glow on each day come from the standard flat model of the universe with Planck 2018's matter fraction (Ωm = 0.311, dark energy 0.689). Radiation is left out, which is fine after the first million years but makes the numbers for the first hours of 1 January only rough. This model implies a Hubble constant of 67.7 km/s per megaparsec, matching Planck's own 67.66, which is a check that the pieces fit. Golapada runs no model of its own beyond this one formula: every other figure is from a named source.</p>
+  <p class="note">Carl Sagan's version (in <i>The Dragons of Eden</i>, 1977, and the television series <i>Cosmos</i>, 1980) used a universe of about 15 billion years, so his dates differ from these: the Milky Way came later in his year, the Sun earlier in September. Leap years: 29 February shares 28 February's place on the cosmic calendar.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="light-mail.html" style="--k:#ffe9a8"><b>Light Mail</b><span>Send a message at the speed of light and watch it pass the Moon, the Sun, Mars, Voyager 1 and the stars, with live countdowns. Your letters stay on your phone; come back to see how far they have gone. Plus your birthday stars: the light you see from them tonight set off the year you were born.</span></a><a href="asteroid-watch.html" style="--k:#c9a27e"><b>Asteroid Watch</b><span>Asteroids passing Earth this month, fireballs over the planet and NASA&#x27;s impact-risk list, refreshed daily from JPL, with Apophis 2029 and India&#x27;s Lonar crater.</span></a><a href="aryabhata-lab.html" style="--k:#e8c46a"><b>Aryabhata Lab</b><span>Aryabhata&#x27;s spinning Earth, value of π and table of sines, implemented from his verses and put to work on space problems.</span></a></div></section>
+<footer class="card">
+  <b>Sources and data.</b> The idea: Carl Sagan, <i>The Dragons of Eden</i> (1977) and <i>Cosmos</i> (1980); all wording on this page is Golapada's own. Age of the universe and the model of its expansion: Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", <i>Astronomy &amp; Astrophysics</i> 641, A6 (2020): 13.787 ± 0.020 billion years, Ωm = 0.3111, H0 = 67.66, first light set free about 372,000 years after the Big Bang; the background glow today 2.7255 K (Fixsen 2009, <i>Astrophysical Journal</i> 707, 916). The Sun's age: the oldest solids in meteorites, 4,567.30 ± 0.16 million years (Connelly et al. 2012, <i>Science</i> 338, 651). Geological periods: the International Commission on Stratigraphy's International Chronostratigraphic Chart (2023/09 edition; free to use). Every other date names its own paper beside it on this page. Golapada runs no model of its own: every figure is one of these, or simple arithmetic on them.
+  <br><b>Kept on your phone only:</b> the days you choose to collect (just their dates), in one place in this browser's storage. Nothing is sent anywhere. The page reads, and never changes, the birth date saved in <a href="me.html">My Space</a>. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the maths: pure functions, no page needed (the checks table and tests run these) ----
+const CC=(()=>{
+'use strict';
+const T=13.787e9,TERR=0.020e9,DAY=86400,YS=365*DAY,CSY=T/YS,JYMS=365.25*864e5;
+const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MSH=MON.map(m=>m.slice(0,3));
+const cs=a=>YS*(1-a/T), ago=c=>T*(1-c/YS);   // years ago ↔ seconds into the cosmic year
+// the expansion: flat universe, matter + dark energy (Planck 2018), radiation left out; t = years after the Big Bang
+const OM=0.3111,OL=0.6889,X0=Math.asinh(Math.sqrt(OL/OM)),TCMB=2.7255;
+const scale=t=>Math.cbrt(OM/OL)*Math.pow(Math.sinh(X0*Math.max(t,1)/T),2/3);
+const tOfZ=z=>T*Math.asinh(Math.sqrt(OL/OM)*Math.pow(1/(1+z),1.5))/X0;
+const H0=X0/(1.5*Math.sqrt(OL)*T)*3.0856776e19/3.15576e7;   // km/s/Mpc implied by the age
+const ACC=T-T*Math.asinh(Math.SQRT1_2)/X0;                   // years ago the expansion began to speed up
+const NOON=T-tOfZ(1.9);
+// calendar helpers (a non-leap year; 29 Feb shares 28 Feb)
+const CUM=DIM.reduce((a,d,i)=>(a.push(a[i]+d),a),[0]);
+const doy=(m,d)=>{if(m===1&&d===29)d=28;return CUM[m]+d};         // m 0–11 → 1..365
+function md(n){let m=0;while(n>CUM[m+1])m++;return {m,d:n-CUM[m]}}
+const dayName=n=>{const x=md(n);return `${x.d} ${MON[x.m]}`};
+const p2=n=>String(n).padStart(2,'0');
+function hms(sod,dp){const h=Math.floor(sod/3600),mi=Math.floor(sod%3600/60);if(dp==null)return `${p2(h)}:${p2(mi)}`;
+  const k=Math.pow(10,dp),s=Math.floor((sod-h*3600-mi*60)*k+1e-9)/k;return `${p2(h)}:${p2(mi)}:${s.toFixed(dp).padStart(dp?3+dp:2,'0')}`}
+// the cosmic date and time of c seconds, as precise as it needs to be
+function when(c){if(c>=YS)return '31 December, midnight';c=Math.max(0,c);const n=Math.min(365,Math.floor(c/DAY)+1),sod=c-(n-1)*DAY,rem=YS-c;
+  const dp=rem<0.1?4:rem<1?3:rem<60?2:rem<3600?0:null;return `${dayName(n)}, ${hms(sod,dp)}`}
+function beforeMid(c){const r=YS-c;if(r<1)return `${r.toPrecision(2)} s before midnight`;if(r<60)return `${r.toFixed(1)} s before midnight`;if(r<3600)return `${Math.floor(r/60)} min ${Math.round(r%60)} s before midnight`;
+  if(r<DAY)return `${(r/3600).toFixed(1)} hours before midnight`;return `${(r/DAY).toFixed(r<10*DAY?1:0)} days before the year ends`}
+const nf=(x,d)=>x.toLocaleString('en-GB',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});
+function yrs(a){if(a>=1e9)return `${nf(a/1e9,a>=1e10?2:2)} billion years`;if(a>=1e6)return `${nf(a/1e6,a<1e7?1:0)} million years`;if(a>=2e4)return `${nf(Math.round(a/1e3))} thousand years`;if(a>=100)return `${nf(Math.round(a/10)*10)} years`;return a>=2?`${nf(a,1)} years`:`${nf(a*12,1)} months`}
+// ---- the events. a = years ago (or ce = calendar year for history); lo/hi = range of years ago; r = rank (1 = always shown) ----
+const E=(id,r,g,n,a,lo,hi,at,w,s)=>({id,r,g,n,a,lo,hi,at,w,s});
+const H=(id,r,n,ce,at,w,s)=>({id,r,g:'hum',n,ce,at,w,s});
+const EV=[
+ E('bang',1,'cos','The Big Bang',T,T-TERR,T+TERR,'13.787 ± 0.020 billion years ago','Space, time and everything in it begin, hot and dense beyond imagining. The cosmic clock starts.','Planck 2018 results VI, A&A 641, A6 (2020)'),
+ E('cmb',1,'cos','The first light goes free',T-372e3,T-380e3,T-370e3,'about 372,000 years after the Big Bang','The glowing fog cools enough for atoms to form, and light can travel at last. We still see that light as the cosmic microwave background.','Planck 2018 results VI (last scattering at redshift 1090)'),
+ E('stars',2,'cos','The first stars switch on',T-1.8e8,T-2.5e8,T-1e8,'roughly 100–250 million years after the Big Bang','The dark ages end. No telescope has seen one of these first stars yet; the timing comes from theory and the earliest galaxies.','Bromm & Yoshida, Annual Review of Astronomy & Astrophysics 49, 373 (2011)'),
+ E('z14',3,'cos','The most distant galaxies we have seen',T-2.9e8,T-3.0e8,T-2.8e8,'about 290 million years after the Big Bang','JADES-GS-z14-0, confirmed by the James Webb Space Telescope in 2024: galaxies were already shining this early.','Carniani et al., Nature 633, 318 (2024), redshift 14.32'),
+ E('reion',2,'cos','The fog of hydrogen clears',T-1.09e9,T-1.2e9,T-0.9e9,'about 1.1 billion years after the Big Bang','Starlight has split the gas between galaxies back into charged particles, and space turns see-through to ultraviolet light.','Bosman et al., MNRAS 514, 55 (2022): reionization ends near redshift 5.3'),
+ E('mw',1,'cos','The Milky Way takes shape',13.0e9,12.5e9,13.5e9,'about 13 billion years ago','Our galaxy is forming the stars of its oldest disc. Some of them still shine today.','Xiang & Rix, Nature 603, 599 (2022)'),
+ E('gse',3,'cos','A galaxy crashes into ours',10.0e9,9.0e9,11.0e9,'about 10 billion years ago','A smaller galaxy, Gaia-Enceladus, merges with the young Milky Way. Its stars still swarm through our galaxy\u2019s halo.','Helmi et al., Nature 563, 85 (2018), from Gaia data'),
+ E('noon',2,'cos','Cosmic noon',NOON,T-tOfZ(1.5),T-tOfZ(2.5),'about 10.3 billion years ago','The universe makes new stars faster than ever before or since. It has been slowing down ever since.','Madau & Dickinson, ARA&A 52, 415 (2014): peak near redshift 1.9'),
+ E('acc',2,'cos','Dark energy takes over',ACC,ACC-0.5e9,ACC+0.5e9,'about 6.1 billion years ago','The expansion of the universe stops slowing down and starts to speed up, as it still does today.','Worked out from Planck 2018 (Ωm = 0.311) with the model in the experts\u2019 notes'),
+ E('sun',1,'sol','The Sun is born',4.5673e9,4.5671e9,4.5675e9,'4,567.3 ± 0.2 million years ago','A cloud of gas and dust collapses into the Sun and a spinning disc. The oldest grains in meteorites date this moment.','Connelly et al., Science 338, 651 (2012)'),
+ E('moon',2,'had','The Moon is made',4.51e9,4.35e9,4.52e9,'about 4.51 billion years ago (some say 4.35–4.45)','A Mars-sized world smashes into the young Earth; the Moon forms from the debris.','Barboni et al., Science Advances 3, e1602365 (2017)'),
+ E('zir',2,'had','The oldest piece of Earth',4.404e9,4.396e9,4.412e9,'4.404 billion years ago','A tiny zircon crystal from the Jack Hills of Western Australia. It hints that there was already liquid water.','Wilde et al., Nature 409, 175 (2001)'),
+ E('life',1,'arc','The first life',3.8e9,3.7e9,4.1e9,'3.7–4.1 billion years ago','Signs of living chemistry this old have been found in Greenland and Australia. Exactly when life began is still argued over.','Bell et al., PNAS 112, 14518 (2015); Nutman et al., Nature 537, 535 (2016)'),
+ E('strom',2,'arc','Microbes build stony mounds',3.43e9,3.40e9,3.45e9,'3.43 billion years ago','Mats of microbes trap sand into layered mounds called stromatolites: the oldest fossils nearly everyone accepts.','Allwood et al., Nature 441, 714 (2006), Strelley Pool, Australia'),
+ E('goe',1,'pro','Oxygen fills the air',2.33e9,2.22e9,2.43e9,'2.43–2.22 billion years ago','The Great Oxidation Event: microbes that make food from sunlight have put so much oxygen into the air that the whole planet changes.','Poulton et al., Nature 592, 232 (2021)'),
+ E('vred',3,'pro','The biggest crater on Earth',2.023e9,2.019e9,2.027e9,'2.023 billion years ago','A rock about 20 km wide blasts the Vredefort crater in South Africa, once about 250 km across.','Kamo et al., Earth & Planetary Science Letters 144, 369 (1996)'),
+ E('euk',2,'pro','Cells with a nucleus',1.63e9,1.56e9,1.8e9,'about 1.63 billion years ago','Eukaryotes, the kind of cell that plants, fungi and animals (and you) are made of, appear in the fossils.','Miao et al., Precambrian Research 321, 172 (2019)'),
+ E('multi',2,'pro','Life with many cells',1.047e9,1.03e9,1.06e9,'1.05 billion years ago','Bangiomorpha, a red seaweed from Arctic Canada: the oldest known living thing built of many cells, with sexes.','Gibson et al., Geology 46, 135 (2018)'),
+ E('snow',2,'pro','Snowball Earth',717e6,635e6,717e6,'717–635 million years ago','Ice spreads almost to the equator, twice. Life hangs on under the ice and in warm spots.','Macdonald et al., Science 327, 1241 (2010); ICS chart (Cryogenian)'),
+ E('edi',2,'pro','The first big animals',571e6,560e6,575e6,'about 571 million years ago','Soft-bodied creatures shaped like fronds, discs and quilts spread over the sea floor: the Ediacaran animals.','Pu et al., Geology 44, 955 (2016), Mistaken Point, Canada'),
+ E('camb',1,'pal','The Cambrian explosion',538.8e6,538.6e6,539.0e6,'538.8 million years ago','Most big groups of animals appear in a geological hurry, with eyes, shells, legs and teeth.','ICS chart (base of the Cambrian)'),
+ E('plants',2,'pal','Plants move onto land',470e6,465e6,475e6,'about 470 million years ago','Small, moss-like plants creep out of the water and start to turn rock into soil.','Wellman et al., Nature 425, 282 (2003)'),
+ E('ord',3,'pal','The first mass extinction',445.2e6,444e6,446e6,'445 million years ago','An ice age empties the seas of most of their species: the first of the "big five" extinctions.','ICS chart (Hirnantian Stage)'),
+ E('forest',2,'pal','The first forests',386e6,385e6,388e6,'about 386 million years ago','Trees with deep roots and leaves grow near what is now Cairo, New York. The land starts to look green.','Stein et al., Current Biology 30, 421 (2020)'),
+ E('tetra',2,'pal','Fish walk onto land',375e6,365e6,397e6,'about 375 million years ago','Fish with leg-like fins, like Tiktaalik, haul themselves through the shallows: our own distant ancestors head for land.','Daeschler et al., Nature 440, 757 (2006)'),
+ E('perm',2,'pal','The Great Dying',251.902e6,251.878e6,251.926e6,'251.90 million years ago','Huge volcanic eruptions in Siberia. About four in five species in the sea vanish: the worst extinction ever.','Burgess et al., PNAS 111, 3316 (2014); ICS chart'),
+ E('dino',1,'mes','The first dinosaurs',231.4e6,230e6,233e6,'about 231 million years ago','Small, fast, two-legged hunters in what is now Argentina. Their kind will rule the land for 165 million years.','Martinez et al., Science 331, 206 (2011)'),
+ E('mam',2,'mes','The first mammals',205e6,200e6,225e6,'about 205 million years ago','Shrew-sized, furry, probably out at night, keeping out of the dinosaurs\u2019 way.','Kielan-Jaworowska, Cifelli & Luo, Mammals from the Age of Dinosaurs (2004)'),
+ E('bird',2,'mes','Dinosaurs learn to fly',150.8e6,150e6,152e6,'about 151 million years ago','Archaeopteryx, a feathered dinosaur with wings, in what is now Germany: halfway to a bird.','ICS chart (Tithonian); Solnhofen limestone'),
+ E('flower',2,'mes','The first flowers',130e6,125e6,140e6,'about 130 million years ago','Flowering plants appear; soon flowers and insects shape each other.','Gomez et al., PNAS 112, 10985 (2015)'),
+ E('india',2,'mes','India sets sail',88e6,86e6,90e6,'about 88 million years ago','India breaks away from Madagascar and starts drifting north across the ocean, faster than any continent today.','Storey et al., Science 267, 852 (1995)'),
+ E('deccan',3,'mes','The Deccan Traps erupt',66.3e6,65.5e6,66.4e6,'66.4–65.5 million years ago','Floods of lava pour across western India for a million years, layer on layer. You can see the steps in the Western Ghats.','Schoene et al., Science 363, 862 (2019); Sprain et al., Science 363, 866 (2019)'),
+ E('impact',1,'mes','The asteroid',66.043e6,66.032e6,66.054e6,'66.04 million years ago','A rock about 10 km wide hits Chicxulub in Mexico. The great dinosaurs are gone; their descendants, the birds, carry on.','Sprain et al., GSA Bulletin 130, 1615 (2018); ICS chart'),
+ E('prim',3,'cen','The first true primates',56e6,55e6,57e6,'about 56 million years ago','Tiny tree-climbers with grasping hands and forward-facing eyes, in a hot world.','Smith, Rose & Gingerich, PNAS 103, 11223 (2006)'),
+ E('hima',2,'cen','The Himalaya begin to rise',50e6,40e6,59e6,'about 50 million years ago (estimates run from 59 to 40)','India crashes into Asia. The mountains are still rising, a few millimetres a year.','Najman et al., Journal of Geophysical Research 115, B12416 (2010)'),
+ E('whale',3,'cen','A whale cousin in Kashmir',48e6,47e6,49e6,'about 48 million years ago','Indohyus, a deer-sized animal found in Kashmir, is close kin of the first whales, whose ancestors walked back into the sea.','Thewissen et al., Nature 450, 1190 (2007)'),
+ E('ice',3,'cen','Antarctica freezes',33.9e6,33.7e6,34.1e6,'33.9 million years ago','A great ice sheet grows over Antarctica and the world cools.','ICS chart (Eocene–Oligocene boundary)'),
+ E('sahel',2,'cen','The human family branches off',7e6,6e6,7.2e6,'about 7 million years ago','Sahelanthropus, in Chad: one of the oldest known members of the human family, close to where we split from chimpanzees.','Brunet et al., Nature 418, 145 (2002)'),
+ E('tools',3,'cen','The first stone tools',3.3e6,3.2e6,3.4e6,'3.3 million years ago','Sharp stones knocked into shape at Lomekwi, Kenya, older than our own genus.','Harmand et al., Nature 521, 310 (2015)'),
+ E('lucy',2,'cen','Lucy walks upright',3.18e6,3.15e6,3.2e6,'3.18 million years ago','Australopithecus afarensis, in Ethiopia: small-brained, but walking on two legs.','Johanson & Taieb, Nature 260, 293 (1976); Walter, Geology 22, 6 (1994)'),
+ E('quat',3,'cen','The ice ages begin',2.58e6,2.57e6,2.59e6,'2.58 million years ago','Great ice sheets start to grow and melt, again and again.','ICS chart (base of the Quaternary)'),
+ E('fire',3,'cen','Early humans use fire',1.0e6,0.9e6,1.1e6,'about 1 million years ago','Ash and burnt bone deep inside Wonderwerk Cave, South Africa.','Berna et al., PNAS 109, E1215 (2012)'),
+ E('sap',1,'hum','Our own species',315e3,281e3,349e3,'315,000 ± 34,000 years ago','The oldest known fossils of Homo sapiens, at Jebel Irhoud in Morocco.','Richter et al., Nature 546, 293 (2017)'),
+ E('art',2,'hum','The oldest story in pictures',51.2e3,51e3,51.4e3,'at least 51,200 years ago','People and a wild pig painted on a cave wall in Sulawesi, Indonesia.','Oktaviana et al., Nature 631, 814 (2024)'),
+ E('holo',2,'hum','The last ice age ends',11.7e3,11.6e3,11.8e3,'11,700 years ago','The warm, steady climate that all of farming and history has happened in begins.','Walker et al., Journal of Quaternary Science 24, 3 (2009); ICS chart'),
+ H('mehr',2,'Farming at Mehrgarh',-7000,'c. 7000 BCE','One of the first farming villages in South Asia, at the foot of the Bolan Pass: wheat, barley, cattle, mud-brick houses.','Jarrige, Mehrgarh excavation reports (Pakistan)'),
+ H('write',1,'Writing is invented',-3200,'c. 3200 BCE','Marks pressed into clay in Mesopotamia. From here on, people leave records we can read.','Uruk proto-cuneiform tablets (Englund, in Mesopotamien, 1998)'),
+ H('harappa',2,'The Indus cities',-2500,'c. 2500 BCE','Harappa and Mohenjo-daro: big planned cities with drains, baths and weights, along the Indus.','Kenoyer, Ancient Cities of the Indus Valley Civilization (1998)'),
+ H('pyr',1,'The Great Pyramid',-2560,'c. 2560 BCE','The pyramid of Khufu rises at Giza, the tallest building on Earth for nearly 4,000 years.','Egyptian king lists and radiocarbon (Bronk Ramsey et al., Science 328, 1554, 2010)'),
+ H('arya',1,'Aryabhata',499,'499 CE','Aged 23, Aryabhata writes the Aryabhatiya at Kusumapura (Patna): the Earth spins, and eclipses are shadows.','The Aryabhatiya itself, Kalakriyapada verse 10'),
+ H('gal',1,'Galileo\u2019s telescope',1610.02,'7 January 1610','Galileo spots four moons going round Jupiter: proof that not everything circles the Earth.','Galileo, Sidereus Nuncius (1610)'),
+ H('newt',2,'Newton\u2019s law of gravity',1687.51,'July 1687','The same pull that drops an apple keeps the Moon in its orbit. Newton\u2019s Principia is published.','Newton, Philosophiae Naturalis Principia Mathematica (1687)'),
+ H('sput',3,'Sputnik 1',1957.76,'4 October 1957','The first satellite made by people circles the Earth.','NASA NSSDCA catalogue, 1957-001B'),
+ H('apollo',1,'People walk on the Moon',1969.55,'20 July 1969','Apollo 11: Neil Armstrong and Buzz Aldrin step onto the Moon.','NASA, Apollo 11 mission record'),
+ H('aryas',3,'India\u2019s first satellite',1975.30,'19 April 1975','Aryabhata, named after the astronomer, is launched.','ISRO, Aryabhata mission page'),
+ H('ch3',1,'Chandrayaan-3 lands',2023.64,'23 August 2023','India becomes the first country to land near the Moon\u2019s south pole.','ISRO, Chandrayaan-3 mission page'),
+];
+// historical events: years ago counted from the moment 'now'
+const nowCE=now=>1970+now/JYMS;
+function events(now){return EV.map(e=>{if(e.ce==null)return e;const a=Math.max(nowCE(now)-e.ce,1e-6),sp=e.ce<0?150:0;return {...e,a,lo:Math.max(a-sp,1e-6),hi:a+sp}}).map(e=>({...e,c:cs(e.a),clo:cs(e.hi),chi:cs(e.lo)})).sort((x,y)=>x.c-y.c)}
+// ---- the backdrop: what was going on (ICS chart boundaries after the Sun is born) ----
+const ER=(n,g,old,young,w)=>({n,g,old,young,w});
+const ERAS=[
+ ER('The hot beginning','cos',T,T-372e3,'Everything is a glowing fog of particles and light, far too hot for atoms.'),
+ ER('The dark ages','cos',T-372e3,T-1.5e8,'Atoms fill space, but no star has lit up yet. Gravity is quietly pulling the gas into clumps.'),
+ ER('Cosmic dawn','cos',T-1.5e8,T-1.09e9,'The first stars and galaxies switch on, and their light clears the hydrogen fog between them.'),
+ ER('Galaxies grow up','cos',T-1.09e9,11.5e9,'Galaxies gulp gas and merge; giant black holes blaze as quasars.'),
+ ER('Cosmic noon','cos',11.5e9,8.5e9,'Star-making is at its busiest. Most of the stars around us now were born in this era or soon after.'),
+ ER('The long afternoon','cos',8.5e9,ACC,'Star-making slowly calms down. Gravity still has the upper hand over the expansion.'),
+ ER('The speeding-up universe','cos',ACC,4.5673e9,'Dark energy now drives the expansion faster and faster. In one quiet corner of the Milky Way, gas gathers that will become the Sun.'),
+ ER('Hadean','had',4.5673e9,4.031e9,'Earth is hot, battered by rocks from space; as it cools, the first oceans form.'),
+ ER('Eoarchean','arc',4.031e9,3.6e9,'The oldest surviving rocks; the first signs of life.'),
+ ER('Paleoarchean','arc',3.6e9,3.2e9,'Microbes build stromatolites in shallow seas. The air has no oxygen to breathe.'),
+ ER('Mesoarchean','arc',3.2e9,2.8e9,'The first continents grow; microbes that use sunlight spread.'),
+ ER('Neoarchean','arc',2.8e9,2.5e9,'Oxygen-making microbes are at work, but the oxygen is soaked up by iron in the sea.'),
+ ER('Siderian','pro',2.5e9,2.3e9,'Iron rusts out of the sea into striped rocks; oxygen begins to build up in the air.'),
+ ER('Rhyacian','pro',2.3e9,2.05e9,'The Great Oxidation goes on, with some of the longest ice ages ever.'),
+ ER('Orosirian','pro',2.05e9,1.8e9,'Mountain-building and giant impacts, from Vredefort to Sudbury.'),
+ ER('Statherian','pro',1.8e9,1.6e9,'The supercontinent Columbia comes together; cells with a nucleus appear.'),
+ ER('Calymmian','pro',1.6e9,1.4e9,'The start of the "boring billion": quiet seas, little change, low oxygen.'),
+ ER('Ectasian','pro',1.4e9,1.2e9,'Sea-floor mats thicken; seaweeds are on their way.'),
+ ER('Stenian','pro',1.2e9,1.0e9,'The supercontinent Rodinia forms; the first life with many cells.'),
+ ER('Tonian','pro',1.0e9,720e6,'Rodinia splits apart; the first animals may be starting out.'),
+ ER('Cryogenian','pro',720e6,635e6,'Snowball Earth: ice almost to the equator.'),
+ ER('Ediacaran','pro',635e6,538.8e6,'The first large animals, soft and strange.'),
+ ER('Cambrian','pal',538.8e6,486.85e6,'An explosion of animal life in the seas: trilobites, eyes, shells.'),
+ ER('Ordovician','pal',486.85e6,443.1e6,'Seas full of life; the first plants on land; ends in an ice age.'),
+ ER('Silurian','pal',443.1e6,419.62e6,'Plants and small animals settle onto land; fish grow jaws.'),
+ ER('Devonian','pal',419.62e6,358.86e6,'The age of fishes; the first forests and four-legged animals.'),
+ ER('Carboniferous','pal',358.86e6,298.9e6,'Giant swamp forests, which became today\u2019s coal, and insects as big as crows.'),
+ ER('Permian','pal',298.9e6,251.902e6,'One supercontinent, Pangaea. Reptiles spread. It ends in the Great Dying.'),
+ ER('Triassic','mes',251.902e6,201.4e6,'Life recovers; the first dinosaurs and mammals.'),
+ ER('Jurassic','mes',201.4e6,143.1e6,'Dinosaurs rule the land; Pangaea splits; the first birds.'),
+ ER('Cretaceous','mes',143.1e6,66.0e6,'Flowers and bees, Tyrannosaurus, and India sailing north. It ends with the asteroid.'),
+ ER('Paleogene','cen',66.0e6,23.04e6,'Mammals take over; India hits Asia; primates and whales appear.'),
+ ER('Neogene','cen',23.04e6,2.58e6,'Grasslands spread; apes, and then the human family.'),
+ ER('Quaternary','cen',2.58e6,0,'Ice ages come and go, and our species spreads across the Earth.'),
+];
+const GROUPS={cos:['The universe before the Sun','#7f8cff'],sol:['The Sun is born','#ffd27a'],had:['Hadean Earth','#c06fd6'],arc:['Archean','#f06aa8'],pro:['Proterozoic','#ff8a78'],pal:['Paleozoic','#5fc9a8'],mes:['Mesozoic','#8fd46b'],cen:['Cenozoic','#f2d34b'],hum:['Humans','#9ee7ff']};
+const eraAt=a=>ERAS.find(e=>a<=e.old&&a>e.young)||ERAS[ERAS.length-1];
+// ---- one cosmic day: its window, what was going on, what happened ----
+function day(n,now){const c0=(n-1)*DAY,c1=n*DAY,a0=ago(c0),a1=ago(c1),mid=(a0+a1)/2,L=events(now);
+  const eras=ERAS.filter(e=>e.old>a1&&e.young<a0);
+  const inside=L.filter(e=>e.c>=c0&&(e.c<c1||(n===365&&e.c<=c1)));
+  const prev=[...L].reverse().find(e=>e.c<c0)||null,next=L.find(e=>e.c>=c1)||null;
+  const t=T-mid,a=scale(t);return {n,name:dayName(n),c0,c1,a0,a1,mid,eras,inside,prev,next,size:a,z:1/a-1,temp:TCMB/a,tAfter:t}}
+// the moment that the real clock of a day points to (sod = seconds since local midnight)
+const clockAgo=(n,sod)=>ago((n-1)*DAY+Math.min(Math.max(sod,0),DAY));
+// your life: the last part of the last second
+const lifeSec=yearsAlive=>yearsAlive/CSY;
+// storage record: {v:1, seen:[YYYY-MM-DD]} validated and capped on read
+const YMD=/^\d{4}-\d{2}-\d{2}$/;
+function parseStore(s){try{const o=JSON.parse(s||'null');if(o&&o.v===1&&Array.isArray(o.seen))return {v:1,seen:[...new Set(o.seen.filter(x=>typeof x==='string'&&YMD.test(x)))].sort().slice(-400)}}catch(e){}return {v:1,seen:[]}}
+function streak(seen,todayYmd){const S=new Set(seen);let k=0,d=new Date(todayYmd+'T12:00:00Z');if(!S.has(todayYmd))d=new Date(d.getTime()-864e5);
+  while(S.has(d.toISOString().slice(0,10))){k++;d=new Date(d.getTime()-864e5)}return k}
+return {T,TERR,DAY,YS,CSY,JYMS,MON,MSH,DIM,CUM,cs,ago,scale,tOfZ,H0,ACC,NOON,doy,md,dayName,hms,when,beforeMid,yrs,nf,EV,events,ERAS,GROUPS,eraAt,day,clockAgo,lifeSec,parseStore,streak,YMD,TCMB};
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),{DAY,YS,GROUPS}=CC;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const ymdLocal=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const todayN=()=>{const d=new Date();return CC.doy(d.getMonth(),d.getDate())};
+const sodNow=()=>{const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000};
+const span=s=>{s=Math.abs(s);if(s<60)return `${Math.round(s)} s`;if(s<3600)return `${Math.floor(s/60)} min`;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return `${h} h ${String(m).padStart(2,'0')} min`};
+
+// ---- storage: one key, on this phone only; written only when you press Collect ----
+const KEY='gp-cosmic';
+const load=()=>{let s=null;try{s=localStorage.getItem(KEY)}catch(e){}return CC.parseStore(s)};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,seen:o.seen.slice(-400)}))}catch(e){}};
+let DB=load();
+const seenDays=()=>new Set(DB.seen.filter(s=>s.slice(0,4)===String(new Date().getFullYear())).map(s=>{const [y,m,d]=s.split('-').map(Number);return CC.doy(m-1,d)}));
+
+let SEL=todayN();
+const isToday=()=>SEL===todayN();
+
+// ---- an event as a list item ----
+function evItem(e,extra,hit){return `<li class="${hit?'hit':''}"><span class="t">${esc(CC.when(e.c))}</span><b>${esc(e.n)}</b><span class="a">${esc(e.at)}${e.ce!=null?` · ${esc(CC.yrs(e.a))} ago`:''} · ${esc(CC.beforeMid(e.c))}</span><span class="w">${esc(e.w)}</span>${extra||''}<span class="s">Source: ${esc(e.s)}</span></li>`}
+const eraChip=e=>`<span class="era" style="background:${GROUPS[e.g][1]}">${esc(e.n)}</span>`;
+
+// ---- today's card ----
+let LASTD=null;
+function renderDay(){const D=CC.day(SEL,Date.now());LASTD=D;const today=isToday();
+  $('todayK').textContent=today?'Today on the Cosmic Calendar':'A day on the Cosmic Calendar';
+  $('today-h').textContent=`${today?'Today':'A day'} on the Cosmic Calendar: ${D.name}`;
+  $('cDate').textContent=D.name;
+  $('cWin').textContent=SEL===365?`From ${CC.yrs(D.a0)} ago to this very moment`:`${CC.yrs(D.a0)} to ${CC.yrs(D.a1)} ago`;
+  $('cEras').innerHTML=D.eras.map(eraChip).join('');
+  const main=D.eras.length===1?`<p class="big">${esc(D.eras[0].w)}</p>`:`<p class="big">${D.eras.map(e=>esc(e.w)).join(' Then: ')}</p>`;
+  let evs='';
+  if(D.inside.length){const top=D.inside.slice().sort((x,y)=>x.r-y.r||x.c-y.c).slice(0,6).sort((x,y)=>x.c-y.c);evs=`<p class="hero">${D.inside.length===1?'On this cosmic day:':`${D.inside.length} moments fall on this cosmic day, among them:`} <b>${top.map(e=>esc(e.n)).join(' · ')}</b></p>`}
+  else{const p=D.prev,n=D.next;evs=`<p class="hero">No marked moment falls on this day: it is one of the long, quiet stretches. ${p?`The last one was <b>${esc(p.n)}</b>, ${esc(CC.when(p.c).split(',')[0])}`:''}${p&&n?'; ':''}${n?`the next is <b>${esc(n.n)}</b>, ${esc(CC.when(n.c).split(',')[0])}`:''}.</p>`}
+  $('cMain').innerHTML=main+evs;
+  const sz=D.size*100,early=D.tAfter<2e6;
+  $('cStats').innerHTML=`<div class="stat"><b>${CC.yrs(D.tAfter)}</b><span>after the Big Bang (middle of the day)</span></div>
+    <div class="stat"><b>${sz>=10?sz.toFixed(sz>99?1:0):sz>=1?sz.toFixed(1):sz.toPrecision(2)} %</b><span>of today's size: how far apart galaxies were${early?' (rough)':''}</span></div>
+    <div class="stat"><b>${D.temp<30?D.temp.toFixed(2):CC.nf(Math.round(D.temp))} K</b><span>the Big Bang's afterglow (today 2.73 K)${early?' (rough)':''}</span></div>
+    <div class="stat"><b>${CC.nf(37.77,2)} million</b><span>years squeezed into this one day</span></div>`;
+  $('dToday').disabled=today;$('dPick').value=`${new Date().getFullYear()}-${String(CC.md(SEL).m+1).padStart(2,'0')}-${String(CC.md(SEL).d).padStart(2,'0')}`;
+  renderTimetable();renderClock();renderRing();drawPoster()}
+// the day's timetable: each moment at its real clock time today
+function renderTimetable(){const D=LASTD,today=isToday(),s=sodNow();
+  $('ttH').textContent=today?"Today's timetable":'This day\u2019s timetable';
+  if(!D.inside.length){$('ttSub').textContent=today?'Nothing marked happens on the cosmic clock today. Tomorrow brings a new stretch of history.':'Nothing marked happens on the cosmic clock this day.';$('tt').innerHTML='';return}
+  $('ttSub').textContent=today?'Each moment happens on the cosmic clock at the same time as on your clock today (your phone\u2019s time zone).':`If you come back on ${D.name}, your clock will pass these moments at these times.`;
+  const nx=today?D.inside.find(x=>x.c-D.c0>s):null;
+  $('tt').innerHTML=D.inside.map(e=>{const at=e.c-D.c0,past=today&&at<=s;const rt=today?`<span class="rt${past?' past':''}">${past?'passed':`in ${span(at-s)}`}</span>`:'';
+    return `<li class="${e===nx?'hit':''}${past?' gone':''}"><span class="t">${esc(CC.hms(at,at>86340?2:0))}</span><span><b>${esc(e.n)}</b> <span class="a">${esc(e.ce!=null?e.at:CC.yrs(e.a)+' ago')}</span>${rt}</span></li>`}).join('')+`<li class="sub" style="border-left-color:transparent">Each moment\u2019s story and source is in the zoom below.</li>`}
+function renderClock(){const today=isToday();$('clockH').textContent=today?'The cosmic clock, right now':'The cosmic clock';
+  if(!today){$('clock').textContent=LASTD.name;$('clockTxt').innerHTML=`You are looking at another day. <button type="button" class="sm" id="backT">Go to today</button>`;$('backT').onclick=()=>{SEL=todayN();renderDay()};return}
+  const s=sodNow(),a=CC.clockAgo(SEL,s),era=CC.eraAt(a),L=CC.events(Date.now()),c=(SEL-1)*DAY+s,prev=[...L].reverse().find(e=>e.c<=c);
+  $('clock').textContent=`${CC.dayName(SEL)}, ${CC.hms(s,0)}`;
+  $('clockTxt').innerHTML=`Right now the cosmic clock points to <b>${esc(CC.yrs(a))} ago</b>, in the ${esc(era.n)}. Every real second here, ${CC.nf(CC.CSY,0)} years go by.${SEL===365?' At midnight tonight the cosmic clock reaches the present, just as the year ends.':''}${prev?` The last marked moment behind you: ${esc(prev.n)}.`:''}`}
+
+$('dPrev').onclick=()=>{SEL=SEL>1?SEL-1:365;renderDay()};
+$('dNext').onclick=()=>{SEL=SEL<365?SEL+1:1;renderDay()};
+$('dToday').onclick=()=>{SEL=todayN();renderDay()};
+$('dPick').addEventListener('change',()=>{const v=$('dPick').value;if(!CC.YMD.test(v))return;const [,m,d]=v.split('-').map(Number);SEL=CC.doy(m-1,d);renderDay()});
+
+// ---- collecting ----
+function renderColl(msg){const S=seenDays(),t=ymdLocal(new Date()),have=DB.seen.includes(t),k=CC.streak(DB.seen,t);
+  $('collect').disabled=have;$('collect').textContent=have?'Today\u2019s moment is collected ✓':'Collect today\u2019s moment';
+  $('collTxt').textContent=(msg?msg+' ':'')+(DB.seen.length?`You have collected ${S.size} of this year\u2019s 365 cosmic days${k>1?`, ${k} days in a row`:''}. They glow gold on the ring below.`:'Come back each day and collect it: over a year you gather the whole history of the universe, one day at a time. Kept on this phone only.')}
+$('collect').onclick=()=>{const t=ymdLocal(new Date());if(!DB.seen.includes(t)){DB.seen=[...DB.seen,t].sort().slice(-400);save(DB)}renderColl(`Collected: ${CC.dayName(todayN())}.`);renderRing()};
+
+// ---- the zoom line ----
+const LENS=[YS,31*DAY,DAY,3600,60,1],LNAMES=['the whole year','December','31 December','the last hour','the last minute','the last second'];
+const lenOf=v=>{const k=Math.min(4,Math.floor(v)),f=v-k;return Math.exp(Math.log(LENS[k])+f*(Math.log(LENS[k+1])-Math.log(LENS[k])))};
+const lv=$('line');let ZV=0,ZANIM=null,PLACED=[],PICK=null,LW=300,LH=600;
+function sizeCv(cv){const r=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||300,h=cv.clientHeight||300;cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.getContext('2d').setTransform(r,0,0,r,0,0);return [w,h]}
+const UNITS=[[-1,'month'],[7*DAY],[DAY],[6*3600],[3600],[600],[60],[10],[1],[0.1],[0.01]];
+function tickLabel(c,u){const n=Math.min(365,Math.floor(c/DAY)+1),sod=c-(n-1)*DAY;if(u<0)return CC.MSH[CC.md(n).m];if(u>=DAY)return `${CC.md(n).d} ${CC.MSH[CC.md(n).m]}`;
+  if(c>=YS-1e-9)return 'midnight';if(u>=60)return CC.hms(sod);if(u>=1)return CC.hms(sod,0);return `−${(YS-c).toFixed(u>=0.1?1:2)} s`}
+function drawLine(){const [W,Hh]=[LW,LH],g=lv.getContext('2d'),len=lenOf(ZV),c0=YS-len,top=18,bot=Hh-40,h=bot-top,yOf=c=>top+(c-c0)/len*h,AX=Math.min(92,Math.max(78,W*0.2)),L=CC.events(Date.now());
+  g.clearRect(0,0,W,Hh);
+  for(let i=0;i<90;i++){const sx=(i*137.508)%W,sy=((i*53.7+11)%97)/97*Hh;g.fillStyle=`rgba(220,230,255,${.12+(i%5)*.06})`;g.fillRect(sx,sy,1,1)}
+  // era bands
+  for(const e of CC.ERAS){const y0=Math.max(top,yOf(CC.cs(e.old))),y1=Math.min(bot,yOf(CC.cs(e.young)));if(y1<=top||y0>=bot)continue;g.fillStyle=GROUPS[e.g][1];g.globalAlpha=.85;g.fillRect(AX-12,y0,6,Math.max(1,y1-y0));g.globalAlpha=1}
+  // ticks
+  let u=-1;for(const [x] of UNITS){if(x<0){if(len>=70*DAY){u=-1;break}continue}if(len/x>=4){u=x;break}}
+  g.font='500 11px "IBM Plex Sans",system-ui,sans-serif';g.textAlign='right';g.textBaseline='middle';let ly=-99;
+  const tks=[];if(u<0){for(let m=0;m<12;m++)tks.push(CC.CUM[m]*DAY)}else{for(let c=Math.ceil(c0/u-1e-9)*u;c<=YS+1e-9;c+=u)tks.push(c)}
+  for(const c of tks){const y=yOf(c);if(y<top-1||y>bot+1)continue;g.strokeStyle='#1f2a38';g.beginPath();g.moveTo(AX-16,y);g.lineTo(W-4,y);g.stroke();if(y-ly<20)continue;g.fillStyle='#8a97a8';g.fillText(tickLabel(c,u),AX-18,y);ly=y}
+  // axis
+  g.strokeStyle='#33445a';g.lineWidth=2;g.beginPath();g.moveTo(AX,top);g.lineTo(AX,bot);g.stroke();g.lineWidth=1;
+  // now
+  g.fillStyle='#ffe9a8';g.beginPath();g.arc(AX,bot,5,0,7);g.fill();g.textAlign='left';g.font='600 12px "Saira Condensed","Arial Narrow",sans-serif';g.fillText('NOW · MIDNIGHT, 31 DECEMBER',AX+12,bot+22);
+  // events: choose a rank so labels fit, then place top to bottom, pushed down when crowded
+  const vis=L.filter(e=>e.c>=c0-1e-9&&e.c<=YS),GAP=31,room=Math.floor((h-8)/GAP);PLACED=[];const maxW=W-AX-20;
+  for(const e of vis){const y=yOf(e.c);if(e.chi-e.clo>0){const a=Math.max(top,yOf(e.clo)),b=Math.min(bot,yOf(e.chi));if(b-a>3){g.fillStyle='rgba(158,231,255,.22)';g.fillRect(AX+3,a,4,b-a)}}
+    g.fillStyle=PICK===e.id?'#ffe9a8':GROUPS[e.g][1];g.beginPath();g.arc(AX,y,PICK===e.id?5.5:3.6,0,7);g.fill()}
+  // group moments whose dots nearly touch, fewer ranks if there are still too many groups to label
+  const groups=rk=>{const G=[];for(const e of vis.filter(e=>e.r<=rk)){const y=yOf(e.c),last=G[G.length-1];if(last&&y-last.y0<7)last.list.push(e);else G.push({y0:y,list:[e]})}return G};
+  let rk=3,G=groups(3);while(rk>1&&G.length>room){rk--;G=groups(rk)}
+  if(G.length>room)G=G.slice(0,room);
+  const ys=G.map(q=>q.y0),ty=[];ys.forEach((y,i)=>ty.push(i?Math.max(y,ty[i-1]+GAP):Math.max(y,top+6)));
+  for(let i=ty.length-1;i>=0;i--)ty[i]=Math.min(ty[i],i===ty.length-1?bot-10:ty[i+1]-GAP);
+  G.forEach((q,i)=>{const y=ys[i],t=ty[i];if(t<top)return;const lead=q.list.slice().sort((a,b)=>a.r-b.r||a.c-b.c)[0],more=vis.filter(e=>{const yy=yOf(e.c);return yy>=q.y0-0.01&&yy<q.y0+7}).length-1;
+    g.strokeStyle='rgba(138,151,168,.45)';g.beginPath();g.moveTo(AX+4,y);g.lineTo(AX+14,t);g.stroke();
+    g.font='600 14px "IBM Plex Sans",system-ui,sans-serif';g.fillStyle=PICK===lead.id?'#ffe9a8':'#e7edf3';g.fillText(fit(g,lead.n+(more>0?` +${more}`:''),maxW),AX+18,t-6);
+    g.font='500 11.5px "IBM Plex Sans",system-ui,sans-serif';g.fillStyle=more>0?'#e8c46a':'#8a97a8';g.fillText(fit(g,more>0?'crowded: zoom in to separate them':CC.when(lead.c).replace(/^(\d+ \w{3})\w*/,'$1'),maxW),AX+18,t+9);PLACED.push({e:lead,y:t,dy:y})})
+  lv.setAttribute('aria-label',`The cosmic calendar line, showing ${LNAMES[Math.round(ZV)]===undefined?'':LNAMES[Math.round(ZV)]}: from ${CC.when(c0)} to midnight. ${vis.length} marked moments in view; they are listed below the line.`)}
+function fit(g,s,w){if(g.measureText(s).width<=w)return s;while(s.length>3&&g.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
+function zoomCap(){const len=lenOf(ZV);
+  const yrsIn=len*CC.CSY;$('zCap').textContent=`Showing ${LNAMES[Math.round(ZV)]}${Math.abs(ZV-Math.round(ZV))>0.02?' (between steps)':''}: the last ${CC.yrs(yrsIn)} of history, from ${CC.when(YS-len)} to midnight.`}
+function renderList(){const len=lenOf(ZV),L=CC.events(Date.now()).filter(e=>e.c>=YS-len-1e-9);$('inViewH').textContent=`Moments in view (${L.length})`;$('inView').innerHTML=L.map(e=>evItem(e,'',PICK===e.id)).join('')}
+function setZ(v,final){ZV=Math.max(0,Math.min(5,v));$('zs').value=String(ZV);drawLine();zoomCap();document.querySelectorAll('.zb button').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(+b.dataset.z-ZV)<0.02)));if(final){clearTimeout(setZ.t);setZ.t=setTimeout(renderList,120)}}
+function zoomTo(v){if(ZANIM)cancelAnimationFrame(ZANIM.raf);if(reduced()){setZ(v,true);return}const a=ZV,t0=performance.now(),dur=Math.min(1600,500+Math.abs(v-a)*260);
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;setZ(a+(v-a)*e,k>=1);if(k<1)ZANIM.raf=requestAnimationFrame(step);else ZANIM=null};ZANIM={raf:requestAnimationFrame(step)}}
+document.querySelectorAll('.zb button').forEach(b=>b.addEventListener('click',()=>zoomTo(+b.dataset.z)));
+$('zs').addEventListener('input',()=>{if(ZANIM){cancelAnimationFrame(ZANIM.raf);ZANIM=null}setZ(+$('zs').value,true)});
+function pickEv(e){PICK=e?e.id:null;drawLine();renderList();$('pick').innerHTML=e?`<ol class="ev">${evItem(e,'',true)}</ol>`:''}
+lv.addEventListener('click',ev=>{const r=lv.getBoundingClientRect(),y=ev.clientY-r.top;let best=null,bd=28;for(const p of PLACED){const d=Math.min(Math.abs(p.y-y),Math.abs(p.dy-y));if(d<bd){bd=d;best=p.e}}pickEv(best)});
+lv.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowDown'||ev.key==='+'){ev.preventDefault();zoomTo(Math.min(5,Math.floor(ZV+1e-6)+1))}else if(ev.key==='ArrowLeft'||ev.key==='ArrowUp'||ev.key==='-'){ev.preventDefault();zoomTo(Math.max(0,Math.ceil(ZV-1e-6)-1))}});
+lv.addEventListener('wheel',ev=>{if(!ev.ctrlKey)return;ev.preventDefault();setZ(ZV-ev.deltaY*0.004,true)},{passive:false});
+
+// ---- the ring ----
+const rg=$('ring');let RW=300;
+function renderRing(){const [W]=sizeCv(rg);RW=W;const g=rg.getContext('2d'),cx=W/2,cy=W/2,R=W/2-20,r1=R*0.74,S=seenDays(),tn=todayN(),L=CC.events(Date.now()),evDays=new Set(L.map(e=>Math.min(365,Math.floor(e.c/DAY)+1)));
+  g.clearRect(0,0,W,W);const ang=i=>-Math.PI/2+2*Math.PI*(i-0.5)/365;
+  for(let n=1;n<=365;n++){const D0=CC.ago((n-0.5)*DAY),gr=n===245?'sol':CC.eraAt(D0).g,t=ang(n);g.strokeStyle=GROUPS[gr][1];g.globalAlpha=n===SEL?1:.78;g.lineWidth=n===SEL?3:Math.max(1,2*Math.PI*r1/365*0.8);
+    const ro=n===SEL||n===tn?R:R-8;g.beginPath();g.moveTo(cx+Math.cos(t)*r1,cy+Math.sin(t)*r1);g.lineTo(cx+Math.cos(t)*ro,cy+Math.sin(t)*ro);g.stroke();
+    if(evDays.has(n)){g.fillStyle='#ffffff';g.globalAlpha=.9;g.beginPath();g.arc(cx+Math.cos(t)*(R-2),cy+Math.sin(t)*(R-2),1.6,0,7);g.fill()}
+    if(S.has(n)){g.fillStyle='#e8c46a';g.globalAlpha=1;g.beginPath();g.arc(cx+Math.cos(t)*(r1-6),cy+Math.sin(t)*(r1-6),2.4,0,7);g.fill()}}
+  g.globalAlpha=1;g.lineWidth=1;
+  // months
+  g.font=`600 ${Math.max(11,Math.round(W/34))}px "Saira Condensed","Arial Narrow",sans-serif`;g.fillStyle='#8a97a8';g.textAlign='center';g.textBaseline='middle';
+  for(let m=0;m<12;m++){const t=ang(CC.CUM[m]+CC.DIM[m]/2+0.5);g.fillText(CC.MSH[m].toUpperCase(),cx+Math.cos(t)*(r1-22),cy+Math.sin(t)*(r1-22))}
+  // today marker
+  const tt=ang(tn);g.strokeStyle='#ffe9a8';g.lineWidth=2;g.beginPath();g.moveTo(cx+Math.cos(tt)*(r1-2),cy+Math.sin(tt)*(r1-2));g.lineTo(cx+Math.cos(tt)*(R+6),cy+Math.sin(tt)*(R+6));g.stroke();g.lineWidth=1;
+  // centre
+  const D=LASTD||CC.day(SEL,Date.now());g.fillStyle='#e8c46a';g.font=`600 ${Math.round(W/26)}px "Saira Condensed","Arial Narrow",sans-serif`;g.fillText(SEL===tn?'TODAY':'CHOSEN DAY',cx,cy-W*0.11);
+  g.fillStyle='#ffe9a8';g.font=`700 ${Math.round(W/14)}px "Saira Condensed","Arial Narrow",sans-serif`;g.fillText(D.name.toUpperCase(),cx,cy-W*0.02);
+  g.fillStyle='#c3ccd6';g.font=`500 ${Math.round(W/30)}px "IBM Plex Sans",system-ui,sans-serif`;g.fillText(`${CC.yrs(D.a0)} ago`,cx,cy+W*0.07);
+  g.fillStyle='#8a97a8';g.fillText(D.eras[D.eras.length-1].n,cx,cy+W*0.12);
+  rg.setAttribute('aria-label',`The cosmic year as a ring of 365 days, coloured by era. Chosen day: ${D.name}, ${CC.yrs(D.a0)} ago, ${D.eras.map(e=>e.n).join(' and ')}. ${S.size} days collected this year. Use the day buttons or the date box above to choose a day.`);
+  $('ringTxt').textContent=`In words: January to August is the universe before the Sun; the Sun arrives on 2 September; September to mid-December is the Earth's long microbial history; animals burst out on 17 December; dinosaurs rule from 25 to 30 December; and every human moment is on 31 December. White dots mark days with a moment on this page.`}
+rg.addEventListener('click',ev=>{const r=rg.getBoundingClientRect(),x=ev.clientX-r.left-r.width/2,y=ev.clientY-r.top-r.height/2,d=Math.hypot(x,y);if(d<r.width*0.3)return;
+  let t=Math.atan2(y,x)+Math.PI/2;if(t<0)t+=2*Math.PI;SEL=Math.min(365,Math.max(1,Math.floor(t/(2*Math.PI)*365)+1));renderDay();$('today-h').closest('section').scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'})});
+$('legend').innerHTML=Object.entries(GROUPS).map(([k,[n,c]])=>`<li><i style="background:${c}"></i>${esc(n)}</li>`).join('');
+
+// ---- your life ----
+const bdSaved=(()=>{try{const v=localStorage.getItem('golapada-bday');return CC.YMD.test(v||'')?v:null}catch(e){return null}})();
+const thisY=new Date().getFullYear();$('by').max=String(thisY);
+let lifeBorn=bdSaved?new Date(bdSaved+'T12:00:00').getTime():null;
+if(bdSaved){$('by').value=bdSaved.slice(0,4);$('lifeFrom').innerHTML='Using the birth date saved in <a href="me.html">My Space</a>, on this phone. Move the slider to try other years.'}else $('lifeFrom').textContent='Slide to the year you were born. Nothing is saved.';
+function renderLife(){const now=Date.now(),born=lifeBorn!=null?lifeBorn:new Date(+$('by').value,6,1).getTime(),age=Math.max(0,(now-born)/CC.JYMS),s=CC.lifeSec(age);
+  $('by').setAttribute('aria-valuetext',`${$('by').value}${lifeBorn!=null?' (from My Space)':''}`);
+  $('life').textContent=age<0.01?'not yet born':`the last ${s<0.1?(s*1000).toFixed(1)+' thousandths':s.toFixed(3)} of a second`;
+  const blink=s<0.1?'less than one blink of an eye (a blink takes a tenth to a third of a second)':s<0.35?'about one blink of an eye':'a little longer than a blink';
+  $('lifeTxt').innerHTML=`Born ${lifeBorn!=null?'on '+new Date(born).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'in '+$('by').value}: your ${CC.nf(age,1)} years are <b>${blink}</b> at the very end of the cosmic year. You were born at <b>${CC.when(YS-s)}</b>.`;
+  $('lifeNote').textContent=`One cosmic second holds ${CC.nf(CC.CSY,0)} years, so each real year is ${(1000/CC.CSY).toFixed(2)} thousandths of a cosmic second. All of written history (about 5,200 years) fits into the last ${(5200/CC.CSY).toFixed(0)} seconds; a century is ${(100/CC.CSY).toFixed(2)} s.`}
+$('by').addEventListener('input',()=>{lifeBorn=null;$('lifeFrom').textContent=bdSaved?'Showing the slider\u2019s year. Your My Space birth date is untouched.':'Slide to the year you were born. Nothing is saved.';renderLife()});
+
+// ---- poster ----
+const pc=$('poster');
+function wrap(g,text,x,y,w,lh,max){const words=text.split(' ');let line='',n=0;for(let i=0;i<words.length;i++){const t=line?line+' '+words[i]:words[i];if(g.measureText(t).width>w&&line){g.fillText(line,x,y);y+=lh;n++;line=words[i];if(n>=max-1){let rest=words.slice(i).join(' ');while(rest&&g.measureText(rest+'…').width>w)rest=rest.slice(0,-1);g.fillText(rest+(rest.length<words.slice(i).join(' ').length?'…':''),x,y);return y+lh}}else line=t}if(line){g.fillText(line,x,y);y+=lh}return y}
+function drawPoster(){const D=LASTD;if(!D)return;const g=pc.getContext('2d'),W=1080,Hh=1350;
+  const bg=g.createLinearGradient(0,0,0,Hh);bg.addColorStop(0,'#150f38');bg.addColorStop(.55,'#070a18');bg.addColorStop(1,'#04060b');g.fillStyle=bg;g.fillRect(0,0,W,Hh);
+  for(let i=0;i<260;i++){const x=(i*397.3)%W,y=((i*211.7)%1350),a=.2+(i%7)*.09;g.fillStyle=`rgba(230,236,255,${a})`;const s=i%11?1.4:2.6;g.fillRect(x,y,s,s)}
+  g.textBaseline='alphabetic';g.textAlign='left';
+  g.fillStyle='#e8c46a';g.font='600 34px "Saira Condensed","Arial Narrow",sans-serif';g.fillText((isToday()?'TODAY ON THE COSMIC CALENDAR':'ON THE COSMIC CALENDAR').split('').join('\u200a'),80,120);
+  g.fillStyle='#ffe9a8';g.font='700 150px "Saira Condensed","Arial Narrow",sans-serif';g.fillText(D.name.toUpperCase(),76,270);
+  g.fillStyle='#e7edf3';g.font='600 44px "Saira Condensed","Arial Narrow",sans-serif';g.fillText(SEL===365?`${CC.yrs(D.a0)} ago to now`.toUpperCase():`${CC.yrs(D.a0)} to ${CC.yrs(D.a1)} ago`.toUpperCase(),80,336);
+  let x=80;g.font='600 28px "Saira Condensed","Arial Narrow",sans-serif';for(const e of D.eras.slice(-3)){const w=g.measureText(e.n.toUpperCase()).width+28;if(x+w>W-80)break;g.fillStyle=GROUPS[e.g][1];g.fillRect(x,368,w,44);g.fillStyle='#0a0d14';g.fillText(e.n.toUpperCase(),x+14,400);x+=w+12}
+  let y=490;const rk=D.inside.slice().sort((a,b)=>a.r-b.r||a.c-b.c),r1=rk.filter(e=>e.r===rk[0]?.r);const top=(r1.length>3?[r1[0],r1[r1.length-1]]:rk.slice(0,3)).sort((a,b)=>a.c-b.c);
+  if(top.length){for(const e of top){if(y>830)break;g.fillStyle='#e8c46a';g.font='600 30px "Saira Condensed","Arial Narrow",sans-serif';g.fillText(CC.when(e.c).toUpperCase(),80,y);y+=58;
+      g.fillStyle='#ffffff';g.font='700 56px "Saira Condensed","Arial Narrow",sans-serif';y=wrap(g,e.n.toUpperCase(),80,y,W-160,58,2);
+      g.fillStyle='#9ee7ff';g.font='500 28px "IBM Plex Sans",system-ui,sans-serif';g.fillText(e.ce!=null?`${e.at} · ${CC.yrs(e.a)} ago`:e.at,80,y);y+=42;
+      g.fillStyle='#c3ccd6';g.font='400 28px "IBM Plex Sans",system-ui,sans-serif';y=wrap(g,e.w,80,y,W-160,38,top.length>2?2:3)+26}}
+  else{g.fillStyle='#ffffff';g.font='700 56px "Saira Condensed","Arial Narrow",sans-serif';y=wrap(g,D.eras[D.eras.length-1].n.toUpperCase(),80,y,W-160,60,1);g.fillStyle='#c3ccd6';g.font='400 32px "IBM Plex Sans",system-ui,sans-serif';y=wrap(g,D.eras[D.eras.length-1].w,80,y+6,W-160,44,4)+20;
+    g.fillStyle='#9ee7ff';g.font='500 28px "IBM Plex Sans",system-ui,sans-serif';if(D.prev)y=wrap(g,`Last marked moment: ${D.prev.n} (${CC.when(D.prev.c).split(',')[0]})`,80,y,W-160,38,2);if(D.next)y=wrap(g,`Next: ${D.next.n} (${CC.when(D.next.c).split(',')[0]})`,80,y+4,W-160,38,2)}
+  // stats strip
+  const sy=1110;g.strokeStyle='rgba(232,196,106,.5)';g.beginPath();g.moveTo(80,sy-40);g.lineTo(W-80,sy-40);g.stroke();
+  const sz=D.size*100,st=[[CC.yrs(D.tAfter),'after the Big Bang'],[`${sz>=10?sz.toFixed(sz>99?1:0):sz>=1?sz.toFixed(1):sz.toPrecision(2)} %`,'of today\u2019s size'],[`${D.temp<30?D.temp.toFixed(2):CC.nf(Math.round(D.temp))} K`,'afterglow']];
+  st.forEach(([b,s],i)=>{const xx=80+i*((W-160)/3);g.fillStyle='#9ee7ff';g.font='700 40px "Saira Condensed","Arial Narrow",sans-serif';g.fillText(fitP(g,b,(W-160)/3-16),xx,sy+8);g.fillStyle='#8a97a8';g.font='400 24px "IBM Plex Sans",system-ui,sans-serif';g.fillText(s,xx,sy+44)});
+  // year bar with the day marked
+  const by=1215,bx=80,bw=W-160;for(let n=1;n<=365;n++){const gr=n===245?'sol':CC.eraAt(CC.ago((n-0.5)*DAY)).g;g.fillStyle=GROUPS[gr][1];g.fillRect(bx+(n-1)/365*bw,by,bw/365+0.6,16)}
+  const mx=bx+(SEL-0.5)/365*bw;g.fillStyle='#ffe9a8';g.beginPath();g.moveTo(mx,by-6);g.lineTo(mx-12,by-26);g.lineTo(mx+12,by-26);g.closePath();g.fill();
+  g.fillStyle='#8a97a8';g.font='500 20px "IBM Plex Sans",system-ui,sans-serif';g.fillText('1 JAN · BIG BANG',bx,by+44);g.textAlign='right';g.fillText('31 DEC, MIDNIGHT · NOW',bx+bw,by+44);
+  g.textAlign='left';g.fillStyle='#6f7c8e';g.font='400 19px "IBM Plex Sans",system-ui,sans-serif';g.fillText('Golapada · after Carl Sagan\u2019s Cosmic Calendar · ages: Planck 2018, ICS chart, named papers',bx,Hh-36);
+  const lab=top.length?top.map(e=>e.n).join(', '):D.eras[D.eras.length-1].n;pc.setAttribute('aria-label',`Poster: ${D.name} on the cosmic calendar, ${CC.yrs(D.a0)} ago. ${lab}.`);$('posterTxt').textContent=`The poster shows ${D.name}: ${lab}.`}
+function fitP(g,s,w){while(s.length>2&&g.measureText(s).width>w)s=s.slice(0,-1);return s}
+const fname=()=>`cosmic-calendar-${String(CC.md(SEL).m+1).padStart(2,'0')}-${String(CC.md(SEL).d).padStart(2,'0')}.png`;
+const blob=()=>new Promise(res=>pc.toBlob(res,'image/png'));
+$('pSave').addEventListener('click',async()=>{drawPoster();const b=await blob();if(!b){$('pMsg').textContent='This browser could not make the picture.';return}
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('pMsg').textContent=`Saved ${fname()}.`});
+try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}))$('pShare').hidden=false}catch(e){}
+$('pShare').addEventListener('click',async()=>{drawPoster();const b=await blob();if(!b)return;try{await navigator.share({files:[new File([b],fname(),{type:'image/png'})],title:'The Cosmic Calendar'})}catch(e){if(e&&e.name!=='AbortError')$('pMsg').textContent='Sharing did not work here; use Save as poster instead.'}});
+
+// ---- checks ----
+function checks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${esc(n)}</td><td>${esc(e)}</td><td class="${ok?'ok':'bad'}">${ok?'✓':'✗'} ${esc(g)}</td></tr>`);
+  c('One cosmic second (13.787 billion years ÷ 31,536,000 s)','437.2 years',CC.nf(CC.CSY,1)+' years',Math.abs(CC.CSY-437.18)<0.05);
+  c('One real year of your life on the cosmic clock','2.29 thousandths of a second',(1000/CC.CSY).toFixed(3)+' ms',Math.abs(1000/CC.CSY-2.287)<0.002);
+  const ci=CC.cs(66.043e6);c('The asteroid, 66.043 million years ago','30 December, about 06:02',CC.when(ci),CC.when(ci).startsWith('30 December, 06:0'));
+  const su=CC.when(CC.cs(4.5673e9));c('The Sun, 4,567.3 million years ago','2 September, early morning',su,su.startsWith('2 September, 0'));
+  const hs=CC.when(CC.cs(315e3));c('Homo sapiens, 315,000 years ago','31 December, 23:48',hs,hs.startsWith('31 December, 23:47')||hs.startsWith('31 December, 23:48'));
+  const rt=[1,1e3,66e6,4.5e9,13e9].every(a=>Math.abs(CC.ago(CC.cs(a))-a)<1e-3*Math.max(1,a*1e-9));c('Years → cosmic time → years round trip','same within rounding',rt?'same':'differs',rt);
+  c('Hubble constant implied by the age and Planck\u2019s Ωm = 0.3111','67.66 km/s/Mpc (Planck 2018), within 0.5',CC.H0.toFixed(2),Math.abs(CC.H0-67.66)<0.5);
+  const z14=CC.tOfZ(14.32)/1e6;c('Galaxy JADES-GS-z14-0 (redshift 14.32): time after the Big Bang','about 290 million years (Carniani 2024)',z14.toFixed(0)+' million years',z14>270&&z14<310);
+  const za=1/Math.cbrt(0.3111/(2*0.6889))-1;c('Expansion starts to speed up','redshift 0.6–0.7, about 6 billion years ago',`z = ${za.toFixed(2)}, ${(CC.ACC/1e9).toFixed(2)} billion years ago`,za>0.6&&za<0.7&&CC.ACC>5.5e9&&CC.ACC<6.6e9);
+  const d1=CC.day(1,Date.now()),d365=CC.day(365,Date.now());c('Day windows tile the year','1 Jan starts 13.787 billion years ago; 31 Dec ends now; each day 37.77 million years',`${(d1.a0/1e9).toFixed(3)} billion → ${d365.a1.toFixed(0)} years; ${((d1.a0-d1.a1)/1e6).toFixed(2)} million per day`,Math.abs(d1.a0-CC.T)<1&&Math.abs(d365.a1)<1&&Math.abs(d1.a0-d1.a1-37.77e6)<0.01e6);
+  let allOk=true,withEv=0;const keys=new Set();for(let n=1;n<=365;n++){const D=CC.day(n,Date.now());if(!D.eras.length||!(D.prev||D.next||D.inside.length))allOk=false;if(D.inside.length)withEv++;keys.add(D.eras.map(e=>e.n).join()+D.a0.toFixed(0))}
+  c('Every one of the 365 days has an era and a nearest moment, and each day is different','365 of 365',`${allOk?365:'some missing'}; ${keys.size} different; ${withEv} days hold a marked moment`,allOk&&keys.size===365);
+  const L=CC.events(Date.UTC(2026,11,31)),okE=L.every(e=>e.s&&e.w&&e.lo<=e.a+1e-6&&e.a<=e.hi+1e-6)&&L.every((e,i)=>!i||e.c>=L[i-1].c);c('Every moment has a source, a line, and its age inside its range; all in time order',`${CC.EV.length} moments`,okE?`${L.length}, all fine`:'a moment is broken',okE);
+  const ap=L.find(e=>e.id==='apollo'),aps=CC.YS-ap.c;c('The Moon landing seen from 31 Dec 2026 (57.4 years ago)','0.13 s before midnight',aps.toFixed(3)+' s',Math.abs(aps-0.131)<0.003);
+  const ar=L.find(e=>e.id==='arya'),ars=CC.YS-ar.c;c('Aryabhata\u2019s book, 499 CE','about 3.5 s before midnight',ars.toFixed(2)+' s',ars>3.4&&ars<3.6);
+  c('29 February shares 28 February\u2019s place','day 59',`day ${CC.doy(1,29)}`,CC.doy(1,29)===59&&CC.doy(11,31)===365&&CC.doy(0,1)===1);
+  const ps=CC.parseStore('{"v":1,"seen":["2026-12-31","bad","2026-12-30","2026-12-31",5]}'),ps2=CC.parseStore('{oops');c('Stored days are checked on reading (bad entries and doubles dropped)','2 good days; a broken record reads as empty',`${ps.seen.length} days; broken → ${ps2.seen.length}`,ps.seen.length===2&&ps2.seen.length===0);
+  c('Streak: 30 and 31 December collected','2 days in a row',String(CC.streak(['2026-12-30','2026-12-31'],'2026-12-31')),CC.streak(['2026-12-30','2026-12-31'],'2026-12-31')===2);
+  c('Poster size','1080 × 1350',`${pc.width} × ${pc.height}`,pc.width===1080&&pc.height===1350);
+  const sw=document.documentElement.scrollWidth-document.documentElement.clientWidth;c('No sideways scrolling at this screen width','0 px',sw+' px',sw<=1);
+  $('cosmicchk').querySelector('tbody').innerHTML=rows.join('')}
+
+// ---- start ----
+function sizeAll(){[LW,LH]=sizeCv(lv);drawLine();renderRing()}
+sizeAll();renderDay();renderColl();renderLife();setZ(0,true);
+new ResizeObserver(()=>{clearTimeout(sizeAll.t);sizeAll.t=setTimeout(sizeAll,80)}).observe(document.body);
+let lastN=todayN();setInterval(()=>{if(todayN()!==lastN){const was=SEL===lastN;lastN=todayN();if(was)SEL=lastN;renderDay();renderColl();return}if(isToday()){renderClock();renderTimetable()}},1000);
+const fontsIn=(document.fonts?Promise.all(['700 150px "Saira Condensed"','600 30px "Saira Condensed"','400 28px "IBM Plex Sans"','600 14px "IBM Plex Sans"'].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>document.fonts.ready):Promise.resolve()).catch(()=>null);
+fontsIn.then(()=>{drawPoster();drawLine();renderRing()});
+requestAnimationFrame(()=>requestAnimationFrame(checks));addEventListener('resize',()=>{clearTimeout(checks.t);checks.t=setTimeout(checks,300)});
+window.__cc={CC,load,day:()=>LASTD,setZ,zoomTo};
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=cosmic-calendar.html&amp;title=Mistake%20on%20cosmic-calendar.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>

@@ -1,0 +1,9 @@
+{
+  "lead": "A sundial tells the time from a shadow. This page works out a real one for your own town: watch its shadow move, then print it, cut it out and set it in the Sun.",
+  "try": "Press <b>Play the day</b> and watch the shadow sweep round the dial. Then scroll down and press <b>Print the sheets</b>.",
+  "points": [
+    "The triangle on the dial must lean at the same angle as your latitude, so its edge points along Earth's axis.",
+    "A sundial shows the Sun's own time. Your phone shows the time for a whole zone, so the two can differ by many minutes.",
+    "The giant stone sundial at Jaipur, built almost 300 years ago, works in exactly the same way as your paper one."
+  ]
+}

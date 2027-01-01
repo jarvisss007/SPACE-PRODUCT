@@ -1,0 +1,9 @@
+{
+  "lead": "Write a short note to the person you will be later, and seal it until something real happens in the sky, like the next full moon or your birthday. Until that moment the note stays hidden. Then you open it and see the sky from the night you wrote it next to the sky today.",
+  "try": "Write a line to yourself, pick <b>The next full moon</b> (or <b>New Year 2028</b>), and press <b>Seal the capsule</b>.",
+  "points": [
+    "The page works out when each sky event happens, like the full moon, Mars at its closest, or an eclipse.",
+    "Each capsule remembers what the sky looked like when you sealed it: the Moon's shape and which planets were up.",
+    "Your notes stay only on this phone. Save a backup file so you do not lose them."
+  ]
+}

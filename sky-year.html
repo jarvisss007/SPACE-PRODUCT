@@ -1,0 +1,674 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Your Sky Year</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a keepsake of the year's sky for your place. The "next up" countdown, then the year wheel (twelve months round a
+   ring, every event on its date) beside the tapped event's details, the poster and calendar buttons, the month-by-month
+   list (the wheel's text equivalent), the method, the checks. Everything is worked out on the phone. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--moon:#f6eed6;--rose:#ff9ecb;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:21px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.03em}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--gold);margin:0;flex:none}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#c3ccd6}
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:end}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* next up */
+.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:linear-gradient(100deg,#15223a,#0b1017 70%);border:1px solid #2c3a4d;border-left:5px solid var(--met);border-radius:8px;padding:14px 16px}
+.next .k{font:700 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--met)}
+.next .cd{font:700 clamp(26px,5vw,40px)/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.next .cd small{font-size:.5em;color:var(--dim);letter-spacing:.08em;margin:0 6px 0 1px}
+.next .what{margin:0;color:#e7edf3;font-size:15.5px}.next .what b{color:var(--gold)}
+@media (max-width:640px){.next{grid-template-columns:minmax(0,1fr)}.next .cd{white-space:normal}}
+/* wheel */
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+#wheel{display:block;width:100%;max-width:640px;aspect-ratio:1/1;height:auto;border-radius:50%;cursor:pointer;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12.5px;color:var(--dim);margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px}
+.ic{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;vertical-align:-2px}
+.ic.full{background:var(--moon);box-shadow:0 0 6px #f6eed6aa}.ic.new{background:#0a0f1a;border:1.5px solid #8a97a8}
+.ic.solar{background:#000;box-shadow:0 0 0 2px var(--gold),0 0 8px var(--gold)}.ic.lunar{background:#c2543a;box-shadow:0 0 6px #c2543a}
+.ic.meteor{border-radius:2px;background:linear-gradient(135deg,transparent 40%,var(--met) 45% 55%,transparent 60%)}
+.ic.opp,.ic.elong,.ic.conj{background:#ffb27a}.ic.elong{background:#fff3c4}.ic.conj{background:radial-gradient(circle at 30% 50%,#fff3c4 0 28%,transparent 30%),radial-gradient(circle at 72% 50%,#ffb27a 0 28%,transparent 30%)}
+.ic.season,.ic.peri,.ic.aph{background:var(--gold);box-shadow:0 0 6px var(--gold)}.ic.rise,.ic.set{border-radius:14px 14px 0 0;height:8px;background:#ff9a4a;vertical-align:1px}
+.ic.bday{background:var(--rose);border-radius:2px;transform:rotate(45deg) scale(.8)}
+.det{display:flex;flex-direction:column;gap:8px}
+.det .when{font-size:14.5px;color:#d6dde5;margin:0}
+.badge{display:inline-block;font:600 12.5px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:3px;border:1px solid var(--line);color:var(--dim)}
+.badge.yes{color:#062015;background:var(--ok);border-color:var(--ok)}.badge.no{color:var(--dim)}.badge.all{color:var(--gold);border-color:#5a4a22}
+.det ul{margin:0;padding-left:18px}.det li{margin:4px 0;color:#c3ccd6}
+.det .look{font-size:15.5px;color:#e7edf3;background:#0e141d;border-radius:6px;padding:10px 12px;margin:0}
+.det .nav{display:flex;gap:8px;flex-wrap:wrap}
+/* month list */
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.mon{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
+.mon ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ev{display:grid;grid-template-columns:46px 16px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left;font:400 14px var(--body);letter-spacing:0;text-transform:none;background:transparent;border:1px solid transparent;padding:6px 8px;min-height:40px;color:#d6dde5}
+.ev:hover{border-color:#33445a}.ev[aria-current=true]{border-color:var(--gold);background:#1a1608}
+.ev .d{font:600 14px var(--display);letter-spacing:.04em;color:var(--dim);font-variant-numeric:tabular-nums}
+.ev .t small{display:block;color:var(--dim);font-size:12.5px}
+.ev.off .t{color:#aab4c0}.ev.off .t small{color:#8a97a8}.ev.off .ic{opacity:.4}.ev .st{color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Look up · Your Sky Year</div>
+  <h1>Your Sky Year</h1>
+  <p>A keepsake of the whole year's sky over your place, made for New Year's Day. Every full Moon with its old names, the eclipses, the meteor showers, the planets at their best, the solstices and equinoxes and the year's first sunrise, all placed round one wheel on their real dates. Tap any of them to see when and where to look.</p>
+</header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">The whole year's sky over your town, drawn as one big wheel: full Moons, eclipses, shooting-star nights, planets at their best, the longest and shortest days, and the year's first sunrise, each on its real date.</p><p class="gs-try"><b>Try this first:</b> Tap the glowing icons on the wheel, or the list under it, to see when and which way to look. Then press <b>Save as poster</b> to keep your year.</p><ul><li>January is at the top and the year goes round clockwise, like a clock.</li><li>Faded icons are things that happen somewhere else on Earth, not over your town.</li><li>The banner at the top counts down to the next thing you can see, so come back before each one.</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+<section class="next" aria-labelledby="next-k" id="nextBox">
+  <div><div class="k" id="next-k">Next up</div><div class="cd" id="nextCd">…</div></div>
+  <p class="what" id="nextWhat">Working out your year…</p>
+  <button type="button" id="nextGo">Show it</button>
+</section>
+
+<section class="card" aria-labelledby="pick-h">
+  <h2 id="pick-h">Your place and year</h2>
+  <div class="ctl">
+    <label class="f">Your place<select id="city"></select></label>
+    <label class="f">Year<select id="year"></select></label>
+  </div>
+  <p class="sub" id="placeTxt" hidden style="margin:8px 0 0"></p>
+</section>
+
+<section class="card" aria-labelledby="wheel-h">
+  <h2 id="wheel-h">The year wheel</h2>
+  <div class="stage">
+    <div class="wheelbox">
+      <canvas id="wheel" width="640" height="640" role="img" aria-label="The year wheel, being drawn"></canvas>
+      <ul class="legend" aria-label="Key to the wheel">
+        <li><i class="ic full"></i>Full Moon</li><li><i class="ic new"></i>New Moon</li><li><i class="ic solar"></i>Eclipse of the Sun</li><li><i class="ic lunar"></i>Eclipse of the Moon</li>
+        <li><i class="ic meteor"></i>Meteor shower</li><li><i class="ic opp"></i>Planet at its best</li><li><i class="ic conj"></i>Planets together</li><li><i class="ic season"></i>Season, Earth and Sun</li><li><i class="ic rise"></i>First sunrise</li>
+      </ul>
+      <p class="sub" style="margin:0;text-align:center">January is at the top and the year runs clockwise. Faded icons cannot be seen from your place. The inner ring is the length of your daylight, day by day: gold for long days, blue for short.</p>
+    </div>
+    <div class="det" id="det" aria-live="polite"></div>
+  </div>
+  <div class="btns" style="margin-top:14px">
+    <button type="button" class="go" id="bPoster">Save as poster</button>
+    <button type="button" id="bIcs">Add to my calendar</button>
+    <label class="chk"><input type="checkbox" id="onlyStar">Only the events I marked</label>
+  </div>
+  <p class="sub" id="msg" role="status" style="margin:8px 0 0"></p>
+  <p class="note">The calendar file is made on your phone and saved straight to it; nothing is sent anywhere. It holds the events you can see from your place, plus the seasons and new Moons, with times stored in UTC so your calendar shows them in its own time zone.</p>
+</section>
+
+<section class="card" aria-labelledby="list-h">
+  <h2 id="list-h">Month by month</h2>
+  <div class="filters">
+    <label class="chk"><input type="checkbox" id="onlyHere">Only what I can see from here</label>
+  </div>
+  <div class="months" id="months"></div>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+  <h2 id="how-h">How the year is worked out</h2>
+  <p>Nothing here comes from a stored list of dates except the meteor showers' peak days. Everything else is calculated on your phone for your place, from published formulas: the same Moon as the <a href="kundli.html">Kundli Lab</a> and <a href="moon-diary.html">Moon Diary</a>, the planets of <a href="tonight.html">Tonight's Sky</a>, and the eclipse engine of the <a href="eclipse-lab.html">Eclipse Lab</a>.</p>
+  <ul>
+    <li><b>New and full Moons</b>: the moment the Moon is 0° or 180° from the Sun, found from the ELP-2000/82 lunar series (Meeus, <i>Astronomical Algorithms</i>, ch. 47), good to about 2 minutes. A <b>supermoon</b> here is a full Moon closer than 360,000 km; lists that use other cut-offs call more full Moons "super".</li>
+    <li><b>Full Moon names</b>: the traditional North American names as listed by the Old Farmer's Almanac (Harvest Moon is the full Moon nearest the September equinox, Hunter's Moon the next). A Blue Moon is the second full Moon in a calendar month, or the third of four in one season. The <b>Purnima</b> names come from the panchang engine in My Space: the amanta lunar month the full Moon falls in. A festival's day can differ by one day because panchangs count from local sunrise.</li>
+    <li><b>Eclipses</b>: which new and full Moons are eclipses, and their type, from Meeus ch. 54. For a total eclipse the Eclipse Lab carries NASA's Besselian elements for, the times at your place use those elements; for the others, the page follows the Sun and Moon as seen from your place minute by minute. Near the edge of an eclipse's zone, or near the ends of a path, times can be a few minutes out.</li>
+    <li><b>Planets</b>: JPL's approximate orbital elements. An <b>opposition</b> is when a planet is opposite the Sun, up all night and at its brightest; a <b>greatest elongation</b> is when Mercury or Venus stands farthest from the Sun; a close pair is two planets less than 1.5° apart (three full Moons side by side). Good to a few hours.</li>
+    <li><b>Seasons and sunrise</b>: equinoxes and solstices from Meeus ch. 27 (to about a minute); sunrise and sunset from NOAA's solar equations (to about a minute). Earth's nearest and farthest points from the Sun include the Moon's small pull on Earth; good to a few hours.</li>
+    <li><b>Meteor showers</b>: the peak dates and radiants in <a href="meteor-showers.html">Meteor Showers</a>; the best hour and the count under a dark sky use that page's moonlight rule. A shower's real peak can move by a day from year to year.</li>
+  </ul>
+  <p class="sub">Visible from here means: the Sun, Moon or planet is above your horizon, in a dark enough sky, at the right time. Clouds are not forecast.</p>
+</section>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="yearchk"><thead><tr><th>Check</th><th>Published</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Every row runs the page's own maths on fixed inputs (mostly Delhi, 2027) and compares it with a published value, so the answers do not change from day to day. They need no network.</p>
+</details>
+
+<footer class="card">
+  <b>Sources and method.</b> Golapada runs no model of its own: every date and time is calculated in your browser from published formulas. Moon: ELP-2000/82 main terms as given in Jean Meeus, <i>Astronomical Algorithms</i> (2nd ed. 1998), ch. 47 (the Kundli Lab's code, with more latitude and distance terms from Tables 47.A–B); phases ch. 49; eclipses ch. 54; equinoxes and solstices ch. 27; Sun ch. 25. Planets: E. M. Standish and J. G. Williams (JPL), <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>. Sunrise and sunset: the <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA Solar Calculator</a> equations. Eclipse local times where the Eclipse Lab has them: Besselian elements by Fred Espenak, NASA Goddard. Panchang months: My Space's panchang engine (Lahiri ayanamsa, amanta months). Full Moon names: the Old Farmer's Almanac's list of traditional names. Meteor showers: Golapada's <a href="meteor-showers.html">Meteor Showers</a> list.
+  The checks compare with: U.S. Naval Observatory seasons and sunrise data for 2027; NASA/GSFC (F. Espenak) solar and lunar eclipse tables for 2021–2030; Star Walk's 2027 astronomy calendar (planet dates, full Moon times); Drik Panchang and PanchangBodh 2027 Purnima lists; the Eclipse Lab's published city times.
+  <br><b>Kept on your phone only:</b> the events you mark to watch, in one browser storage item (gp-skyyear, at most 300 marks, written only when you tap Mark). The page reads the place and birthday saved in <a href="me.html">My Space</a>, if any, and never changes them. The poster and calendar file are made on your phone. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the Moon (Kundli Lab, ELP-2000/82 main terms, Meeus ch. 47) and the panchang engine, written in by build_site.py ----
+/*golapada-moon*/
+/*golapada-panchang*/
+// ---- Sky Year maths: pure functions, no page needed (the checks table and tests run these) ----
+const SY=(()=>{
+'use strict';
+const D=Math.PI/180,DAY=864e5,HOUR=36e5,norm=a=>((a%360)+360)%360;
+// ---- planets: JPL approximate elements (tools/lib/planets.js) ----
+/*golapada-lib:planets*/
+// ---- the Sun: NOAA Solar Calculator equations (tools/lib/sun.js) ----
+/*golapada-lib:sun*/
+const jdUT=t=>GP.jdUT(t),jdTT=t=>GP.jdTT(t);
+const gst=t=>norm(280.46061837+360.98564736629*(jdUT(t)-2451545));
+// ---- the Moon: longitude from the Kundli Lab's ELP-2000/82 main terms (moonApparent); latitude and distance from the
+// larger terms of Meeus Tables 47.B and 47.A (the Kundli Lab keeps only four latitude terms, too few for eclipses) ----
+const BT=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359],[2,-1,-1,1,2463],[2,-1,0,1,2211],[2,-1,-1,-1,2065],[0,1,-1,-1,-1870],[4,0,-1,-1,1828],[0,1,0,1,-1794],[0,0,0,3,-1749],[0,1,-1,1,-1565],[1,0,0,1,-1491],[0,1,1,1,-1475],[0,1,1,-1,-1410],[0,1,0,-1,-1344],[1,0,0,-1,-1335],[0,0,3,1,1107],[4,0,0,-1,1021],[4,0,-1,1,833]];
+const RT=[[0,0,1,0,-20905355],[2,0,-1,0,-3699111],[2,0,0,0,-2955968],[0,0,2,0,-569925],[0,1,0,0,48888],[0,0,0,2,-3149],[2,0,-2,0,246158],[2,-1,-1,0,-152138],[2,0,1,0,-170733],[2,-1,0,0,-204586],[0,1,-1,0,-129620],[1,0,0,0,108743],[0,1,1,0,104755],[2,0,0,-2,10321],[0,0,1,-2,79661],[4,0,-1,0,-34782],[0,0,3,0,-23210],[4,0,-2,0,-21636],[2,1,-1,0,24208],[2,1,0,0,30824],[1,0,-1,0,-8379],[1,1,0,0,-16675],[2,-1,1,0,-12831],[2,0,2,0,-10445],[4,0,0,0,-11650],[2,0,-3,0,14403],[0,1,-2,0,-7003],[2,-1,-2,0,10056],[1,0,1,0,6322],[2,-2,0,0,-9884]];
+function margs(jd){const T=(jd-2451545)/36525;return {T,Lp:218.3164477+481267.88123421*T,Dm:297.8501921+445267.1114034*T,M:357.5291092+35999.0502909*T,Mp:134.9633964+477198.8675055*T,F:93.2720950+483202.0175233*T,E:1-0.002516*T-0.0000074*T*T}}
+function moonLat(jd){const a=margs(jd),T=a.T;let s=0;for(const [d,m,mp,f,c] of BT)s+=c*(m?Math.pow(a.E,Math.abs(m)):1)*Math.sin((d*a.Dm+m*a.M+mp*a.Mp+f*a.F)*D);
+  const A1=119.75+131.849*T,A3=313.45+481266.484*T;
+  s+=-2235*Math.sin(a.Lp*D)+382*Math.sin(A3*D)+175*Math.sin((A1-a.F)*D)+175*Math.sin((A1+a.F)*D)+127*Math.sin((a.Lp-a.Mp)*D)-115*Math.sin((a.Lp+a.Mp)*D);return s/1e6}
+function moonDist(jd){const a=margs(jd);let s=0;for(const [d,m,mp,f,c] of RT)s+=c*(m?Math.pow(a.E,Math.abs(m)):1)*Math.cos((d*a.Dm+m*a.M+mp*a.Mp+f*a.F)*D);return 385000.56+s/1000}
+const obl=jd=>{const T=(jd-2451545)/36525;return (23.4392911-0.0130042*T+0.00256*Math.cos((125.04-1934.136*T)*D))*D};
+const toEq=(lon,lat,eps)=>{const l=lon*D,b=lat*D;return {ra:Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l)),dec:Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l))}};
+function moonEq(t){const jd=jdTT(t),lon=moonApparent(jd).lon,lat=moonLat(jd);return {...toEq(lon,lat,obl(jd)),r:moonDist(jd),lon,lat}}
+// the Sun with its distance: Meeus ch. 25 (low precision, about 0.01°)
+function sunEq(t){const jd=jdTT(t),T=(jd-2451545)/36525,L0=280.46646+36000.76983*T,M=(357.52911+35999.05029*T)*D,e=0.016708634-0.000042037*T,
+  C=(1.914602-0.004817*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M),v=M+C*D,R=1.000001018*(1-e*e)/(1+e*Math.cos(v)),
+  lon=norm(L0+C-0.00569-0.00478*Math.sin((125.04-1934.136*T)*D));return {...toEq(lon,0,obl(jd)),r:R*149597870.7,lon,R}}
+// seen from a place on the ground (topocentric): subtract the observer's position from the body's (km)
+function topo(o,t,lat,lon){const u=Math.atan(0.99664719*Math.tan(lat*D)),rs=0.99664719*Math.sin(u),rc=Math.cos(u),th=(gst(t)+lon)*D,Re=6378.14;
+  const x=o.r*Math.cos(o.dec)*Math.cos(o.ra)-Re*rc*Math.cos(th),y=o.r*Math.cos(o.dec)*Math.sin(o.ra)-Re*rc*Math.sin(th),z=o.r*Math.sin(o.dec)-Re*rs,r=Math.hypot(x,y,z);
+  return {ra:Math.atan2(y,x),dec:Math.asin(z/r),r}}
+function altaz(ra,dec,t,lat,lon){const H=(gst(t)+lon)*D-ra,la=lat*D,alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H));
+  return {alt:alt/D,az:norm(Math.atan2(-Math.sin(H)*Math.cos(dec),Math.cos(la)*Math.sin(dec)-Math.sin(la)*Math.cos(dec)*Math.cos(H))/D)}}
+const sep=(a,b)=>{const s=Math.sin((b.dec-a.dec)/2)**2+Math.cos(a.dec)*Math.cos(b.dec)*Math.sin((b.ra-a.ra)/2)**2;return 2*Math.asin(Math.min(1,Math.sqrt(s)))/D};
+const sunHz=(t,lat,lon)=>{const s=sunEq(t);return altaz(s.ra,s.dec,t,lat,lon)};
+const moonHz=(t,lat,lon)=>{const m=topo(moonEq(t),t,lat,lon);return altaz(m.ra,m.dec,t,lat,lon)};
+const planetHz=(p,t,lat,lon)=>{const q=planet(p,jdTT(t));return altaz(q.ra,q.dec,t,lat,lon)};
+const litFrac=t=>(1-Math.cos(GP.elong(t)*D))/2;
+const C16=['north','north-north-east','north-east','east-north-east','east','east-south-east','south-east','south-south-east','south','south-south-west','south-west','west-south-west','west','west-north-west','north-west','north-north-west'];
+const dir=az=>C16[Math.round(norm(az)/22.5)%16];
+
+// ---- new and full Moons: Meeus ch. 49 mean phase, then the exact moment the Moon–Sun angle reaches 0° or 180° ----
+const jdToMs=jd=>(jd-2440587.5)*DAY;
+const meanPhase=k=>{const T=k/1236.85;return 2451550.09766+29.530588861*k+0.00015437*T*T-0.00000015*T*T*T+0.00000000073*T**4};
+function exactPhase(k){const full=Math.abs(k%1)>0.25,tg=full?180:0,t0=jdToMs(meanPhase(k)),f=t=>((GP.elong(t)-tg+540)%360)-180;
+  let a=t0-2.5*DAY,b=t0+2.5*DAY;if(f(a)>0||f(b)<0)return t0;for(let i=0;i<40;i++){const m=(a+b)/2;f(m)<0?a=m:b=m}return (a+b)/2}
+function phasesBetween(t0,t1){const out=[],y=new Date(t0).getUTCFullYear()+new Date(t0).getUTCMonth()/12,k0=Math.floor((y-2000)*12.3685)-2;
+  for(let k=k0;k<k0+20;k+=0.5){const t=exactPhase(k);if(t>=t0&&t<t1)out.push({k,t,full:k%1!==0})}return out}
+
+// ---- eclipses: Meeus ch. 54 (which new and full Moons are eclipses, the type, gamma, and for the Moon the phase lengths) ----
+function eclipseAt(k){const T=k/1236.85,full=k%1!==0,jde=meanPhase(k),R=x=>x*D;
+  const M=R(2.5534+29.10535670*k-0.0000014*T*T-0.00000011*T**3),Mp=R(201.5643+385.81693528*k+0.0107582*T*T+0.00001238*T**3-0.000000058*T**4),
+    F=R(160.7108+390.67050284*k-0.0016118*T*T-0.00000227*T**3+0.000000011*T**4),Om=R(124.7746-1.56375588*k+0.0020672*T*T+0.00000215*T**3),E=1-0.002516*T-0.0000074*T*T;
+  if(Math.abs(Math.sin(F))>0.36)return null;
+  const F1=F-R(0.02665)*Math.sin(Om),A1=R(299.77+0.107408*k-0.009173*T*T),s=Math.sin,c=Math.cos;
+  let j=jde+(full?-0.4065*s(Mp)+0.1727*E*s(M):-0.4075*s(Mp)+0.1721*E*s(M))+0.0161*s(2*Mp)-0.0097*s(2*F1)+0.0073*E*s(Mp-M)-0.0050*E*s(Mp+M)-0.0023*s(Mp-2*F1)+0.0021*E*s(2*M)+0.0012*s(Mp+2*F1)+0.0006*E*s(2*Mp+M)-0.0004*s(3*Mp)-0.0003*E*s(M+2*F1)+0.0003*s(A1)-0.0002*E*s(M-2*F1)-0.0002*E*s(2*Mp-M)-0.0002*s(Om);
+  const P=0.2070*E*s(M)+0.0024*E*s(2*M)-0.0392*s(Mp)+0.0116*s(2*Mp)-0.0073*E*s(Mp+M)+0.0067*E*s(Mp-M)+0.0118*s(2*F1),
+    Q=5.2207-0.0048*E*c(M)+0.0020*E*c(2*M)-0.3299*c(Mp)-0.0060*E*c(Mp+M)+0.0041*E*c(Mp-M),W=Math.abs(c(F1)),
+    g=(P*c(F1)+Q*s(F1))*(1-0.0048*W),u=0.0059+0.0046*E*c(M)-0.0182*c(Mp)+0.0004*c(2*Mp)-0.0005*c(M+Mp),ag=Math.abs(g);
+  let t=jdToMs(j);t-=GP.dT(new Date(t).getUTCFullYear())*1000;   // TT to UT
+  if(!full){if(ag>1.5433+u)return null;let type='partial';if(ag<0.9972){const w=0.00464*Math.sqrt(1-g*g);type=u<0?'total':u>w?'annular':'hybrid'}
+    else if(ag<0.9972+Math.abs(u))type=u<0?'total':'annular';   // central line misses Earth's centre but touches the surface
+    return {kind:'solar',type,t,gamma:g,u,mag:type==='partial'?(1.5433+u-ag)/(0.5461+2*u):null}}
+  const magP=(1.5573+u-ag)/0.5450,magU=(1.0128-u-ag)/0.5450;if(magP<=-0.02)return null;   // NASA lists a few grazing penumbral eclipses this short series puts just outside
+  const n=0.5458+0.0400*c(Mp),sd=x=>x>ag?60/n*Math.sqrt(x*x-g*g):0;
+  return {kind:'lunar',type:magU>=1?'total':magU>0?'partial':'penumbral',graze:magP<0.03,t,gamma:g,u,magP:Math.max(0,magP),magU,sdP:sd(1.5573+u),sdU:sd(1.0128-u),sdT:sd(0.4678-u)}}
+
+// ---- a solar eclipse from one place. Where the Eclipse Lab carries NASA's Besselian elements, use them (its engine,
+// copied below); otherwise the Sun and Moon seen from the place, minute by minute ----
+const BES={"2026Aug12T":{"t0":18.0,"dT":71.4,"x":[0.475593,0.5189288,-7.73e-05,-8.8e-06],"y":[0.771161,-0.2301664,-0.0001245,3.7e-06],"d":[14.79667,-0.012065,-3e-06,0.0],"l1":[0.537954,9.4e-05,-1.21e-05,0.0],"l2":[-0.008142,9.35e-05,-1.21e-05,0.0],"mu":[88.74776,15.003093,0.0,0.0],"tf1":0.0046141,"tf2":0.0045911,"gamma":0.8978,"mag":1.0386,"saros":126,"ge":["17:45:53.8",65.225,-25.228],"dur":138.2},"2027Aug02T":{"t0":10.0,"dT":71.7,"x":[-0.019645,0.5447105,-4.44e-05,-9.1e-06],"y":[0.160063,-0.2111569,-0.0001217,3.7e-06],"d":[17.76247,-0.010181,-4e-06,0.0],"l1":[0.530596,1.38e-05,-1.28e-05,0.0],"l2":[-0.015464,1.37e-05,-1.28e-05,0.0],"mu":[328.42249,15.002093,0.0,0.0],"tf1":0.0046064,"tf2":0.0045834,"gamma":0.1421,"mag":1.079,"saros":136,"ge":["10:06:37.7",25.505,33.183],"dur":382.6},"2028Jul22T":{"t0":3.0,"dT":72.1,"x":[-0.1543,0.5449941,-2.26e-05,-9.5e-06],"y":[-0.58638,-0.1746077,-0.0001022,2.9e-06],"d":[20.18231,-0.007974,-5e-06,0.0],"l1":[0.535236,-8.59e-05,-1.23e-05,0.0],"l2":[-0.010847,-8.54e-05,-1.22e-05,0.0],"mu":[223.37866,15.001018,0.0,0.0],"tf1":0.0046016,"tf2":0.0045786,"gamma":-0.6055,"mag":1.056,"saros":146,"ge":["02:55:26.9",-15.573,126.707],"dur":309.7}};
+const MON3='JanFebMarAprMayJunJulAugSepOctNovDec';
+const besDate=k=>Date.UTC(+k.slice(0,4),MON3.indexOf(k.slice(4,7))/3,+k.slice(7,9));
+const PB=(c,t)=>c[0]+t*(c[1]+t*(c[2]+t*(c[3]||0)));
+function bstate(e,rs,rc,lon,t){const x=PB(e.x,t),y=PB(e.y,t),d=PB(e.d,t)*D,l1=PB(e.l1,t),l2=PB(e.l2,t),H=(PB(e.mu,t)+lon-0.00417807*e.dT)*D;
+  const xi=rc*Math.sin(H),eta=rs*Math.cos(d)-rc*Math.cos(H)*Math.sin(d),zeta=rs*Math.sin(d)+rc*Math.cos(H)*Math.cos(d);
+  const L1=l1-zeta*e.tf1,L2=l2-zeta*e.tf2,u=x-xi,v=y-eta;return {u,v,del:Math.hypot(u,v),L1,L2,zeta}}
+function bgeo(lat){const u=Math.atan(0.99664719*Math.tan(lat*D));return [0.99664719*Math.sin(u),Math.cos(u)]}
+function bobsc(s){const R=(s.L1+s.L2)/2,r=(s.L1-s.L2)/2,d=s.del;if(d>=R+Math.abs(r))return 0;const rr=Math.abs(r);if(d<=Math.abs(R-rr))return Math.min(1,rr*rr/(R*R));const a1=Math.acos((d*d+R*R-rr*rr)/(2*d*R)),a2=Math.acos((d*d+rr*rr-R*R)/(2*d*rr));return (R*R*(a1-Math.sin(2*a1)/2)+rr*rr*(a2-Math.sin(2*a2)/2))/(Math.PI*R*R)}
+// the area of the Sun's disc (radius rs) hidden by the Moon's (radius rm), centres d apart
+function overlap(rs,rm,d){if(d>=rs+rm)return 0;if(d<=Math.abs(rs-rm))return rm>=rs?1:rm*rm/(rs*rs);
+  const a1=Math.acos((d*d+rs*rs-rm*rm)/(2*d*rs)),a2=Math.acos((d*d+rm*rm-rs*rs)/(2*d*rm));return (rs*rs*(a1-Math.sin(2*a1)/2)+rm*rm*(a2-Math.sin(2*a2)/2))/(Math.PI*rs*rs)}
+function besKey(t){const d=new Date(t);for(const k of Object.keys(BES||{}))if(Math.abs(besDate(k)-Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))<1.5*DAY)return k;return null}
+// how the eclipse looks from lat/lon at moment t: {obs: fraction of the Sun hidden, sep, rs, rm} by either method
+function solarGeom(t,lat,lon){const m=topo(moonEq(t),t,lat,lon),s=sunEq(t),rs=Math.asin(696000/s.r)/D,rm=Math.asin(1737.4/m.r)/D,d=sep(m,s);return {obs:overlap(rs,rm,d),d,rs,rm,mag:(rs+rm-d)/(2*rs)}}
+function solarLocal(ecl,lat,lon,topoOnly){const key=topoOnly?null:besKey(ecl.t),e=key&&BES[key];let obsAt,magAt,covAt;
+  if(e){const [rs,rc]=bgeo(lat),tb=ms=>(ms-besDate(key))/HOUR-e.t0+e.dT/3600;
+    obsAt=ms=>{const s=bstate(e,rs,rc,lon,tb(ms));return s.del<s.L1?bobsc(s):0};magAt=ms=>{const s=bstate(e,rs,rc,lon,tb(ms));return (s.L1-s.del)/(s.L1+s.L2)};
+    covAt=ms=>{const s=bstate(e,rs,rc,lon,tb(ms));return s.del<Math.abs(s.L2)?(s.L2<0?'total':'annular'):''}}
+  else{obsAt=ms=>solarGeom(ms,lat,lon).obs;magAt=ms=>solarGeom(ms,lat,lon).mag;covAt=ms=>{const g=solarGeom(ms,lat,lon);return g.d<Math.abs(g.rm-g.rs)?(g.rm>g.rs?'total':'annular'):''}}
+  const st=2*60e3,a=ecl.t-4.5*HOUR,b=ecl.t+4.5*HOUR;let c1=null,c4=null,up0=null,up1=null,best=0,bt=null,anyDown=false;
+  for(let t=a;t<=b;t+=st){const o=obsAt(t);if(o<=0)continue;if(c1==null)c1=t;c4=t;const sa=sunHz(t,lat,lon).alt;if(sa>-0.8){if(up0==null)up0=t;up1=t;const mg=magAt(t);if(mg>best){best=mg;bt=t}}else anyDown=true}
+  if(bt==null)return {seen:false,method:e?'bes':'topo',key};
+  // refine the greatest moment (to 10 s) within the Sun-up stretch
+  let lo=Math.max(up0,bt-st),hi=Math.min(up1,bt+st);for(let i=0;i<30;i++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;magAt(m1)<magAt(m2)?lo=m1:hi=m2}const tm=(lo+hi)/2,sh=sunHz(tm,lat,lon);
+  const refine=(t,inside)=>{let x=t-st,y=t;for(let i=0;i<20;i++){const m=(x+y)/2;(obsAt(m)>0)===inside?y=m:x=m}return y};
+  const begin=refine(c1,true),end=(()=>{let x=c4,y=c4+st;for(let i=0;i<20;i++){const m=(x+y)/2;obsAt(m)>0?x=m:y=m}return x})();
+  let cen='',dur=0;for(let t=tm-8*60e3;t<=tm+8*60e3;t+=2e3){const c=covAt(t);if(c){cen=c;dur+=2}}
+  return {seen:true,method:e?'bes':'topo',key,begin,end,max:tm,obs:obsAt(tm),mag:magAt(tm),alt:sh.alt,az:sh.az,central:cen,dur,atRiseSet:anyDown,upFrom:up0,upTo:up1}}
+function lunarLocal(ecl,lat,lon){const sd=(ecl.type==='penumbral'?ecl.sdP:ecl.sdU)*60e3,a=ecl.t-sd,b=ecl.t+sd;let up=0,n=0,best=-99,bt=ecl.t;
+  for(let t=a;t<=b;t+=3*60e3){const h=moonHz(t,lat,lon);n++;if(h.alt>0)up++;if(h.alt>best){best=h.alt;bt=t}}
+  const hm=moonHz(ecl.t,lat,lon);return {seen:up>0,frac:n?up/n:0,altMax:hm.alt,azMax:hm.az,best,bt,a,b,p1:ecl.t-ecl.sdP*60e3,p4:ecl.t+ecl.sdP*60e3,u1:ecl.sdU?ecl.t-ecl.sdU*60e3:null,u4:ecl.sdU?ecl.t+ecl.sdU*60e3:null,u2:ecl.sdT?ecl.t-ecl.sdT*60e3:null,u3:ecl.sdT?ecl.t+ecl.sdT*60e3:null}}
+
+// ---- equinoxes and solstices: Meeus ch. 27 (mean instant plus 24 periodic terms), good to about a minute ----
+const SQ=[[485,324.96,1934.136],[203,337.23,32964.467],[199,342.08,20.186],[182,27.85,445267.112],[156,73.14,45036.886],[136,171.52,22518.443],[77,222.54,65928.934],[74,296.72,3034.906],[70,243.58,9037.513],[58,119.81,33718.147],[52,297.17,150.678],[50,21.02,2281.226],[45,247.54,29929.562],[44,325.15,31555.956],[29,60.93,4443.417],[18,155.12,67555.328],[17,288.79,4562.452],[16,198.04,62894.029],[14,199.76,31436.921],[12,95.39,14577.848],[12,287.11,31931.756],[12,320.81,34777.259],[9,227.73,1222.114],[8,15.45,16859.074]];
+const SQ0=[[2451623.80984,365242.37404,0.05169,-0.00411,-0.00057],[2451716.56767,365241.62603,0.00325,0.00888,-0.00030],[2451810.21715,365242.01767,-0.11575,0.00337,0.00078],[2451900.05952,365242.74049,-0.06223,-0.00823,0.00032]];
+function season(y,i){const Y=(y-2000)/1000,c=SQ0[i],j0=c[0]+c[1]*Y+c[2]*Y*Y+c[3]*Y**3+c[4]*Y**4,T=(j0-2451545)/36525,W=(35999.373*T-2.47)*D,dl=1+0.0334*Math.cos(W)+0.0007*Math.cos(2*W);
+  let S=0;for(const [A,B,C] of SQ)S+=A*Math.cos((B+C*T)*D);const t=jdToMs(j0+0.00001*S/dl);return t-GP.dT(y)*1000}
+
+// ---- planets: geocentric directions from JPL's elements (J2000 ecliptic) ----
+const geoV=(p,t)=>{const jd=jdTT(t),a=helio(p,jd),e=helio('earth',jd);return [a[0]-e[0],a[1]-e[1],a[2]-e[2]]};
+const sunV=t=>{const e=helio('earth',jdTT(t));return [-e[0],-e[1],-e[2]]};
+const ang=(a,b)=>{const d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2];return Math.acos(Math.max(-1,Math.min(1,d/Math.hypot(...a)/Math.hypot(...b))))/D};
+const lonOf=v=>norm(Math.atan2(v[1],v[0])/D);
+const golden=(f,a,b,n=40)=>{for(let i=0;i<n;i++){const m1=a+(b-a)/3,m2=b-(b-a)/3;f(m1)<f(m2)?b=m2:a=m1}return (a+b)/2};   // minimum of f
+function planetEvents(t0,t1){const out=[],N=Math.ceil((t1-t0)/DAY)+2,T=i=>t0-DAY+i*DAY;
+  // oppositions: the planet's longitude 180° from the Sun's
+  for(const p of ['mars','jupiter','saturn']){const f=t=>((lonOf(geoV(p,t))-lonOf(sunV(t))+360)%360)-180;
+    for(let i=0;i<N;i++){const a=T(i),b=a+DAY,fa=f(a),fb=f(b);if((fa<0)!==(fb<0)&&Math.abs(fb-fa)<90){let x=a,y=b;for(let k=0;k<30;k++){const m=(x+y)/2;(f(m)<0)===(fa<0)?x=m:y=m}const t=(x+y)/2;if(t>=t0&&t<t1){const q=planet(p,jdTT(t));out.push({kind:'opp',p,t,mag:q.mag,dist:Math.hypot(...geoV(p,t))})}}}}
+  // greatest elongations of Mercury and Venus: the widest angle from the Sun
+  for(const p of ['mercury','venus']){const e=t=>ang(geoV(p,t),sunV(t));
+    for(let i=1;i<N;i++){const a=T(i-1),b=T(i),c=T(i+1),ea=e(a),eb=e(b),ec=e(c);if(eb>=ea&&eb>ec){const t=golden(x=>-e(x),a,c);if(t>=t0&&t<t1){const east=((lonOf(geoV(p,t))-lonOf(sunV(t))+360)%360)<180;out.push({kind:'elong',p,t,el:e(t),east,mag:planet(p,jdTT(t)).mag})}}}}
+  // close pairs of planets: least angle apart under 1.5°
+  const PL=['mercury','venus','mars','jupiter','saturn'];
+  for(let i=0;i<PL.length;i++)for(let j=i+1;j<PL.length;j++){const p=PL[i],q=PL[j],s=t=>ang(geoV(p,t),geoV(q,t));let prev=s(T(0)),cur=s(T(1));
+    for(let k=1;k<N;k++){const nx=s(T(k+1));if(cur<=prev&&cur<nx&&cur<2){const t=golden(s,T(k-1),T(k+1));const d=s(t);if(d<1.5&&t>=t0&&t<t1)out.push({kind:'conj',p,q,t,sep:d,sunSep:Math.min(ang(geoV(p,t),sunV(t)),ang(geoV(q,t),sunV(t)))})}prev=cur;cur=nx}}
+  return out.sort((a,b)=>a.t-b.t)}
+
+// the Earth's own distance from the Sun: JPL's Earth–Moon barycentre, less the Moon's share (1/82.3 of the Moon's distance)
+function earthR(t){const e=helio('earth',jdTT(t)),m=moonEq(t),l=m.lon*D,b=m.lat*D,k=m.r/149597870.7/82.30056;return Math.hypot(e[0]-k*Math.cos(b)*Math.cos(l),e[1]-k*Math.cos(b)*Math.sin(l),e[2]-k*Math.sin(b))}
+// ---- meteor showers: the list in Meteor Showers (name, peak month and day, radiant RA hours and Dec, ZHR) ----
+const SH=[['QUA','Quadrantids',1,3,15+28/60,50,120],['LYR','Lyrids',4,23,18+10/60,33,18],['ETA','Eta Aquariids',5,6,22+20/60,-1,55],['PER','Perseids',8,13,3+13/60,58,100],['DRA','Draconids',10,8,17.467,54,null],['ORI','Orionids',10,21,6+21/60,15.6,20],['STA','Southern Taurids',11,5,3+35/60,14.4,5],['LEO','Leonids',11,17,10+17/60,21.6,15],['GEM','Geminids',12,14,7+28/60,32,120],['URS','Ursids',12,22,14+36/60,75.3,10]];
+
+// ---- one night at a place: local noon to the next noon, every 10 minutes ----
+function night(tz,y,m,d,lat,lon){const a=GP.fromLocal(tz,y,m,d,12,0),b=GP.fromLocal(tz,y,m,d+1,12,0),pts=[];for(let t=a;t<=b;t+=6e5)pts.push({t,sa:sunHz(t,lat,lon).alt});return pts}
+function bestIn(pts,lim,hz){let best=null;for(const p of pts){if(p.sa>=lim)continue;const h=hz(p.t);if(!best||h.alt>best.alt)best={t:p.t,alt:h.alt,az:h.az}}return best}
+const dusk=(pts,lim)=>{for(let i=1;i<pts.length;i++)if(pts[i-1].sa>=lim&&pts[i].sa<lim)return pts[i].t;return null};
+const dawn=(pts,lim)=>{for(let i=pts.length-1;i>0;i--)if(pts[i].sa>=lim&&pts[i-1].sa<lim)return pts[i-1].t;return null};
+
+// ---- sunrise and sunset (NOAA), and which way the Sun is then ----
+function riseSet(tz,y,m,d,lat,lon,sgn){for(const dd of [d,d-1,d+1]){const t=sunRiseSet(y,m,dd,lat,lon,sgn);if(t==null)continue;const p=GP.parts(tz,t);if(p.y===y&&p.m===m&&p.d===d)return t;
+    const n=new Date(Date.UTC(y,m-1,d));if(Date.UTC(p.y,p.m-1,p.d)===n.getTime())return t}
+  const t=sunRiseSet(y,m,d,lat,lon,sgn);return t}
+const dayLen=(y,m,d,lat,lon)=>{const r=sunRiseSet(y,m,d,lat,lon,1),s=sunRiseSet(y,m,d,lat,lon,-1);if(r==null||s==null){const a=sunAltAt(noonOf(y,m,d,lon),lat,lon);return a>0?24:0}let h=(s-r)/HOUR;if(h<0)h+=24;return h};
+
+// ---- folk full Moon names (Old Farmer's Almanac list, northern hemisphere) ----
+const FM=['Wolf','Snow','Worm','Pink','Flower','Strawberry','Buck','Sturgeon','Corn','Hunter’s','Beaver','Cold'];
+const PNAME={mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn'};
+
+// ---- the whole year for a place: every event, in time order ----
+function year(Y,lat,lon,tz,bday){const y0=GP.fromLocal(tz,Y,1,1,0,0),y1=GP.fromLocal(tz,Y+1,1,1,0,0),ev=[],P=t=>GP.parts(tz,t),key=t=>{const p=P(t);return `${p.y}${String(p.m).padStart(2,'0')}${String(p.d).padStart(2,'0')}`};
+  const add=o=>{o.id=(o.id||o.kind)+'-'+key(o.t);ev.push(o)};
+  // the seasons
+  const SE=[0,1,2,3].map(i=>season(Y,i));
+  [['March equinox',0],['June solstice',1],['September equinox',2],['December solstice',3]].forEach(([n,i])=>{const t=SE[i];if(t>=y0&&t<y1)add({kind:'season',t,name:n,i,id:'season'+i})});
+  // first sunrise and last sunset
+  const r1=riseSet(tz,Y,1,1,lat,lon,1);if(r1!=null&&r1>=y0&&r1<y1){const s=sunHz(r1,lat,lon);add({kind:'rise',t:r1,az:s.az,id:'rise'})}
+  const s1=riseSet(tz,Y,12,31,lat,lon,-1);if(s1!=null&&s1>=y0&&s1<y1){const s=sunHz(s1,lat,lon);add({kind:'set',t:s1,az:s.az,id:'set'})}
+  // Earth nearest and farthest from the Sun
+  for(const [kind,a,b,sg] of [['peri',Date.UTC(Y,0,1),Date.UTC(Y,0,10),1],['aph',Date.UTC(Y,5,28),Date.UTC(Y,6,12),-1]]){const t=golden(x=>sg*earthR(x),a,b,50);if(t>=y0&&t<y1)add({kind,t,R:earthR(t),id:kind})}
+  // Moons and eclipses
+  const PH=phasesBetween(y0-40*DAY,y1+40*DAY),fulls=PH.filter(p=>p.full);
+  const monthCount={};for(const f of fulls){const p=P(f.t),k=p.y+'-'+p.m;monthCount[k]=(monthCount[k]||0)+1;f.nth=monthCount[k]}
+  const harvest=fulls.reduce((a,f)=>Math.abs(f.t-SE[2])<Math.abs(a.t-SE[2])?f:a,fulls[0]);
+  // seasonal Blue Moon: the third full Moon of a season (equinox to solstice) that has four
+  const seas=[];for(let i=-1;i<5;i++){const yy=Y+Math.floor(i/4),ii=((i%4)+4)%4;seas.push(season(yy,ii))}seas.sort((a,b)=>a-b);
+  const seasonal=new Set();for(let i=0;i+1<seas.length;i++){const f=fulls.filter(x=>x.t>=seas[i]&&x.t<seas[i+1]);if(f.length===4)seasonal.add(f[2].t)}
+  let dmin=1e9,dmax=0;const inY=PH.filter(p=>p.t>=y0&&p.t<y1);
+  for(const ph of inY){const p=P(ph.t),mo=p.m-1,dist=moonDist(jdTT(ph.t));
+    if(ph.full){const hi=fulls.findIndex(x=>x.t===harvest.t),fi=fulls.findIndex(x=>x.t===ph.t);let nm=fi===hi?'Harvest':fi===hi+1?'Hunter’s':FM[mo];
+      const f=fulls.find(x=>x.t===ph.t),mon=GP.monthAt(ph.t);
+      add({kind:'full',t:ph.t,dist,name:nm,blue:f.nth===2,sblue:seasonal.has(ph.t),purnima:mon?(mon.adhika?'Adhika ':'')+mon.name:null,id:'full'});
+      if(dist<dmin)dmin=dist;if(dist>dmax)dmax=dist}
+    else add({kind:'new',t:ph.t,dist,id:'new'});
+    const e=eclipseAt(ph.k);if(e)add({kind:e.kind,t:e.t,ecl:e,id:e.kind})}
+  for(const o of ev)if(o.kind==='full'){o.sup=o.dist<360000;o.biggest=o.dist===dmin;o.smallest=o.dist===dmax}
+  // planets
+  for(const o of planetEvents(y0,y1))add({...o,id:o.kind+'-'+o.p+(o.q?'-'+o.q:'')});
+  // meteor showers: the night before the peak date (evening of the day before, into the morning of the peak day)
+  for(const s of SH){const tp=Date.UTC(Y,s[2]-1,s[3],12);add({kind:'meteor',t:tp,sh:s,id:'meteor-'+s[0].toLowerCase()})}
+  // your birthday (read from My Space, never written)
+  if(bday){const [by,bm,bd]=bday;const dd=(bm===2&&bd===29&&!(Y%4===0&&(Y%100!==0||Y%400===0)))?28:bd,t=GP.fromLocal(tz,Y,bm,dd,12,0);if(Y>=by)add({kind:'bday',t,age:Y-by,id:'bday'})}
+  // how each looks from the place
+  for(const o of ev)look(o,lat,lon,tz);
+  ev.sort((a,b)=>a.t-b.t);return {Y,y0,y1,lat,lon,tz,ev,days:daysOf(Y,lat,lon)}}
+function daysOf(Y,lat,lon){const out=[];for(let t=Date.UTC(Y,0,1);t<Date.UTC(Y+1,0,1);t+=DAY){const d=new Date(t);out.push(dayLen(Y,d.getUTCMonth()+1,d.getUTCDate(),lat,lon))}return out}
+
+// what the event looks like from here: o.here = true (you can see it), false (not from here), null (not a sight as such)
+function look(o,lat,lon,tz){const p=GP.parts(tz,o.t);
+  const nightOf=t=>{const q=GP.parts(tz,t);return q.h<12?GP.parts(tz,t-DAY):q};
+  switch(o.kind){
+  case 'season':{o.here=null;o.dl=dayLen(p.y,p.m,p.d,lat,lon);break}
+  case 'rise':case 'set':o.here=true;break;
+  case 'peri':case 'aph':o.here=null;break;
+  case 'bday':{o.here=null;o.k=litFrac(o.t);break}
+  case 'new':o.here=null;break;
+  case 'full':{const n=nightOf(o.t),pts=night(tz,n.y,n.m,n.d,lat,lon),b=bestIn(pts,-6,t=>moonHz(t,lat,lon));
+    let rise=null;for(let i=1;i<pts.length;i++){const a=moonHz(pts[i-1].t,lat,lon).alt,c=moonHz(pts[i].t,lat,lon).alt;if(a<0&&c>=0){rise={t:pts[i].t,az:moonHz(pts[i].t,lat,lon).az};break}}
+    o.night=n;o.best=b;o.rise=rise;o.here=!!(b&&b.alt>3);break}
+  case 'solar':{o.loc=solarLocal(o.ecl,lat,lon);o.here=o.loc.seen&&o.loc.obs>0.0005;break}
+  case 'lunar':{o.loc=lunarLocal(o.ecl,lat,lon);o.here=o.loc.seen;break}
+  case 'opp':{const n=nightOf(o.t),pts=night(tz,n.y,n.m,n.d,lat,lon);o.best=bestIn(pts,-12,t=>planetHz(o.p,t,lat,lon));o.night=n;o.here=!!(o.best&&o.best.alt>10);break}
+  case 'elong':{const n=nightOf(o.t),pts=night(tz,n.y,n.m,n.d,lat,lon),t=o.east?dusk(pts,-6):dawn(pts,-6);o.night=n;
+    if(t==null){o.here=false;break}const h=planetHz(o.p,t,lat,lon);o.best={t,alt:h.alt,az:h.az};o.here=h.alt>5;break}
+  case 'conj':{const n=nightOf(o.t),pts=night(tz,n.y,n.m,n.d,lat,lon),hz=t=>{const a=planetHz(o.p,t,lat,lon),b=planetHz(o.q,t,lat,lon);return {alt:Math.min(a.alt,b.alt),az:a.az}};o.night=n;
+    const tE=dusk(pts,-6),tM=dawn(pts,-6),dark=bestIn(pts,-12,hz),c=[];if(tE)c.push({t:tE,...hz(tE)});if(tM)c.push({t:tM,...hz(tM)});if(dark)c.push(dark);
+    o.best=c.sort((a,b)=>b.alt-a.alt)[0]||null;o.here=o.sunSep>12&&!!(o.best&&o.best.alt>5);break}
+  case 'meteor':{const s=o.sh,d=new Date(o.t),pts=night(tz,d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()-1,lat,lon),ra=s[4]*15*D,dec=s[5]*D;
+    let best=null;for(const q of pts){if(q.sa>=-12)continue;const h=altaz(ra,dec,q.t,lat,lon);if(h.alt<=0)continue;const k=litFrac(q.t),ma=moonHz(q.t,lat,lon).alt,lm=6.5-(ma>0?1.5*k*Math.min(1,ma/20+0.3):0),hr=s[6]?s[6]*Math.sin(h.alt*D)/Math.pow(2,6.5-lm):Math.sin(h.alt*D);
+      if(!best||hr>best.hr)best={t:q.t,alt:h.alt,az:h.az,hr,ma}}
+    o.k=litFrac(o.t);o.best=best;o.first=pts[0].t;o.here=!!(best&&best.alt>10);if(best)o.t=best.t;break}
+  }
+  return o}
+
+// ---- calendar file (.ics, RFC 5545): times in UTC so any calendar shows them in its own zone ----
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(line){const enc=new TextEncoder();if(enc.encode(line).length<=75)return line;const out=[];let cur='',n=0,lim=75;
+  for(const ch of line){const b=enc.encode(ch).length;if(n+b>lim){out.push(cur);cur=' '+ch;n=1+b;lim=75}else{cur+=ch;n+=b}}out.push(cur);return out.join('\r\n')}
+const icsT=t=>new Date(Math.round(t/1000)*1000).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+function ics(items,calName,stamp){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Golapada//Your Sky Year//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsEsc(calName)];
+  for(const it of items)L.push('BEGIN:VEVENT','UID:'+it.uid,'DTSTAMP:'+icsT(stamp),'DTSTART:'+icsT(it.start),'DTEND:'+icsT(it.end),'SUMMARY:'+icsEsc(it.title),'DESCRIPTION:'+icsEsc(it.desc),...(it.url?['URL:'+it.url]:[]),'TRANSP:TRANSPARENT','END:VEVENT');
+  L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n'}
+
+// ---- the wheel: where a moment sits on the ring (0 = top = 1 January, clockwise) ----
+const angleOf=(t,y0,y1)=>(t-y0)/(y1-y0)*2*Math.PI-Math.PI/2;
+
+// ---- one storage key (gp-skyyear): the events you marked to watch ----
+function readStore(raw){let o=null;try{o=JSON.parse(raw||'null')}catch(e){return {v:1,star:[]}}
+  if(!o||typeof o!=='object'||o.v!==1||!Array.isArray(o.star))return {v:1,star:[]};
+  return {v:1,star:[...new Set(o.star.filter(s=>typeof s==='string'&&/^[a-z0-9-]{3,48}$/.test(s)))].slice(-300)}}
+
+return {D,DAY,HOUR,norm,dir,gst,moonEq,sunEq,moonDist,moonLat,topo,altaz,sep,sunHz,moonHz,planetHz,litFrac,exactPhase,phasesBetween,eclipseAt,solarLocal,lunarLocal,solarGeom,season,planetEvents,SH,night,dayLen,riseSet,year,look,ics,icsFold,icsEsc,icsT,angleOf,readStore,planet,PNAME,BES,besKey}})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=SY.D,DAY=SY.DAY;
+const SITE='https://jarvisss007.github.io/SPACE-PRODUCT/';
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['Madrid',40.42,-3.70,'Europe/Madrid'],['Luxor',25.69,32.64,'Africa/Cairo'],['Dubai',25.2,55.27,'Asia/Dubai'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/*golapada-lib:place*/
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+const tzOf=c=>gpOkTZ(c[3])?c[3]:'UTC',pname=c=>String(c[0]).replace(/\s*\(.*\)$/,'');
+// ---- years: this year and next; in December the page opens on the coming year ----
+const NOW0=new Date(),CY=NOW0.getFullYear(),DEFY=NOW0.getMonth()===11?CY+1:CY,YEARS=[...new Set([CY,CY+1,DEFY])].sort((a,b)=>a-b);
+$('year').innerHTML=YEARS.map(y=>`<option value="${y}">${y}</option>`).join('');$('year').value=String(DEFY);
+// ---- your birthday from My Space (read only) ----
+const BD=(()=>{let s=null;try{s=localStorage.getItem('golapada-bday')}catch(e){}if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);
+  if(y<1900||y>CY||m<1||m>12||d<1||d>31)return null;return [y,m,d]})();
+// ---- marks (gp-skyyear): read and checked here, written only when you tap Mark ----
+const SK='gp-skyyear';let STORE=SY.readStore((()=>{try{return localStorage.getItem(SK)}catch(e){return null}})());
+const saveStore=()=>{try{localStorage.setItem(SK,JSON.stringify(STORE))}catch(e){}};
+const starred=id=>STORE.star.includes(id);
+
+// ---- the year for a place, worked out once ----
+const CACHE=new Map();
+function model(Y,c){const k=[Y,c[1],c[2],c[3]].join('|');if(!CACHE.has(k)){const M=SY.year(Y,+c[1],+c[2],tzOf(c),BD);M.place=pname(c);layout(M);CACHE.set(k,M)}return CACHE.get(k)}
+
+// ---- words ----
+const fmt=(t,tz,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,...o}).format(t);
+const fT=(t,tz)=>fmt(t,tz,{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?([ap])\.?m\.?/i,' $1m').toLowerCase();
+const fD=(t,tz)=>fmt(t,tz,{weekday:'short',day:'numeric',month:'short'});
+const fDL=(t,tz)=>fmt(t,tz,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const zoneName=(t,tz)=>{try{return (new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(t).find(p=>p.type==='timeZoneName')||{}).value||tz}catch(e){return tz}};
+const dir=SY.dir,deg=x=>Math.round(x)+'°',pct=x=>x>=0.995&&x<1?'99%':Math.round(x*100)+'%';
+const hm=h=>`${Math.floor(h)} h ${String(Math.round((h%1)*60)).padStart(2,'0')} min`;
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SHORT={full:'Full Moon',new:'New Moon',solar:'Eclipse of the Sun',lunar:'Eclipse of the Moon',meteor:'Meteor shower',opp:'Planet',elong:'Planet',conj:'Planets together',season:'Season',rise:'Sunrise',set:'Sunset',peri:'Earth and Sun',aph:'Earth and Sun',bday:'Birthday'};
+const REGION={'2027-02-06':'The ring of fire crosses Chile, Argentina and the South Atlantic; a partial eclipse covers South America and western and southern Africa.','2027-08-02':'Totality crosses southern Spain, Morocco, Algeria, Tunisia, Libya, Egypt, Saudi Arabia, Yemen and Somalia; a partial eclipse covers Europe, Africa and western and southern Asia.','2028-01-26':'The ring of fire crosses Ecuador, Peru, Brazil, Suriname, Spain and Portugal; a partial eclipse covers eastern North America, Central and South America, western Europe and north-west Africa.','2028-07-22':'Totality crosses Australia and New Zealand; a partial eclipse covers South-east Asia, the East Indies and Australasia.'};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function info(o,M){const tz=M.tz,P=SY.PNAME,w={title:'',look:'',more:[],link:null};const at=t=>`${fT(t,tz)}`,when=t=>`${fDL(t,tz)}, ${fT(t,tz)} ${zoneName(t,tz)}`;w.when=when(o.t);
+  switch(o.kind){
+  case 'full':{w.title=`${o.name} Moon`+(o.sup?' · supermoon':'')+(o.blue?' · Blue Moon':'');
+    w.look=o.here?(o.rise?`It rises in the ${dir(o.rise.az)} around ${at(o.rise.t)}`:'It is already up as the sky gets dark')+(o.best?` and is highest around ${at(o.best.t)}, ${deg(o.best.alt)} up in the ${dir(o.best.az)}.`:'.'):'From your place the Moon stays too low, or the sky too bright, to see it well that night.';
+    if(o.purnima)w.more.push(`In the Indian calendar this is <b>${gpEsc(o.purnima)} Purnima</b>, the full Moon of the month of ${gpEsc(o.purnima)}. A panchang may place the Purnima on the day before or after, because it counts from local sunrise.`);
+    w.more.push(`The Moon is ${Math.round(o.dist).toLocaleString('en-GB')} km away${o.biggest?': the nearest, biggest-looking full Moon of the year':o.smallest?': the farthest, smallest-looking full Moon of the year':''}.`);
+    if(o.sblue&&!o.blue)w.more.push('A seasonal Blue Moon: the third of four full Moons between an equinox and a solstice.');
+    if(o.blue)w.more.push('A Blue Moon: the second full Moon in one calendar month. It is not blue; the name means a rare extra.');
+    if(M.lat<0)w.more.push('These names come from North American tradition, where this is a northern-hemisphere season.');
+    w.link=['moon-diary.html','Moon Diary: mark the nights you see the Moon'];break}
+  case 'new':w.title='New Moon';w.look='The Moon is beside the Sun and cannot be seen. The nights either side are the darkest of the month: the best time for faint stars and the Milky Way, away from town lights.';
+    w.more.push('Look for the thin young crescent low in the west just after sunset, one or two evenings later.');w.link=['moon-diary.html','Moon Diary'];break;
+  case 'solar':{const e=o.ecl,L=o.loc,ty=e.type==='annular'?'ring-of-fire (annular)':e.type==='hybrid'?'hybrid (ring of fire, then total)':e.type;w.title=`${cap(ty)} eclipse of the Sun`;
+    if(o.here){w.look=`From ${gpEsc(M.place)} the Moon covers <b>${pct(L.obs)}</b> of the Sun at ${at(L.max)}, when the Sun is ${deg(Math.max(0,L.alt))} up in the ${dir(L.az)}. It begins at ${at(L.begin)} and ends at ${at(L.end)}.`;
+      if(L.central)w.more.push(`You are inside the path: ${L.central==='total'?'totality':'the ring of fire'} lasts about ${Math.floor(L.dur/60)} min ${String(Math.round(L.dur%60)).padStart(2,'0')} s.`);
+      if(L.atRiseSet)w.more.push(`Part of it happens with the Sun below your horizon; you see it ${L.upFrom>L.begin+6e4?'from sunrise':'until sunset'}.`);
+      w.more.push('<b>Never look at the Sun without proper eclipse glasses</b>, not even when most of it is covered.');
+      w.more.push(L.method==='bes'?'Times from NASA\'s Besselian elements, as in the Eclipse Lab.':'Times from the Sun and Moon as seen from your place; near the edge of the zone they can be a few minutes out.')}
+    else{w.look=`Not visible from ${gpEsc(M.place)}: the Moon's shadow misses your part of the Earth${o.loc&&o.loc.seen?' or the Sun is down':''}.`}
+    const rk=new Date(e.t).toISOString().slice(0,10);if(REGION[rk])w.more.push(REGION[rk]);w.link=['eclipse-lab.html','Eclipse Lab: how eclipses work, and the 2027 eclipse'];break}
+  case 'lunar':{const e=o.ecl,L=o.loc;w.title=e.graze?'A grazing shadow on the Moon':`${cap(e.type)} eclipse of the Moon`;
+    if(e.graze)w.more.push('The Moon only just brushes the faint outer part of Earth\'s shadow. Nobody can see any change; astronomers list it to be complete.');
+    if(o.here){w.look=L.altMax>0?`At greatest, ${at(e.t)}, the Moon is ${deg(L.altMax)} up in the ${dir(L.azMax)}.`:`The Moon is below your horizon at greatest (${at(e.t)}), but up for part of the eclipse.`;
+      if(e.type==='penumbral'&&!e.graze)w.more.push(`A penumbral eclipse: a soft grey shading on one side of the Moon, easy to miss. Shading from ${at(L.p1)} to ${at(L.p4)}.`);
+      if(e.type==='partial')w.more.push(`Part of the Moon turns dark from ${at(L.u1)} to ${at(L.u4)}; at most ${pct(e.magU)} of its width is in the dark shadow.`);
+      if(e.type==='total')w.more.push(`The whole Moon turns coppery red from ${at(L.u2)} to ${at(L.u3)}; the partial stages run from ${at(L.u1)} to ${at(L.u4)}. Safe to watch with your eyes.`)}
+    else w.look=`Not visible from ${gpEsc(M.place)}: the Moon is below your horizon while it happens.`;
+    w.link=['eclipse-lab.html','Eclipse Lab'];break}
+  case 'meteor':{const s=o.sh,pk=new Date(Date.UTC(M.Y,s[2]-1,s[3]));const ev=new Date(pk-DAY);
+    w.title=`${s[1]} peak`;w.when=`Night of ${ev.getUTCDate()}–${pk.getUTCDate()} ${MONTHS[pk.getUTCMonth()].slice(0,3)} ${M.Y}`+(o.best?`, best around ${fT(o.best.t,tz)} ${zoneName(o.best.t,tz)}`:'');
+    w.look=o.here?`The radiant, where the meteors seem to start, is ${deg(o.best.alt)} up in the ${dir(o.best.az)} at the best hour. Lie back and look at the whole sky.`+(s[6]?` From a dark site, perhaps <b>${Math.max(1,Math.round(o.best.hr))}</b> an hour.`:' Usually only a few an hour, but it has surprised people before.'):`The radiant stays too low from ${gpEsc(M.place)} in the dark hours, so you would see very few.`;
+    w.more.push(o.k>0.6?`A bright Moon (${pct(o.k)} lit) will wash out the faint ones.`:o.k<0.25?`The Moon is out of the way (${pct(o.k)} lit): a good year for it.`:`The Moon (${pct(o.k)} lit) will hide some of the fainter ones.`);
+    w.more.push('The peak date is the usual one; the real peak can move by a day.');w.link=['meteor-showers.html','Meteor Showers: hour by hour from your city'];break}
+  case 'opp':{const n=P[o.p];w.title=`${n} at opposition`;w.look=o.here?`Opposite the Sun: it rises in the east as the Sun sets and is up all night. Highest around ${at(o.best.t)}, ${deg(o.best.alt)} up in the ${dir(o.best.az)}, shining at magnitude ${o.mag.toFixed(1)}.`:`Opposite the Sun, but from your place it stays low.`;
+    w.more.push(`${n} is ${(o.dist*149.6).toFixed(0)} million km away, about as close as it gets this year.${o.p==='mars'?' Mars comes to opposition only every 26 months.':''}${o.p==='saturn'?' A small telescope shows the rings.':''}${o.p==='jupiter'?' Binoculars show up to four of its moons.':''}`);w.link=['tonight.html',"Tonight's Sky: where the planets are now"];break}
+  case 'elong':{const n=P[o.p];w.title=`${n} farthest from the Sun (${o.east?'evening':'morning'})`;
+    w.look=o.here?`${n} stands ${o.el.toFixed(1)}° from the Sun. Look ${o.east?'west after sunset':'east before sunrise'}: at ${o.east?'dusk':'dawn'} (${at(o.best.t)}) it is ${deg(o.best.alt)} up in the ${dir(o.best.az)}.`:`${n} stands ${o.el.toFixed(1)}° from the Sun, but from your place it is too low in the twilight to see.`;
+    w.more.push(o.p==='mercury'?'Mercury is hard to catch: this is one of the few good weeks for it.':'Venus is the brightest point in the sky after the Moon; a few days either side are just as good.');w.link=['solar-system-lab.html','Solar System Lab'];break}
+  case 'conj':{const a=P[o.p],b=P[o.q];w.title=`${a} and ${b} ${o.sep<0.5?'almost touch':'side by side'}`;
+    w.look=o.sunSep<=12?`${o.sep.toFixed(2)}° apart, but only ${Math.round(o.sunSep)}° from the Sun: lost in its glare.`:o.here?`${o.sep.toFixed(2)}° apart (the full Moon is 0.5° wide). Best at ${at(o.best.t)}, ${deg(o.best.alt)} up in the ${dir(o.best.az)}.`:`${o.sep.toFixed(2)}° apart, but too low from your place in a dark sky.`;
+    w.more.push('They are not really close: it is a line-of-sight meeting, with one far behind the other.');w.link=['orbit-art.html','Orbit Art: the dance of two planets'];break}
+  case 'season':{const nm=['March equinox','June solstice','September equinox','December solstice'][o.i];w.title=nm;w.when=when(o.t);
+    const eq=o.i%2===0,longDay=(o.i===1)===(M.lat>=0);w.look=eq?`The Sun crosses the equator: it rises due east and sets due west, and day and night are nearly equal everywhere. ${gpEsc(M.place)} has ${hm(o.dl)} of daylight.`:`The Sun reaches its farthest ${o.i===1?'north':'south'}. ${longDay?'Your longest day':'Your shortest day'}: ${hm(o.dl)} of daylight in ${gpEsc(M.place)}.`;
+    w.more.push(eq?'Because Earth\'s axis slowly wobbles, the equinox drifts through the stars; Indian astronomers tracked this as ayanamsa.':'At noon the Sun is overhead at the '+(o.i===1?'Tropic of Cancer':'Tropic of Capricorn')+'.');
+    w.link=eq?['precession.html','Precession: why the equinox moves']:['eratosthenes.html','Eratosthenes: measuring Earth with a noon shadow'];break}
+  case 'rise':w.title=`First sunrise of ${M.Y}`;w.look=`Go and watch it: at ${at(o.t)} the Sun comes up in the <b>${dir(o.az)}</b>, ${deg(o.az)} round from north. Find a spot with a clear, low view that way and be there ten minutes early.`;
+    w.more.push('Sunrise is when the top of the Sun clears a flat horizon; hills or buildings make it later.');w.link=['tonight.html',"Tonight's Sky"];break;
+  case 'set':w.title=`Last sunset of ${M.Y}`;w.look=`At ${at(o.t)} the Sun goes down in the <b>${dir(o.az)}</b>, ${deg(o.az)} round from north.`;w.link=['sky-colour.html','Sky Colour: why sunsets are red'];break;
+  case 'peri':case 'aph':{const pe=o.kind==='peri';w.title=pe?'Earth nearest the Sun':'Earth farthest from the Sun';w.look=`Earth is ${(o.R*149.598).toFixed(2)} million km from the Sun (${pe?'perihelion':'aphelion'}), about ${pe?'2.5 million km nearer than':'2.5 million km farther than'} the average.`;
+    w.more.push(pe?'It happens in the northern winter: the seasons come from the tilt of Earth\'s axis, not from the distance.':'It happens in the northern summer: the seasons come from the tilt, not the distance.');w.more.push('Good to a few hours.');w.link=['solar-system-lab.html','Solar System Lab'];break}
+  case 'bday':w.title='Your birthday';w.when=fDL(o.t,tz);w.look=`You turn ${o.age}: ${o.age} trips round the Sun. The Moon that day is ${pct(o.k)} lit.`;w.more.push('From the birthday saved in My Space; it stays on your phone.');w.link=['born.html','Your Space Birthday'];break}
+  return w}
+const badge=o=>o.here===true?['yes','Seen from here']:o.here===false?['no','Not from here']:o.kind==='new'?['all','Dark skies']:o.kind==='bday'?['all','Yours']:['all','Everywhere'];
+
+// ---- the wheel ----
+const LANE={full:.80,new:.80,solar:.685,lunar:.685,meteor:.685,opp:.57,elong:.57,conj:.57,season:.455,rise:.455,set:.455,peri:.455,aph:.455,bday:.455};
+function layout(M){const lanes={};for(const o of M.ev){o._a=SY.angleOf(o.t,M.y0,M.y1);const r=LANE[o.kind]||.5;(lanes[r]=lanes[r]||[]).push(o)}
+  for(const [r,arr] of Object.entries(lanes)){arr.sort((a,b)=>a._a-b._a);let last=-9,flip=0;for(const o of arr){let rr=+r;if((o._a-last)*rr<0.05){flip^=1;rr+=flip?-.045:.045}else flip=0;o._r=rr;last=o._a}}}
+const PC={mercury:'#d8c8b0',venus:'#fff3c4',mars:'#ff8a5c',jupiter:'#ffe0a8',saturn:'#f4d98e'};
+function glow(g,x,y,r,col,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col.replace('A',a));gr.addColorStop(1,col.replace('A',0));g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function icon(g,o,x,y,s){g.save();if(o.here===false)g.globalAlpha=.32;
+  switch(o.kind){
+  case 'full':{const k=o.sup?1.25:1;glow(g,x,y,s*3.2*k,'rgba(246,238,214,A)',.45);g.fillStyle='#f6eed6';g.beginPath();g.arc(x,y,s*k,0,7);g.fill();if(o.sup){g.strokeStyle='#e8c46a';g.lineWidth=s*.25;g.beginPath();g.arc(x,y,s*k+s*.45,0,7);g.stroke()}if(o.blue||o.sblue){g.strokeStyle='#8fc6ff';g.lineWidth=s*.22;g.beginPath();g.arc(x,y,s*k+s*(o.sup?.9:.45),0,7);g.stroke()}break}
+  case 'new':g.fillStyle='#0a0f1a';g.strokeStyle='#8a97a8';g.lineWidth=Math.max(1,s*.18);g.beginPath();g.arc(x,y,s*.85,0,7);g.fill();g.stroke();break;
+  case 'solar':glow(g,x,y,s*3.4,'rgba(232,196,106,A)',.7);g.fillStyle='#000';g.beginPath();g.arc(x,y,s*1.15,0,7);g.fill();g.strokeStyle='#ffe3a0';g.lineWidth=s*.3;g.stroke();break;
+  case 'lunar':glow(g,x,y,s*3,'rgba(214,96,60,A)',.6);g.fillStyle=o.ecl.type==='total'?'#b8432c':o.ecl.type==='partial'?'#c97a55':'#b9a48e';g.beginPath();g.arc(x,y,s*1.05,0,7);g.fill();break;
+  case 'meteor':{g.strokeStyle='#9ee7ff';g.lineCap='round';g.shadowColor='#9ee7ff';g.shadowBlur=s;for(const [dx,dy,l] of [[-.6,-.2,1.9],[.3,.5,1.5],[.7,-.6,1.2]]){g.lineWidth=s*.32;g.beginPath();g.moveTo(x+dx*s,y+dy*s);g.lineTo(x+dx*s-l*s,y+dy*s-l*s*.8);g.stroke()}g.fillStyle='#e9fbff';g.beginPath();g.arc(x-.6*s,y-.2*s,s*.35,0,7);g.fill();break}
+  case 'opp':{const c=PC[o.p];glow(g,x,y,s*3,c.length===7?hexA(c):c,.6);g.fillStyle=c;g.beginPath();g.arc(x,y,s*.95,0,7);g.fill();g.strokeStyle=c;g.lineWidth=s*.2;g.beginPath();if(o.p==='saturn')g.ellipse(x,y,s*1.9,s*.6,-.35,0,7);else g.arc(x,y,s*1.6,0,7);g.stroke();break}
+  case 'elong':{const c=PC[o.p];glow(g,x,y,s*2.6,hexA(c),.55);g.fillStyle=c;g.beginPath();g.arc(x,y,s*.75,0,7);g.fill();g.strokeStyle=c;g.lineWidth=s*.18;g.beginPath();g.arc(x,y,s*1.5,o.east?Math.PI*.6:-Math.PI*.4,o.east?Math.PI*1.4:Math.PI*.4);g.stroke();break}
+  case 'conj':{glow(g,x,y,s*2.8,'rgba(255,240,200,A)',.5);g.fillStyle=PC[o.p];g.beginPath();g.arc(x-s*.55,y,s*.62,0,7);g.fill();g.fillStyle=PC[o.q];g.beginPath();g.arc(x+s*.55,y,s*.62,0,7);g.fill();break}
+  case 'season':case 'peri':case 'aph':{glow(g,x,y,s*3,'rgba(232,196,106,A)',.55);g.fillStyle='#e8c46a';g.beginPath();g.arc(x,y,s*(o.kind==='season'?.8:.5),0,7);g.fill();if(o.kind==='season'){g.strokeStyle='#e8c46a';g.lineWidth=s*.2;for(let i=0;i<8;i++){const a=i*Math.PI/4;g.beginPath();g.moveTo(x+Math.cos(a)*s*1.15,y+Math.sin(a)*s*1.15);g.lineTo(x+Math.cos(a)*s*1.75,y+Math.sin(a)*s*1.75);g.stroke()}}else{g.strokeStyle='#e8c46a';g.lineWidth=s*.18;g.beginPath();g.arc(x,y,s*1.2,0,7);g.stroke()}break}
+  case 'rise':case 'set':{glow(g,x,y,s*3.2,'rgba(255,154,74,A)',.6);g.fillStyle='#ff9a4a';g.beginPath();g.arc(x,y+s*.3,s*1.05,Math.PI,0);g.fill();g.strokeStyle='#ffd1a0';g.lineWidth=s*.22;g.beginPath();g.moveTo(x-s*1.6,y+s*.4);g.lineTo(x+s*1.6,y+s*.4);g.stroke();break}
+  case 'bday':{glow(g,x,y,s*3,'rgba(255,158,203,A)',.55);g.fillStyle='#ff9ecb';g.beginPath();g.moveTo(x,y-s*1.4);g.quadraticCurveTo(x,y,x+s*1.4,y);g.quadraticCurveTo(x,y,x,y+s*1.4);g.quadraticCurveTo(x,y,x-s*1.4,y);g.quadraticCurveTo(x,y,x,y-s*1.4);g.fill();break}}
+  g.restore()}
+function hexA(c){const n=parseInt(c.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},A)`}
+function wheel(g,cx,cy,R,M,opt){const DISP='"Saira Condensed","Arial Narrow",sans-serif',SANS='"IBM Plex Sans",system-ui,sans-serif',A=t=>SY.angleOf(t,M.y0,M.y1),tz=M.tz;
+  g.save();const bg=g.createRadialGradient(cx,cy,R*.1,cx,cy,R);bg.addColorStop(0,'#12204a');bg.addColorStop(.6,'#0a1330');bg.addColorStop(1,'#060a18');g.fillStyle=bg;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
+  // faint fixed stars, the same each time
+  let sd=M.Y*7+1;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};g.fillStyle='rgba(231,237,243,.5)';for(let i=0;i<160;i++){const a=rnd()*7,r=Math.sqrt(rnd())*R*.88;g.globalAlpha=.15+rnd()*.5;g.fillRect(cx+Math.cos(a)*r,cy+Math.sin(a)*r,R/320+rnd()*R/260,R/320+rnd()*R/260)}g.globalAlpha=1;
+  // month band
+  const mt=m=>GP.fromLocal(tz,M.Y+Math.floor(m/12),m%12+1,1,0,0);
+  for(let m=0;m<12;m++){const a0=A(mt(m)),a1=A(mt(m+1));g.fillStyle=m%2?'#101a2c':'#15223a';g.beginPath();g.arc(cx,cy,R*.985,a0,a1);g.arc(cx,cy,R*.895,a1,a0,true);g.closePath();g.fill();
+    g.strokeStyle='rgba(232,196,106,.55)';g.lineWidth=Math.max(1,R/300);g.beginPath();g.moveTo(cx+Math.cos(a0)*R*.895,cy+Math.sin(a0)*R*.895);g.lineTo(cx+Math.cos(a0)*R*.985,cy+Math.sin(a0)*R*.985);g.stroke();
+    const am=(a0+a1)/2,down=Math.sin(am)>0.05;g.save();g.translate(cx+Math.cos(am)*R*.94,cy+Math.sin(am)*R*.94);g.rotate(down?am-Math.PI/2:am+Math.PI/2);g.fillStyle='#e7edf3';g.font=`600 ${Math.round(R*.052)}px ${DISP}`;g.textAlign='center';g.textBaseline='middle';
+    if('letterSpacing' in g)g.letterSpacing=Math.round(R*.006)+'px';g.fillText(MONTHS[m].slice(0,3).toUpperCase(),0,0);g.restore()}
+  // day ticks
+  g.strokeStyle='rgba(138,151,168,.35)';g.lineWidth=Math.max(.5,R/700);const nd=M.days.length;for(let i=0;i<nd;i++){const a=-Math.PI/2+i/nd*2*Math.PI;g.beginPath();g.moveTo(cx+Math.cos(a)*R*.88,cy+Math.sin(a)*R*.88);g.lineTo(cx+Math.cos(a)*R*.895,cy+Math.sin(a)*R*.895);g.stroke()}
+  // lane guides
+  g.setLineDash([R/90,R/45]);g.strokeStyle='rgba(158,231,255,.10)';for(const r of [.80,.685,.57,.455]){g.beginPath();g.arc(cx,cy,R*r,0,7);g.stroke()}g.setLineDash([]);
+  // daylight ring
+  const lo=Math.min(...M.days),hi=Math.max(...M.days),c0=[29,43,94],c1=[232,196,106];
+  for(let i=0;i<nd;i++){const f=hi-lo>0.05?(M.days[i]-lo)/(hi-lo):.5,c=c0.map((v,j)=>Math.round(v+(c1[j]-v)*f)),a0=-Math.PI/2+i/nd*2*Math.PI,a1=-Math.PI/2+(i+1.08)/nd*2*Math.PI;g.fillStyle=`rgb(${c})`;g.beginPath();g.arc(cx,cy,R*.385,a0,a1);g.arc(cx,cy,R*.34,a1,a0,true);g.closePath();g.fill()}
+  // today
+  const now=opt.now;if(now>=M.y0&&now<M.y1){const a=A(now);g.strokeStyle='rgba(158,231,255,.75)';g.lineWidth=Math.max(1,R/260);g.beginPath();g.moveTo(cx+Math.cos(a)*R*.34,cy+Math.sin(a)*R*.34);g.lineTo(cx+Math.cos(a)*R*.88,cy+Math.sin(a)*R*.88);g.stroke();
+    g.fillStyle='#9ee7ff';g.beginPath();g.arc(cx+Math.cos(a)*R*.88,cy+Math.sin(a)*R*.88,R*.014,0,7);g.fill()}
+  // selected: a spoke
+  const sel=opt.sel&&M.ev.find(o=>o.id===opt.sel);if(sel){const a=sel._a;g.strokeStyle='rgba(232,196,106,.55)';g.lineWidth=Math.max(1,R/320);g.beginPath();g.moveTo(cx+Math.cos(a)*R*.39,cy+Math.sin(a)*R*.39);g.lineTo(cx+Math.cos(a)*R*.88,cy+Math.sin(a)*R*.88);g.stroke()}
+  // events, faded ones first
+  const s=R*.024,order=M.ev.slice().sort((a,b)=>(a.here===false)-(b.here===false)).reverse();
+  for(const o of order){const x=cx+Math.cos(o._a)*R*o._r,y=cy+Math.sin(o._a)*R*o._r;icon(g,o,x,y,s);if(starred(o.id)){g.fillStyle='#e8c46a';g.font=`700 ${Math.round(s*1.6)}px ${SANS}`;g.textAlign='center';g.fillText('★',x+s*1.6,y-s*1.2)}}
+  if(sel){const x=cx+Math.cos(sel._a)*R*sel._r,y=cy+Math.sin(sel._a)*R*sel._r;g.strokeStyle='#ffffff';g.lineWidth=Math.max(1.5,R/200);g.beginPath();g.arc(x,y,s*2.3,0,7);g.stroke()}
+  // centre
+  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#e8c46a';g.font=`600 ${Math.round(R*.045)}px ${DISP}`;if('letterSpacing' in g)g.letterSpacing=Math.round(R*.008)+'px';g.fillText(opt.poster?'THE SKY OF':'YOUR SKY',cx,cy-R*.13);if('letterSpacing' in g)g.letterSpacing='0px';
+  g.fillStyle='#f6ecd4';g.font=`700 ${Math.round(R*.2)}px ${DISP}`;g.fillText(String(M.Y),cx,cy+R*.06);
+  g.fillStyle='#aeb9c6';g.font=`400 ${Math.round(R*.04)}px ${SANS}`;let pl=M.place;while(g.measureText(pl).width>R*.56&&pl.length>4)pl=pl.slice(0,-2);if(pl!==M.place)pl+='…';g.fillText(pl,cx,cy+R*.135);
+  const seen=M.ev.filter(o=>o.here===true).length;g.fillStyle='#8a97a8';g.font=`400 ${Math.round(R*.032)}px ${SANS}`;g.fillText(`${seen} sights seen from here`,cx,cy+R*.19);
+  g.restore()}
+
+// ---- screen wheel ----
+const cv=$('wheel');let CUR=null,SEL=null,raf=0;
+function sizeCanvas(){const r=Math.min(2.5,devicePixelRatio||1),w=cv.clientWidth||320;cv.width=Math.round(w*r);cv.height=Math.round(w*r);const g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);return [g,w]}
+function drawWheel(){raf=0;if(!CUR)return;const [g,w]=sizeCanvas();g.clearRect(0,0,w,w);wheel(g,w/2,w/2,w/2-1,CUR,{sel:SEL,now:Date.now()})}
+const soon=()=>{if(!raf)raf=requestAnimationFrame(drawWheel)};
+cv.addEventListener('click',e=>{if(!CUR)return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,R=b.width/2-1;let best=null,bd=1e9;
+  for(const o of CUR.ev){const ox=b.width/2+Math.cos(o._a)*R*o._r,oy=b.width/2+Math.sin(o._a)*R*o._r,d=Math.hypot(ox-x,oy-y);if(d<bd){bd=d;best=o}}if(best&&bd<Math.max(18,R*.07))select(best.id,false)});
+if('ResizeObserver' in window)new ResizeObserver(soon).observe(cv);else addEventListener('resize',soon);
+
+// ---- details ----
+function select(id,scroll){SEL=id;const o=CUR.ev.find(x=>x.id===id);if(!o)return;const w=info(o,CUR),[bc,bt]=badge(o),i=CUR.ev.indexOf(o);
+  $('det').innerHTML=`<p class="sub" style="margin:0">${SHORT[o.kind]} · ${i+1} of ${CUR.ev.length}</p><h3>${w.title}</h3><p class="when">${gpEsc(w.when)}</p><p><span class="badge ${bc}">${bt}</span></p><p class="look">${w.look}</p>${w.more.length?'<ul>'+w.more.map(m=>`<li>${m}</li>`).join('')+'</ul>':''}${w.link?`<p style="margin:0"><a href="${w.link[0]}">${gpEsc(w.link[1])} →</a></p>`:''}
+  <div class="nav"><button type="button" id="dPrev">◀ Earlier</button><button type="button" id="dNext">Later ▶</button><button type="button" id="dStar" aria-pressed="${starred(o.id)}">${starred(o.id)?'★ Marked':'☆ Mark to watch'}</button></div>`;
+  $('dPrev').onclick=()=>select(CUR.ev[(i-1+CUR.ev.length)%CUR.ev.length].id,false);$('dNext').onclick=()=>select(CUR.ev[(i+1)%CUR.ev.length].id,false);
+  $('dStar').onclick=()=>{STORE.star=starred(o.id)?STORE.star.filter(s=>s!==o.id):[...STORE.star,o.id].slice(-300);saveStore();select(o.id,false);list()};
+  document.querySelectorAll('.ev').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));soon();
+  if(scroll)$('wheel-h').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+
+// ---- month-by-month list: the wheel in words ----
+function list(){const M=CUR,only=$('onlyHere').checked,by=Array.from({length:12},()=>[]);
+  for(const o of M.ev){if(only&&o.here===false)continue;by[GP.parts(M.tz,o.t).m-1].push(o)}
+  $('months').innerHTML=by.map((arr,m)=>`<section class="mon" aria-labelledby="m${m}"><h3 id="m${m}">${MONTHS[m]} ${M.Y}</h3>${arr.length?'<ul>'+arr.map(o=>{const w=info(o,M),[,bt]=badge(o),p=GP.parts(M.tz,o.t);
+    return `<li><button type="button" class="ev${o.here===false?' off':''}" data-id="${o.id}" aria-current="${o.id===SEL}"><span class="d">${p.d} ${MONTHS[m].slice(0,3)}</span><i class="ic ${o.kind}" aria-hidden="true"></i><span class="t">${w.title.replace(/<[^>]+>/g,'')}${starred(o.id)?' <span class="st" aria-label="marked">★</span>':''}<small>${bt}${o.kind==='bday'?'':' · '+(o.best&&o.here&&['elong','conj','opp','meteor'].includes(o.kind)?'look at '+fT(o.best.t,M.tz):o.kind==='meteor'?'night before':fT(o.t,M.tz))}</small></span></button></li>`}).join('')+'</ul>':'<p class="sub">Nothing to see from here this month.</p>'}</section>`).join('');
+  document.querySelectorAll('.ev').forEach(b=>b.onclick=()=>select(b.dataset.id,true))}
+$('onlyHere').addEventListener('change',list);
+
+// ---- next up: the nearest coming sight, from the year it falls in ----
+let NEXT=null;
+function findNext(){const c=CITIES[+$('city').value],now=Date.now(),y=new Date(now).getFullYear();NEXT=null;
+  for(const Y of [y,y+1]){if(!YEARS.includes(Y)&&Y!==y)continue;const M=model(Y,c),o=M.ev.find(o=>o.t>now&&o.here!==false&&!(o.ecl&&o.ecl.graze));if(o){NEXT={o,M};break}}tick()}
+function tick(){if(!NEXT){$('nextCd').textContent='—';$('nextWhat').textContent='Nothing coming up in the years this page covers.';$('nextGo').hidden=true;return}
+  const {o,M}=NEXT;let d=Math.max(0,o.t-Date.now());if(d===0){findNext();return}const dd=Math.floor(d/DAY),h=Math.floor(d%DAY/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3),p=n=>String(n).padStart(2,'0');
+  $('nextCd').innerHTML=dd>0?`${dd}<small>d</small>${p(h)}<small>h</small>${p(m)}<small>m</small>`:`${p(h)}<small>h</small>${p(m)}<small>m</small>${p(s)}<small>s</small>`;
+  const w=info(o,M);$('nextWhat').innerHTML=`<b>${w.title}</b> · ${gpEsc(w.when)}. ${o.here===true?'Seen from '+gpEsc(M.place)+'.':''}`;$('nextGo').hidden=false}
+$('nextGo').addEventListener('click',()=>{if(!NEXT)return;if(+$('year').value!==NEXT.M.Y&&YEARS.includes(NEXT.M.Y)){$('year').value=String(NEXT.M.Y);render()}select(NEXT.o.id,true)});
+setInterval(tick,1000);
+
+// ---- render ----
+function render(){const c=CITIES[+$('city').value],Y=+$('year').value;CUR=model(Y,c);
+  if(!SEL||!CUR.ev.some(o=>o.id===SEL)){const now=Date.now(),o=CUR.ev.find(o=>o.t>now&&o.here!==false)||CUR.ev.find(o=>o.kind==='rise')||CUR.ev[0];SEL=o&&o.id}
+  list();if(SEL)select(SEL,false);soon();
+  const seen=CUR.ev.filter(o=>o.here===true),cnt=k=>seen.filter(o=>o.kind===k).length;
+  cv.setAttribute('aria-label',`Year wheel for ${CUR.Y} over ${CUR.place}: ${CUR.ev.length} events round twelve months, ${seen.length} of them seen from here, including ${cnt('full')} full Moons, ${cnt('solar')+cnt('lunar')} eclipses, ${cnt('meteor')} meteor showers and ${cnt('opp')+cnt('elong')+cnt('conj')} planet sights. The month-by-month list below gives every one in words.`)}
+$('city').addEventListener('change',()=>{$('placeTxt').hidden=true;SEL=null;render();findNext()});
+$('year').addEventListener('change',()=>{SEL=null;render()});
+
+// ---- poster: 1080 × 1350, made on the phone ----
+function highlight(M){const seen=M.ev.filter(o=>o.here===true);const pick=seen.find(o=>o.kind==='solar')||seen.find(o=>o.kind==='lunar'&&o.ecl.type!=='penumbral')||seen.find(o=>o.kind==='opp'&&o.p==='mars')||seen.find(o=>o.kind==='full'&&o.biggest)||seen.find(o=>o.kind==='meteor'&&o.k<0.3)||seen[0];return pick}
+function poster(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),M=CUR,DISP='"Saira Condensed","Arial Narrow",sans-serif',SANS='"IBM Plex Sans",system-ui,sans-serif';
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0c1838');bg.addColorStop(1,'#03060f');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  let sd=M.Y;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};for(let i=0;i<420;i++){g.fillStyle=`rgba(246,236,212,${r()*.3})`;g.fillRect(r()*W,r()*H,1.4,1.4)}
+  g.strokeStyle='#d9b45a';g.globalAlpha=.85;g.lineWidth=3;g.strokeRect(30,30,W-60,H-60);g.lineWidth=1;g.strokeRect(42,42,W-84,H-84);g.globalAlpha=1;
+  g.textAlign='center';g.fillStyle='#cbb889';g.font=`600 22px ${DISP}`;if('letterSpacing' in g)g.letterSpacing='7px';g.fillText('A SKY YEAR FROM GOLAPADA',W/2,100);if('letterSpacing' in g)g.letterSpacing='0px';
+  let t=`${M.Y} over ${M.place}`,px=72;do{g.font=`700 ${px}px ${DISP}`;px-=2}while(g.measureText(t).width>W-180&&px>30);g.fillStyle='#f6ecd4';g.fillText(t,W/2,168);
+  g.font=`400 22px ${SANS}`;g.fillStyle='#cbb889';g.fillText(`${Math.abs(M.lat).toFixed(2)}° ${M.lat>=0?'N':'S'} · ${Math.abs(M.lon).toFixed(2)}° ${M.lon>=0?'E':'W'} · times in ${M.tz}`,W/2,208);
+  wheel(g,W/2,660,405,M,{sel:null,now:-1,poster:true});
+  const seen=M.ev.filter(o=>o.here===true&&!(o.ecl&&o.ecl.graze)),n=k=>seen.filter(o=>o.kind===k).length,lines=[],rise=M.ev.find(o=>o.kind==='rise');
+  if(rise)lines.push(`First sunrise: ${fD(rise.t,M.tz)}, ${fT(rise.t,M.tz)}, in the ${dir(rise.az)}`);
+  lines.push(`Seen from here: ${n('full')} full Moons · ${n('solar')+n('lunar')} eclipse${n('solar')+n('lunar')===1?'':'s'} · ${n('meteor')} meteor showers · ${n('opp')+n('elong')+n('conj')} planet sights`);
+  const h=highlight(M);if(h){const w=info(h,M);lines.push(`Don't miss: ${w.title.replace(/<[^>]+>/g,'')}, ${fD(h.t,M.tz)}`)}
+  g.font=`400 27px ${SANS}`;g.fillStyle='#f6ecd4';let y=1125;for(const l of lines){g.fillText(l,W/2,y,W-170);y+=40}
+  g.font=`400 15px ${SANS}`;g.fillStyle='#cbb889';g.globalAlpha=.85;g.fillText('golapada · Moon: ELP-2000/82 (Meeus) · planets: JPL approximate elements · eclipses: Meeus, NASA elements · Sun: NOAA',W/2,H-62);g.globalAlpha=1;
+  return c}
+$('bPoster').addEventListener('click',()=>{const c=poster();c.toBlob(b=>{if(!b){$('msg').textContent='This browser could not make the picture.';return}const name=`golapada-sky-year-${CUR.Y}.png`;
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('msg').textContent=`Saved ${name}.`},'image/png')});
+
+// ---- calendar file ----
+function icsItems(M,only){const out=[];for(const o of M.ev){if(o.kind==='bday')continue;const sight=o.here===true&&!(o.ecl&&o.ecl.graze),always=['season','new','peri','aph'].includes(o.kind);if(!sight&&!always)continue;if(only&&!starred(o.id))continue;
+  const w=info(o,M),txt=s=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  let a=o.t,b=o.t+30*6e4;if(o.kind==='solar'){a=o.loc.begin;b=o.loc.end}else if(o.kind==='lunar'){a=o.loc.a;b=o.loc.b}else if(o.kind==='meteor'){a=o.t-3600e3;b=o.t+3600e3}else if(['season','peri','aph','new'].includes(o.kind))b=o.t+15*6e4;
+  out.push({uid:`${o.id}@golapada-sky-year`,start:a,end:b,title:txt(w.title),desc:txt([w.when,w.look,...w.more].join('\n'))+`\nWorked out for ${M.place} by Golapada (Your Sky Year).`,url:w.link?SITE+w.link[0]:''})}return out}
+$('bIcs').addEventListener('click',()=>{const only=$('onlyStar').checked,items=icsItems(CUR,only);if(!items.length){$('msg').textContent=only?'You have not marked any events in this year yet: tap one, then Mark to watch.':'No events to add.';return}
+  const txt=SY.ics(items,`Sky ${CUR.Y} · ${CUR.place}`,Date.now()),name=`golapada-sky-${CUR.Y}.ics`,u=URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('msg').textContent=`Saved ${name} with ${items.length} events. Open it to add them to your calendar.`});
+
+// ---- checks on fixed inputs ----
+function checks(){const rows=[],ok=(c,e,v,p)=>rows.push([c,e,v,!!p]),U=(y,m,d,h,mi,s=0)=>Date.UTC(y,m-1,d,h,mi,s),mins=(a,b)=>Math.abs(a-b)/6e4,ut=t=>new Date(t).toISOString().slice(0,16).replace('T',' ')+' UT';
+  const M=SY.year(2027,28.61,77.21,'Asia/Kolkata',null),E=k=>M.ev.filter(o=>o.kind===k);
+  [['March equinox 2027',0,U(2027,3,20,20,25)],['June solstice 2027',1,U(2027,6,21,14,11)],['September equinox 2027',2,U(2027,9,23,6,2)],['December solstice 2027',3,U(2027,12,22,2,42)]].forEach(([n,i,t])=>{const v=SY.season(2027,i);ok(`${n} (U.S. Naval Observatory)`,ut(t),ut(v),mins(v,t)<=3)});
+  const so=E('solar'),tot=so.find(o=>o.ecl.type==='total'),ann=so.find(o=>o.ecl.type==='annular');
+  ok('Total eclipse of the Sun, 2 Aug 2027 (NASA: greatest 10:07:49 TD = about 10:06:37 UT)','total, 2027-08-02 10:06 UT ± 5 min',tot?`${tot.ecl.type}, ${ut(tot.ecl.t)}`:'not found',tot&&mins(tot.ecl.t,U(2027,8,2,10,6,37))<=5);
+  ok('Annular eclipse of the Sun, 6 Feb 2027 (NASA: 16:00:47 TD)','annular, 2027-02-06 15:59 UT ± 5 min',ann?`${ann.ecl.type}, ${ut(ann.ecl.t)}`:'not found',ann&&mins(ann.ecl.t,U(2027,2,6,15,59,35))<=5);
+  const lu=E('lunar').map(o=>`${new Date(o.ecl.t).toISOString().slice(5,10)} ${o.ecl.type}`).join(', ');ok('Eclipses of the Moon in 2027 (NASA: 20 Feb, 18 Jul, 17 Aug, all penumbral)','02-20, 07-18, 08-17 penumbral',lu,lu==='02-20 penumbral, 07-18 penumbral, 08-17 penumbral');
+  const M8=SY.year(2028,28.61,77.21,'Asia/Kolkata',null),l8=M8.ev.filter(o=>o.kind==='lunar'||o.kind==='solar').map(o=>`${new Date(o.ecl.t).toISOString().slice(5,10)} ${o.ecl.type}`).join(', ');
+  ok('Eclipses in 2028 (NASA: 12 Jan partial, 26 Jan annular, 6 Jul partial, 22 Jul total, 31 Dec total)','01-12 partial, 01-26 annular, 07-06 partial, 07-22 total, 12-31 total',l8,l8==='01-12 partial, 01-26 annular, 07-06 partial, 07-22 total, 12-31 total');
+  const ecl=tot&&tot.ecl,toS=t=>{const p=GP.parts('Africa/Cairo',t);return p.h*3600+p.mi*60+p.s};
+  if(ecl){const lx=SY.solarLocal(ecl,25.687,32.639),lt=SY.solarLocal(ecl,25.687,32.639,true),pub=13*3600+5*60+26;
+    ok('Luxor, 2 Aug 2027: greatest eclipse and totality, NASA elements (Eclipse Lab: 13:05:26 local, 6 min 22 s)','13:05:26 ± 30 s, 6:22 ± 15 s',`${fmt(lx.max,'Africa/Cairo',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}, ${Math.floor(lx.dur/60)}:${String(Math.round(lx.dur%60)).padStart(2,'0')}`,Math.abs(toS(lx.max)-pub)<=30&&Math.abs(lx.dur-382)<=15&&lx.central==='total');
+    ok('Luxor again, by the page\'s own Sun-and-Moon method instead','within 2 min of NASA\'s, total',`${Math.round(Math.abs(lt.max-lx.max)/1000)} s apart, ${lt.central||'not total'}`,Math.abs(lt.max-lx.max)<=120e3&&lt.central==='total');
+    const ld=SY.solarLocal(ecl,51.507,-0.128),ldt=SY.solarLocal(ecl,51.507,-0.128,true);ok('London, 2 Aug 2027: Sun covered (Eclipse Lab: 41.92%)','41.9% ± 1.5 (NASA elements), ± 3 (own method)',`${(ld.obs*100).toFixed(2)}%, own method ${(ldt.obs*100).toFixed(1)}%`,Math.abs(ld.obs*100-41.92)<=1.5&&Math.abs(ldt.obs*100-41.92)<=3);
+    const dl=tot.loc;ok('Delhi, 2 Aug 2027: a small partial eclipse late in the afternoon (Eclipse Lab: about 8% at about 16:29 IST)','about 8% at 16:29 ± 3 min',`${(dl.obs*100).toFixed(1)}% at ${fmt(dl.max,'Asia/Kolkata',{hour:'2-digit',minute:'2-digit',hour12:false})}`,tot.here&&Math.abs(dl.obs*100-8)<=1.5&&mins(dl.max,U(2027,8,2,10,59))<=3)}
+  const fu=E('full'),fm=fu[0];ok('Full Moons in 2027, and the first (Star Walk: 22 Jan 12:17 UT)','12 full Moons; 22 Jan 12:17 UT ± 3 min',`${fu.length}; ${fm?ut(fm.t):''}`,fu.length===12&&fm&&mins(fm.t,U(2027,1,22,12,17))<=3);
+  const PUB=['Pausha','Magha','Phalguna','Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartika','Margashirsha'],got=fu.map(o=>o.purnima),hit=got.filter((n,i)=>n===PUB[i]).length;
+  ok('Purnima names of 2027, in order (Drik Panchang, PanchangBodh: Pausha … Guru Purnima in Ashadha on 18 Jul … Margashirsha)','12 of 12 match',`${hit} of 12: ${got.join(', ')}`,hit===12);
+  const nm=fu.map(o=>o.name).join(', ');ok('Full Moon names of 2027 (Star Walk: Wolf, Snow, Worm, Pink, Flower, Strawberry, Buck, Sturgeon, Harvest, Hunter’s, Beaver, Cold)','the same twelve',nm,nm==='Wolf, Snow, Worm, Pink, Flower, Strawberry, Buck, Sturgeon, Harvest, Hunter’s, Beaver, Cold');
+  const big=fu.find(o=>o.biggest),sm=fu.find(o=>o.smallest),sb=fu.find(o=>o.sblue);ok('Nearest and farthest full Moons, seasonal Blue Moon (Star Walk: supermoon 22 Jan, micromoon 18 Jul, Blue Moon 20 May)','01-22, 07-18, 05-20',[big,sm,sb].map(o=>o?new Date(o.t).toISOString().slice(5,10):'none').join(', '),big&&sm&&sb&&new Date(big.t).getUTCDate()===22&&new Date(sm.t).getUTCDate()===18&&new Date(sb.t).getUTCDate()===20);
+  const op=E('opp'),od=p=>{const o=op.find(x=>x.p===p);return o?o.t:null},near=(t,y,m,d)=>t!=null&&Math.abs(t-U(y,m,d,12,0))<=1.5*DAY;
+  ok('Oppositions in 2027 (Star Walk: Jupiter 11 Feb, Mars 19 Feb, Saturn 18 Oct)','each within a day',['jupiter','mars','saturn'].map(p=>od(p)?ut(od(p)):p+' missing').join('; '),near(od('jupiter'),2027,2,11)&&near(od('mars'),2027,2,19)&&near(od('saturn'),2027,10,18));
+  const el=E('elong'),ve=el.find(o=>o.p==='venus'),me=el.find(o=>o.p==='mercury'&&new Date(o.t).getUTCMonth()===2);
+  ok('Greatest elongations (Star Walk: Venus 3 Jan, 47°; Mercury 17 Mar, 27.6°)','within a day and 0.3°',`Venus ${ve?ut(ve.t)+', '+ve.el.toFixed(1)+'°':'missing'}; Mercury ${me?ut(me.t)+', '+me.el.toFixed(1)+'°':'missing'}`,ve&&me&&near(ve.t,2027,1,3)&&Math.abs(ve.el-47)<=0.5&&near(me.t,2027,3,17)&&Math.abs(me.el-27.6)<=0.3);
+  const cj=E('conj'),vs=cj.find(o=>o.p==='venus'&&o.q==='saturn'),vm=cj.find(o=>o.p==='venus'&&o.q==='mars');
+  ok('Close pairs (Star Walk: Venus and Saturn 7 May, 0.6°; Venus and Mars 25 Nov)','within a day; 0.6° ± 0.15',`Venus–Saturn ${vs?ut(vs.t)+', '+vs.sep.toFixed(2)+'°':'missing'}; Venus–Mars ${vm?ut(vm.t)+', '+vm.sep.toFixed(2)+'°':'missing'}`,vs&&vm&&near(vs.t,2027,5,7)&&Math.abs(vs.sep-0.6)<=0.15&&near(vm.t,2027,11,25));
+  const pe=E('meteor').find(o=>o.sh[0]==='PER'),pw=pe&&info(pe,M).when;ok('Perseids 2027 (Star Walk, IMO: night of 12–13 August)','night of 12–13 Aug',pw||'missing',pw&&pw.startsWith('Night of 12–13 Aug'));
+  const ri=E('rise')[0];ok('First sunrise of 2027 in Delhi (U.S. Naval Observatory: 07:14 IST), and its direction','07:14 ± 2 min, east-south-east',ri?`${fmt(ri.t,'Asia/Kolkata',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}, ${dir(ri.az)} (${ri.az.toFixed(1)}°)`:'missing',ri&&mins(ri.t,U(2027,1,1,1,44))<=2&&dir(ri.az)==='east-south-east');
+  const ph=E('peri')[0],ap=E('aph')[0];ok('Earth nearest and farthest from the Sun, 2027 (U.S. Naval Observatory: 3 Jan 02:33 UT, 5 Jul 05:06 UT)','each within 6 h',`${ph?ut(ph.t):'?'}; ${ap?ut(ap.t):'?'}`,ph&&ap&&mins(ph.t,U(2027,1,3,2,33))<=360&&mins(ap.t,U(2027,7,5,5,6))<=360);
+  const a0=SY.angleOf(U(2027,1,1,0,0),U(2027,1,1,0,0),U(2028,1,1,0,0)),a1=SY.angleOf(U(2027,7,2,12,0),U(2027,1,1,0,0),U(2028,1,1,0,0));
+  ok('Wheel: 1 January at the top, 2 July at the bottom','−90° and +90°',`${(a0/D).toFixed(1)}°, ${(a1/D).toFixed(1)}°`,Math.abs(a0/D+90)<0.01&&Math.abs(a1/D-90)<0.6);
+  const txt=SY.ics([{uid:'t@x',start:U(2027,8,2,10,0),end:U(2027,8,2,11,0),title:'Test, with; commas',desc:'पूर्णिमा '.repeat(20),url:''}],'Test',U(2027,1,1,0,0)),ls=txt.split('\r\n'),enc=new TextEncoder();
+  const unf=txt.replace(/\r\n /g,''),longest=Math.max(...ls.map(l=>enc.encode(l).length));
+  ok('Calendar file: lines of at most 75 bytes, CRLF endings, UTC times, text survives folding','≤ 75 bytes; DTSTART:20270802T100000Z; text intact',`longest ${longest} bytes; ${(unf.match(/DTSTART:\S+/)||['?'])[0]}`,longest<=75&&!/[^\r]\n/.test(txt)&&unf.includes('DTSTART:20270802T100000Z')&&unf.includes('SUMMARY:Test\\, with\\; commas')&&unf.includes('पूर्णिमा '.repeat(20).trim()));
+  const s1=SY.readStore('{"v":1,"star":["full-20270122","<x>",5]}'),s2=SY.readStore('not json'),s3=SY.readStore(JSON.stringify({v:1,star:Array.from({length:400},(_,i)=>'new-'+i)}));
+  ok('Storage: bad entries dropped, junk ignored, at most 300 marks','1, 0, 300',`${s1.star.length}, ${s2.star.length}, ${s3.star.length}`,s1.star.length===1&&s2.star.length===0&&s3.star.length===300);
+  return rows}
+(()=>{const tb=document.querySelector('#yearchk tbody');let rows;try{rows=checks()}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+  tb.innerHTML=rows.map(([c,e,v,p])=>`<tr><td>${gpEsc(c)}</td><td>${gpEsc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${gpEsc(v)}</td></tr>`).join('')})();
+
+// ---- go ----
+render();findNext();
+const fontsIn=document.fonts?Promise.all(['600 20px "Saira Condensed"','700 60px "Saira Condensed"','400 20px "IBM Plex Sans"'].map(f=>document.fonts.load(f).catch(()=>null))).catch(()=>null):Promise.resolve();
+fontsIn.then(soon);
+})();
+</script>

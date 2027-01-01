@@ -1,0 +1,530 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Make Your Own Sundial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style id="pageSize">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+/* Layout: a real sundial made for your own place. First a live horizontal dial for your latitude with the gnomon's shadow
+   where it falls right now, today's path of its tip, a time slider and a date slider. Then why the sundial and the phone
+   disagree (equation of time + longitude + daylight saving) as a year chart with today marked. Then the print sheets
+   (horizontal dial or the simpler equatorial one, A4 or US Letter): dial, gnomon to cut and fold, assembly steps, a
+   correction table for the 1st and 15th of each month. Then the giant sundial at Jaipur. Dark on screen; the sheets
+   print white. Everything is worked out on the phone. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--sun:#ffd27a;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 4px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+.warn{border-left-color:var(--bad)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input[type=number]{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--gold);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}@media (max-width:560px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child{grid-column:1/-1}}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button.sm{min-height:40px;padding:5px 11px;font-size:13.5px}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:6px;padding:8px 12px 10px;margin:0;min-width:0}legend{font-size:12.5px;color:var(--dim);padding:0 4px}
+.opt{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14.5px;color:var(--ink)}.opt input{width:20px;height:20px;accent-color:var(--gold);margin:0;flex:none}
+.opt.off{color:var(--dim)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#dial{display:block;width:100%;max-width:560px;aspect-ratio:1/1;height:auto;margin:0 auto;background:radial-gradient(90% 90% at 50% 55%,#1a2230,#0b1017 75%);border-radius:8px}
+#chart{display:block;width:100%;height:240px;background:#070b12;border-radius:6px}
+.big{font:700 clamp(26px,5.5vw,40px)/1.05 var(--display);font-variant-numeric:tabular-nums;margin:6px 0 4px;overflow-wrap:anywhere}
+.big small{display:block;font:500 14px var(--body);color:var(--dim);margin-top:4px}
+.hero{font-size:16.5px;color:var(--ink);background:linear-gradient(90deg,#1c1709,#0e1420);border:1px solid #57461b;border-radius:8px;padding:12px 14px;margin:10px 0 0}
+.hero b{color:var(--sun)}
+dl.parts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:10px 0 0;font-size:14px}dl.parts dt{color:#c3ccd6}dl.parts dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+dl.parts .tot{border-top:1px solid var(--line);padding-top:4px;color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--dim);margin:6px 0 0}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+/* the print sheets: previews on screen, white paper when printed */
+#sheets{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.pg{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:12px;color:var(--ink);min-width:0}
+.pg .pgk{font:600 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.pg svg.sv{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;color:var(--ink)}
+.pg h3{margin-top:4px}
+ol.steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:14px 64px minmax(0,1fr);gap:8px;align-items:start;font-size:13.5px;color:#d6dde5;min-width:0}
+ol.steps li::before{content:counter(s);grid-column:1;grid-row:1;font:700 14px var(--display);color:var(--gold)}
+ol.steps svg{grid-column:2;grid-row:1;width:64px;height:48px;color:var(--ink)}ol.steps span{grid-column:3;grid-row:1}
+.pg table{font-size:13px}.pg td,.pg th{padding:4px 6px}
+.yantra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:14px;align-items:start}@media (max-width:640px){.yantra{grid-template-columns:minmax(0,1fr)}}
+.yantra svg{width:100%;height:auto;color:var(--ink)}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  body>*:not(.wrap){display:none!important}
+  .wrap{display:block;padding:0;max-width:none}
+  .wrap>*:not(main){display:none!important}main>*:not(#printSec){display:none!important}
+  #printSec{background:#fff;border:0;padding:0}#printSec>*:not(#sheets){display:none!important}
+  #sheets{display:block;margin:0}
+  .pg{background:#fff;border:0;border-radius:0;padding:0;color:#000;break-after:page;page-break-after:always}
+  .pg:last-child{break-after:auto;page-break-after:auto}
+  .pg .pgk{display:none}
+  .pg svg.sv{width:var(--w);height:var(--h);max-width:none;margin:0;color:#000}
+  .pg h3,.pg p,.pg li,.pg span,.pg td,.pg th{color:#000!important}
+  .pg td,.pg th{border-bottom:1px solid #999}
+  ol.steps li::before{color:#000}ol.steps svg{color:#000}
+  ol.steps{grid-template-columns:1fr 1fr}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Make Your Own Sundial</div>
+  <h1>Make Your Own Sundial</h1>
+  <p>A real sundial, worked out for your own town, that you can print, cut, fold and set in the Sun. First watch it live: the shadow of its pointer where it falls right now, and the path it takes across today. Then see why a sundial and a phone never quite agree, and by how much on any day of the year.</p>
+</header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">A sundial tells the time from a shadow. This page works out a real one for your own town: watch its shadow move, then print it, cut it out and set it in the Sun.</p><p class="gs-try"><b>Try this first:</b> Press <b>Play the day</b> and watch the shadow sweep round the dial. Then scroll down and press <b>Print the sheets</b>.</p><ul><li>The triangle on the dial must lean at the same angle as your latitude, so its edge points along Earth's axis.</li><li>A sundial shows the Sun's own time. Your phone shows the time for a whole zone, so the two can differ by many minutes.</li><li>The giant stone sundial at Jaipur, built almost 300 years ago, works in exactly the same way as your paper one.</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+<main style="display:contents">
+<section class="card" aria-labelledby="live-h">
+  <h2 id="live-h">Your sundial, live</h2>
+  <div class="grid3">
+    <label class="f" for="city">Your place<select id="city"></select></label>
+    <label class="f" for="lat">Latitude (° north +, south −)<input type="number" id="lat" min="-89" max="89" step="0.01" inputmode="decimal"></label>
+    <label class="f" for="lon">Longitude (° east +, west −)<input type="number" id="lon" min="-180" max="180" step="0.01" inputmode="decimal"></label>
+  </div>
+  <p class="sub" id="placeTxt" hidden style="margin:6px 0 0"></p>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <canvas id="dial" role="img" aria-label="The sundial"></canvas>
+      <p class="sub" style="margin:6px 0 0">Seen from above, with <span id="upWord">north</span> at the top. The dark wedge is the shadow of the gnomon (the triangle that stands on the dial). Its long edge is the reading. The dotted curve is where the tip of the shadow travels today.</p>
+    </div>
+    <div>
+      <p class="big" id="readTxt" aria-live="off"></p>
+      <p class="sr" id="say" aria-live="polite"></p>
+      <label class="f" for="tm" style="margin-top:8px"><span>Time on the clock: <b id="tmTxt" style="color:var(--ink)"></b></span><input type="range" id="tm" min="0" max="1439" step="1"></label>
+      <label class="f" for="dy" style="margin-top:6px"><span>Day of the year: <b id="dyTxt" style="color:var(--ink)"></b></span><input type="range" id="dy" min="0" max="364" step="1"></label>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="sm" id="nowBtn" aria-pressed="true">Now</button>
+        <button type="button" class="sm" id="playBtn" aria-pressed="false">Play the day</button>
+        <button type="button" class="sm" id="juneBtn">Longest day</button>
+        <button type="button" class="sm" id="decBtn">Shortest day</button>
+      </div>
+      <p class="note" id="sunTxt"></p>
+      <p class="note warn" id="latWarn" hidden></p>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="why-h">
+  <h2 id="why-h">Why the sundial and your phone disagree</h2>
+  <p class="hero" id="todayHero"></p>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <canvas id="chart" role="img" aria-label="Sundial correction through the year"></canvas>
+      <div class="key"><span><i style="background:#e8c46a"></i>Whole difference (what to add to the sundial)</span><span><i style="background:#74c7ff"></i>Equation of time alone</span><span><i style="background:#8a97a8"></i>Longitude and daylight saving</span></div>
+      <p class="sub" style="margin-top:6px">The table on the last print sheet below lists the same numbers for the 1st and 15th of every month.</p>
+    </div>
+    <div>
+      <p>A sundial shows the <b>Sun's own time</b>: noon is the moment the Sun is highest, right here. Your phone shows <b>zone time</b>, the same for a whole country or time zone. Three things pull them apart:</p>
+      <dl class="parts" id="parts"></dl>
+      <p class="note">1. <b>The equation of time.</b> Earth's orbit is an ellipse and its axis is tilted, so the Sun's noon drifts up to about 16 minutes early or 14 minutes late through the year. 2. <b>Longitude.</b> A time zone keeps the clock of one meridian; each degree you are east or west of it moves the Sun's noon by 4 minutes. 3. <b>Daylight saving</b>, where it is used, moves the clock a whole hour.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="printSec" aria-labelledby="pr-h">
+  <h2 id="pr-h">Print your own</h2>
+  <p>Three sheets: the dial, the gnomon to cut out and fold (with the steps), and a correction table. Print them on plain paper, then glue them to card.</p>
+  <div class="row" style="align-items:stretch">
+    <fieldset><legend>Kind of dial</legend>
+      <label class="opt" id="optH"><input type="radio" name="kind" value="h" checked> Horizontal (lies flat, classic)</label>
+      <label class="opt"><input type="radio" name="kind" value="e"> Equatorial (a tilted disc and a pencil; simpler for kids)</label>
+    </fieldset>
+    <fieldset><legend>Paper</legend>
+      <label class="opt"><input type="radio" name="paper" value="a4" checked> A4</label>
+      <label class="opt"><input type="radio" name="paper" value="letter"> US Letter</label>
+    </fieldset>
+    <fieldset><legend>Hour lines</legend>
+      <label class="opt"><input type="checkbox" id="shift"> Shift them for my longitude</label>
+      <p class="sub" id="shiftTxt" style="margin:0;max-width:34ch"></p>
+    </fieldset>
+  </div>
+  <p class="note warn" id="kindWarn" hidden></p>
+  <div class="row" style="margin-top:10px"><button type="button" class="go" id="printBtn">Print the sheets</button><span class="sub" id="printTxt">Print at 100 % ("Actual size"), not "Fit to page". Check the 100 mm bar with a ruler.</span></div>
+  <div id="sheets"></div>
+</section>
+
+<section class="card" aria-labelledby="jp-h">
+  <h2 id="jp-h">The same idea, 27 metres tall</h2>
+  <div class="yantra">
+    <div>
+      <p>At the Jantar Mantar in Jaipur stands the <b>Samrat Yantra</b>, "the supreme instrument", finished for Maharaja Sawai Jai Singh II in 1734. Its great triangular wall is a gnomon, exactly like the paper triangle on your dial: its sloping edge points at the celestial pole, so it rises at Jaipur's latitude, <b id="jpLat"></b>. The curved quadrants on either side are an equatorial dial, lying in the plane of Earth's equator, like the disc of the kids' version above.</p>
+      <p>So your paper dial and the stone one work the same way. Both hold an edge parallel to Earth's axis; as Earth turns, that edge's shadow sweeps round at 15° an hour. Both show the Sun's own time for the place where they stand, so the guides at Jaipur add a correction, as you do: <span id="jpCorr"></span></p>
+      <p>The big one is read to about two seconds, because its scale is so large that the shadow visibly creeps. See it on <a href="indian-astronomy.html">Indian astronomy</a>, which works out how fast that shadow moves.</p>
+    </div>
+    <svg viewBox="0 0 220 150" role="img" aria-label="Side view: a triangle whose sloping edge rises at the latitude angle toward the pole star, like the Samrat Yantra and the paper gnomon">
+      <line x1="6" y1="132" x2="214" y2="132" stroke="currentColor" stroke-width="1.5"/>
+      <path id="jpTri" d="" fill="#e8c46a" fill-opacity=".25" stroke="#e8c46a" stroke-width="1.5"/>
+      <path id="jpArc" d="" fill="none" stroke="currentColor"/>
+      <text id="jpAng" x="60" y="126" font-size="11" fill="currentColor"></text>
+      <line id="jpRay" x1="0" y1="0" x2="0" y2="0" stroke="#9ee7ff" stroke-dasharray="3 3"/>
+      <text id="jpPole" x="0" y="0" font-size="11" fill="#9ee7ff"></text>
+      <text x="8" y="146" font-size="10" fill="currentColor">ground</text>
+    </svg>
+  </div>
+</section>
+</main>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="sundialchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows with fixed places and dates run the page's own maths on fixed inputs; the rest test today's numbers against the range they must fall in. None need the network.</p>
+</details>
+
+<details class="gx card"><summary>For experts: How far to trust it</summary>
+  <p class="note"><b>The hour lines</b> come from the standard formula of gnomonics for a horizontal dial, tan θ = sin φ · tan h, where φ is the latitude, h the Sun's hour angle (15° for each hour from noon) and θ the angle of the hour line from the noon line; the gnomon's sloping edge (the style) rises at φ so that it lies parallel to Earth's axis. The equatorial dial's lines are simply 15° apart. This is exact geometry: a line printed here is within the width of the printer's ink of where it should be. The live shadow is worked out a second, independent way (the Sun's height and direction from the NOAA equations, then the shadow of the gnomon's tip), and the checks confirm the two agree.</p>
+  <p class="note"><b>A paper dial in practice</b> is good to a few minutes. The errors are yours to control: turn the noon line 1° away from true north and the reading is off by up to about 4 minutes; tilt the dial or the gnomon by a degree and it is off by a minute or two; the shadow's edge is soft because the Sun is half a degree wide (about 2 minutes of time). Paper or card thickness is ignored: the morning shadow falls from one face of the gnomon and the afternoon shadow from the other, so a 1 mm card gnomon shifts the two halves of the dial by half a millimetre each, which is too little to see.</p>
+  <p class="note"><b>The corrections</b> use the equation of time from the NOAA Solar Calculator equations (after Meeus), good to a few seconds, worked out at local noon of each date; the table rounds to whole minutes. The time-zone offset, including daylight saving, comes from this browser's own time-zone database for the place's zone. A typed latitude and longitude keep the time zone of the city chosen above. Near the poles (beyond about 66.5°) the Sun can stay up all day in summer, and the dial then shows lines all the way round; in winter it may not rise at all.</p>
+  <p class="note"><b>Near the equator</b> a horizontal dial stops working well: its gnomon lies almost flat and most hour lines squeeze onto the noon line, then jump to the 6 o'clock lines. Below 2° of latitude this page offers only the equatorial dial, which works everywhere, including on the equator itself (the disc then stands upright and the pencil lies flat, pointing north).</p>
+</details>
+
+<footer class="card">
+  <b>Sources and methods.</b> The Sun's position and the equation of time: the NOAA Solar Calculator equations (NOAA Global Monitoring Laboratory, <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">calculation details</a>, after Jean Meeus, <i>Astronomical Algorithms</i>, 2nd ed. 1998), Golapada's shared sun code. The dial: standard gnomonics, as set out in Albert E. Waugh, <i>Sundials: Their Theory and Construction</i> (Dover, 1973): the horizontal dial's hour-line formula, the style at the latitude angle, the equatorial dial's equal 15° hours. Time zones and daylight saving: this browser's built-in time-zone database (the IANA tz database). The Samrat Yantra: built 1728–1734 under Sawai Jai Singh II; UNESCO World Heritage listing 1338 (Jantar Mantar, Jaipur, inscribed 2010); Jaipur's latitude 26.92° N, longitude 75.82° E. Golapada runs no model of its own: every figure above is one of these, or simple arithmetic on them.
+  <br><b>Kept on your phone only:</b> your choice of dial kind, paper size and line shift, in one place in this browser's storage, written only when you change one. The place you type here is not stored. The page reads, and never changes, the place saved in <a href="me.html">My Space</a>. Nothing is sent anywhere. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the maths: pure functions, no page needed (the checks table and tests run these) ----
+const SD=(()=>{
+'use strict';
+/*golapada-lib:sun*/
+const D=Math.PI/180,OBL=23.44;
+const wrap180=a=>((a+180)%360+360)%360-180;
+// horizontal dial: the angle of the hour line for hour angle H (deg, + = afternoon), measured clockwise from the
+// noon line on a sheet held with the gnomon pointing up the page (north up in the north, south up in the south).
+// tan θ = sin φ · tan H (atan2 keeps lines beyond 6 o'clock on the far side of the root). In the south sin φ < 0,
+// so the afternoon lines fall to the left: the dial is mirrored, as it must be.
+function hourLine(lat,H){return Math.atan2(Math.sin(lat*D)*Math.sin(H*D),Math.cos(H*D))/D}
+// the largest hour angle at which the Sun can be up on the longest day (deg), 180 where it can stay up all night
+function maxHA(lat){const c=-Math.tan(Math.abs(lat)*D)*Math.tan(OBL*D);return c<=-1?180:c>=1?0:Math.acos(c)/D}
+// the Sun: hour angle, height and direction at ms (UTC) for lat, lon (east +)
+function sunPos(ms,lat,lon){const s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4,H=wrap180((utcMin+s.eot+4*lon)/4-180);
+  const sa=Math.sin(lat*D)*Math.sin(s.dec*D)+Math.cos(lat*D)*Math.cos(s.dec*D)*Math.cos(H*D),alt=Math.asin(Math.max(-1,Math.min(1,sa)))/D;
+  const x=-Math.cos(s.dec*D)*Math.sin(H*D),y=Math.sin(s.dec*D)*Math.cos(lat*D)-Math.cos(s.dec*D)*Math.cos(H*D)*Math.sin(lat*D);
+  return {H,alt,az:(Math.atan2(x,y)/D+360)%360,dec:s.dec,eot:s.eot}}
+// the shadow of the gnomon's tip on the dial (same units as L, the gnomon's base along the noon line), on the sheet:
+// r = to the right, u = up the page. The tip stands L·tan|φ| above the noon line, L from the root. null if the Sun is down.
+function shadowTip(lat,L,p){if(p.alt<=0.2)return null;const sg=lat<0?-1:1,h=L*Math.tan(Math.abs(lat)*D),k=h/Math.tan(p.alt*D);
+  const sx=-k*Math.sin(p.az*D),sy=sg*L-k*Math.cos(p.az*D);return sg>0?{r:sx,u:sy}:{r:-sx,u:-sy}}
+const angOf=v=>Math.atan2(v.r,v.u)/D;   // clockwise from up the page
+// ---- time zones (the browser's own tz database) ----
+function tzOff(ms,tz){const p=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).reduce((a,x)=>(a[x.type]=x.value,a),{});
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+const offMin=(ms,tz)=>Math.round(tzOff(ms,tz)/6e4);
+function localMs(ymd,h,mi,tz){const [y,m,d]=ymd.split('-').map(Number),g=Date.UTC(y,m-1,d,h,mi);const t=g-tzOff(g,tz);return g-tzOff(t,tz)}
+const stdOff=(y,tz)=>Math.min(offMin(Date.UTC(y,0,1,12),tz),offMin(Date.UTC(y,6,1,12),tz));
+// what to add to the sundial's reading to get the clock, in minutes, worked out at local noon of date ymd:
+// clock − sundial = (zone offset − 4 min per degree of longitude) − equation of time
+function corr(ymd,tz,lon){const t=localMs(ymd,12,0,tz),e=sunAt(t).eot,off=offMin(t,tz),std=stdOff(+ymd.slice(0,4),tz);
+  return {t,total:off-4*lon-e,eot:-e,lon:std-4*lon,dst:off-std}}
+// ---- the horizontal dial, laid out in millimetres on a W × H panel ----
+// shift (deg): hour lines moved for longitude (0 = plain sundial time). Returns the root, the hour lines and half-hour ticks.
+function dialGeom(lat,W,H,shift){const Hm=maxHA(lat),band=Math.max(9,W*0.06),x0=band,y0=band,x1=W-band,y1=H-band;
+  const hrs=[],ticks=[];for(let k=-48;k<=48;k++){const T=12+k/2,HA=15*(T-12)-shift;if(Math.abs(HA)>Hm+0.01||Math.abs(HA)>=179.99)continue;(k%2?ticks:hrs).push({T,HA,th:hourLine(lat,HA)})}
+  const below=hrs.some(l=>Math.abs(l.th)>92),rx=W/2,ry=below?H*0.62:H-band-16;
+  const ray=(th,xa,ya,xb,yb)=>{const dx=Math.sin(th*D),dy=-Math.cos(th*D);let t=1e9;if(dx>1e-9)t=Math.min(t,(xb-rx)/dx);if(dx<-1e-9)t=Math.min(t,(xa-rx)/dx);if(dy>1e-9)t=Math.min(t,(yb-ry)/dy);if(dy<-1e-9)t=Math.min(t,(ya-ry)/dy);return {x:rx+t*dx,y:ry+t*dy,t}};
+  for(const l of hrs.concat(ticks)){const e=ray(l.th,x0,y0,x1,y1),lb=ray(l.th,band*0.45,band*0.45,W-band*0.45,H-band*0.45);l.end=e;l.lab=lb}
+  const noonLen=ry-y0,L=Math.max(10,Math.min(noonLen*0.62,W-44,100/Math.max(0.02,Math.tan(Math.abs(lat)*D))));
+  return {W,H,band,rx,ry,hrs,ticks,L,Hm,below}}
+// equatorial dial: the hour line's angle on a printed face, clockwise from the noon mark. Top face = the face turned to
+// your own pole; seen from above its shadow turns clockwise in the north and anticlockwise in the south.
+const eqLine=(lat,HA,top)=>(lat<0?-1:1)*(top?1:-1)*HA;
+const label=T=>{const h=((Math.round(T)%24)+24)%24;return h===0?'12':h===12?'12':String(h>12?h-12:h)};
+return {D,OBL,wrap180,hourLine,maxHA,sunPos,shadowTip,angOf,tzOff,offMin,localMs,stdOff,corr,dialGeom,eqLine,label,sunAt,sunRiseSet,noonOf};
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=SD.D;
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.92,75.82,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh',34.15,77.58,IN],['Port Blair',11.62,92.73,IN],['London',51.51,-0.13,'Europe/London'],['Reykjavík',64.15,-21.94,'Atlantic/Reykjavik'],['Tromsø',69.65,18.96,'Europe/Oslo'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Quito (on the equator)',-0.18,-78.47,'America/Guayaquil'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi'],['Cape Town',-33.92,18.42,'Africa/Johannesburg'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai']];
+/*golapada-lib:place*/
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+const cityRow=()=>CITIES[+$('city').value]||CITIES[0];
+const clampN=(v,a,b,d)=>{v=parseFloat(v);return isFinite(v)?Math.max(a,Math.min(b,v)):d};
+const P={name:'',lat:0,lon:0,tz:'UTC'};
+function setFromCity(){const c=cityRow();P.name=c[0];P.lat=c[1];P.lon=c[2];P.tz=gpOkTZ(c[3])?c[3]:'UTC';$('lat').value=P.lat;$('lon').value=P.lon}
+function setFromInputs(){P.lat=clampN($('lat').value,-89,89,P.lat);P.lon=clampN($('lon').value,-180,180,P.lon);const c=cityRow();P.name=(Math.abs(P.lat-c[1])<0.005&&Math.abs(P.lon-c[2])<0.005)?c[0]:`${Math.abs(P.lat).toFixed(2)}° ${P.lat<0?'S':'N'}, ${Math.abs(P.lon).toFixed(2)}° ${P.lon<0?'W':'E'}`}
+
+// ---- storage: one key, gp-sundial, written only when you change an option ----
+const KEY='gp-sundial';
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===1)return {v:1,kind:o.kind==='e'?'e':'h',paper:o.paper==='letter'?'letter':'a4',shift:o.shift===true}}catch(e){}return {v:1,kind:'h',paper:'a4',shift:false}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify({v:1,kind:o.kind==='e'?'e':'h',paper:o.paper==='letter'?'letter':'a4',shift:!!o.shift}))}catch(e){}}
+let OPT=load();
+
+// ---- dates and times in the place's zone ----
+const ymdIn=(ms,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
+const minIn=(ms,tz)=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).reduce((a,x)=>(a[x.type]=x.value,a),{});return (+p.hour%24)*60+(+p.minute)};
+const ymdOfDay=(y,i)=>new Date(Date.UTC(y,0,1+i)).toISOString().slice(0,10);
+const daysIn=y=>(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/864e5;
+const dayIdx=ymd=>Math.round((Date.UTC(+ymd.slice(0,4),+ymd.slice(5,7)-1,+ymd.slice(8,10))-Date.UTC(+ymd.slice(0,4),0,1))/864e5);
+const longD=ymd=>{const [y,m,d]=ymd.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})};
+const shortD=ymd=>{const [y,m,d]=ymd.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})};
+function hm(min){min=((Math.round(min)%1440)+1440)%1440;const h=Math.floor(min/60),m=min%60,ap=h<12?'am':'pm',h12=h%12===0?12:h%12;return `${h12}:${String(m).padStart(2,'0')} ${ap}`}
+const hmAt=ms=>hm(minIn(ms,P.tz));
+const mins=x=>{const a=Math.abs(x);return a<0.5?'less than a minute':`${Math.round(a)} min`};
+const sgnM=x=>(Math.round(x)>0?'+':Math.round(x)<0?'−':'±')+Math.abs(Math.round(x))+' min';
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+
+// ---- state ----
+const S={year:0,day:0,min:0,now:true,play:null};
+function syncNow(){const n=Date.now(),y=ymdIn(n,P.tz);S.year=+y.slice(0,4);S.day=dayIdx(y);S.min=minIn(n,P.tz)}
+const selYmd=()=>ymdOfDay(S.year,S.day);
+const selMs=()=>SD.localMs(selYmd(),Math.floor(S.min/60),S.min%60,P.tz);
+const shiftDeg=()=>OPT.shift?SD.corr(selYmd(),P.tz,P.lon).lon/4:0;   // the longitude part, in degrees of hour angle
+
+// ---- the live dial (canvas) ----
+const cv=$('dial');let CW=300;
+function size(){const r=Math.min(2,devicePixelRatio||1);CW=cv.clientWidth||300;cv.width=Math.round(CW*r);cv.height=Math.round(CW*r);cv.getContext('2d').setTransform(r,0,0,r,0,0)}
+const VW=200;   // the live dial is laid out on a 200 × 200 panel and scaled to the canvas
+function drawDial(){const g=cv.getContext('2d'),k=CW/VW,G=SD.dialGeom(P.lat,VW,VW,shiftDeg()),X=x=>x*k,Y=y=>y*k;g.clearRect(0,0,CW,CW);
+  const sg=P.lat<0?-1:1,fs=Math.max(10,Math.round(CW/34));
+  // the dial plate
+  g.fillStyle='#e9dfc7';g.globalAlpha=.08;g.fillRect(X(G.band*0.3),Y(G.band*0.3),X(VW-G.band*0.6),Y(VW-G.band*0.6));g.globalAlpha=1;
+  g.strokeStyle='#3a4a60';g.strokeRect(X(G.band*0.3),Y(G.band*0.3),X(VW-G.band*0.6),Y(VW-G.band*0.6));
+  // half-hour ticks and hour lines
+  g.strokeStyle='#5a6b82';g.lineWidth=1;for(const t of G.ticks){const a=t.th*D,dx=Math.sin(a),dy=-Math.cos(a);g.beginPath();g.moveTo(X(t.end.x-dx*5),Y(t.end.y-dy*5));g.lineTo(X(t.end.x),Y(t.end.y));g.stroke()}
+  g.font=`600 ${fs}px "Saira Condensed","Arial Narrow",sans-serif`;g.textAlign='center';g.textBaseline='middle';
+  for(const l of G.hrs){const noon=Math.round(l.T)===12;g.strokeStyle=noon?'#e8c46a':'#8a97a8';g.lineWidth=noon?1.6:1;g.beginPath();g.moveTo(X(G.rx),Y(G.ry));g.lineTo(X(l.end.x),Y(l.end.y));g.stroke();
+    g.fillStyle=noon?'#e8c46a':'#c3ccd6';g.fillText(SD.label(l.T),X(l.lab.x),Y(l.lab.y))}
+  // today's path of the shadow tip
+  const y=selYmd();g.fillStyle='rgba(255,210,122,.55)';for(let m=0;m<1440;m+=8){const p=SD.sunPos(SD.localMs(y,Math.floor(m/60),m%60,P.tz),P.lat,P.lon),s=SD.shadowTip(P.lat,G.L,p);if(!s)continue;
+    const px=G.rx+s.r,py=G.ry-s.u;if(px<G.band*0.3||px>VW-G.band*0.3||py<G.band*0.3||py>VW-G.band*0.3)continue;g.beginPath();g.arc(X(px),Y(py),Math.max(1,k*0.55),0,7);g.fill()}
+  // the shadow now
+  const p=SD.sunPos(selMs(),P.lat,P.lon),s=SD.shadowTip(P.lat,G.L,p),foot={x:G.rx,y:G.ry-G.L};
+  if(s){const tip={x:G.rx+s.r,y:G.ry-s.u},a=SD.angOf(s)*D,dx=Math.sin(a),dy=-Math.cos(a);
+    g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.moveTo(X(G.rx),Y(G.ry));g.lineTo(X(foot.x),Y(foot.y));g.lineTo(X(tip.x),Y(tip.y));g.closePath();g.fill();
+    g.save();g.beginPath();g.rect(X(G.band*0.3),Y(G.band*0.3),X(VW-G.band*0.6),Y(VW-G.band*0.6));g.clip();
+    g.strokeStyle='#ffd27a';g.lineWidth=2.2;g.beginPath();g.moveTo(X(G.rx),Y(G.ry));g.lineTo(X(G.rx+dx*400),Y(G.ry+dy*400));g.stroke();g.restore();
+    // the Sun, opposite the shadow, at the rim
+    const sx=VW/2-dx*VW*0.47,sy=VW/2-dy*VW*0.47;g.fillStyle='#ffd27a';g.beginPath();g.arc(X(sx),Y(sy),Math.max(4,k*3.2),0,7);g.fill()}
+  // the gnomon (seen from above: a thin line along the noon line)
+  g.strokeStyle='#f1f5f9';g.lineWidth=3;g.beginPath();g.moveTo(X(G.rx),Y(G.ry));g.lineTo(X(foot.x),Y(foot.y));g.stroke();g.lineWidth=1;
+  g.fillStyle='#f1f5f9';g.beginPath();g.arc(X(G.rx),Y(G.ry),2.5,0,7);g.fill();
+  // compass letters
+  g.fillStyle='#9ee7ff';g.font=`700 ${fs}px "Saira Condensed","Arial Narrow",sans-serif`;const up=sg>0?'N':'S',dn=sg>0?'S':'N',rt=sg>0?'E':'W',lt=sg>0?'W':'E';
+  g.fillText(up,X(VW/2),Y(G.band*0.3)+fs*0.1-fs*0.0);g.textBaseline='bottom';g.fillText(dn,X(VW/2),CW-2);g.textBaseline='middle';g.textAlign='right';g.fillText(rt,CW-2,Y(VW/2));g.textAlign='left';g.fillText(lt,2,Y(VW/2));
+  if(!s){g.fillStyle='rgba(4,6,11,.6)';g.fillRect(0,0,CW,CW);g.fillStyle='#e7edf3';g.textAlign='center';g.font=`600 ${fs+4}px "Saira Condensed","Arial Narrow",sans-serif`;g.fillText(p.alt>-0.9?'The Sun is on the horizon: no shadow':'Night: the Sun is down, no shadow',CW/2,CW/2)}
+  return {p,s,G}}
+
+// ---- the readout ----
+function render(){if(S.now)syncNow();const y=selYmd(),ms=selMs(),C=SD.corr(y,P.tz,P.lon),{p,s}=drawDial();
+  $('tm').value=S.min;$('dy').max=daysIn(S.year)-1;$('dy').value=S.day;$('tmTxt').textContent=hm(S.min)+(S.now?' (now)':'');$('dyTxt').textContent=longD(y)+' '+S.year;
+  $('nowBtn').setAttribute('aria-pressed',String(S.now));$('upWord').textContent=P.lat<0?'south':'north';
+  const sh=OPT.shift?C.lon:0,dialMin=720+p.H*4+sh,diff=S.min-dialMin,diffW=Math.abs(diff)<0.5?'exactly with the phone':`${mins(diff)} ${diff>0?'behind':'ahead of'} the phone`;
+  if(s){$('readTxt').innerHTML=`The sundial says ${hm(dialMin)}<small>Your phone says ${hm(S.min)}: the shadow reads ${diffW}. Sun ${Math.round(p.alt)}° up, in the ${dir(p.az)}.</small>`;
+    cv.setAttribute('aria-label',`Sundial for ${P.name} on ${longD(y)} at ${hm(S.min)}: the shadow of the gnomon points to ${hm(dialMin)} on the dial, ${diffW}. The Sun is ${Math.round(p.alt)} degrees up in the ${dir(p.az)}.`)}
+  else{$('readTxt').innerHTML=`No shadow now<small>The Sun is ${Math.round(-p.alt)}° below the horizon at ${gpEsc(P.name)}. Slide the time into daylight.</small>`;cv.setAttribute('aria-label',`Sundial for ${P.name} on ${longD(y)} at ${hm(S.min)}: the Sun is down, so there is no shadow.`)}
+  const rise=SD.sunRiseSet(+y.slice(0,4),+y.slice(5,7),+y.slice(8,10),P.lat,P.lon,1),set=SD.sunRiseSet(+y.slice(0,4),+y.slice(5,7),+y.slice(8,10),P.lat,P.lon,-1),noon=SD.noonOf(+y.slice(0,4),+y.slice(5,7),+y.slice(8,10),P.lon);
+  $('sunTxt').innerHTML=`On ${longD(y)} at ${gpEsc(P.name)}: ${rise&&set?`sunrise ${hmAt(rise)}, the Sun's noon <b>${hmAt(noon)}</b>, sunset ${hmAt(set)}.`:`the Sun's noon is at <b>${hmAt(noon)}</b>; ${SD.sunPos(noon,P.lat,P.lon).alt>0?'the Sun does not set today.':'the Sun does not rise today.'}`} At the Sun's noon the shadow lies on the ${OPT.shift?'north–south line':'12 line'}, and any upright stick's shadow points true ${P.lat<0?'south':'north'}.`;
+  const a=Math.abs(P.lat);$('latWarn').hidden=a>=15;if(a<15)$('latWarn').innerHTML=a<2?`At ${a.toFixed(1)}° from the equator the gnomon lies almost flat and the hour lines collapse onto the noon line. A horizontal dial does not work here: print the <b>equatorial</b> dial below, which works on the equator too.`:`Close to the equator the horizontal dial gets squeezed: at ${a.toFixed(1)}° every line from 9 am to 3 pm lies within ${Math.abs(SD.hourLine(P.lat,45)).toFixed(0)}° of the noon line, then the lines jump out to 6 o'clock. It still works, but the <b>equatorial</b> dial below is easier to read here.`;
+  renderWhy(C,y);}
+const dir=az=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(az/45)%8];
+
+// ---- why they disagree: today's numbers and the year chart ----
+let YEAR=null;
+function yearSeries(){const key=`${P.lat}|${P.lon}|${P.tz}|${S.year}`;if(YEAR&&YEAR.key===key)return YEAR;const n=daysIn(S.year),pts=[];for(let i=0;i<n;i++)pts.push(SD.corr(ymdOfDay(S.year,i),P.tz,P.lon));return YEAR={key,pts}}
+function renderWhy(C,y){const today=ymdIn(Date.now(),P.tz),T=SD.corr(today,P.tz,P.lon),t=T.total,tr=Math.round(t);
+  $('todayHero').innerHTML=Math.abs(tr)<1?`Today at ${gpEsc(P.name)} your sundial and your phone agree to within a minute.`:`Today at ${gpEsc(P.name)} your sundial reads <b>${Math.abs(tr)} min ${tr>0?'behind':'ahead of'}</b> your phone. ${tr>0?'Add':'Take away'} ${Math.abs(tr)} minutes to its reading to get the clock time.`;
+  const sel=y!==today?` (for ${shortD(y)})`:'';
+  $('parts').innerHTML=`<dt>Equation of time${sel}</dt><dd>${sgnM(C.eot)}</dd><dt>Longitude: ${Math.abs(P.lon).toFixed(2)}° ${P.lon<0?'W':'E'}, zone meridian ${fmtMer(C.lon/4+P.lon)}</dt><dd>${sgnM(C.lon)}</dd><dt>Daylight saving</dt><dd>${C.dst?sgnM(C.dst):'none'}</dd><dt class="tot">Add to the sundial's reading</dt><dd class="tot">${sgnM(C.total)}</dd>`;
+  drawChart(today,y)}
+function fmtMer(m){m=Math.round(m*100)/100;return `${Math.abs(m)}° ${m<0?'W':'E'}`}
+const ch=$('chart');
+function drawChart(today,y){const r=Math.min(2,devicePixelRatio||1),W=ch.clientWidth||300,H=ch.clientHeight||240;ch.width=Math.round(W*r);ch.height=Math.round(H*r);const g=ch.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+  const Y=yearSeries().pts,n=Y.length;let lo=Infinity,hi=-Infinity;for(const p of Y)for(const v of [p.total,p.eot,p.lon+p.dst]){lo=Math.min(lo,v);hi=Math.max(hi,v)}lo=Math.floor((lo-3)/10)*10;hi=Math.ceil((hi+3)/10)*10;
+  const L=38,R=10,T=14,B=24,xs=i=>L+i/(n-1)*(W-L-R),ys=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  g.font='500 11px "IBM Plex Sans",system-ui,sans-serif';g.fillStyle='#8a97a8';g.strokeStyle='#1f2a38';g.textAlign='right';g.textBaseline='middle';
+  const step=hi-lo>80?20:10;for(let v=lo;v<=hi;v+=step){g.beginPath();g.moveTo(L,ys(v));g.lineTo(W-R,ys(v));g.stroke();g.fillText((v>0?'+':v<0?'−':'')+Math.abs(v),L-4,ys(v))}
+  if(lo<0&&hi>0){g.strokeStyle='#3a4a60';g.beginPath();g.moveTo(L,ys(0));g.lineTo(W-R,ys(0));g.stroke()}
+  g.textAlign='center';g.textBaseline='top';const M='JFMAMJJASOND';for(let m=0;m<12;m++){const i=dayIdx(`${S.year}-${String(m+1).padStart(2,'0')}-01`);g.fillStyle='#8a97a8';g.fillText(M[m],xs(i+15),H-B+6);g.strokeStyle='#161f2b';g.beginPath();g.moveTo(xs(i),T);g.lineTo(xs(i),H-B);g.stroke()}
+  g.save();g.translate(11,T+(H-T-B)/2);g.rotate(-Math.PI/2);g.textBaseline='middle';g.fillStyle='#8a97a8';g.fillText('minutes',0,0);g.restore();
+  const line=(f,c,w,dash)=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();Y.forEach((p,i)=>{const v=f(p);i?g.lineTo(xs(i),ys(v)):g.moveTo(xs(i),ys(v))});g.stroke();g.setLineDash([]);g.lineWidth=1};
+  line(p=>p.lon+p.dst,'#8a97a8',1.4,[4,3]);line(p=>p.eot,'#74c7ff',1.6);line(p=>p.total,'#e8c46a',2.6);
+  const mark=(ymd,lab)=>{if(+ymd.slice(0,4)!==S.year)return;const i=dayIdx(ymd),p=Y[i];if(!p)return;const x=xs(i),yy=ys(p.total);g.strokeStyle='rgba(255,210,122,.6)';g.beginPath();g.moveTo(x,T);g.lineTo(x,H-B);g.stroke();
+    g.fillStyle='#ffd27a';g.beginPath();g.arc(x,yy,4.5,0,7);g.fill();g.font='600 12px "IBM Plex Sans",system-ui,sans-serif';g.textBaseline='bottom';const t=`${lab} ${sgnM(p.total)}`,tw=g.measureText(t).width;g.textAlign='left';
+    g.fillStyle='#f1f5f9';g.fillText(t,Math.max(L+2,Math.min(W-R-tw-2,x-tw/2)),Math.max(T+14,yy-8))};
+  mark(today,'today');if(y!==today)mark(y,shortD(y));
+  const ex=Y.reduce((a,p,i)=>(p.eot>a.mx.v&&(a.mx={v:p.eot,i}),p.eot<a.mn.v&&(a.mn={v:p.eot,i}),a),{mx:{v:-99,i:0},mn:{v:99,i:0}});
+  ch.setAttribute('aria-label',`Through ${S.year} at ${P.name}, the minutes to add to the sundial's reading run from ${sgnM(Math.min(...Y.map(p=>p.total)))} to ${sgnM(Math.max(...Y.map(p=>p.total)))}; today it is ${sgnM(SD.corr(today,P.tz,P.lon).total)}. The equation-of-time part alone runs from ${sgnM(ex.mn.v)} around ${shortD(ymdOfDay(S.year,ex.mn.i))}, when the sundial runs fastest, to ${sgnM(ex.mx.v)} around ${shortD(ymdOfDay(S.year,ex.mx.i))}, when it runs slowest.`)}
+
+// ---- the print sheets ----
+const PAPER={a4:{w:190,h:277,n:'A4',css:'A4 portrait'},letter:{w:195.9,h:259.4,n:'US Letter',css:'letter portrait'}};
+const f1=v=>Math.round(v*100)/100;
+const esc=gpEsc;
+function scaleBar(x,y){return `<g><line x1="${x}" y1="${y}" x2="${x+100}" y2="${y}" stroke="currentColor" stroke-width=".5"/>${[0,10,20,30,40,50,60,70,80,90,100].map(i=>`<line x1="${x+i}" y1="${y-(i%50?1.5:3)}" x2="${x+i}" y2="${y}" stroke="currentColor" stroke-width=".3"/>`).join('')}<text x="${x+50}" y="${y+4}" font-size="3" text-anchor="middle" fill="currentColor">this bar must measure 100 mm</text></g>`}
+function placeLine(){return `${esc(P.name)} · ${Math.abs(P.lat).toFixed(2)}° ${P.lat<0?'S':'N'}, ${Math.abs(P.lon).toFixed(2)}° ${P.lon<0?'W':'E'}`}
+function svgOpen(w,h,lab){return `<svg class="sv" viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}mm" height="${f1(h)}mm" style="--w:${f1(w)}mm;--h:${f1(h)}mm" role="img" aria-label="${esc(lab)}" font-family="'IBM Plex Sans',Arial,sans-serif">`}
+function sheetDialH(pp,shift){const W=pp.w,Hs=pp.h-6,top=20,G=SD.dialGeom(P.lat,W,Hs-top-14,shift),oy=top,sg=P.lat<0?-1:1,fs=Math.max(3.6,Math.min(5,W/40));
+  let s=svgOpen(W,Hs,`Horizontal sundial for ${P.name}, latitude ${P.lat.toFixed(2)} degrees`);
+  s+=`<text x="0" y="6" font-size="6" font-weight="700" fill="currentColor">Horizontal sundial</text><text x="0" y="11.5" font-size="3.6" fill="currentColor">${placeLine()}. Gnomon angle ${Math.abs(P.lat).toFixed(1)}°.</text><text x="0" y="16" font-size="3.2" fill="currentColor">${shift?`Lines shifted ${sgnM(shift*4)} for longitude: read zone time, then correct for the equation of time.`:'Reads the Sun\'s own time: correct it with the table.'}</text>`;
+  s+=`<g transform="translate(0 ${oy})"><rect x="${f1(G.band*0.2)}" y="${f1(G.band*0.2)}" width="${f1(W-G.band*0.4)}" height="${f1(G.H-G.band*0.4)}" fill="none" stroke="currentColor" stroke-width=".5"/>`;
+  for(const t of G.ticks){const a=t.th*D,dx=Math.sin(a),dy=-Math.cos(a);s+=`<line x1="${f1(t.end.x-dx*5)}" y1="${f1(t.end.y-dy*5)}" x2="${f1(t.end.x)}" y2="${f1(t.end.y)}" stroke="currentColor" stroke-width=".35"/>`}
+  for(const l of G.hrs){const noon=Math.round(l.T)===12;s+=`<line x1="${f1(G.rx)}" y1="${f1(G.ry)}" x2="${f1(l.end.x)}" y2="${f1(l.end.y)}" stroke="currentColor" stroke-width="${noon?0.7:0.4}"/><text x="${f1(l.lab.x)}" y="${f1(l.lab.y+fs*0.35)}" font-size="${fs}" font-weight="${noon?700:500}" text-anchor="middle" fill="currentColor">${SD.label(l.T)}</text>`}
+  // gnomon line (the true north–south line) with its foot
+  s+=`<line x1="${f1(G.rx)}" y1="${f1(G.ry)}" x2="${f1(G.rx)}" y2="${f1(G.ry-G.L)}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1"/><circle cx="${f1(G.rx)}" cy="${f1(G.ry)}" r="1.2" fill="currentColor"/>`;
+  s+=`<text x="${f1(G.rx+2)}" y="${f1(G.ry-G.L/2)}" font-size="2.8" fill="currentColor" transform="rotate(-90 ${f1(G.rx+2)} ${f1(G.ry-G.L/2)})" text-anchor="middle" dy="3.6">glue the gnomon here (${f1(G.L).toFixed(0)} mm)</text>`;
+  s+=`<text x="${f1(G.rx)}" y="${f1(G.ry+5)}" font-size="2.8" text-anchor="middle" fill="currentColor">the gnomon's ${Math.abs(P.lat).toFixed(1)}° corner goes on this dot</text>`;
+  // this way to true north (or south)
+  const ax=G.below?G.rx:G.band+14,ay=G.below?G.H-G.band-34:G.ry-46;s+=`<path d="M${f1(ax)} ${f1(ay+26)} V${f1(ay+4)} M${f1(ax-3)} ${f1(ay+8)} L${f1(ax)} ${f1(ay+2)} L${f1(ax+3)} ${f1(ay+8)}" fill="none" stroke="currentColor" stroke-width=".8"/><text x="${f1(ax+4)}" y="${f1(ay+12)}" font-size="3.4" font-weight="700" fill="currentColor">this way to</text><text x="${f1(ax+4)}" y="${f1(ay+16.5)}" font-size="3.4" font-weight="700" fill="currentColor">true ${sg>0?'north':'south'}</text>`;
+  s+=`<text x="${f1(G.band*0.6)}" y="${f1(G.ry-2)}" font-size="3" fill="currentColor">${sg>0?'W':'E'}</text><text x="${f1(W-G.band*0.6)}" y="${f1(G.ry-2)}" font-size="3" text-anchor="end" fill="currentColor">${sg>0?'E':'W'}</text>`;
+  if(Math.abs(P.lat)<15)s+=`<text x="${f1(W/2)}" y="${f1(G.H-G.band*0.6)}" font-size="3" text-anchor="middle" fill="currentColor">Near the equator the lines squeeze towards noon. The equatorial dial is easier to read here.</text>`;
+  s+=`</g>`+scaleBar(W/2-50,Hs-6)+'</svg>';return {svg:s,G}}
+function sheetGnomon(pp,G){const W=pp.w,a=Math.abs(P.lat),L=G.L,h=L*Math.tan(a*D),tab=10,Hs=h+tab+38,x0=(W-L)/2,yb=22+h;
+  let s=svgOpen(W,Hs,`The gnomon to cut out: a right triangle ${L.toFixed(0)} mm long with a ${a.toFixed(1)} degree corner`);
+  s+=`<text x="0" y="6" font-size="6" font-weight="700" fill="currentColor">The gnomon</text><text x="0" y="11.5" font-size="3.6" fill="currentColor">Cut on the solid lines, fold on the dashed line.</text><text x="0" y="16" font-size="3.6" fill="currentColor">The sloping edge (the style) must point at the ${P.lat<0?'south':'north'} celestial pole.</text>`;
+  s+=`<path d="M${f1(x0)} ${f1(yb)} L${f1(x0+L)} ${f1(yb)} L${f1(x0+L)} ${f1(yb-h)} Z" fill="none" stroke="currentColor" stroke-width=".6"/>`;
+  s+=`<path d="M${f1(x0)} ${f1(yb)} L${f1(x0+3)} ${f1(yb+tab)} L${f1(x0+L-3)} ${f1(yb+tab)} L${f1(x0+L)} ${f1(yb)}" fill="none" stroke="currentColor" stroke-width=".6"/><line x1="${f1(x0)}" y1="${f1(yb)}" x2="${f1(x0+L)}" y2="${f1(yb)}" stroke="currentColor" stroke-width=".5" stroke-dasharray="2 1.2"/>`;
+  s+=`<text x="${f1(x0+L/2)}" y="${f1(yb+tab/2+1.2)}" font-size="3" text-anchor="middle" fill="currentColor">glue tab: fold under, glue on the dial's noon line</text>`;
+  const ar=Math.min(18,L*0.35);s+=`<path d="M${f1(x0+ar)} ${f1(yb)} A${f1(ar)} ${f1(ar)} 0 0 0 ${f1(x0+ar*Math.cos(a*D))} ${f1(yb-ar*Math.sin(a*D))}" fill="none" stroke="currentColor" stroke-width=".4"/><text x="${f1(x0+ar+2)}" y="${f1(yb-2)}" font-size="3.6" font-weight="700" fill="currentColor">${a.toFixed(1)}°</text>`;
+  s+=`<text x="${f1(x0-2)}" y="${f1(yb+1)}" font-size="2.8" text-anchor="end" fill="currentColor">on the dot</text><text x="${f1(x0+L+2)}" y="${f1(yb-h/2)}" font-size="2.8" fill="currentColor">toward true ${P.lat<0?'south':'north'}</text>`;
+  s+=`<text x="${f1(x0+L*0.55)}" y="${f1(yb-h*0.55-2)}" font-size="3" fill="currentColor" transform="rotate(${f1(-a)} ${f1(x0+L*0.55)} ${f1(yb-h*0.55-2)})" text-anchor="middle">style · parallel to Earth's axis</text>`;
+  s+=`<text x="0" y="${f1(Hs-2)}" font-size="3" fill="currentColor">Base ${L.toFixed(0)} mm, height ${h.toFixed(0)} mm, corner ${a.toFixed(1)}°. Tip: cut two and glue them back to back on card for a stiff gnomon.</text></svg>`;return {svg:s,L,h}}
+function sheetDialE(pp,shift){const W=pp.w,Hs=pp.h-6,Hm=SD.maxHA(P.lat),R=Math.min(W/2-6,(Hs-18-2*13-22)/4),sgN=P.lat<0?'south':'north';
+  let s=svgOpen(W,Hs,`Equatorial sundial faces for ${P.name}`);
+  s+=`<text x="0" y="6" font-size="6" font-weight="700" fill="currentColor">Equatorial sundial</text><text x="0" y="11.5" font-size="3.6" fill="currentColor">${placeLine()}. Cut out both discs, glue them back to back (12 on 12)</text><text x="0" y="16" font-size="3.6" fill="currentColor">and push a pencil or a straw through the centre.</text>`;
+  const disc=(cx,cy,top)=>{let d=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(R)}" fill="none" stroke="currentColor" stroke-width=".6"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="2.5" fill="none" stroke="currentColor" stroke-width=".4"/><line x1="${f1(cx-3)}" y1="${f1(cy)}" x2="${f1(cx+3)}" y2="${f1(cy)}" stroke="currentColor" stroke-width=".3"/><line x1="${f1(cx)}" y1="${f1(cy-3)}" x2="${f1(cx)}" y2="${f1(cy+3)}" stroke="currentColor" stroke-width=".3"/>`;
+    for(let k=-24;k<24;k++){const T=12+k/2,HA=SD.wrap180(15*(T-12)-shift),up=Math.abs(HA)<=Hm+0.01,th=SD.eqLine(P.lat,HA,top)*D,dx=Math.sin(th),dy=-Math.cos(th),hr=k%2===0;
+      const r0=hr?(up?R*0.2:R*0.78):R*0.84;d+=`<line x1="${f1(cx+dx*r0)}" y1="${f1(cy+dy*r0)}" x2="${f1(cx+dx*R*0.9)}" y2="${f1(cy+dy*R*0.9)}" stroke="currentColor" stroke-width="${hr?(Math.round(T)%24===12?0.7:0.4):0.3}"/>`;
+      if(hr&&up)d+=`<text x="${f1(cx+dx*R*0.955)}" y="${f1(cy+dy*R*0.955+1.2)}" font-size="3.4" text-anchor="middle" fill="currentColor" font-weight="${Math.round(T)%24===12?700:500}">${SD.label(T)}</text>`}
+    const tw=top?`TOP FACE: turned up to the sky. Use it when the Sun is on your side of the equator (${P.lat<0?'about 23 Sep to 20 Mar':'about 20 Mar to 22 Sep'}).`:`BOTTOM FACE: faces the ground. Use it the other half of the year (${P.lat<0?'about 20 Mar to 23 Sep':'about 22 Sep to 20 Mar'}).`;
+    d+=`<text x="${f1(cx)}" y="${f1(cy+R*0.45)}" font-size="3" text-anchor="middle" fill="currentColor">${top?'top face':'bottom face'}</text><text x="${f1(cx)}" y="${f1(cy-R-2)}" font-size="2.8" text-anchor="middle" fill="currentColor">▲ this edge (12) points true ${sgN}, the low edge</text><text x="${f1(cx)}" y="${f1(cy+R+4.5)}" font-size="2.8" text-anchor="middle" fill="currentColor">${tw}</text>`;return d};
+  s+=disc(W/2,24+R,true)+disc(W/2,24+3*R+13,false);
+  s+=`<text x="0" y="${f1(Hs-17)}" font-size="3" fill="currentColor">${shift?`Lines shifted ${sgnM(shift*4)} for longitude.`:'Reads the Sun\'s own time: correct it with the table.'}</text><text x="0" y="${f1(Hs-13)}" font-size="3" fill="currentColor">For a few days around 20 March and 23 September the Sun lies in the disc's plane and neither face has a shadow.</text>`;
+  s+=scaleBar(W/2-50,Hs-5)+'</svg>';return {svg:s,R}}
+function sheetGuideE(pp){const W=pp.w,a=Math.abs(P.lat);if(a<5)return {svg:`<p>At ${a.toFixed(1)}° from the equator the pencil lies flat, pointing true ${P.lat<0?'south':'north'}, and the disc stands upright, facing north and south. Rest the disc in a slot cut in a box, 12 at the bottom.</p>`};
+  const L=Math.min(120,110/Math.tan(a*D)),h=L*Math.tan(a*D),Hs=h+30,x0=(W-L)/2,yb=16+h;
+  let s=svgOpen(W,Hs,`Angle guide: a triangle with a ${a.toFixed(1)} degree corner for the pencil`);
+  s+=`<text x="0" y="6" font-size="6" font-weight="700" fill="currentColor">Angle guide</text><text x="0" y="11.5" font-size="3.6" fill="currentColor">Cut out, stand it upright pointing true ${P.lat<0?'south':'north'}, and lean the pencil along its slope.</text>`;
+  s+=`<path d="M${f1(x0)} ${f1(yb)} L${f1(x0+L)} ${f1(yb)} L${f1(x0+L)} ${f1(yb-h)} Z" fill="none" stroke="currentColor" stroke-width=".6"/>`;
+  const ar=Math.min(16,L*0.3);s+=`<path d="M${f1(x0+ar)} ${f1(yb)} A${f1(ar)} ${f1(ar)} 0 0 0 ${f1(x0+ar*Math.cos(a*D))} ${f1(yb-ar*Math.sin(a*D))}" fill="none" stroke="currentColor" stroke-width=".4"/><text x="${f1(x0+ar+2)}" y="${f1(yb-2)}" font-size="3.6" font-weight="700" fill="currentColor">${a.toFixed(1)}°</text>`;
+  s+=`<text x="${f1(x0+L+2)}" y="${f1(yb-h/2)}" font-size="2.8" fill="currentColor">this end toward true ${P.lat<0?'south':'north'}</text><text x="0" y="${f1(Hs-2)}" font-size="3" fill="currentColor">The pencil then points at the celestial pole${P.lat>=0?' (close to the Pole Star)':''}, and the disc sits square across it, tilted ${(90-a).toFixed(1)}° from the ground.</text></svg>`;return {svg:s}}
+// little diagrams for the steps (64 × 48)
+const ICON={
+  print:`<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="16" width="40" height="18" rx="2" fill="none" stroke="currentColor"/><rect x="18" y="6" width="28" height="10" fill="none" stroke="currentColor"/><rect x="18" y="30" width="28" height="14" fill="none" stroke="currentColor"/><text x="32" y="41" font-size="8" text-anchor="middle" fill="currentColor">100%</text></svg>`,
+  cut:`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40 L56 40 L56 12 Z" fill="none" stroke="currentColor"/><path d="M8 40 L56 40" stroke="#e8c46a" stroke-dasharray="3 2"/><circle cx="14" cy="14" r="4" fill="none" stroke="currentColor"/><circle cx="14" cy="26" r="4" fill="none" stroke="currentColor"/><path d="M17 16 L30 22 M17 24 L30 18" stroke="currentColor"/></svg>`,
+  stand:`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 40 L60 40" stroke="currentColor"/><path d="M12 40 L52 40 L52 18 Z" fill="#e8c46a" fill-opacity=".25" stroke="currentColor"/><path d="M22 40 A10 10 0 0 0 21.3 35.5" fill="none" stroke="currentColor"/><text x="54" y="14" font-size="8" fill="currentColor">N</text></svg>`,
+  north:`<svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="12" cy="10" r="5" fill="#ffd27a"/><path d="M40 40 V14" stroke="currentColor" stroke-width="2"/><path d="M40 40 L60 40" stroke="currentColor" stroke-width="3" opacity=".5"/><path d="M4 40 L60 40" stroke="currentColor"/><text x="56" y="34" font-size="8" fill="currentColor">N</text></svg>`,
+  level:`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 36 L58 36 L52 42 L12 42 Z" fill="none" stroke="currentColor"/><rect x="20" y="24" width="24" height="8" rx="4" fill="none" stroke="currentColor"/><circle cx="32" cy="28" r="2.5" fill="#9ee7ff"/></svg>`,
+  read:`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 42 L10 10 M32 42 L20 6 M32 42 L32 4 M32 42 L44 6 M32 42 L54 10" stroke="currentColor" opacity=".6"/><path d="M32 42 L46 8" stroke="#e8c46a" stroke-width="3"/><text x="4" y="46" font-size="8" fill="currentColor">+min</text></svg>`,
+  pencil:`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 42 L60 42" stroke="currentColor"/><path d="M14 42 L52 12" stroke="#e8c46a" stroke-width="3"/><ellipse cx="33" cy="27" rx="13" ry="5" transform="rotate(-52 33 27)" fill="none" stroke="currentColor"/><text x="54" y="12" font-size="8" fill="currentColor">N</text></svg>`};
+function stepsHTML(kind){const today=ymdIn(Date.now(),P.tz),y=+today.slice(0,4),m=+today.slice(5,7),d=+today.slice(8,10),noon=hmAt(SD.noonOf(y,m,d,P.lon)),pole=P.lat<0?'south':'north';
+  const li=(ic,t)=>`<li>${ICON[ic]}<span>${t}</span></li>`;
+  const common=[li('print','Print at 100 % ("Actual size"). The bar at the foot of the dial sheet must measure 100 mm; if it does not, the angles are still right but the gnomon will not fit its line.'),
+    li('north',`Find true ${pole}. Stand a stick upright (check it with a thread and a weight). At <b>${noon}</b> today at ${esc(P.name)}, the Sun's noon, its shadow points true ${P.lat<0?'south':'north'}${P.lat<0?'':''}. Mark that line. A phone compass points to magnetic north, which can be several degrees off.`)];
+  if(kind==='h')return `<h3>Build it</h3><ol class="steps">${common[0]}${li('cut','Glue both sheets onto thin card. Cut out the dial and the gnomon triangle, then fold the gnomon\'s glue tab along the dashed line.')}${li('stand',`Glue the gnomon upright on the dashed noon line, its ${Math.abs(P.lat).toFixed(1)}° corner on the dot and its slope rising toward the "true ${pole}" arrow.`)}${common[1]}${li('level','Set the dial on something flat and level in the Sun (a marble should not roll). Turn it so the noon line lies on your true '+pole+' line, arrow pointing '+pole+'.')}${li('read','Read the hour where the gnomon\'s shadow edge falls, then add the minutes from the table for today\'s date.')}</ol>`;
+  return `<h3>Build it</h3><ol class="steps">${common[0]}${li('cut','Cut out both discs and glue them back to back on card, the two 12s together. Push a pencil or a straw through the centre so it sticks out both sides.')}${common[1]}${li('pencil',Math.abs(P.lat)<5?`Lay the pencil flat, pointing true ${pole}, with the disc standing upright across it.`:`Stand the pencil in a lump of clay so it leans up at ${Math.abs(P.lat).toFixed(1)}° (use the angle guide), pointing true ${pole}. The 12 on the disc goes on the low side, toward ${pole}.`)}${li('read','Read the hour where the pencil\'s shadow falls on the disc (the top face in one half of the year, the bottom face in the other), then add the minutes from the table.')}</ol>`}
+function tableHTML(shift){const rows=[];for(let m=1;m<=12;m++)for(const d of [1,15]){const ymd=`${S.year}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,C=SD.corr(ymd,P.tz,P.lon),add=shift?C.eot+C.dst:C.total,noon=SD.localMs(ymd,12,0,P.tz)+(C.total)*6e4;
+    rows.push(`<tr><td>${shortD(ymd)}</td><td class="n">${sgnM(add)}</td><td>${Math.round(add)>0?`sundial ${Math.round(add)} min behind`:Math.round(add)<0?`sundial ${-Math.round(add)} min ahead`:'they agree'}</td><td class="n">${hmAt(noon)}</td></tr>`)}
+  return `<h3>Correction table, ${S.year}</h3><p>${placeLine()}, ${esc(P.tz)} time. Add the minutes to the sundial's reading to get clock time.${shift?' Your lines are already shifted for longitude, so the table holds only the equation of time and any daylight saving.':''}</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Correction table"><table><thead><tr><th>Date</th><th class="n">Add</th><th>Meaning</th><th class="n">Sun's noon by the clock</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
+let LAST={};
+function renderSheets(){const pp=PAPER[OPT.paper],a=Math.abs(P.lat),kind=a<2?'e':OPT.kind,shift=shiftDeg();
+  document.querySelector('#optH input').disabled=a<2;$('optH').classList.toggle('off',a<2);
+  $('kindWarn').hidden=!(a<2&&OPT.kind==='h');$('kindWarn').textContent=`At ${a.toFixed(1)}° from the equator a horizontal dial cannot work (its gnomon would lie flat), so the sheets below are the equatorial dial.`;
+  $('pageSize').textContent=`@page{size:${pp.css};margin:10mm}`;
+  const lonMin=SD.corr(selYmd(),P.tz,P.lon).lon;$('shiftTxt').textContent=`Moves every line ${mins(lonMin)} for your longitude, so the dial reads zone time except for the equation of time${SD.corr(selYmd(),P.tz,P.lon).dst?' and daylight saving':''}.`;
+  let h='';if(kind==='h'){const d=sheetDialH(pp,shift),gn=sheetGnomon(pp,d.G);LAST={kind,G:d.G,gn};
+    h+=`<div class="pg"><p class="pgk">Sheet 1 of 3 · the dial (${pp.n})</p>${d.svg}</div><div class="pg"><p class="pgk">Sheet 2 of 3 · the gnomon and the steps</p>${gn.svg}${stepsHTML('h')}</div>`}
+  else{const d=sheetDialE(pp,shift),gd=sheetGuideE(pp);LAST={kind,R:d.R};h+=`<div class="pg"><p class="pgk">Sheet 1 of 3 · the two faces (${pp.n})</p>${d.svg}</div><div class="pg"><p class="pgk">Sheet 2 of 3 · the angle guide and the steps</p>${gd.svg}${stepsHTML('e')}</div>`}
+  h+=`<div class="pg"><p class="pgk">Sheet 3 of 3 · the correction table</p>${tableHTML(OPT.shift)}</div>`;$('sheets').innerHTML=h}
+
+// ---- Jaipur ----
+function renderJaipur(){const lat=26.92,lon=75.82,today=ymdIn(Date.now(),IN),C=SD.corr(today,IN,lon);$('jpLat').textContent=`${lat.toFixed(1)}°`;
+  $('jpCorr').textContent=`today the Samrat Yantra reads ${mins(C.total)} ${C.total>0?'behind':'ahead of'} Indian Standard Time (longitude ${sgnM(C.lon)}, equation of time ${sgnM(C.eot)}).`;
+  const a=lat*D,x0=30,yb=132,L=150,h=L*Math.tan(a);$('jpTri').setAttribute('d',`M${x0} ${yb} L${x0+L} ${yb} L${x0+L} ${yb-h} Z`);$('jpArc').setAttribute('d',`M${x0+28} ${yb} A28 28 0 0 0 ${x0+28*Math.cos(a)} ${yb-28*Math.sin(a)}`);
+  $('jpAng').textContent=`${lat.toFixed(1)}°`;$('jpAng').setAttribute('x',x0+31);$('jpAng').setAttribute('y',yb-4);
+  const ex=x0+(L+28)*Math.cos(a)*1.02,ey=yb-(L+28)*Math.sin(a)*1.02;$('jpRay').setAttribute('x1',x0+L);$('jpRay').setAttribute('y1',yb-h);$('jpRay').setAttribute('x2',Math.min(212,ex));$('jpRay').setAttribute('y2',ey);
+  $('jpPole').textContent='to the Pole Star';$('jpPole').setAttribute('x',Math.min(120,ex-96));$('jpPole').setAttribute('y',Math.max(12,ey-2))}
+
+// ---- checks ----
+function checks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`);
+  const E34=[8.52,17.89,29.21,44.08,64.40],G34=[15,30,45,60,75].map(h=>SD.hourLine(34,h));
+  c('Horizontal dial at 34° N: hour lines for 1 to 5 pm (tan θ = sin 34° · tan h)',E34.map(v=>v.toFixed(2)+'°').join(', '),G34.map(v=>v.toFixed(2)+'°').join(', '),G34.every((v,i)=>Math.abs(v-E34[i])<0.006));
+  const E40=[9.77,20.36,32.73,48.07,67.37],G40=[15,30,45,60,75].map(h=>SD.hourLine(40,h));
+  c('Horizontal dial at 40° N, the latitude of the usual textbook table','9.77°, 20.36°, 32.73°, 48.07°, 67.37°',G40.map(v=>v.toFixed(2)+'°').join(', '),G40.every((v,i)=>Math.abs(v-E40[i])<0.006));
+  const six=[0,10,34,51.5,-33.9,70].every(l=>Math.abs(Math.abs(SD.hourLine(l,90))-90)<1e-9||l===0);
+  c('The 6 am and 6 pm lines lie square across the noon line at every latitude','90.00°',`${Math.abs(SD.hourLine(34,90)).toFixed(2)}° at 34° N, ${Math.abs(SD.hourLine(-33.9,-90)).toFixed(2)}° at 33.9° S`,six);
+  const sN=SD.hourLine(34,30),sS=SD.hourLine(-34,30);c('Southern dial is the mirror image: 2 pm line at 34° N and 34° S','same angle, opposite side',`${sN.toFixed(2)}° and ${sS.toFixed(2)}°`,Math.abs(sN+sS)<1e-9&&sN>0);
+  // two independent routes must agree: the shadow of the gnomon's tip (NOAA alt/az) and the hour-line formula
+  let worst=0;for(const [lat,lon] of [[34,-117.4],[-33.9,18.4],[51.5,-0.1],[12.97,77.59]])for(let h=7;h<=17;h++){const t=Date.UTC(2026,5,21,h)-lon/15*36e5,p=SD.sunPos(t,lat,lon),s=SD.shadowTip(lat,80,p);if(!s)continue;worst=Math.max(worst,Math.abs(SD.wrap180(SD.angOf(s)-SD.hourLine(lat,p.H))))}
+  c('Shadow of the gnomon from the Sun\'s height and direction lies on the hour line (four places, 21 June 2026, every hour the Sun is up)','within 0.01°',worst.toFixed(5)+'° worst',worst<0.01);
+  let ew=0;for(let h=7;h<=17;h++){const HA=15*(h-12);ew=Math.max(ew,Math.abs(SD.eqLine(26.9,HA,true)-HA))}c('Equatorial dial: hours are 15° apart','15°',`${(SD.eqLine(26.9,15,true)-SD.eqLine(26.9,0,true)).toFixed(2)}°`,ew<1e-9&&SD.eqLine(-10,15,true)===-15);
+  let mx=-99,mn=99;for(let i=0;i<365;i++){const e=SD.sunAt(Date.UTC(2026,0,1+i,12)).eot;mx=Math.max(mx,e);mn=Math.min(mn,e)}
+  c('Equation of time through 2026 (NOAA): largest and smallest','about +16.4 min (early November) and −14.2 min (mid-February)',`${mx.toFixed(2)} and ${mn.toFixed(2)} min`,mx>16.2&&mx<16.6&&mn<-14&&mn>-14.4);
+  const dl=SD.corr('2026-03-15','Asia/Kolkata',77.21);c('Delhi: longitude part of the correction (IST meridian 82.5° E, Delhi 77.21° E)','+21.16 min',dl.lon.toFixed(2)+' min',Math.abs(dl.lon-21.16)<0.01);
+  const ny=SD.corr('2026-07-01','America/New_York',-74.01);c('New York on 1 July 2026: daylight saving adds one hour','+60 min DST; −3.96 min longitude (New York lies 0.99° east of its 75° W zone meridian)',`${ny.dst} and ${ny.lon.toFixed(2)} min`,ny.dst===60&&Math.abs(ny.lon+3.96)<0.01);
+  const ymd=ymdIn(Date.now(),P.tz),[yy,mm,dd]=ymd.split('-').map(Number),C=SD.corr(ymd,P.tz,P.lon),nm=SD.noonOf(yy,mm,dd,P.lon),viaNoon=(nm-SD.localMs(ymd,12,0,P.tz))/6e4;
+  c(`Today at ${gpEsc(P.name)}: the correction equals the Sun's noon minus 12:00 by the clock (two ways)`,'agree within 0.2 min',`${C.total.toFixed(2)} and ${viaNoon.toFixed(2)} min`,Math.abs(C.total-viaNoon)<0.2);
+  if(LAST.kind==='h'){const g=LAST.gn,ang=Math.atan2(g.h,g.L)/D;c('Printed gnomon: its corner angle equals the latitude',`${Math.abs(P.lat).toFixed(2)}°`,`${ang.toFixed(2)}° (base ${g.L.toFixed(1)} mm, height ${g.h.toFixed(1)} mm)`,Math.abs(ang-Math.abs(P.lat))<0.01);
+    const out=LAST.G.hrs.filter(l=>l.end.x<-0.01||l.end.x>LAST.G.W+0.01||l.end.y<-0.01||l.end.y>LAST.G.H+0.01).length;c('Every hour line ends inside the printed dial','0 outside',`${out} of ${LAST.G.hrs.length} outside`,out===0)}
+  else c('Equatorial sheet: disc fits the paper','radius at least 30 mm',`${LAST.R.toFixed(1)} mm`,LAST.R>=30);
+  const pp=PAPER[OPT.paper];c('Print sheet size fits the paper inside 10 mm margins',`${pp.n}: up to ${pp.w} × ${pp.h} mm`,`${pp.w} × ${(pp.h-6).toFixed(1)} mm`,pp.w<=(OPT.paper==='a4'?190:195.9)&&pp.h-6<=(OPT.paper==='a4'?277:259.4));
+  const jp=SD.corr('2026-03-15','Asia/Kolkata',75.82);c('Jaipur: longitude part of the Samrat Yantra\'s correction (82.5° − 75.82°) × 4 min','+26.72 min',jp.lon.toFixed(2)+' min',Math.abs(jp.lon-26.72)<0.01);
+  let rt='';try{const was=localStorage.getItem(KEY);localStorage.setItem(KEY,JSON.stringify({v:1,kind:'e',paper:'letter',shift:true}));const back=load();was==null?localStorage.removeItem(KEY):localStorage.setItem(KEY,was);rt=back.kind==='e'&&back.paper==='letter'&&back.shift===true&&localStorage.getItem(KEY)===was?'ok':'mismatch'}catch(e){rt='storage blocked'}
+  c('Options survive a save and reload (one key, gp-sundial; yours put back after)','saved, read back, restored',rt==='ok'?'saved, read back, restored':rt==='storage blocked'?'this browser blocks storage (options last until you close the page)':rt,rt!=='mismatch');
+  const sw=document.documentElement.scrollWidth-document.documentElement.clientWidth;c('No sideways scrolling at this screen width','0 px',sw+' px',sw<=1);
+  $('sundialchk').querySelector('tbody').innerHTML=rows.join('')}
+
+// ---- wiring ----
+function all(){render();renderSheets()}
+$('city').addEventListener('change',()=>{setFromCity();S.now=true;stopPlay();all();checks()});
+for(const id of ['lat','lon'])$(id).addEventListener('change',()=>{setFromInputs();all();checks()});
+$('tm').addEventListener('input',()=>{S.now=false;S.min=+$('tm').value;render()});
+$('dy').addEventListener('input',()=>{S.now=false;S.day=+$('dy').value;render();renderSheets()});
+$('nowBtn').onclick=()=>{S.now=true;stopPlay();all()};
+const sol=(m,d)=>{S.now=false;stopPlay();S.day=dayIdx(`${S.year}-${m}-${d}`);all()};
+$('juneBtn').onclick=()=>sol(P.lat<0?'12':'06','21');$('decBtn').onclick=()=>sol(P.lat<0?'06':'12','21');
+function stopPlay(){if(S.play){clearInterval(S.play);S.play=null}$('playBtn').setAttribute('aria-pressed','false');$('playBtn').textContent='Play the day'}
+$('playBtn').onclick=()=>{if(S.play){stopPlay();return}S.now=false;
+  if(reduced()){S.min=(Math.floor(S.min/60)+1)%24*60;render();$('say').textContent=`Moved to ${hm(S.min)}. Motion is reduced on this phone: each tap moves one hour.`;return}
+  $('playBtn').setAttribute('aria-pressed','true');$('playBtn').textContent='Pause';S.play=setInterval(()=>{S.min=(S.min+6)%1440;render()},60)};
+document.querySelectorAll('input[name=kind]').forEach(r=>{r.checked=r.value===OPT.kind;r.addEventListener('change',()=>{OPT.kind=r.value;save(OPT);renderSheets();checks()})});
+document.querySelectorAll('input[name=paper]').forEach(r=>{r.checked=r.value===OPT.paper;r.addEventListener('change',()=>{OPT.paper=r.value;save(OPT);renderSheets();checks()})});
+$('shift').checked=OPT.shift;$('shift').addEventListener('change',()=>{OPT.shift=$('shift').checked;save(OPT);all();checks()});
+$('printBtn').onclick=()=>{renderSheets();print()};
+
+// ---- start ----
+setFromCity();syncNow();size();renderJaipur();all();
+new ResizeObserver(()=>{size();render()}).observe(cv);
+setInterval(()=>{if(S.now)render()},20000);
+requestAnimationFrame(()=>requestAnimationFrame(checks));addEventListener('resize',()=>{clearTimeout(checks.t);checks.t=setTimeout(checks,300)});
+window.__sd={SD,P,S,OPT,load,save,render,renderSheets,checks};
+})();
+</script>

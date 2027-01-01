@@ -1,0 +1,469 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Sky Time Capsule</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: write a note to your future self and seal it until a real sky event (the next full moon, your birthday, a meteor
+   peak, Mars at opposition, an eclipse, Halley's return in 2061, the transit of Venus in 2117). Sealed capsules glow as jars
+   on a timeline with live countdowns; each remembers the sky the day it was sealed, and opening one shows that sky beside
+   today's. Everything is worked out on the phone and kept there; backup file and a printable sealed card. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--beam:#ffe9a8;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 4px;text-transform:uppercase}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input,textarea{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:120px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover,.btn:hover{border-color:var(--gold)}
+button.sm,.btn.sm{min-height:38px;padding:5px 11px;font-size:13.5px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,.btn:focus-within{outline:2px solid var(--met);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.hero{font-size:16px;color:var(--ink);background:linear-gradient(90deg,#1c1709,#0e1420);border:1px solid #57461b;border-radius:8px;padding:12px 14px;margin:0 0 12px}
+.hero b{color:var(--beam)}
+/* the events to seal until */
+fieldset.evs{border:0;margin:12px 0 0;padding:0;min-width:0}
+fieldset.evs legend{font:700 20px var(--display);text-transform:uppercase;margin:0 0 6px;padding:0}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.ev label.x{cursor:pointer}.ev{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;min-width:0}
+.ev input[type=radio]{width:22px;height:22px;min-height:22px;margin:2px 0 0;padding:0;accent-color:var(--gold)}
+.ev.sel{border-color:var(--gold);background:#17150d}
+.ev.off{cursor:default}.ev.off .nm{color:var(--dim)}
+.ev .nm{font-weight:600;color:var(--ink)}
+.ev .when{color:var(--beam);font-variant-numeric:tabular-nums;font-size:14px}
+.ev .src{font-size:12px;color:var(--dim)}
+.ev .x{grid-column:2;min-width:0}
+.ev .x input{margin-top:4px}
+/* the timeline of jars */
+.next{font:700 clamp(24px,5vw,38px)/1.05 var(--display);font-variant-numeric:tabular-nums;color:var(--beam);margin:4px 0 2px;overflow-wrap:anywhere}
+.next small{display:block;font:500 14px var(--body);color:var(--dim);margin-top:4px}
+ol.tl{list-style:none;margin:12px 0 0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:33px;top:6px;bottom:6px;width:2px;background:linear-gradient(#2a3a52,#57461b);border-radius:2px}
+ol.tl>li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;padding:10px 0;position:relative;min-width:0}
+.jar{width:68px;height:86px;display:block;overflow:visible}
+.jar .lid,.jar .scroll{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .9s}
+li.ready .jar .glow{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.5}}
+li.opening .jar .lid{transform:translate(8px,-18px) rotate(24deg)}
+li.opening .jar .scroll{transform:translateY(-34px);opacity:0}
+li.open .jar .lid{transform:translate(8px,-6px) rotate(24deg)}
+li.open .jar .scroll{opacity:0}
+.cbody{min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+li.ready .cbody{border-color:var(--gold)}
+.ctitle{font:700 19px/1.2 var(--display);text-transform:uppercase;color:var(--ink);margin:0 0 2px;overflow-wrap:anywhere}
+.ctitle .cd{color:var(--beam);font-variant-numeric:tabular-nums}
+.cmeta{font-size:12.5px;color:var(--dim);margin:0 0 6px}
+.csky{font-size:13.5px;color:#c3ccd6;margin:0 0 8px}
+.seal{position:relative;border-radius:6px;padding:10px 12px;background:#0e141d;border:1px dashed #33445a;margin:0 0 8px;overflow:hidden}
+.seal .bars{filter:blur(3.5px);opacity:.7}
+.seal .bars span{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,#4a5a70,#8a97a8,#4a5a70);margin:6px 0}
+.seal .wax{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 12px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#1a1206;background:radial-gradient(circle at 35% 35%,#ffe9a8,#e8c46a 55%,#a9822c);border-radius:999px;padding:12px 10px;text-align:center;box-shadow:0 0 14px rgba(232,196,106,.35);max-width:46%}
+.letter{background:linear-gradient(180deg,#1f1a0c,#15120a);border:1px solid #57461b;border-radius:8px;padding:14px 16px;margin:0 0 10px;animation:unfold 1s ease-out}
+.letter .lm{font:400 17px/1.6 Georgia,"Times New Roman",serif;color:#f6eed6;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.letter .lf{font-size:12.5px;color:#cbb889;margin:8px 0 0}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px) scaleY(.85)}to{opacity:1;transform:none}}
+.skies{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 8px}
+.skyfig{margin:0;min-width:0}.skyfig svg{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+.skyfig figcaption{font-size:13px;color:#c3ccd6;margin-top:4px}.skyfig figcaption b{color:var(--ink)}
+.empty{color:var(--dim);font-size:14px;padding:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+input[type=file].sr{position:absolute}
+#pcard{display:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* paper: white. A plain print of the page shows no sealed words (they are never on the page); "Print a sealed card" prints only the card */
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff!important;color:#000!important}
+  .card,.cbody,.hero,.seal,.letter{background:#fff!important;border-color:#999!important;color:#000!important}
+  p,.sub,.cmeta,.csky,.ctitle,.letter .lm,.letter .lf,td,th,footer{color:#000!important}
+  button,.btn,fieldset.evs,#sealCard,#backup,.gcv{display:none!important}
+  body.printcard>*:not(.wrap){display:none!important}
+  body.printcard .wrap{padding:0;max-width:none}
+  body.printcard .wrap>*:not(#pcard){display:none!important}
+  body.printcard #pcard{display:block!important}
+  @page{margin:12mm}
+  #pcard{font-family:Georgia,"Times New Roman",serif;color:#000;border:0!important;padding:0!important}
+  #pcard .half{height:118mm;display:grid;grid-template-columns:1fr 1fr}
+  #pcard .half>div{padding:10mm 9mm;border-right:1px dotted #999;overflow:hidden}
+  #pcard .half>div:last-child{border-right:0}
+  #pcard .outside{transform:rotate(180deg)}
+  #pcard .fold{border-top:1.5px dashed #000;position:relative;height:0;margin:0}
+  #pcard .fold span{position:absolute;right:0;top:-9px;background:#fff;font:11px Arial,sans-serif;padding:0 4px}
+  #pcard .k{font:700 11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6mm}
+  #pcard .big{font:700 22px/1.2 Georgia,serif;margin:0 0 3mm}
+  #pcard .msg{font:16px/1.55 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+  #pcard .sm{font:11px/1.45 Arial,sans-serif;color:#000}
+  #pcard svg{width:26mm;height:26mm}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Sky Time Capsule</div>
+  <h1>Sky Time Capsule</h1>
+  <p>Write a note to your future self and seal it until something real happens in the sky: the next full moon, your next birthday, a meteor shower, Mars at its closest, an eclipse, or Halley's Comet coming back in 2061. Until then the words stay sealed. On the day, open it, and see the sky the night you wrote it beside the sky now.</p>
+</header>
+
+  <!-- golapada-simple:start -->
+<style>
+.gs{background:linear-gradient(180deg,#14202c,#0e1620);border:1px solid #2c3a4d;border-left:5px solid #e8c46a;border-radius:8px;padding:16px 18px;min-width:0}
+.gs .gs-k{font:700 13px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c46a;margin-bottom:8px}
+.gs .gs-lead{font-size:17.5px;line-height:1.5;color:#f1f5f9;margin:0 0 10px;max-width:70ch}
+.gs .gs-try{font-size:15.5px;color:#e7edf3;background:#0b1017;border-radius:6px;padding:10px 12px;margin:0 0 10px}.gs .gs-try b{color:#5fd6a0}
+.gs ul{margin:0;padding-left:20px}.gs li{font-size:15.5px;line-height:1.5;color:#d6dde5;margin:5px 0}
+details.gx>summary{cursor:pointer;font:700 19px "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#74c7ff;list-style:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a}details.gx[open]>summary::before{content:"▾ "}
+details.gx>summary:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}
+@media print{.gs{background:#fff;border-color:#999}.gs .gs-lead,.gs li,.gs .gs-try{color:#000;background:#fff}}
+</style>
+<section class="gs" aria-label="In simple words"><div class="gs-k">In simple words</div><p class="gs-lead">Write a short note to the person you will be later, and seal it until something real happens in the sky, like the next full moon or your birthday. Until that moment the note stays hidden. Then you open it and see the sky from the night you wrote it next to the sky today.</p><p class="gs-try"><b>Try this first:</b> Write a line to yourself, pick <b>The next full moon</b> (or <b>New Year 2028</b>), and press <b>Seal the capsule</b>.</p><ul><li>The page works out when each sky event happens, like the full moon, Mars at its closest, or an eclipse.</li><li>Each capsule remembers what the sky looked like when you sealed it: the Moon's shape and which planets were up.</li><li>Your notes stay only on this phone. Save a backup file so you do not lose them.</li></ul></section>
+<!-- golapada-simple:end -->
+
+
+<main style="display:contents">
+<section class="card" id="sealCard" aria-labelledby="seal-h">
+  <h2 id="seal-h">Write and seal</h2>
+  <div id="first" class="hero" hidden></div>
+  <div class="two">
+    <div>
+      <label class="f" for="msg">Your note to your future self (up to 500 letters; it never leaves this phone)</label>
+      <textarea id="msg" maxlength="500" autocomplete="off" placeholder="Dear me, by the time you read this…"></textarea>
+      <p class="sub" id="msgN" style="margin:4px 0 8px">0 of 500</p>
+    </div>
+    <div>
+      <label class="f" for="city">Your place (for the sky you seal it under, local times and eclipses)<select id="city"></select></label>
+      <p class="sub" id="placeTxt" hidden style="margin:4px 0 0"></p>
+      <p class="sub" id="skyNowTxt" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+  <fieldset class="evs" id="evs">
+    <legend>Seal it until</legend>
+    <div class="evgrid" id="evgrid"></div>
+  </fieldset>
+  <div class="row" style="margin-top:12px"><button type="button" class="go" id="seal">Seal the capsule</button><span class="sub" id="capN"></span></div>
+  <p class="sub" id="sealTxt" role="status" style="margin-top:8px"></p>
+</section>
+
+<section class="card" aria-labelledby="tl-h">
+  <h2 id="tl-h">Your capsules</h2>
+  <p class="next" id="nextTxt" aria-live="off"></p>
+  <p class="sr" id="say" aria-live="polite"></p>
+  <ol class="tl" id="tl"></ol>
+</section>
+
+<section class="card" id="backup" aria-labelledby="bk-h">
+  <h2 id="bk-h">Keep them safe</h2>
+  <p>These capsules live only on this phone, in this browser. If you clear the browser's data, change phones or use a private window, they are gone. Nobody else has a copy, not even Golapada. So save a backup file now and then, and keep it somewhere safe.</p>
+  <div class="row">
+    <button type="button" id="bSave">Save a backup file</button>
+    <label class="btn" for="bFile">Restore from file<input type="file" id="bFile" class="sr" accept="application/json,.json"></label>
+  </div>
+  <p class="sub" id="bkTxt" role="status" style="margin-top:8px"></p>
+  <p class="note">The backup is a small text file with your notes in plain words. Anyone who opens the file can read them, so keep it private. Sealing is a promise to yourself, not a lock: this page hides the words until the day, but it cannot stop someone with this phone from digging them out of the browser's storage.</p>
+</section>
+</main>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="capsulechk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows with a fixed date run this page's own maths on fixed inputs and compare with published times; the rest test today's answers against the range they must fall in. None need the network.</p>
+</details>
+
+<details class="gx card"><summary>For experts: How far to trust it</summary>
+  <p class="note">Full moons come from the Moon–Sun angle worked out with the main terms of ELP-2000/82 (Meeus, chapter 47) and the Sun (Meeus, chapter 25), the same engine as the Moon Diary; they match NASA's phase table to within a few minutes. Mars opposition is the moment Mars sits 180° from the Sun in ecliptic longitude, found with JPL's approximate planet positions; expect it within about a day of the published date. Meteor shower peaks are nominal dates from the Meteor Showers page's list; the real peak can shift by a day from year to year, so the capsule opens on the evening of the listed date.</p>
+  <p class="note">Solar eclipses come from the Eclipse Lab's list (Besselian elements by Fred Espenak, NASA), which runs only to 2034. "Visible from your place" means the Moon covers some of the Sun with the Sun above the horizon there, worked out with the Eclipse Lab's own engine; the capsule opens at greatest eclipse from that place. If no eclipse in the list reaches your place, the page says so rather than guessing further ahead.</p>
+  <p class="note">Halley's Comet: JPL predicts its next closest approach to the Sun on 28 July 2061. That is a prediction: gas jetting from the comet nudges its orbit, so the date could move by a little. The capsule opens at midnight on that date. The 2117 transit of Venus (10–11 December 2117, greatest at about 02:48 UT, from Espenak's NASA catalogue) is fixed by the planets' orbits and will not shift by more than minutes. Birthdays, New Year 2028 and chosen dates open at the local time in the place you picked.</p>
+  <p class="note">The sky snapshot is worked out again from the moment and place you sealed at: Moon phase and lit fraction, whether the Sun and Moon were up, and which of Mercury, Venus, Mars, Jupiter and Saturn were above the horizon (their centres, with no allowance for air bending the light or for hills). The Moon is placed as seen from Earth's centre, which can put it up to 1° off, so a Moon right on the horizon may be shown the wrong side. The page trusts this phone's clock: set the clock ahead and capsules open early.</p>
+</details>
+
+<section class="card" id="pcard" aria-hidden="true"></section>
+
+<footer class="card">
+  <b>Sources and method.</b> Golapada runs no model of its own: every date here is worked out in your browser from published formulas and the site's own lists. Full moons and the Moon's phase: the main terms of ELP-2000/82 from Jean Meeus, <i>Astronomical Algorithms</i> (2nd ed. 1998), chapter 47 (Moon) and chapter 25 (Sun), the same code as the <a href="kundli.html">Kundli Lab</a> and the <a href="moon-diary.html">Moon Diary</a>; reference times for the checks from NASA GSFC's Phases of the Moon table (F. Espenak). Mars opposition and where the planets were: E. M. Standish and J. G. Williams (JPL), <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>, checked against the 19 February 2027 opposition on <a href="mars-now.html">Mars Now</a>. The Sun's height: the NOAA Solar Calculator equations. Meteor shower peak dates: the list on <a href="meteor-showers.html">Meteor Showers</a> (from the Wikipedia article on each shower). Solar eclipses: the list and Besselian engine of the <a href="eclipse-lab.html">Eclipse Lab</a> (elements by Fred Espenak, NASA Goddard, eclipse.gsfc.nasa.gov). Halley's Comet: NASA/JPL's predicted perihelion of 28 July 2061, as on <a href="comets.html">Comets</a>. Transit of Venus of 10–11 December 2117: F. Espenak, NASA GSFC, "Six Millennium Catalog of Venus Transits".
+  <br><b>Kept on your phone only:</b> your capsules (the words, when and where you sealed them, and when they open), in one place in this browser's storage (gp-capsule, at most 30 capsules of 500 letters). Nothing is sent anywhere. The page reads, and never changes, the place and birth date saved in <a href="me.html">My Space</a>. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="tcGlow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset=".45" stop-color="#e8c46a" stop-opacity=".35"/><stop offset="1" stop-color="#e8c46a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="tcGlass" x1="0" x2="1"><stop offset="0" stop-color="#9ee7ff" stop-opacity=".16"/><stop offset=".35" stop-color="#9ee7ff" stop-opacity=".05"/><stop offset="1" stop-color="#9ee7ff" stop-opacity=".2"/></linearGradient>
+</defs></svg>
+
+<script>
+// ---- the Moon (Kundli Lab, ELP-2000/82 main terms, Meeus ch. 47) and the panchang engine, written in by build_site.py ----
+/*golapada-moon*/
+/*golapada-panchang*/
+</script>
+
+<script>
+// ---- Time Capsule maths: pure functions, no page needed (the checks table runs these) ----
+const TC=(()=>{
+'use strict';
+/*golapada-lib:planets*/
+/*golapada-lib:sun*/
+// the Eclipse Lab's eclipses {key: Besselian elements + info} and Meteor Showers' peaks [name, month, day, ZHR], written in by build_site.py
+const CAP=/*golapada-capsule*/null;
+const DAY=864e5,D=Math.PI/180,norm=a=>((a%360)+360)%360,s180=a=>((a%360)+540)%360-180,jdOf=ms=>ms/864e5+2440587.5;
+const HAS_MOON=typeof GP!=='undefined'&&typeof moonApparent==='function';
+const okTZ=tz=>{if(typeof tz!=='string'||!tz)return false;try{new Intl.DateTimeFormat('en',{timeZone:tz});return true}catch(e){return false}};
+// wall-clock time in a time zone to ms (UTC): the panchang engine's fromLocal, with a small copy for when it is absent
+const offMin=(tz,t)=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=+x.value);
+  return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(t/1000)*1000)/6e4)};
+const fromLocal=(tz,y,m,d,h,mi)=>{if(typeof GP!=='undefined')return GP.fromLocal(tz,y,m,d,h||0,mi||0);const g=Date.UTC(y,m-1,d,h||0,mi||0);let t=g-offMin(tz,g)*6e4;return g-offMin(tz,t)*6e4};
+const ymdIn=(tz,t)=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=+x.value);return [p.year,p.month,p.day]};
+// ---- where things are ----
+const gmst=ms=>norm(280.46061837+360.98564736629*(jdOf(ms)-2451545));
+function altAz(ra,dec,ms,lat,lon){const H=(gmst(ms)+lon)*D-ra,la=lat*D,alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H));
+  return {alt:alt/D,az:norm(Math.atan2(-Math.sin(H)*Math.cos(dec),Math.cos(la)*Math.sin(dec)-Math.sin(la)*Math.cos(dec)*Math.cos(H))/D)}}
+function sunPos(ms,lat,lon){const s=sunAt(ms),utcMin=((ms%DAY)+DAY)%DAY/6e4,H=((utcMin+s.eot+4*lon)/4-180)*D,dec=s.dec*D,la=lat*D;
+  return {alt:sunAltAt(ms,lat,lon),az:norm(Math.atan2(-Math.sin(H)*Math.cos(dec),Math.cos(la)*Math.sin(dec)-Math.sin(la)*Math.cos(dec)*Math.cos(H))/D)}}
+function moonRaDec(ms){const jd=GP.jdTT(ms),m=moonApparent(jd),T=(jd-2451545)/36525,eps=(23.4392911-0.0130042*T)*D,l=m.lon*D,b=m.lat*D;
+  return {ra:Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l)),dec:Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l))}}
+function phaseName(e){e=norm(e);return e<6.5||e>=353.5?'new Moon':e<83.5?'waxing crescent Moon':e<96.5?'first-quarter Moon':e<173.5?'waxing gibbous Moon':e<186.5?'full Moon':e<263.5?'waning gibbous Moon':e<276.5?'last-quarter Moon':'waning crescent Moon'}
+const PL=[['mercury','Mercury'],['venus','Venus'],['mars','Mars'],['jupiter','Jupiter'],['saturn','Saturn']];
+// the sky at one moment and place: Sun, Moon (phase, lit fraction, where) and the five bright planets
+function sky(ms,lat,lon){const o={t:ms,sun:sunPos(ms,lat,lon),planets:[]};
+  if(HAS_MOON){const e=GP.elong(ms),m=moonRaDec(ms);o.elong=e;o.lit=(1-Math.cos(e*D))/2;o.phase=phaseName(e);o.moon=altAz(m.ra,m.dec,ms,lat,lon)}
+  const jd=jdOf(ms);for(const [k,n] of PL){const p=planet(k,jd),a=altAz(p.ra,p.dec,ms,lat,lon);o.planets.push({k,n,alt:a.alt,az:a.az,mag:p.mag})}
+  return o}
+// ---- finding events ----
+// the first moment after t0 where f (a signed angle, −180..180) passes through zero, scanning in steps of st; then halving to a second
+function root(f,t0,st,span){let a=t0,fa=f(a);for(let t=t0+st;t<=t0+span;t+=st){const ft=f(t);if((fa<0)!==(ft<0)&&Math.abs(ft-fa)<90){let lo=a,hi=t,flo=fa;while(hi-lo>1000){const m=(lo+hi)/2,fm=f(m);if((fm<0)===(flo<0)){lo=m;flo=fm}else hi=m}return Math.round((lo+hi)/2)}a=t;fa=ft}return null}
+const nextFull=t0=>HAS_MOON?root(t=>s180(GP.elong(t)-180),t0,6*36e5,32*DAY):null;
+// Mars opposition: Mars 180° from the Sun in geocentric ecliptic longitude (JPL approximate elements)
+function marsGap(ms){const jd=jdOf(ms),m=helio('mars',jd),e=helio('earth',jd);return s180(Math.atan2(m[1]-e[1],m[0]-e[0])/D-Math.atan2(-e[1],-e[0])/D-180)}
+const nextOpp=t0=>root(marsGap,t0,DAY,900*DAY);
+// meteor shower peaks: the evening (20:00 local) of the next listed peak date
+const SH=(CAP&&Array.isArray(CAP.showers))?CAP.showers:[];
+function nextShower(t0,tz){let best=null;const [y]=ymdIn(tz,t0);for(const [n,mo,dy,zhr] of SH)for(const yy of [y,y+1]){const at=fromLocal(tz,yy,mo,dy,20,0);if(at>t0&&(!best||at<best.at))best={n,mo,dy,zhr,at}}return best}
+// eclipses: the Eclipse Lab's list and its own Besselian engine (state, geo, local, obsc, centralAt)
+const ECL=(()=>{const EL=(CAP&&CAP.ecl&&typeof CAP.ecl==='object')?CAP.ecl:{},KEYS=Object.keys(EL).sort();for(const k of KEYS)EL[k].k=k;
+  const dateOf=k=>{const y=+k.slice(0,4),mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(k.slice(4,7))/3,d=+k.slice(7,9);return Date.UTC(y,mo,d)};
+  /*golapada-eclipse*/
+  const has=typeof local==='function'&&typeof P==='function';
+  // greatest eclipse (UT): when the shadow's axis passes closest to Earth's centre
+  function greatest(k){const e=EL[k],r=t=>Math.hypot(P(e.x,t),P(e.y,t));let bt=0,bv=1e9;for(let t=-3;t<=3;t+=0.01){const v=r(t);if(v<bv){bv=v;bt=t}}
+    let a=bt-0.01,b=bt+0.01;for(let i=0;i<40;i++){const m1=a+(b-a)/3,m2=b-(b-a)/3;r(m1)<r(m2)?b=m2:a=m1}return dateOf(k)+(e.t0+(a+b)/2-e.dT/3600)*36e5}
+  return {EL,KEYS,dateOf,has,greatest:has?greatest:null,local:has?local:null}})();
+function nextTotal(t0){if(!ECL.has)return null;for(const k of ECL.KEYS){if(!k.endsWith('T'))continue;const at=ECL.greatest(k);if(at>t0)return {k,at,info:ECL.EL[k].info||''}}return null}
+function nextHere(t0,lat,lon){if(!ECL.has)return null;for(const k of ECL.KEYS){if(ECL.dateOf(k)<t0-2*DAY)continue;const R=ECL.local(ECL.EL[k],lat,lon);
+    if(R.c1!=null&&R.mag>0&&R.alt>0&&R.max>t0)return {k,at:R.max,obs:R.obs,dur:R.dur,kind:R.dur>0?(R.kind==='total'?'total':'ring-of-fire'):'partial',info:ECL.EL[k].info||''}}return null}
+// birthdays: midnight local; 29 February falls back to 28 February in common years
+function nextBirthday(t0,tz,ymd){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||'');if(!m)return null;const mo=+m[2],dy=+m[3];if(mo<1||mo>12||dy<1||dy>31)return null;
+  const [y]=ymdIn(tz,t0);for(const yy of [y,y+1,y+2]){const leap=(yy%4===0&&yy%100!==0)||yy%400===0,d=(mo===2&&dy===29&&!leap)?28:dy,at=fromLocal(tz,yy,mo,d,0,0);if(at>t0)return {at,feb28:d!==dy}}return null}
+const HALLEY={y:2061,m:7,d:28},VENUS=Date.UTC(2117,11,11,2,48);
+// ---- storage: one key, gp-capsule; every field checked on the way in ----
+const MAXC=30,MAXM=500,MIN_T=Date.UTC(2020,0,1),MAX_T=Date.UTC(2201,0,1),KINDS=['full','bday','meteor','mars','total','here','ny2028','date','halley','venus'];
+function clean(o){const out=[],seen=new Set();if(!o||typeof o!=='object'||!Array.isArray(o.caps))return out;
+  for(const c of o.caps){if(!c||typeof c!=='object'||typeof c.m!=='string')continue;const t=+c.t,at=+c.at,p=c.pl&&typeof c.pl==='object'?c.pl:{},lat=+p.lat,lon=+p.lon;
+    if(!isFinite(t)||!isFinite(at)||t<MIN_T||t>MAX_T||at<t||at>MAX_T)continue;if(p.lat==null||p.lon==null||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)continue;
+    let id=String(c.id||'').replace(/[^a-z0-9]/gi,'').slice(0,16)||('c'+t.toString(36));if(seen.has(id))continue;seen.add(id);
+    const op=+c.op;out.push({id,m:c.m.slice(0,MAXM),t,at,k:KINDS.includes(c.k)?c.k:'date',lab:String(c.lab||'').slice(0,120),src:String(c.src||'').slice(0,300),
+      pl:{n:String(p.n||'Your place').slice(0,60),lat,lon,tz:okTZ(p.tz)?p.tz:'UTC'},op:isFinite(op)&&op>=at?op:0})}
+  out.sort((a,b)=>a.at-b.at||a.t-b.t);return out.slice(0,MAXC)}
+const pack=caps=>({v:1,caps:caps.slice(0,MAXC)});
+const serialize=caps=>JSON.stringify({app:'golapada-time-capsule',v:1,saved:new Date().toISOString(),caps:caps.slice(0,MAXC)},null,1);
+// merge a restored list into what is here: same id keeps the one here; past 30, the capsules that open latest are left out
+function merge(here,incoming){const ids=new Set(here.map(c=>c.id)),add=incoming.filter(c=>!ids.has(c.id)),all=clean({caps:here.concat(add)});
+  return {caps:all,added:add.filter(c=>all.some(x=>x.id===c.id)).length,dup:incoming.length-add.length,dropped:here.length+add.length-all.length}}
+return {DAY,D,norm,s180,okTZ,fromLocal,ymdIn,altAz,sunPos,sky,phaseName,nextFull,marsGap,nextOpp,nextShower,SH,ECL,nextTotal,nextHere,nextBirthday,HALLEY,VENUS,clean,pack,serialize,merge,MAXC,MAXM,HAS_MOON,planet};
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),{DAY}=TC;
+const IN='Asia/Kolkata';const CITIES=[['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ahmedabad',23.02,72.57,IN],['Pune',18.52,73.86,IN],['Jaipur',26.91,75.79,IN],['Lucknow',26.85,80.95,IN],['Guwahati',26.14,91.74,IN],['Srinagar',34.08,74.80,IN],['Thiruvananthapuram',8.52,76.94,IN],['Leh (dark skies)',34.15,77.58,IN],['London',51.51,-0.13,'Europe/London'],['New York',40.71,-74.01,'America/New_York'],['Riverside',33.95,-117.40,'America/Los_Angeles'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['Sydney',-33.87,151.21,'Australia/Sydney'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Singapore',1.35,103.82,'Asia/Singapore'],['Nairobi',-1.29,36.82,'Africa/Nairobi']];
+/*golapada-lib:place*/
+// ---- place: saved place, else a city in the phone's time zone, else Delhi; never written ----
+const ST=gpStartPlace(CITIES,gpSavedPlace());if(ST.row)CITIES.push(ST.row);
+const OWN=ST.row?CITIES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(CITIES[START][0],ST.from);$('placeTxt').hidden=false}
+const place=()=>CITIES[+$('city').value]||CITIES[0];
+
+// ---- storage: one key, on this phone only; read on load, written only when you seal, open, remove or restore ----
+const KEY='gp-capsule';
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===1)return TC.clean(o)}catch(e){}return []}
+function save(caps){try{if(!caps.length){localStorage.removeItem(KEY);return true}localStorage.setItem(KEY,JSON.stringify(TC.pack(caps)));return true}catch(e){return false}}
+let CAPS=load();
+
+// ---- words and numbers ----
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const pad=n=>String(n).padStart(2,'0');
+function inWords(ms){const s=Math.max(0,ms/1000);if(s<60)return `${Math.ceil(s)} s`;if(s<3600)return `${Math.floor(s/60)} min ${pad(Math.floor(s%60))} s`;
+  if(s<2*86400)return `${Math.floor(s/3600)} h ${pad(Math.floor(s%3600/60))} min ${pad(Math.floor(s%60))} s`;const d=Math.floor(s/86400);if(d<400)return `${d} days`;
+  const y=Math.floor(d/365.2425),r=Math.floor(d-y*365.2425);return `${y} year${y>1?'s':''}${r?`, ${r} day${r>1?'s':''}`:''}`}
+const when=(ms,tz)=>new Date(ms).toLocaleString('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const dayOnly=(ms,tz)=>new Date(ms).toLocaleDateString('en-GB',{timeZone:tz,day:'numeric',month:'long',year:'numeric'});
+const dir=az=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(az/45)%8];
+// the sky in words: the text equivalent of each sky picture
+function skyWords(S,full){const sun=S.sun.alt,parts=[];
+  parts.push(sun>0?`Daytime (Sun ${Math.round(sun)}° up)`:sun>-6?'Twilight':sun>-12?'Late twilight':'Night');
+  if(S.moon)parts.push(`${S.phase.replace(/^./,c=>c.toUpperCase())}, ${Math.round(S.lit*100)}% lit, ${S.moon.alt>0?`up in the ${dir(S.moon.az)}, ${Math.round(S.moon.alt)}° high`:'below the horizon'}`);
+  const up=S.planets.filter(p=>p.alt>0),dn=S.planets.filter(p=>p.alt<=0);
+  parts.push(up.length?`Up: ${up.map(p=>full?`${p.n} (${dir(p.az)}, ${Math.round(p.alt)}°)`:p.n).join(', ')}${sun>-6&&up.length?' (with the Sun up or barely down, most are hard to see)':''}`:'No bright planet above the horizon');
+  if(full&&dn.length)parts.push(`below the horizon: ${dn.map(p=>p.n).join(', ')}`);
+  return parts.join('. ')+'.'}
+// the sky picture: an all-round strip, north at the left, east, south, west, north; height is altitude 0–90°
+function moonShape(r,e,southern){const c=Math.cos(e*Math.PI/180),rx=Math.max(0.01,Math.abs(c)*r),lit=(1-c)/2,wax=TC.norm(e)<180;
+  const flip=(wax?1:-1)*(southern?-1:1);return `<g transform="scale(${flip},1)"><circle r="${r}" fill="#262c38"/><path d="M0,${-r} A${r},${r} 0 0 1 0,${r} A${rx.toFixed(2)},${r} 0 0 ${lit<0.5?0:1} 0,${-r}Z" fill="#f4ecd6"/></g>`}
+function skySvg(S,lat,title,uid){const W=360,H=132,G=104,y=alt=>G-Math.max(0,alt)/90*(G-8),sun=S.sun.alt;
+  const top=sun>0?'#2f6aa0':sun>-6?'#22355e':sun>-12?'#121c38':'#050a18',bot=sun>0?'#8cbde3':sun>-6?'#c0775a':sun>-12?'#283a64':'#0c1630';
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${gpEsc(title+': '+skyWords(S,true))}"><defs><linearGradient id="sg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs>`;
+  s+=`<rect width="${W}" height="${G}" fill="url(#sg${uid})"/>`;
+  if(sun<-6)for(let i=0;i<60;i++){const sx=(i*137.508)%W,sy=4+((i*53.7+11)%97)/97*(G-14);s+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${i%7?0.6:1}" fill="#dfe8ff" opacity="${(sun<-12?0.35:0.18)+(i%5)*0.08}"/>`}
+  if(sun>-1)s+=`<circle cx="${S.sun.az.toFixed(1)}" cy="${y(sun).toFixed(1)}" r="8" fill="#ffd36b"/>`;
+  if(S.moon&&S.moon.alt>-1)s+=`<g transform="translate(${S.moon.az.toFixed(1)},${y(S.moon.alt).toFixed(1)})">${moonShape(8,S.elong,lat<0)}</g>`;
+  for(const p of S.planets){if(p.alt<=0)continue;const px=p.az,py=y(p.alt),r=Math.max(1.6,3.4-0.45*p.mag);s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${p.k==='mars'?'#ff9a6b':p.k==='saturn'?'#f1d9a0':'#fff6dc'}"/><text x="${(px+(px>300?-5:5)).toFixed(1)}" y="${(py-4).toFixed(1)}" font-size="10" fill="#e7edf3" stroke="#04060b" stroke-width="2.5" paint-order="stroke" text-anchor="${px>300?'end':'start'}" font-family="IBM Plex Sans,sans-serif">${p.n}</text>`}
+  s+=`<rect y="${G}" width="${W}" height="${H-G}" fill="#070a0f"/><line x1="0" x2="${W}" y1="${G}" y2="${G}" stroke="#3a4a60"/>`;
+  [['N',0],['E',90],['S',180],['W',270],['N',360]].forEach(([l,a])=>{s+=`<text x="${Math.min(W-6,Math.max(6,a))}" y="${G+17}" font-size="11" fill="#8a97a8" text-anchor="middle" font-family="IBM Plex Sans,sans-serif">${l}</text>`});
+  return s+'</svg>'}
+// the jar: glass, a rolled note inside, a lid; it glows brighter as the day comes closer
+function jarSvg(c,now){const left=c.at-now,days=Math.max(0,left/DAY),glow=c.op||left<=0?1:Math.max(0.18,Math.min(0.9,1-Math.log10(1+days)/4.6));
+  return `<svg class="jar" viewBox="0 0 68 86" aria-hidden="true" focusable="false"><circle class="glow" cx="34" cy="50" r="34" fill="url(#tcGlow)" opacity="${glow.toFixed(2)}"/>
+  <rect x="12" y="22" width="44" height="58" rx="12" fill="url(#tcGlass)" stroke="#9ee7ff" stroke-opacity=".45"/>
+  <g class="scroll"><rect x="26" y="40" width="16" height="30" rx="4" fill="#f4ecd6" opacity=".92"/><rect x="24" y="52" width="20" height="5" rx="2" fill="#e8c46a"/></g>
+  <circle cx="20" cy="34" r="1" fill="#fff"/><circle cx="48" cy="62" r="1.2" fill="#fff" opacity=".8"/><circle cx="44" cy="30" r=".8" fill="#fff" opacity=".7"/>
+  <rect class="lid" x="16" y="12" width="36" height="11" rx="3" fill="#e8c46a" stroke="#a9822c"/></svg>`}
+
+// ---- the events you can seal until ----
+let EVS=[],PICK='';
+function buildEvents(now,pl){const [pn,lat,lon,tz]=pl,L=[],P=gpEsc(pn);
+  const fm=TC.nextFull(now);L.push({k:'full',name:'The next full moon',lab:'at the full moon',at:fm,src:'Moon–Sun angle, ELP-2000/82 main terms (Meeus), as in the Moon Diary',why:'The Moon engine did not load.'});
+  const b=TC.nextBirthday(now,tz,STATE.bday);L.push({k:'bday',name:'Your next birthday',lab:'on your birthday',at:b&&b.at,src:b?`Midnight in ${P}${b.feb28?'; 29 February opens on 28 February in common years':''}`:'Your birth date, midnight local time',why:'Type your birth date below.',extra:'bday'});
+  const sh=TC.nextShower(now,tz);L.push({k:'meteor',name:sh?`The ${sh.n} meteor peak`:'The next meteor shower peak',lab:sh?`at the ${sh.n} peak`:'at the meteor peak',at:sh&&sh.at,src:'Peak dates from the Meteor Showers page; opens at 8 pm on the peak date',why:'The meteor list did not load.'});
+  const op=TC.nextOpp(now);L.push({k:'mars',name:'Mars at opposition',lab:'at Mars opposition',at:op,src:'Mars opposite the Sun, from JPL approximate planet positions; within about a day',why:'Not found in the next 900 days.'});
+  const tt=TC.nextTotal(now);L.push({k:'total',name:'The next total solar eclipse',lab:tt?`at the total eclipse of ${dayOnly(tt.at,'UTC')}`:'at the total solar eclipse',at:tt&&tt.at,src:tt?`${gpEsc((tt.info.split(' · ')[2])||'')}: greatest eclipse, from the Eclipse Lab's list (Espenak, NASA)`:'',why:TC.ECL.has?'None left in the Eclipse Lab list (it ends in 2034).':'The eclipse list did not load.'});
+  const eh=TC.nextHere(now,lat,lon);L.push({k:'here',name:`The next eclipse seen from ${P}`,lab:eh?`at the ${eh.kind} eclipse seen from ${pn}`:'',at:eh&&eh.at,src:eh?`${eh.kind==='partial'?`${Math.round(eh.obs*100)}% of the Sun covered`:eh.kind==='total'?'totality':'ring of fire'}; greatest from ${P}, Eclipse Lab engine (Espenak's elements)`:'',why:TC.ECL.has?`No solar eclipse in the Eclipse Lab list (to 2034) reaches ${P} with the Sun up.`:'The eclipse list did not load.'});
+  L.push({k:'ny2028',name:'New Year 2028',lab:'at New Year 2028',at:TC.fromLocal(tz,2028,1,1,0,0),src:`Midnight, 1 January 2028, in ${P}`});
+  let cd=null;const dv=STATE.date,tv=STATE.time||'09:00';if(/^\d{4}-\d{2}-\d{2}$/.test(dv)&&/^\d{2}:\d{2}$/.test(tv)){const [y,m,d]=dv.split('-').map(Number),[h,mi]=tv.split(':').map(Number);if(y>=2020&&y<=2200)cd=TC.fromLocal(tz,y,m,d,h,mi)}
+  L.push({k:'date',name:'A date you choose',lab:'on the date you chose',at:cd&&cd>now?cd:null,src:`Your date and time, in ${P}`,why:cd&&cd<=now?'That moment has already passed.':'Pick a date below (up to the year 2200).',extra:'date'});
+  L.push({k:'halley',name:"Halley's Comet returns",lab:"at Halley's return",at:TC.fromLocal(tz,TC.HALLEY.y,TC.HALLEY.m,TC.HALLEY.d,0,0),src:'JPL\'s predicted closest approach to the Sun, 28 July 2061. A prediction: it could shift a little',pred:1});
+  L.push({k:'venus',name:'The transit of Venus',lab:'at the transit of Venus',at:TC.VENUS,src:'11 December 2117, about 02:48 UT (Espenak, NASA catalogue of Venus transits)'});
+  return L}
+const STATE={bday:'',date:'',time:'09:00'};
+function renderEvents(){const now=Date.now(),pl=place(),tz=pl[3];EVS=buildEvents(now,pl);
+  if(!PICK||!EVS.some(e=>e.k===PICK&&(e.at||e.extra)))PICK=(EVS.find(e=>e.at)||EVS[0]).k;
+  $('evgrid').innerHTML=EVS.map(e=>{const on=e.k===PICK,x=e.extra==='bday'?`<label class="f" for="bd">Birth date (used here only, not saved)<input type="date" id="bd" min="1900-01-01" value="${gpEsc(STATE.bday)}"></label>`
+      :e.extra==='date'?`<div class="row" style="gap:6px"><label class="f" for="cdD" style="flex:1 1 130px">Date<input type="date" id="cdD" min="2026-01-01" max="2200-12-31" value="${gpEsc(STATE.date)}"></label><label class="f" for="cdT" style="flex:1 1 90px">Time<input type="time" id="cdT" value="${gpEsc(STATE.time)}"></label></div>`:'';
+    return `<div class="ev${on?' sel':''}${e.at?'':' off'}" data-k="${e.k}"><input type="radio" name="ev" id="ev-${e.k}" value="${e.k}"${on?' checked':''}${e.at||e.extra?'':' disabled'}>
+      <label class="x" for="ev-${e.k}"><span class="nm">${e.name}</span><br><span class="when" data-at="${e.at||''}">${e.at?`${when(e.at,tz)} · in ${inWords(e.at-now)}`:gpEsc(e.why||'')}</span><br><span class="src">${e.src||''}</span></label>${x?`<div class="x">${x}</div>`:''}</div>`}).join('');
+  $('evgrid').querySelectorAll('input[name=ev]').forEach(r=>r.addEventListener('change',()=>{PICK=r.value;$('evgrid').querySelectorAll('.ev').forEach(l=>l.classList.toggle('sel',l.dataset.k===PICK))}));
+  const bd=$('bd');if(bd){bd.max=new Date().toISOString().slice(0,10);bd.addEventListener('change',()=>{STATE.bday=bd.value;PICK='bday';renderEvents();const n=$('bd');if(n)n.focus()})}
+  const dD=$('cdD'),dT=$('cdT');[dD,dT].forEach(i=>i&&i.addEventListener('change',()=>{STATE.date=dD.value;STATE.time=dT.value||'09:00';PICK='date';const id=i.id;renderEvents();const n=$(id);if(n)n.focus()}));
+  const S=TC.sky(now,pl[1],pl[2]);$('skyNowTxt').textContent=`The sky over ${pl[0]} right now, which this capsule will remember: ${skyWords(S,false)}`;
+  first()}
+function first(){const f=$('first');if(CAPS.length){f.hidden=true;return}const pl=place(),ny=TC.fromLocal(pl[3],2028,1,1,0,0);
+  f.innerHTML=`<b>New here? Seal one tonight for New Year 2028.</b> Write to the person you will be at midnight on 1 January 2028 in ${gpEsc(pl[0])}, ${inWords(ny-Date.now())} from now. The sky tonight goes in with it. <button type="button" class="sm" id="firstGo" style="margin-top:8px">Start a New Year 2028 capsule</button>`;f.hidden=false;
+  $('firstGo').onclick=()=>{PICK='ny2028';renderEvents();$('msg').focus();$('msg').placeholder='Dear me in 2028, tonight the sky looked like…'}}
+
+// ---- sealing ----
+$('msg').addEventListener('input',()=>{$('msgN').textContent=`${$('msg').value.length} of ${TC.MAXM}`});
+$('seal').onclick=()=>{const m=$('msg').value.trim(),now=Date.now(),ev=EVS.find(e=>e.k===PICK),pl=place();
+  if(!m){$('sealTxt').textContent='Write something first. It can be one line.';$('msg').focus();return}
+  if(CAPS.length>=TC.MAXC){$('sealTxt').textContent=`You have ${TC.MAXC} capsules, the most this page keeps. Open or remove one first, or save a backup file.`;return}
+  if(!ev||!ev.at||ev.at<=now){$('sealTxt').textContent=ev&&ev.why?ev.why:'Pick when it should open.';return}
+  const c={id:now.toString(36)+Math.floor(Math.random()*1e6).toString(36),m:m.slice(0,TC.MAXM),t:now,at:ev.at,k:ev.k,lab:ev.lab,src:ev.src.replace(/<[^>]*>/g,''),pl:{n:pl[0],lat:pl[1],lon:pl[2],tz:pl[3]},op:0};
+  CAPS=TC.clean({caps:CAPS.concat([c])});const ok=save(CAPS);$('msg').value='';$('msgN').textContent=`0 of ${TC.MAXM}`;
+  $('sealTxt').textContent=`Sealed. It opens ${ev.lab}: ${when(ev.at,pl[3])}, in ${inWords(ev.at-now)}.${ok?'':' This browser blocks storage, so the capsule lasts only until you close the page: save a backup file now.'}`;
+  renderCaps(c.id);first()};
+
+// ---- the timeline ----
+function capItem(c,now){const tz=c.pl.tz,left=c.at-now,ready=left<=0,opened=c.op>0,S0=TC.sky(c.t,c.pl.lat,c.pl.lon);
+  const title=opened?`Opened · ${gpEsc(c.lab)}`:ready?`Ready to open · ${gpEsc(c.lab)}`:`Opens in <span class="cd" data-id="${c.id}">${inWords(left)}</span>, ${gpEsc(c.lab)}`;
+  const meta=`${opened?'Its day was':ready?'Ready since':'Opens'} ${when(c.at,tz)} (${gpEsc(c.pl.n)} time) · sealed ${when(c.t,tz)} in ${gpEsc(c.pl.n)}${c.k==='halley'?' · the date is a prediction':''}`;
+  let body='';
+  if(opened){const S1=TC.sky(now,c.pl.lat,c.pl.lon);
+    body=`<div class="letter"><p class="lm">${gpEsc(c.m)}</p><p class="lf">Written ${dayOnly(c.t,tz)} in ${gpEsc(c.pl.n)} · opened ${dayOnly(c.op,tz)}</p></div>
+    <div class="skies"><figure class="skyfig">${skySvg(S0,c.pl.lat,'The sky when you wrote this',c.id+'a')}<figcaption><b>The sky when you wrote this</b>, ${when(c.t,tz)}: ${gpEsc(skyWords(S0,false))}</figcaption></figure>
+    <figure class="skyfig">${skySvg(S1,c.pl.lat,'The sky now',c.id+'b')}<figcaption><b>The sky now</b> over ${gpEsc(c.pl.n)}: ${gpEsc(skyWords(S1,false))}</figcaption></figure></div>`}
+  else{const n=Math.max(1,Math.min(6,Math.ceil(c.m.length/90)));
+    body=`<div class="seal"><div class="bars" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span style="width:${[92,78,86,64,88,70][i]}%"></span>`).join('')}</div><span class="wax">${ready?'Ready':'Sealed'}</span><span class="sr">The words are sealed until ${when(c.at,tz)}.</span></div>
+    <p class="csky">The sky when you sealed it: ${gpEsc(skyWords(S0,false))}</p>`}
+  const btns=`<div class="row">${ready&&!opened?`<button type="button" class="go sm" data-open="${c.id}">Open it</button>`:''}<button type="button" class="sm" data-print="${c.id}">Print a sealed card</button><button type="button" class="sm" data-del="${c.id}">Remove</button></div>`;
+  return `<li id="cap-${c.id}" class="${opened?'open':ready?'ready':''}">${jarSvg(c,now)}<div class="cbody"><h3 class="ctitle">${title}</h3><p class="cmeta">${meta}</p>${body}${btns}</div></li>`}
+function renderCaps(flash){const now=Date.now();$('capN').textContent=`${CAPS.length} of ${TC.MAXC} capsules kept`;$('seal').disabled=CAPS.length>=TC.MAXC;
+  $('tl').innerHTML=CAPS.length?CAPS.map(c=>capItem(c,now)).join(''):'<li class="empty" style="display:block">No capsules yet. Write one above; it will wait here, glowing, until its day.</li>';
+  tick(true);if(flash){const li=$('cap-'+flash);if(li&&li.scrollIntoView)li.scrollIntoView({block:'nearest',behavior:reduced()?'auto':'smooth'})}}
+$('tl').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.open){const c=CAPS.find(x=>x.id===b.dataset.open);if(!c||c.at>Date.now())return;const li=$('cap-'+c.id);li.classList.add('opening');b.disabled=true;
+    setTimeout(()=>{c.op=Date.now();save(CAPS);renderCaps();const n=$('cap-'+c.id);if(n){const h=n.querySelector('.letter');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}$('say').textContent='Opened. Your note and the two skies are shown.'},reduced()?0:1300)}
+  if(b.dataset.del){const c=CAPS.find(x=>x.id===b.dataset.del);if(!c)return;
+    if(!confirm(`Remove the capsule ${c.lab}? ${c.op?'':'It has not been opened yet. '}This cannot be undone unless you have a backup file.`))return;
+    CAPS=CAPS.filter(x=>x.id!==c.id);save(CAPS);renderCaps();first();$('say').textContent='Capsule removed.'}
+  if(b.dataset.print)printCard(CAPS.find(x=>x.id===b.dataset.print))});
+function tick(quiet){const now=Date.now();let flip=false,evf=false;
+  document.querySelectorAll('#tl .cd').forEach(s=>{const c=CAPS.find(x=>x.id===s.dataset.id);if(!c)return;if(c.at<=now)flip=true;else s.textContent=inWords(c.at-now)});
+  const nx=CAPS.find(c=>c.at>now);
+  $('nextTxt').innerHTML=nx?`${inWords(nx.at-now)}<small>until the next capsule opens, ${gpEsc(nx.lab)} (${when(nx.at,nx.pl.tz)})</small>`:CAPS.some(c=>!c.op)?`Ready<small>A capsule is waiting to be opened.</small>`:CAPS.length?`All opened<small>Seal a new one for the next sky event.</small>`:'';
+  document.querySelectorAll('#evgrid .when[data-at]').forEach(s=>{const at=+s.dataset.at;if(at){const tz=place()[3];s.textContent=at>now?`${when(at,tz)} · in ${inWords(at-now)}`:'Passed: picking the next one…';if(at<=now)evf=true}});
+  if(!quiet&&flip){renderCaps();$('say').textContent='A capsule has reached its day and is ready to open.'}
+  if(!quiet&&evf)renderEvents()}
+
+// ---- the printed card (white): outside on the top half, printed upside down; the note inside ----
+function printCard(c){if(!c)return;const tz=c.pl.tz,S0=TC.sky(c.t,c.pl.lat,c.pl.lon);
+  const moon=S0.moon?`<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="none" stroke="#000" stroke-width=".6"/>${moonShape(10,S0.elong,c.pl.lat<0).replace('#262c38','#bbb').replace('#f4ecd6','#fff')}</svg>`:'';
+  $('pcard').innerHTML=`<div class="half outside"><div><p class="k">Sealed</p><p class="sm">Written ${gpEsc(when(c.t,tz))} in ${gpEsc(c.pl.n)}.</p><p class="sm">The sky that night: ${gpEsc(skyWords(S0,false))}</p>${moon}<p class="sm">Opening time worked out on the phone with Golapada. ${gpEsc(c.src)}.</p></div>
+    <div><p class="k">Sky Time Capsule</p><p class="big">Do not open before</p><p class="big">${gpEsc(when(c.at,tz))}</p><p class="sm">${gpEsc(c.pl.n)} time · ${gpEsc(c.lab)}</p></div></div>
+    <p class="fold"><span>fold 1: fold the top half back along this line · fold 2: fold in half again, this note inside</span></p>
+    <div class="half"><div><p class="k">From you, to you</p><p class="sm">Written ${gpEsc(dayOnly(c.t,tz))} in ${gpEsc(c.pl.n)}, to be opened ${gpEsc(c.lab)}.</p></div><div><p class="msg">${gpEsc(c.m)}</p></div></div>`;
+  document.body.classList.add('printcard');const done=()=>{document.body.classList.remove('printcard');$('pcard').innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  $('say').textContent='Printing the sealed card. The note is printed on the inner half.';setTimeout(()=>{try{print()}catch(e){done()}},50)}
+
+// ---- backup and restore ----
+$('bSave').onclick=()=>{if(!CAPS.length){$('bkTxt').textContent='There is nothing to back up yet.';return}
+  const u=URL.createObjectURL(new Blob([TC.serialize(CAPS)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`golapada-time-capsules-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('bkTxt').textContent=`Backup file saved with ${CAPS.length} capsule${CAPS.length>1?'s':''}. It is on this phone, in your downloads.`};
+$('bFile').addEventListener('change',()=>{const f=$('bFile').files&&$('bFile').files[0];if(!f)return;if(f.size>400000){$('bkTxt').textContent='That file is too big to be a capsule backup.';return}
+  const r=new FileReader();r.onload=()=>{let o=null;try{o=JSON.parse(String(r.result))}catch(e){}
+    const inc=TC.clean(o);if(!inc.length){$('bkTxt').textContent='No capsules found in that file. Pick a backup saved from this page.';$('bFile').value='';return}
+    const mg=TC.merge(CAPS,inc);CAPS=mg.caps;save(CAPS);renderCaps();first();
+    $('bkTxt').textContent=`Restored ${mg.added} capsule${mg.added===1?'':'s'}.${mg.dup?` ${mg.dup} ${mg.dup===1?'was':'were'} already here.`:''}${mg.dropped?` ${mg.dropped} left out: this page keeps at most ${TC.MAXC}.`:''}`;$('bFile').value=''};r.readAsText(f)});
+
+// ---- checks ----
+function checks(){const rows=[],c=(n,e,g,ok)=>rows.push(`<tr class="${ok?'ok':'bad'}"><td>${n}</td><td>${e}</td><td class="${ok?'ok':'bad'}">${g}</td></tr>`),iso=ms=>ms?new Date(ms).toISOString().slice(0,16).replace('T',' ')+' UT':'none',mins=(a,b)=>a&&b?(a-b)/6e4:1e9;
+  const f1=TC.nextFull(Date.UTC(2026,11,20));c('Full Moon after 20 Dec 2026 (NASA: 24 Dec, 01:28 UT)','within 5 minutes',`${iso(f1)} (${mins(f1,Date.UTC(2026,11,24,1,28)).toFixed(1)} min)`,Math.abs(mins(f1,Date.UTC(2026,11,24,1,28)))<=5);
+  const f2=TC.nextFull(Date.UTC(2026,0,1));c('Full Moon after 1 Jan 2026 (NASA: 3 Jan, 10:03 UT)','within 5 minutes',`${iso(f2)} (${mins(f2,Date.UTC(2026,0,3,10,3)).toFixed(1)} min)`,Math.abs(mins(f2,Date.UTC(2026,0,3,10,3)))<=5);
+  const o1=TC.nextOpp(Date.UTC(2026,11,31));c('Mars opposition after 31 Dec 2026 (published: 19 Feb 2027, as on Mars Now)','within a day of 19 Feb 2027, 12:00 UT',iso(o1),o1&&Math.abs(o1-Date.UTC(2027,1,19,12))<1.5*DAY);
+  const o2=TC.nextOpp(Date.UTC(2024,11,1));c('Mars opposition after 1 Dec 2024 (published: 16 Jan 2025)','within a day of 16 Jan 2025, 12:00 UT',iso(o2),o2&&Math.abs(o2-Date.UTC(2025,0,16,12))<1.5*DAY);
+  const gp=TC.marsGap(o1||0);c('At that moment Mars is opposite the Sun','180° from the Sun, to 0.01°',`${(180+gp).toFixed(3)}°`,o1&&Math.abs(gp)<0.01);
+  const nE=TC.ECL.KEYS.length;c('Eclipse Lab list and engine built in','15 eclipses, engine present',`${nE} eclipses, engine ${TC.ECL.has?'present':'missing'}`,nE>=15&&TC.ECL.has);
+  const tt=TC.nextTotal(Date.UTC(2026,11,31));c('Next total solar eclipse after 31 Dec 2026 (NASA: greatest 2 Aug 2027, 10:07 TD ≈ 10:06 UT)','2 Aug 2027, within 5 minutes of 10:06 UT',tt?`${iso(tt.at)}`:'none',tt&&tt.k==='2027Aug02T'&&Math.abs(mins(tt.at,Date.UTC(2027,7,2,10,6)))<=5);
+  const dh=TC.nextHere(Date.UTC(2026,11,31),28.61,77.21);c('Next eclipse seen from Delhi (Eclipse Lab: part of the 2 Aug 2027 eclipse, in the afternoon)','2 Aug 2027, partial, Sun up',dh?`${dh.k}, ${dh.kind}, ${Math.round(dh.obs*100)}% covered, ${new Date(dh.at).toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})} IST`:'none',dh&&dh.k==='2027Aug02T'&&dh.kind==='partial');
+  const ns=TC.nextShower(Date.UTC(2026,11,31,12),'Asia/Kolkata');c('Next meteor peak after noon UT 31 Dec 2026, from the Meteor Showers list (10 showers)','Quadrantids, 3 Jan 2027, 8 pm IST',ns?`${ns.n}, ${iso(ns.at)} (list of ${TC.SH.length})`:'none',ns&&ns.n==='Quadrantids'&&ns.at===Date.UTC(2027,0,3,14,30)&&TC.SH.length===10);
+  const b1=TC.nextBirthday(Date.UTC(2026,11,31,6),'Asia/Kolkata','1990-03-15'),b2=TC.nextBirthday(Date.UTC(2026,11,31,6),'America/Los_Angeles','2004-02-29');
+  c('Next birthday: born 15 Mar 1990, in India; born 29 Feb 2004, in Riverside','midnight local: 14 Mar 2027 18:30 UT; 28 Feb 2027 08:00 UT',`${iso(b1&&b1.at)}; ${iso(b2&&b2.at)}`,b1&&b1.at===Date.UTC(2027,2,14,18,30)&&b2&&b2.at===Date.UTC(2027,1,28,8)&&b2.feb28);
+  const ny=TC.fromLocal('Asia/Kolkata',2028,1,1,0,0),nl=TC.fromLocal('Europe/London',2028,7,1,0,0);c('Local midnight to UT: New Year 2028 in India; 1 July 2028 in London (summer time)','31 Dec 2027 18:30 UT; 30 Jun 2028 23:00 UT',`${iso(ny)}; ${iso(nl)}`,ny===Date.UTC(2027,11,31,18,30)&&nl===Date.UTC(2028,5,30,23));
+  const Sf=TC.sky(Date.UTC(2026,11,24,1,28),28.61,77.21);c('Sky snapshot at that full Moon, Delhi','Moon more than 99% lit, "full Moon"',Sf.moon?`${(Sf.lit*100).toFixed(2)}%, ${Sf.phase}`:'Moon engine missing',Sf.moon&&Sf.lit>0.99&&Sf.phase==='full Moon');
+  const Sj=TC.sky(Date.UTC(2026,0,9,18,40),28.61,77.21),ju=Sj.planets.find(p=>p.k==='jupiter');c('Jupiter near opposition (10 Jan 2026), Delhi local midnight','high in the sky, over 70° (Dec +22.7°, lat 28.6°)',`${ju.alt.toFixed(1)}°`,ju.alt>70);
+  const Ss=TC.sky(Date.UTC(2026,5,21,6,53),28.61,77.21);c('Sun at June-solstice noon in Delhi (90° − 28.61° + 23.44°)','84.8°, within 0.5°',`${Ss.sun.alt.toFixed(1)}°`,Math.abs(Ss.sun.alt-84.83)<0.5);
+  const big=TC.clean({v:1,caps:Array.from({length:40},(_,i)=>({id:'x'+i,m:'y'.repeat(900),t:Date.UTC(2026,0,1),at:Date.UTC(2027,0,1+i),pl:{n:'A',lat:10,lon:10,tz:'Asia/Kolkata'}})).concat([{m:'bad',t:'no'},{m:5},null,{id:'z',m:'ok',t:Date.UTC(2026,0,1),at:Date.UTC(2026,0,2),pl:{lat:200,lon:0}}])});
+  c('Storage is checked on the way in: 40 capsules of 900 letters plus 4 broken ones','30 kept, 500 letters each, broken ones dropped',`${big.length} kept, ${big[0]&&big[0].m.length} letters`,big.length===30&&big.every(x=>x.m.length===500));
+  const bk=TC.clean(JSON.parse(TC.serialize(big.slice(0,3)))),mg=TC.merge(big.slice(0,2),bk);c('Backup file round trip, then restore into a list that has 2 of the 3','3 read back; 1 added, 2 already there',`${bk.length} read back; ${mg.added} added, ${mg.dup} already there`,bk.length===3&&bk[2].id===big[2].id&&mg.added===1&&mg.dup===2);
+  const txt=document.body.innerText||'',leak=CAPS.filter(x=>!x.op&&x.m.trim().length>3&&txt.includes(x.m.trim())).length;c('Sealed words are not on the page','none of the sealed notes shown',`${CAPS.filter(x=>!x.op).length} sealed, ${leak} shown`,leak===0);
+  const sw=document.documentElement.scrollWidth-document.documentElement.clientWidth;c('No sideways scrolling at this screen width','0 px',sw+' px',sw<=1);
+  $('capsulechk').querySelector('tbody').innerHTML=rows.join('')}
+
+// ---- start ----
+$('city').addEventListener('change',()=>{$('placeTxt').hidden=true;renderEvents()});
+(()=>{try{const b=localStorage.getItem('golapada-bday');if(/^\d{4}-\d{2}-\d{2}$/.test(b||''))STATE.bday=b}catch(e){}})();
+renderEvents();renderCaps();
+setInterval(()=>tick(false),1000);
+requestAnimationFrame(()=>requestAnimationFrame(checks));addEventListener('resize',()=>{clearTimeout(checks.t);checks.t=setTimeout(checks,300)});
+window.__tc={TC,load,save,caps:()=>CAPS,renderCaps,printCard};
+})();
+</script>

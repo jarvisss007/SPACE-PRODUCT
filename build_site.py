@@ -30,6 +30,10 @@ PAGES = [
     ("riddle.html", "Riddle", None),
     ("moon-diary.html", "Moon Diary", None),
     ("light-mail.html", "Light Mail", None),
+    ("sky-year.html", "Sky Year", None),
+    ("cosmic-calendar.html", "Cosmic Calendar", None),
+    ("time-capsule.html", "Time capsule", None),
+    ("sundial.html", "Sundial", None),
     ("earth-from-above.html", "Earth", "DgLUJmgCAWUQ5pQsEG9Afj"),
     ("satellite-watch.html", "Live satellites", "HRrym68cV7YcEbuycixy2p"),
     ("space-weather.html", "Space weather", "JPono7cjiSTiPThfrCKzXm"),
@@ -116,7 +120,7 @@ TOUCH_CSS = ("<style>input[type=range]{min-height:32px}"
 NAV_GROUPS = [
     ("Today", [("me.html", "My Space"), ("weather-outdoors.html", "Weather and outdoors"), ("weekly.html", "This week"),
                ("facts.html", "Space in numbers"), ("passport.html", "Sky Passport"), ("riddle.html", "Sky Riddle"),
-               ("postcard.html", "Sky Postcard"), ("moon-diary.html", "Moon Diary"), ("sky-music.html", "Sky Music"), ("light-mail.html", "Light Mail")]),
+               ("postcard.html", "Sky Postcard"), ("moon-diary.html", "Moon Diary"), ("sky-music.html", "Sky Music"), ("light-mail.html", "Light Mail"), ("sundial.html", "Make a sundial"), ("time-capsule.html", "Sky Time Capsule"), ("cosmic-calendar.html", "The Cosmic Calendar"), ("sky-year.html", "Your Sky Year")]),
     ("Night sky", [("tonight.html", "Tonight's sky"), ("stars.html", "Connect the stars"), ("my-sky.html", "Draw your own constellation"),
                    ("satellite-watch.html", "Live satellites"), ("meteor-showers.html", "Meteor showers"),
                    ("eclipse-lab.html", "Eclipses"), ("comets.html", "Comets"), ("telescope-lab.html", "Telescopes")]),
@@ -346,6 +350,10 @@ RELATED = {
     "my-sky.html": ["stars.html", "postcard.html", "tonight.html"],
     "orbit-art.html": ["solar-system-lab.html", "aryabhata-lab.html", "postcard.html"],
     "light-mail.html": ["voyager-now.html", "stars.html", "tonight.html"],
+    "sky-year.html": ["eclipse-lab.html", "meteor-showers.html", "moon-diary.html"],
+    "cosmic-calendar.html": ["light-mail.html", "asteroid-watch.html", "aryabhata-lab.html"],
+    "time-capsule.html": ["moon-diary.html", "meteor-showers.html", "eclipse-lab.html"],
+    "sundial.html": ["eratosthenes.html", "indian-astronomy.html", "tonight.html"],
     "tonight.html": ["stars.html", "satellite-watch.html", "meteor-showers.html"],
     "stars.html": ["tonight.html", "indian-astronomy.html", "meteor-showers.html"],
     "earth-from-above.html": ["satellite-watch.html", "space-weather.html", "iss-life.html"],
@@ -761,6 +769,20 @@ def build() -> None:
                    .replace("/*golapada-moon*/", moon_js, 1).replace("/*golapada-planets*/", _pl, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1)
                    .replace("/*golapada-road*/", (HERE / "tools" / "road_rules.js").read_text(encoding="utf-8"), 1))
+        if fname == "time-capsule.html":  # Sky Time Capsule: the Moon and panchang engine (full moons), the Eclipse Lab's list
+            # and Besselian engine (eclipses anywhere and at your place), and Meteor Showers' peak dates
+            _e = (HERE / "eclipse-lab.html").read_text(encoding="utf-8")
+            _el = json.loads(re.search(r"^const EL=(\{.*?\});$", _e, re.M).group(1))
+            _info = dict(re.findall(r"'(\d{4}[A-Z][a-z]{2}\d{2}[TA])':'([^']+)'", re.search(r"^const INFO=\{.*?\};$", _e, re.M).group(0)))
+            _b0 = _e.index("// ---------- Besselian engine ----------")
+            _eng = _e[_b0:_e.index("for(const k of KEYS)EL[k].k=k;", _b0)]
+            _cap = {"ecl": {k: {**v, "info": _info.get(k, "")} for k, v in _el.items()}, "showers": tdata.get("showers") or []}
+            src = (src.replace("/*golapada-capsule*/null", json.dumps(_cap, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), 1)
+                   .replace("/*golapada-eclipse*/", _eng, 1).replace("/*golapada-moon*/", moon_js, 1)
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
+        if fname == "sky-year.html":  # Your Sky Year: the Kundli Lab's Moon and the panchang engine (phases, Purnima months)
+            src = (src.replace("/*golapada-moon*/", moon_js, 1)
+                   .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
         if fname == "moon-diary.html":  # Moon Diary: the Kundli Lab's Moon and the panchang engine (new Moons, tithi, sunrise)
             src = (src.replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
