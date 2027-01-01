@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='%2374c7ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffa24a'/%3E%3Ccircle cx='54' cy='22' r='4' fill='%23e7edf3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://jarvisss007.github.io/SPACE-PRODUCT/pulsar.html">
+<meta name="description" content="Be Jocelyn Bell Burnell in 1967: spot the scruff on a scrolling paper chart, speed it up, measure the beat, then hear real pulsars tick and hum.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golapada">
+<meta property="og:title" content="Find the Pulsar · Golapada">
+<meta property="og:description" content="Be Jocelyn Bell Burnell in 1967: spot the scruff on a scrolling paper chart, speed it up, measure the beat, then hear real pulsars tick and hum.">
+<meta property="og:url" content="https://jarvisss007.github.io/SPACE-PRODUCT/pulsar.html">
+<meta property="og:image" content="https://jarvisss007.github.io/SPACE-PRODUCT/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Find the Pulsar", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/pulsar.html", "description": "Be Jocelyn Bell Burnell in 1967: spot the scruff on a scrolling paper chart, speed it up, measure the beat, then hear real pulsars tick and hum.", "inLanguage": "en-IN", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, high school", "isPartOf": {"@type": "WebSite", "name": "Golapada", "url": "https://jarvisss007.github.io/SPACE-PRODUCT/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Find the Pulsar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one stage first (a paper chart recorder: find the scruff, speed up the chart, measure the period),
+   then Listen (real pulsar periods turned into sound, only after a tap), then the story, science and sources
+   folded, and the checks folded. Everything is simulated on the phone from published periods. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;--rose:#ff7a9a;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;background:transparent}*{box-sizing:border-box}
+.wrap{max-width:880px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:700;font-size:19px;margin:16px 0 6px;text-transform:uppercase;color:#fff6d6}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+button{font:600 15px var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
+button:hover{border-color:var(--gold)}button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default;border-color:#33445a}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button.go:hover{background:#f3d27c}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+.lede{font-size:16px;color:#c9d2dc;margin:0;max-width:62ch}
+
+/* ---- the stage ---- */
+.stage{position:relative;border-radius:16px;padding:14px 12px 16px;min-width:0;border:1px solid #23324a;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% -10%,#1d1b3a 0,#0d1120 45%,#080c14 100%);box-shadow:0 24px 60px #0008,inset 0 1px 0 #ffffff0d}
+@media (min-width:600px){.stage{padding:18px 18px 20px}}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 2px 10px}
+.hud div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.hud div:nth-child(2){align-items:center}.hud div:nth-child(3){align-items:flex-end}
+.hud small{font:600 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hud b{font:700 26px/1 var(--display);color:#fff6d6;letter-spacing:.04em}
+.steps{display:flex;gap:6px;justify-content:center;margin:0 0 10px;padding:0;list-style:none;flex-wrap:wrap}
+.steps li{font:600 12.5px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#6f7d90;padding:3px 10px;border-radius:999px;border:1px solid #243247;white-space:nowrap}
+.steps li.on{color:#1a1206;background:var(--gold);border-color:var(--gold)}
+.steps li.done{color:var(--ok);border-color:#2f5d4a}
+.rec{position:relative;border-radius:12px;padding:8px;background:linear-gradient(180deg,#232b38,#121820 60%,#0c1016);border:1px solid #34445b;box-shadow:inset 0 1px 0 #ffffff14,0 10px 30px #0007}
+.plate{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 6px;font:600 11.5px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#8d9bb0}
+.plate span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.led{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px}
+.led i{width:9px;height:9px;border-radius:50%;background:#3a1414;box-shadow:inset 0 0 2px #000}
+.led.on i{background:#ff4b3e;box-shadow:0 0 8px #ff4b3e;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+#chart{display:block;width:100%;height:250px;border-radius:6px;touch-action:pan-y;cursor:crosshair;background:#0a0d12}
+@media (min-width:600px){#chart{height:310px}}
+.msg{min-height:3em;margin:12px 2px 10px;font-size:15.5px;color:#e7edf3;max-width:none}
+.msg b{color:#fff6d6}.msg .ok{color:var(--ok)}.msg .no{color:var(--rose)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-width:64px;padding:6px 10px}
+.chips button[aria-pressed=true]{border-color:var(--met);box-shadow:0 0 0 1px var(--met) inset;color:#fff}
+.spacer{flex:1 1 auto}
+.gaps{display:flex;align-items:center;gap:6px;background:#0a111d;border:1px solid #23324a;border-radius:10px;padding:0 0 0 10px}
+.gaps span{font:600 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#aeb9c6}
+.gaps b{font:700 24px var(--display);min-width:32px;text-align:center;color:#fff6d6}
+.gaps button{width:44px;padding:0;font-size:22px}
+.readout{font-size:14.5px;color:#dfe6ee;margin:10px 2px 0;min-height:1.5em}
+.res{margin-top:12px;padding:14px;border-radius:12px;border:1px solid #2a3b57;background:radial-gradient(circle at 50% 0,#1a2b24,#0a101b 75%)}
+.res .big{font:700 clamp(26px,6vw,36px)/1 var(--display);text-transform:uppercase;color:#fff6d6;margin:0 0 8px}
+.res p{font-size:15px;color:#dfe6ee}
+.res .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tally{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;font-size:14px;margin:6px 0 10px;max-width:460px}
+.tally span:nth-child(3n+2),.tally span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}
+details.more{margin:14px 0 0;border-top:1px solid #1f2d42;padding-top:6px}
+details.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font:600 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#9fb0c4;min-height:44px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;margin:0 4px 0 2px}
+details.more[open]>summary::before{transform:rotate(45deg)}
+details.more p{font-size:14px}
+
+/* ---- listen ---- */
+.listen{border-radius:16px;background:linear-gradient(180deg,#0e1424,#0a0f19);border-color:#22314a}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:640px){.lgrid{grid-template-columns:200px minmax(0,1fr)}}
+.beam{display:flex;flex-direction:column;align-items:center;gap:6px}
+#beamC{width:180px;height:180px;display:block}
+.beam p{text-align:center;font-size:14px;margin:0;min-height:3em;color:#dfe6ee}
+.pbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pbtns button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:8px 10px;min-height:58px;text-transform:none;letter-spacing:.02em}
+.pbtns button b{font:700 16px var(--display);letter-spacing:.05em;text-transform:uppercase}
+.pbtns button small{font:500 12px var(--body);color:#aeb9c6;letter-spacing:0}
+.pbtns button[aria-pressed=true]{border-color:var(--gold);background:#2a2110;box-shadow:0 0 0 1px var(--gold) inset}
+.lrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+
+/* ---- folds ---- */
+details.gx>summary{cursor:pointer;font:700 19px var(--display);text-transform:uppercase;color:#74c7ff;list-style:none;min-height:44px;display:flex;align-items:center}
+details.gx>summary::-webkit-details-marker{display:none}
+details.gx>summary::before{content:"▸ ";color:#e8c46a;margin-right:6px}details.gx[open]>summary::before{content:"▾ "}
+details.gx ul{padding-left:20px;margin:0 0 10px}details.gx li{margin:4px 0;color:#c3ccd6}
+.src li{font-size:13.5px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<style>
+.sa-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(4,6,11,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a38}
+.sa-nav .sa-bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2px;padding-block:6px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sa-nav a,.sa-nav button{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.sa-nav a{color:#a9b4c2;text-decoration:none;padding:6px 9px;border-radius:4px}
+.sa-nav a:hover{color:#e7edf3;background:#121a25}
+.sa-nav a:focus-visible,.sa-nav button:focus-visible,.sa-nav input:focus-visible{outline:2px solid #e8c46a;outline-offset:1px}
+.sa-nav a.sa-brand{color:#ffa24a;font-weight:700;font-size:15px;margin-right:6px;flex:none}
+.sa-nav a.sa-brand[aria-current="page"]{color:#0a0d12;background:#ffa24a}
+.sa-nav .sa-g{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+.sa-nav button{flex:none;color:#a9b4c2;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:6px 9px}
+.sa-nav button:hover{color:#e7edf3;background:#121a25}
+.sa-nav .sa-g button::after{content:"";display:inline-block;margin-left:5px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sa-nav .sa-g button.on{color:#e7edf3;border-color:#2c3a4d}
+.sa-nav button[aria-expanded="true"]{background:#e8c46a;color:#1b1404;border-color:#e8c46a}
+.sa-nav .sa-menu{display:none;color:#e7edf3;border-color:#2c3a4d;background:#121a25}
+.sa-nav .sa-here{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e7edf3;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.sa-nav .sa-panel{max-width:1200px;margin:0 auto;padding:4px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));max-height:min(75vh,640px);overflow:auto;overscroll-behavior:contain}
+.sa-nav .sa-panel[hidden],.sa-nav [hidden]{display:none!important}
+.sa-nav .sa-find{width:100%;max-width:420px;box-sizing:border-box;margin:4px 0 10px;padding:8px 11px;font:15px system-ui,sans-serif;color:#e7edf3;background:#0b1017;border:1px solid #2c3a4d;border-radius:6px}
+.sa-nav .sa-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.sa-nav .sa-panel[data-one] .sa-cols{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sa-nav section{min-width:0}
+.sa-nav .sa-panel[data-one] section{display:contents}
+.sa-nav .sa-panel[data-one] h2{display:none}
+.sa-nav h2{margin:6px 0 4px;font:700 12px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c46a}
+.sa-nav section a{display:block;text-transform:none;letter-spacing:.02em;font-size:15.5px;padding:6px 9px;color:#c3ccd6;white-space:normal}
+.sa-nav section a[aria-current="page"]{background:#e7edf3;color:#0a0d12}
+.sa-nav .sa-none{color:#8f9cad;font:14px system-ui,sans-serif;margin:4px 0}
+@media (max-width:1060px){.sa-nav .sa-g{display:none}.sa-nav .sa-menu,.sa-nav .sa-here{display:block}.sa-nav .sa-here{order:1}.sa-nav .sa-menu{order:2}}
+@media (max-width:560px){.sa-nav .sa-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sa-nav section a{font-size:15px;padding:6px 6px}.sa-nav .sa-find{max-width:none}}
+@media print{.sa-nav{display:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#04060b}
+</style>
+<style>input[type=range]{min-height:32px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}.gq details summary{padding:7px 0}details.gx>summary{padding:6px 0}@media (pointer:coarse){summary{min-height:32px}}</style><nav class="sa-nav" aria-label="Golapada"><div class="sa-bar"><a href="index.html" class="sa-brand">Golapada</a><div class="sa-g"><button type="button" data-g="0" aria-expanded="false" aria-controls="sa-panel">Today</button><button type="button" data-g="1" aria-expanded="false" aria-controls="sa-panel">Night sky</button><button type="button" data-g="2" aria-expanded="false" aria-controls="sa-panel">Live Earth</button><button type="button" data-g="3" aria-expanded="false" aria-controls="sa-panel">India</button><button type="button" data-g="4" aria-expanded="false" aria-controls="sa-panel">Rockets</button><button type="button" data-g="5" aria-expanded="false" aria-controls="sa-panel">Planets</button><button type="button" data-g="6" class="on" aria-expanded="false" aria-controls="sa-panel">Discoveries</button><button type="button" data-g="7" aria-expanded="false" aria-controls="sa-panel">You</button><button type="button" data-g="8" aria-expanded="false" aria-controls="sa-panel">Teachers</button></div><span class="sa-here">Find the Pulsar</span><button type="button" class="sa-menu" aria-expanded="false" aria-controls="sa-panel">Menu</button></div><div class="sa-panel" id="sa-panel" hidden><input class="sa-find" type="search" placeholder="Find a lab: try moon, rocket, quiz…" aria-label="Find a lab" autocomplete="off"><div class="sa-cols"><section data-g="0" data-n="today"><h2>Today</h2><a href="me.html">My Space</a><a href="weather-outdoors.html">Weather and outdoors</a><a href="weekly.html">This week</a><a href="facts.html">Space in numbers</a><a href="passport.html">Sky Passport</a><a href="riddle.html">Sky Riddle</a><a href="sky-games.html">Sky Games</a><a href="postcard.html">Sky Postcard</a><a href="moon-diary.html">Moon Diary</a><a href="sky-music.html">Sky Music</a><a href="light-mail.html">Light Mail</a><a href="sundial.html" data-k="Make Your Own Sundial">Make a sundial</a><a href="time-capsule.html">Sky Time Capsule</a><a href="cosmic-calendar.html">The Cosmic Calendar</a><a href="sky-year.html">Your Sky Year</a></section><section data-g="1" data-n="night sky"><h2>Night sky</h2><a href="tonight.html">Tonight's sky</a><a href="sky-guide.html">Sky Guide</a><a href="science-mission.html" data-k="Tonight&#x27;s Science Mission">Science Mission</a><a href="window.html">Astronaut's Window</a><a href="stars.html">Connect the stars</a><a href="my-sky.html">Draw your own constellation</a><a href="satellite-watch.html" data-k="Satellite Watch">Live satellites</a><a href="meteor-showers.html">Meteor showers</a><a href="eclipse-lab.html" data-k="Eclipse Lab">Eclipses</a><a href="comets.html">Comets</a><a href="telescope-lab.html" data-k="Telescope Lab">Telescopes</a></section><section data-g="2" data-n="live earth"><h2>Live Earth</h2><a href="earth-from-above.html">Earth from above</a><a href="live-earth.html">Quakes, fires, rivers, sea</a><a href="space-weather.html" data-k="Space Weather Now">Space weather</a><a href="asteroid-watch.html">Asteroid watch</a></section><section data-g="3" data-n="india"><h2>India</h2><a href="launches.html">Launches</a><a href="gaganyaan-lab.html" data-k="Gaganyaan Lab">Gaganyaan</a><a href="moon.html">The Moon</a><a href="mangalyaan.html" data-k="Mangalyaan Mars Lab">Mangalyaan</a><a href="aditya-l1-lagrange.html">Aditya-L1 and L-points</a><a href="navic.html">NavIC</a><a href="space-startups.html" data-k="India&#x27;s Space Startups">Space startups</a></section><section data-g="4" data-n="rockets"><h2>Rockets</h2><a href="rocket-lab.html">Rocket lab</a><a href="starship-catch.html">Starship catch</a><a href="reentry-lab.html" data-k="Re-entry Lab">Re-entry</a><a href="iss-life.html">Life on the ISS</a><a href="space-debris-lab.html" data-k="Space Debris Lab">Space debris</a><a href="planetary-defense-lab.html" data-k="Planetary Defense Lab">Planetary defense</a><a href="ion-engine-lab.html" data-k="Ion Engine Lab">Ion engines</a><a href="gravity-assist-lab.html" data-k="Gravity Assist Lab">Gravity assists</a><a href="mars.html">Mars</a><a href="one-sky-lab.html" data-k="One Sky Lab">One Sky</a></section><section data-g="5" data-n="planets"><h2>Planets</h2><a href="solar-system-lab.html" data-k="Solar System Lab">Solar system</a><a href="orbit-art.html">Orbit Art</a><a href="touch-the-sun.html">Touch the Sun</a><a href="voyager-now.html">Voyager now</a><a href="milky-way-atlas.html">Milky Way atlas</a><a href="exoplanet-explorer.html" data-k="Exoplanet Explorer">Exoplanets</a><a href="black-holes.html">Black holes</a><a href="spacecraft-archive.html" data-k="Spacecraft Archive">Every mission</a></section><section data-g="6" data-n="discoveries"><h2>Discoveries</h2><a href="aryabhata-lab.html" data-k="Aryabhata Lab">Aryabhata</a><a href="discoveries.html">Do what they did</a><a href="pulsar.html" aria-current="page">Find the Pulsar</a><a href="indian-astronomy-vedas.html">Indian astronomy and the Vedas</a><a href="nalanda.html">Nalanda</a><a href="old-records.html">Old books, ancient numbers</a></section><section data-g="7" data-n="you"><h2>You</h2><a href="my-year.html">Your Year in the Sky</a><a href="astrology.html">Space birthday and kundli</a><a href="personality.html">Know yourself</a></section><section data-g="8" data-n="teachers"><h2>Teachers</h2><a href="teachers.html">For teachers</a><a href="star-party.html">Star Party Kit</a><a href="about.html">About Golapada</a></section></div><p class="sa-none" hidden>No lab matches that. Try a shorter word.</p></div></nav>
+<script>
+(()=>{const n=document.currentScript.previousElementSibling,p=n.querySelector('.sa-panel'),f=p.querySelector('.sa-find'),
+secs=[...p.querySelectorAll('section')],none=p.querySelector('.sa-none'),btns=[...n.querySelectorAll('.sa-bar button')];let opener=null;
+const filter=()=>{const q=f.value.trim().toLowerCase();let any=0;secs.forEach(s=>{let k=0;s.querySelectorAll('a').forEach(a=>{const m=!q||(a.textContent+' '+(a.dataset.k||'')).toLowerCase().includes(q)||s.dataset.n.includes(q);a.hidden=!m;k+=m});s.hidden=(p.dataset.one&&!q?s.dataset.g!==p.dataset.one:!k);any+=k&&!s.hidden});none.hidden=!!any};
+const close=()=>{p.hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded','false'))};
+const open=(b,g)=>{if(!p.hidden&&opener===b){close();b.focus();return}opener=b;f.value='';if(g)p.dataset.one=g;else delete p.dataset.one;filter();
+p.hidden=false;btns.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));(g?p.querySelector('section[data-g="'+g+'"] a'):f).focus({preventScroll:true})};
+btns.forEach(b=>b.onclick=()=>open(b,b.dataset.g));
+f.addEventListener('input',()=>{if(f.value)delete p.dataset.one;filter()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...p.querySelectorAll('a')].find(a=>!a.hidden&&!a.closest('[hidden]'));if(a)location.href=a.href}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();if(opener)opener.focus()}});
+addEventListener('click',e=>{if(!p.hidden&&!n.contains(e.target))close()})})();
+</script>
+<style>.gcv{max-width:1200px;margin:8px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:flex-end}.gcv button{font:600 13px 'Saira Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#121a25;color:#e7edf3;border:1px solid #2c3a4d;border-radius:6px;padding:7px 12px;min-height:34px;cursor:pointer}.gcv button:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}html.classroom body{font-size:20px}html.classroom .sa-nav,html.classroom .gs,html.classroom .gday,html.classroom .gk,html.classroom .gt,html.classroom footer,html.classroom .gq{display:none!important}html.classroom .wrap{max-width:1500px}html.classroom h1{font-size:clamp(40px,5vw,72px)}html.classroom p,html.classroom li,html.classroom td{font-size:1.1em}@media print{.gcv{display:none}}</style><div class="gcv"><button type="button" id="gcvBtn" aria-pressed="false">Classroom view</button></div><script>(()=>{const b=document.getElementById('gcvBtn');if(!b)return;const H=document.documentElement;const set=on=>{H.classList.toggle('classroom',on);b.textContent=on?'Leave classroom view':'Classroom view';b.setAttribute('aria-pressed',on)};b.onclick=()=>set(!H.classList.contains('classroom'));addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('classroom'))set(false)});if(/[?&]classroom=1/.test(location.search))set(true)})();</script><div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Learn · Find the Pulsar</div>
+  <h1>Find the Pulsar</h1>
+  <p class="lede">In 1967 a student spotted a tiny smudge of “scruff” on miles of chart paper. It was the first pulsar. Can you find one too?</p>
+</header>
+
+<section class="stage" aria-label="Pulsar hunt game">
+  <div class="hud" aria-live="polite">
+    <div><small>Round</small><b id="hRound">1 / 5</b></div>
+    <div><small>Score</small><b id="hScore">0</b></div>
+    <div><small>Best</small><b id="hBest">–</b></div>
+  </div>
+  <ol class="steps" aria-label="Steps">
+    <li id="st1" class="on">1 · Find</li><li id="st2">2 · Speed up</li><li id="st3">3 · Measure</li>
+  </ol>
+  <div class="rec">
+    <div class="plate"><span id="plate">81.5 MHz survey · simulated</span><span class="led" id="led"><i></i>Rec</span></div>
+    <canvas id="chart" tabindex="0" role="img" aria-label="Paper chart recorder trace"></canvas>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="ctl" id="ctlFind">
+    <div class="chips" id="chips" role="group" aria-label="Show day"></div>
+    <span class="spacer"></span>
+    <button type="button" id="bHint">Hint</button>
+    <button type="button" id="bShow">Show me</button>
+  </div>
+  <div class="ctl" id="ctlZoom" hidden>
+    <button type="button" class="go" id="bZoom">Speed up the chart ▸</button>
+  </div>
+  <div id="ctlFast" hidden>
+    <div class="ctl">
+      <div class="gaps" role="group" aria-label="Gaps between the markers"><span>Gaps A→B</span><button type="button" id="gMinus" aria-label="One gap fewer">−</button><b id="gN">1</b><button type="button" id="gPlus" aria-label="One gap more">+</button></div>
+      <span class="spacer"></span>
+      <button type="button" class="go" id="bCheck" disabled>Check my period</button>
+    </div>
+    <p class="readout" id="readout"></p>
+  </div>
+  <div class="res" id="res" hidden></div>
+  <details class="more"><summary>More options</summary>
+    <p>Drag the paper sideways, or tap a day. On a keyboard: focus the chart, move with the arrow keys (Shift for bigger steps), press Enter to tap.</p>
+    <div class="ctl"><button type="button" id="bRestart">Start again from round 1</button><button type="button" id="bClear">Forget my best score</button></div>
+  </details>
+</section>
+
+<section class="card listen" aria-label="Listen to pulsars">
+  <h2>Listen</h2>
+  <p>Each pulse becomes a click. A slow pulsar ticks like a clock. Past about 20 clicks a second your ear hears a hum, and the note is the spin rate. Periods from the ATNF Pulsar Catalogue.</p>
+  <div class="lgrid">
+    <div class="beam"><canvas id="beamC" width="180" height="180" aria-hidden="true"></canvas><p id="beamTxt">Tap a pulsar to hear it.</p></div>
+    <div>
+      <div class="pbtns" id="pbtns"></div>
+      <div class="lrow"><button type="button" id="bStop" disabled>Stop sound</button><span class="sub">Sound starts only when you tap. Start quietly if you wear headphones.</span></div>
+    </div>
+  </div>
+</section>
+
+<details class="gx card" id="story"><summary>The story, the science and sources</summary>
+  <h3>A bit of scruff</h3>
+  <p>In 1967 Jocelyn Bell (now Dame Jocelyn Bell Burnell) was a PhD student at Cambridge, working with Antony Hewish on a new radio telescope at 81.5 MHz: a field of wire aerials built to watch distant radio sources twinkle. Its pens wrote 96 feet of chart paper every day, and she read it by eye. A few weeks in she noticed a bit of “scruff”, only about a quarter of an inch on the chart, that looked neither like a twinkling source nor like man-made interference. It came back from the same patch of sky, keeping time with the stars rather than the clock. The first detection of what became CP 1919 was on 6 August 1967.</p>
+  <p>To see what it was, she switched to a faster chart recorder. On 28 November 1967 the scruff came back as a string of pulses one and a third seconds apart. This page's rounds copy that method; the charts are simulations, not the original records.</p>
+  <h3>Little green men?</h3>
+  <p>A signal that regular, from beyond the Solar System, was a puzzle. As a joke the group labelled it LGM, for “little green men”, and for a short time they could not rule out that it was artificial. Then, just before Christmas 1967, Bell found a second patch of scruff in a completely different part of the sky; it too was a string of pulses, about 1.2 seconds apart (CP 1133). Two separate lots of little green men, on the same frequency, was not believable. The discovery paper appeared in <i>Nature</i> in February 1968, and two more pulsars (CP 0834 and CP 0950) followed. A pulsar is a spinning neutron star: its beam sweeps past us once per turn, like a lighthouse. The Crab pulsar, found in 1968 and spinning about 30 times a second, is far too fast for anything bigger than a neutron star.</p>
+  <h3>Who got the prize</h3>
+  <p>The 1974 Nobel Prize in Physics went to Martin Ryle and Antony Hewish, “Hewish for his decisive role in the discovery of pulsars”. Bell Burnell was not included, a choice many people have questioned since. In 2018 she received a Special Breakthrough Prize in Fundamental Physics for her part in the discovery and a lifetime of leadership, and gave the $3 million to the Institute of Physics to fund PhD studentships for people under-represented in physics.</p>
+  <h3>India's pulsar telescope</h3>
+  <p>The Giant Metrewave Radio Telescope (GMRT), about 80 km north of Pune near Narayangaon, is run by the National Centre for Radio Astrophysics (NCRA-TIFR). Its 30 dishes, each 45 m across, work at metre wavelengths, the same kind of radio waves the 1967 array used. Surveys with the GMRT, such as the GMRT High Resolution Southern Sky survey, have discovered new pulsars, including millisecond pulsars. The Indian Pulsar Timing Array (InPTA) uses the upgraded GMRT to time millisecond pulsars very precisely; its first data release was combined with the European Pulsar Timing Array's data in the 2023 results that reported evidence for a background of nanohertz gravitational waves.</p>
+  <h3>How this page works</h3>
+  <ul>
+    <li><b>The slow chart.</b> Receiver noise is smoothed by the pen's 0.5-second time constant. The pulsar's pulses, at its real period, each give a small sharp flick; at slow chart speed they blur into a short patch of scruff while the source crosses the beam (a bell-shaped rise and fall over about a minute). Pulse heights vary from pulse to pulse and some pulses are missing, as in real pulsars.</li>
+    <li><b>Star time, not clock time.</b> Each day's strip covers the same 10 minutes of star time, so a real sky source sits in the same place on every strip. Clock times on the paper (GMT, worked out for Lord's Bridge near Cambridge from each pulsar's position) run 3 min 56 s earlier each day, because a sidereal day is 86,164.09 s. Interference that happens at the same clock time every day (a later round adds some) drifts along the paper instead.</li>
+    <li><b>Interference.</b> Sparks from engines and switches make tall, very sharp spikes. Twinkling radio galaxies, the survey's real targets, make a rounded hill. Neither is what you are looking for.</li>
+    <li><b>Scoring.</b> Finding: 100 points on the first tap, 30 fewer for each wrong tap or the hint, never below 20; “Show me” gives 0. Measuring: 100 points for an exact period, falling to 0 at 5% off. Five rounds, at most 1,000 points.</li>
+    <li><b>The sound.</b> Each pulse is a short burst (noise for slow pulsars, a smooth pulse for fast ones). The loop holds a whole number of pulses, so the period is kept to better than 1 part in 10,000.</li>
+    <li>Dates on the paper for rounds 1 and 5 follow the story (6 August and 28 November 1967); the dates for rounds 2 to 4 are illustrative, in the same season.</li>
+  </ul>
+  <h3>Sources</h3>
+  <ul class="src">
+    <li>Periods: ATNF Pulsar Catalogue, version 2.6.1 (R. N. Manchester, G. B. Hobbs, A. Teoh, M. Hobbs, <i>Astronomical Journal</i> 129, 1993, 2005), <a href="https://www.atnf.csiro.au/research/pulsar/psrcat/">atnf.csiro.au/research/pulsar/psrcat</a>. Each period here is 1 ÷ the catalogue's spin frequency F0.</li>
+    <li>S. J. Bell Burnell, “Petit Four” (after-dinner speech, Eighth Texas Symposium), <i>Annals of the New York Academy of Sciences</i> 302, 685 (1977), reprinted in <i>Cosmic Search</i> 1(1) as <a href="https://bigear.org/CSMO/HTML/CS01/cs01p16.htm">“Little Green Men, White Dwarfs or Pulsars?”</a>: 96 feet of chart a day, the scruff, the faster recorder, pulses 1⅓ s apart, the second source 1.2 s.</li>
+    <li>University of Cambridge, <a href="https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars">“Journeys of Discovery: pulsars”</a>: a quarter inch on the charts, first detection 6 August 1967, pulses on 28 November 1967, the LGM label.</li>
+    <li>A. Hewish, S. J. Bell, J. D. H. Pilkington, P. F. Scott, R. A. Collins, “Observation of a Rapidly Pulsating Radio Source”, <i>Nature</i> 217, 709 (1968).</li>
+    <li>The Nobel Prize in Physics 1974, <a href="https://www.nobelprize.org/prizes/physics/1974/summary/">nobelprize.org</a>.</li>
+    <li>The Royal Society, <a href="https://royalsociety.org/news/2018/09/dame-jocelyn-bell-burnell/">“Dame Jocelyn Bell Burnell awarded Breakthrough Prize”</a> (September 2018); Breakthrough Prize Foundation announcement.</li>
+    <li>GMRT: NCRA-TIFR, <a href="http://www.gmrt.ncra.tifr.res.in/">gmrt.ncra.tifr.res.in</a>; Y. Gupta et al., “The upgraded GMRT”, <i>Current Science</i> 113, 707 (2017). Pulsar surveys: <a href="https://www.ncra.tifr.res.in/research/research-at-ncra-tifr/research-areas/pulsarSurveys">NCRA pulsar surveys</a>; B. Bhattacharyya et al., <i>Astrophysical Journal</i> 817, 130 (2016).</li>
+    <li>InPTA: <a href="https://inpta.iitr.ac.in">inpta.iitr.ac.in</a>; EPTA Collaboration and InPTA Collaboration, <i>Astronomy &amp; Astrophysics</i> 678, A50 (2023).</li>
+    <li>Golapada runs no model of its own. The charts and sounds are simulated in your browser from the periods above; they are teaching pictures, not real recordings.</li>
+  </ul>
+</details>
+
+<details class="gx card" id="xp"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table"><table id="pulsarchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">The maths rows run the page's own generators on fixed seeds, so they give the same answer every day. The layout rows look at the page as it is drawn on your screen.</p>
+</details>
+
+<style>.gk{min-width:0;margin-top:8px}.gk h2{font:700 clamp(20px,3vw,26px) 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3;margin:0 0 10px}.gk .gk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:#0b1017;border:1px solid #1f2a38;border-left:4px solid var(--k,#74c7ff);border-radius:6px;padding:12px 14px;min-width:0}.gk a:hover,.gk a:focus-visible{border-color:var(--k,#74c7ff);outline:none}.gk b{font:700 20px 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;color:#e7edf3}.gk span{font:400 13.5px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#aeb9c6}@media print{.gk{display:none}}</style><section class="gk" aria-label="Keep exploring"><h2>Keep exploring</h2><div class="gk-g"><a href="black-holes.html#eht-lab" style="--k:#ff9933"><b>Photographing a Black Hole</b><span>How eight radio dishes became one Earth-sized telescope to image M87* and Sgr A*: work out the sharpness, check the ring size with Einstein&#x27;s formula, and see why the data flew on hard drives.</span></a><a href="sky-music.html" style="--k:#9ee7ff"><b>Sky Music</b><span>Hear tonight&#x27;s real sky over your town: a line sweeps the sky and every star it crosses plays a note, high for hot blue stars, low for cool orange ones. Planets ring like bells, the Moon hums. Five scales, a constellation solo.</span></a></div></section>
+<footer class="card">
+  <b>Kept on your phone only:</b> your best score and how many games you have finished (browser storage key <code>gp-pulsar</code>). Nothing leaves the phone. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the physics and the game rules: pure functions, no page needed (the checks table runs these) ----
+const PS=(()=>{
+'use strict';
+const SID_DAY=86164.0905, SHIFT=86400-SID_DAY, RATE=SID_DAY/86400; // clock seconds per star second
+const SITE={n:"Lord's Bridge, near Cambridge",lat:52.167,lon:0.037};
+// ATNF Pulsar Catalogue v2.6.1: spin frequency F0 (Hz); RA/Dec J2000 where used
+const CAT={
+ 'B1919+21':{j:'J1921+2153',f0:0.7477741603725,ra:'19:21:44.815',dec:'+21:53:02.25',nick:'CP 1919',show:'1.3373 s',line:'The first pulsar ever found (1967).'},
+ 'B1133+16':{j:'J1136+1551',f0:0.8418094604365,ra:'11:36:03.0688639',dec:'+15:51:17.49387',nick:'CP 1133',show:'1.1879 s',line:'The second one: it ended the little-green-men idea.'},
+ 'B0834+06':{j:'J0837+0610',f0:0.7850682624750,ra:'08:37:05.6485930',dec:'+06:10:16.06361',nick:'CP 0834',show:'1.2738 s',line:'One of the first four Cambridge pulsars.'},
+ 'B0950+08':{j:'J0953+0755',f0:3.951547269235,ra:'09:53:09.3023078',dec:'+07:55:36.65806',nick:'CP 0950',show:'0.2531 s',line:'The fastest of the first four: four pulses a second.'},
+ 'B0329+54':{j:'J0332+5434',f0:1.399541538720,ra:'03:32:59.4096',dec:'+54:34:43.329',nick:'bright northern pulsar',show:'0.7145 s',line:'A bright northern pulsar, a favourite for first recordings.'},
+ 'B0833-45':{j:'J0835-4510',f0:11.1946499395,ra:'08:35:20.61149',dec:'-45:10:34.8751',nick:'Vela pulsar',show:'89.33 ms',line:'Left over from a supernova in Vela.'},
+ 'B0531+21':{j:'J0534+2200',f0:29.9469230,ra:'05:34:31.93357',dec:'+22:00:52.1927',nick:'Crab pulsar',show:'33.39 ms',line:'Heart of the Crab Nebula, from the supernova seen in 1054.'},
+ 'J0437-4715':{j:'J0437-4715',f0:173.6879456649439,ra:null,dec:null,nick:'millisecond pulsar',show:'5.757 ms',line:'A very steady millisecond pulsar, used in timing arrays.'},
+ 'B1937+21':{j:'J1939+2134',f0:641.928222127829,ra:null,dec:null,nick:'first millisecond pulsar',show:'1.558 ms',line:'Spins 642 times a second.'}
+};
+const period=k=>1/CAT[k].f0;
+const hms=s=>{const m=String(s).match(/^([+-]?)(\d+):(\d+):([\d.]+)$/);const v=+m[2]+m[3]/60+m[4]/3600;return m[1]==='-'?-v:v};
+// the five rounds: weaker signal and more interference each time
+const LEVELS=[
+ {psr:'B1919+21',date:'1967-08-06',days:2,snr:6.0,sparks:2,trap:0,scint:0,drift:0.5,amps:[1,0.85]},
+ {psr:'B1133+16',date:'1967-12-19',days:3,snr:4.0,sparks:3,trap:1,scint:0,drift:0.7},
+ {psr:'B0834+06',date:'1968-01-08',days:3,snr:3.2,sparks:4,trap:1,scint:1,drift:0.9},
+ {psr:'B0950+08',date:'1968-01-15',days:3,snr:2.7,sparks:5,trap:1,scint:1,drift:1.1},
+ {psr:'B1919+21',date:'1967-11-26',days:3,snr:2.3,sparks:6,trap:2,scint:1,drift:1.3,amps:[0.35,1,0.9]}
+];
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function gaussOf(R){return()=>{let u=0;while(u===0)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*R())}}
+// Sidereal maths: GMST (IAU 1982, linear term) and the clock time (GMT) a source crosses the meridian
+function gmstDeg(jd){return((280.46061837+360.98564736629*(jd-2451545))%360+360)%360}
+function transitSec(dateStr,raH,lonDeg){const ms=Date.parse(dateStr+'T00:00:00Z'),jd=ms/86400000+2440587.5;
+  const lst0=gmstDeg(jd)+lonDeg;const ha=((raH*15-lst0)%360+360)%360;return ha/15/1.00273790935*3600}
+const addDays=(dateStr,d)=>new Date(Date.parse(dateStr+'T00:00:00Z')+d*86400000);
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const stamp=dt=>`${dt.getUTCDate()} ${MON[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+
+// ---- the slow survey chart: L seconds of star time per day, one sample every 0.25 s ----
+const L=600,DTI=0.05,DEC=5,DT=DTI*DEC,TAU=0.5,SIG=25;
+function genSurvey(lv,seed){
+  const R=rng(seed),g=gaussOf(R),P=period(lv.psr),nI=Math.round(L/DTI),nO=nI/DEC;
+  const a=DTI/TAU,norm=Math.sqrt(a/(2-a));
+  const sp=110+R()*(L-220);
+  let sc=null;if(lv.scint){let k=0;do{sc=70+R()*(L-140);k++}while(Math.abs(sc-sp)<190&&k<200)}
+  const raH=hms(CAT[lv.psr].ra);
+  const tr=[],T=[],dates=[];
+  for(let d=0;d<lv.days;d++){const ds=addDays(lv.date,d);dates.push(ds);const t=transitSec(ds.toISOString().slice(0,10),raH,SITE.lon);tr.push(t);T.push(t-sp*RATE)}
+  // interference locked to the clock: same GMT each day, so it moves along the star-time strip
+  const traps=[];
+  for(let k=0;k<lv.trap;k++){let s0,ok=false,tries=0;
+    while(!ok&&tries<300){tries++;s0=20+R()*(L-80);ok=true;
+      for(let d=0;d<lv.days;d++){const s=s0+(T[0]-T[d])/RATE;if(s>-40&&s<L+5&&Math.abs(s+15-sp)<95)ok=false}
+      for(const q of traps)if(Math.abs(q.s0-s0)<120)ok=false;
+      if(sc!==null&&Math.abs(s0+15-sc)<60)ok=false}
+    traps.push({s0,q:1.4+R()*1.0,h:lv.snr*(1.0+R()*0.3)})}
+  const amps=lv.amps||Array.from({length:lv.days},()=>0.8+R()*0.4);
+  const scPer=[18+R()*20,40+R()*30],scPh=[R()*6.283,R()*6.283];
+  const dP=[320+R()*500,900+R()*900],dPh=[R()*6.283,R()*6.283];
+  const out=[],regions=[];
+  for(let d=0;d<lv.days;d++){
+    const raw=new Float32Array(nI);for(let i=0;i<nI;i++)raw[i]=g();
+    // pulsar: one impulse per turn, inside the beam; heights vary, some pulses missing
+    const A=lv.snr*norm/a*Math.min(1,P/0.8);
+    for(let t=R()*P;t<L;t+=P){const env=Math.exp(-.5*((t-sp)/SIG)**2);if(env<2e-3)continue;if(R()<0.1)continue;
+      const sci=Math.max(0.15,1+0.5*Math.sin(2*Math.PI*t/scPer[0]+scPh[0]+d)+0.3*Math.sin(2*Math.PI*t/scPer[1]+scPh[1]-d));
+      const amp=Math.min(3,-Math.log(1-R()*0.95));raw[Math.min(nI-1,Math.floor(t/DTI))]+=A*env*amp*sci*amps[d]}
+    const y=new Float32Array(nI);let v=0;for(let i=0;i<nI;i++){v+=a*(raw[i]-v);y[i]=v/norm}
+    // slow baseline drift
+    for(let i=0;i<nI;i++){const s=i*DTI;y[i]+=lv.drift*(0.6*Math.sin(2*Math.PI*(s+d*236)/dP[0]+dPh[0])+0.4*Math.sin(2*Math.PI*(s+d*236)/dP[1]+dPh[1]))}
+    // a twinkling radio galaxy: a rounded hill with a slow wobble, at the same star time every day
+    if(sc!==null){const fa=DTI/3,fn=Math.sqrt(fa/(2-fa));let w=0;const hh=3.0*(0.85+R()*0.3);
+      for(let i=0;i<nI;i++){w+=fa*(g()-w);const s=i*DTI,e=Math.exp(-.5*((s-sc)/60)**2);y[i]+=hh*e*(1+0.35*w/fn)}
+      regions.push({k:'scint',d,s0:sc-100,s1:sc+100})}
+    const spike=(ts,h,tau)=>{const i0=Math.floor(ts/DTI);if(i0<0||i0>=nI)return;for(let i=i0;i<nI&&i<i0+Math.ceil(5*tau/DTI);i++)y[i]+=h*Math.exp(-(i-i0)*DTI/tau)};
+    // sparks: clusters of tall, very sharp spikes (engines, switches), anywhere except on the pulsar
+    const ns=lv.sparks?Math.max(1,lv.sparks+Math.floor(R()*3)-1):0;
+    for(let k=0;k<ns;k++){let s0,t2=0;do{s0=10+R()*(L-30);t2++}while(Math.abs(s0-sp)<85&&t2<100);
+      const n=1+Math.floor(R()*4),len=1+R()*8;
+      for(let j=0;j<n;j++){const ts=s0+R()*len;spike(ts,(R()<0.2?-0.6:1)*(8+R()*8),0.15)}
+      regions.push({k:'spark',d,s0:s0-4,s1:s0+len+4})}
+    // the clock-locked trap: regular flicks for 30 s, same GMT each day
+    for(const q of traps){const s=q.s0+(T[0]-T[d])/RATE;if(s<-35||s>L)continue;
+      for(let ts=s;ts<s+30;ts+=q.q)spike(ts,q.h*(0.7+R()*0.6),TAU);
+      regions.push({k:'trap',d,s0:s-4,s1:s+34})}
+    const o=new Float32Array(nO);for(let j=0;j<nO;j++)o[j]=y[j*DEC];out.push(o)}
+  return{lv,P,sp,sig:SIG,sc,L,dt:DT,days:out,T,tr,dates,regions,traps,amps}}
+// where a tap landed: the pulsar's patch wins; else the interference it hit
+const PS_quiet=lv=>Object.assign({},lv,{sparks:0,trap:0,scint:0,drift:0,amps:null});
+function halfWidth(sv){return Math.max(2*sv.sig,45)}
+function classify(sv,d,s,tolS){
+  if(Math.abs(s-sv.sp)<=halfWidth(sv)+tolS)return'pulsar';
+  let best=null;for(const r of sv.regions)if(r.d===d&&s>=r.s0-tolS&&s<=r.s1+tolS){if(!best||r.k==='spark')best=r.k}
+  return best||'none'}
+const findPts=(wrong,hint,shown)=>shown?0:Math.max(20,100-30*wrong-(hint?30:0));
+const periodPts=(meas,P)=>{if(!(meas>0))return 0;const e=Math.abs(meas-P)/P;return Math.round(100*Math.max(0,1-e/0.05))};
+
+// ---- the fast chart: a few seconds at high speed, pulses resolved ----
+function fastWindow(P){return Math.min(12,Math.max(2.4,8.5*P))}
+function genFast(P,seed,o){o=o||{};const R=rng(seed),g=gaussOf(R),Tw=fastWindow(P),n=3000,dt=Tw/n;
+  const noise=o.noise===undefined?1:o.noise,vary=o.vary!==false,peak=o.peak||8;
+  const sg=0.03*P/2.3548,ph=0.25*P+R()*0.5*P,y=new Float32Array(n),centers=[];
+  let prev=0;for(let i=0;i<n;i++){const w=g();y[i]=noise*(0.6*w+0.4*prev);prev=w}
+  for(let c=ph;c<Tw;c+=P){centers.push(c);let amp=vary?(R()<0.08?0:0.35+1.3*R()):1;if(vary&&centers.length<=2)amp=Math.max(amp,0.8);
+    const i0=Math.max(0,Math.floor((c-5*sg)/dt)),i1=Math.min(n-1,Math.ceil((c+5*sg)/dt));
+    for(let i=i0;i<=i1;i++)y[i]+=peak*amp*Math.exp(-.5*((i*dt-c)/sg)**2)}
+  return{y,dt,Tw,n,centers,P}}
+function snapPeak(y,i,win){let b=Math.max(0,Math.min(y.length-1,i));for(let k=Math.max(0,i-win);k<=Math.min(y.length-1,i+win);k++)if(y[k]>y[b])b=k;return b}
+function centroids(y,dt,centers,half){return centers.map(c=>{let s=0,sw=0;const i0=Math.max(0,Math.floor((c-half)/dt)),i1=Math.min(y.length-1,Math.ceil((c+half)/dt));
+  for(let i=i0;i<=i1;i++){const w=Math.max(0,y[i]);s+=w*i*dt;sw+=w}return sw?s/sw:NaN})}
+const meanSpacing=a=>{const v=a.filter(Number.isFinite);return v.length<2?NaN:(v[v.length-1]-v[0])/(v.length-1)};
+function foldSNR(y,dt,P,bins){bins=bins||50;const s=new Float64Array(bins),c=new Float64Array(bins);
+  for(let i=0;i<y.length;i++){const b=Math.floor(((i*dt)%P)/P*bins)%bins;s[b]+=y[i];c[b]++}
+  const m=[];for(let b=0;b<bins;b++)if(c[b])m.push(s[b]/c[b]);const mu=m.reduce((p,q)=>p+q,0)/m.length;
+  const sd=Math.sqrt(m.reduce((p,q)=>p+(q-mu)**2,0)/m.length)||1;return(Math.max(...m)-mu)/sd}
+
+// ---- sound: a loop holding a whole number of pulses ----
+function pulseTrain(P,sr,seed){const R=rng(seed||7),g=gaussOf(R);
+  const k=Math.max(1,Math.ceil(Math.max(3,4*P)/P)),N=Math.round(k*P*sr),Pe=N/(k*sr),x=new Float32Array(N);
+  const slow=P>0.05,w=slow?Math.max(0.015,0.03*P):Math.max(0.00012,0.12*P),sg=w/2.3548*sr;
+  const centers=[];
+  for(let j=0;j<k;j++){const c=(j+0.5)*Pe*sr;centers.push(c/sr);const amp=slow?0.55+0.45*R():1;
+    const i0=Math.floor(c-5*sg),i1=Math.ceil(c+5*sg);
+    for(let i=i0;i<=i1;i++){const e=Math.exp(-.5*((i-c)/sg)**2);const ii=(i%N+N)%N;x[ii]+=amp*e*(slow?g():1)}}
+  let m=0;for(let i=0;i<N;i++)m+=x[i];m/=N;let pk=0;for(let i=0;i<N;i++){x[i]-=m;pk=Math.max(pk,Math.abs(x[i]))}
+  for(let i=0;i<N;i++)x[i]=x[i]/pk*0.9+0.02*g();
+  return{x,k,N,Pe,sr,centers,w}}
+function trainPeriod(tr){const half=Math.max(tr.w*2,2/tr.sr);const e=[];
+  for(const c of tr.centers){let s=0,sw=0;const i0=Math.floor((c-half)*tr.sr),i1=Math.ceil((c+half)*tr.sr);
+    for(let i=i0;i<=i1;i++){const ii=(i%tr.N+tr.N)%tr.N,w=tr.x[ii]*tr.x[ii];s+=w*i;sw+=w}e.push(s/sw/tr.sr)}
+  return tr.k>1?(e[e.length-1]-e[0])/(e.length-1):tr.N/tr.sr}
+
+// ---- saved best score: one key, a tiny object ----
+function readStore(s){try{const o=JSON.parse(s);if(o&&o.v===1&&Number.isFinite(o.best))return{v:1,best:Math.max(0,Math.min(1000,Math.round(o.best))),plays:Math.max(0,o.plays|0)}}catch(e){}return{v:1,best:0,plays:0}}
+
+// ---- the checks that need no page ----
+function checks(){const rows=[],add=(c,e,v,p)=>rows.push([c,e,v,!!p]);
+  const P19=period('B1919+21');
+  add('PSR B1919+21 period = 1 / F0 (ATNF 2.6.1)','1.3373 s',P19.toFixed(5)+' s',Math.abs(P19-1.3373)<5e-5);
+  const chk=[['B0833-45',0.08933],['B0531+21',0.033392],['J0437-4715',0.0057575],['B1937+21',0.0015578],['B0329+54',0.71452],['B1133+16',1.18792],['B0834+06',1.27379],['B0950+08',0.253065]];
+  const badP=chk.filter(([k,v])=>Math.abs(period(k)-v)/v>2e-4).map(x=>x[0]);
+  add('Other eight periods match their rounded published values','within 0.02%',badP.length?'off: '+badP.join(', '):'all 8 match',!badP.length);
+  const vis=LEVELS.filter(l=>hms(CAT[l.psr].dec)>SITE.lat-90+5);
+  add('Every round\'s pulsar rises high enough at Cambridge (52°N)','Dec above −33°',`${vis.length} of ${LEVELS.length}`,vis.length===LEVELS.length);
+  const t1=transitSec('1967-08-06',hms(CAT['B1919+21'].ra),SITE.lon),t2=transitSec('1967-08-07',hms(CAT['B1919+21'].ra),SITE.lon);
+  const sh=((t1-t2)%86400+86400)%86400;
+  add('Transit comes earlier each day by (86400 − sidereal day)','235.9 s ± 0.5',sh.toFixed(1)+' s',Math.abs(sh-235.9)<0.5);
+  const j2=gmstDeg(2451545.0)/15;
+  add('GMST at J2000.0 (IAU 1982)','18.6974 h',j2.toFixed(4)+' h',Math.abs(j2-18.697374558)<1e-6);
+  const f=genFast(P19,11,{noise:0,vary:false}),pm=meanSpacing(centroids(f.y,f.dt,f.centers,0.1*P19));
+  add('Fast chart: pulses in the generated trace are one period apart','1.3373 s ± 0.2%',pm.toFixed(4)+' s',Math.abs(pm-P19)/P19<0.002);
+  const Pv=period('B0950+08'),fv=genFast(Pv,12,{noise:0,vary:false}),pv=meanSpacing(centroids(fv.y,fv.dt,fv.centers,0.1*Pv));
+  add('Fast chart for the fast round (B0950+08)','0.2531 s ± 0.2%',pv.toFixed(4)+' s',Math.abs(pv-Pv)/Pv<0.002);
+  const fn=genFast(P19,13),sT=foldSNR(fn.y,fn.dt,P19),sW=foldSNR(fn.y,fn.dt,P19*1.07);
+  add('Folding the noisy fast chart at the true period beats a wrong one','true ≫ 7% off',`${sT.toFixed(1)} vs ${sW.toFixed(1)}`,sT>1.5*sW);
+  const sv=genSurvey(LEVELS[2],99),same=genSurvey(LEVELS[2],99),diff=sv.days[1].some((v,i)=>v!==same.days[1][i]);
+  add('Same round and seed give the same chart','identical',diff?'differs':'identical',!diff);
+  const quiet=PS_quiet(LEVELS[2]),sq=genSurvey(quiet,99),inside=sq.days.map(o=>{const v=(a,b)=>{let m=0,q=0,n=0;for(let i=Math.max(0,a);i<Math.min(o.length,b);i++){m+=o[i];q+=o[i]*o[i];n++}m/=n;return q/n-m*m};
+    const i=Math.round(sq.sp/sq.dt),w=Math.round(sq.sig/sq.dt);return v(i-w,i+w)>2*v(0,o.length)});
+  add('The scruff stands out in the same star-time place every day (no interference)',`${quiet.days} of ${quiet.days} days`,`${inside.filter(Boolean).length} of ${quiet.days}`,inside.every(Boolean));
+  const tr=sv.regions.filter(r=>r.k==='trap');const drift=tr.length>1?(tr[1].s0-tr[0].s0):NaN;
+  add('Clock-locked interference moves along the strip each day','+236.6 s a day',Number.isFinite(drift)?drift.toFixed(1)+' s':'only one day',Math.abs(drift-236.56)<0.5);
+  const tol=10,hw=halfWidth(sv),spk=sv.regions.find(r=>r.k==='spark');
+  const c1=classify(sv,0,sv.sp,tol),c2=classify(sv,0,sv.sp+hw+tol+1,tol),c3=spk?classify(sv,spk.d,(spk.s0+spk.s1)/2,tol):'spark';
+  add('Tap scoring: centre of scruff / just outside / on a spark','pulsar / not / spark',`${c1} / ${c2==='pulsar'?'pulsar':'not'} / ${c3}`,c1==='pulsar'&&c2!=='pulsar'&&c3==='spark');
+  add('Find points: first try, 2 wrong, hint, “Show me”','100, 40, 70, 0',[findPts(0,0,0),findPts(2,0,0),findPts(0,1,0),findPts(0,0,1)].join(', '),findPts(0,0,0)===100&&findPts(2,0,0)===40&&findPts(0,1,0)===70&&findPts(0,0,1)===0&&findPts(9,1,0)===20);
+  add('Period points: exact, 2.5% off, 5% off','100, 50, 0',[periodPts(P19,P19),periodPts(P19*1.025,P19),periodPts(P19*1.05,P19)].join(', '),periodPts(P19,P19)===100&&periodPts(P19*1.025,P19)===50&&periodPts(P19*1.05,P19)===0);
+  const mono=LEVELS.every((l,i)=>!i||(l.snr<LEVELS[i-1].snr&&l.sparks+l.trap+l.scint>=LEVELS[i-1].sparks+LEVELS[i-1].trap+LEVELS[i-1].scint));
+  add('Each round is harder: weaker pulsar, no less interference','5 rounds in order',mono?'in order':'out of order',mono);
+  const y=new Float32Array(100);y[40]=5;y[47]=9;
+  add('Markers snap to the nearest peak','index 47',String(snapPeak(y,43,6)),snapPeak(y,43,6)===47);
+  const ta=pulseTrain(P19,48000),tb=pulseTrain(period('J0437-4715'),48000),tc=pulseTrain(period('B0531+21'),48000);
+  const ea=Math.abs(trainPeriod(ta)-P19)/P19,eb=Math.abs(1/tb.Pe-173.688)/173.688,ec=Math.abs(trainPeriod(tc)-period('B0531+21'))/period('B0531+21');
+  add('Sound: B1919+21 clicks are one period apart','error < 0.05%',(ea*100).toFixed(4)+'%',ea<5e-4);
+  add('Sound: J0437−4715 hums at its spin rate','173.69 Hz',(1/tb.Pe).toFixed(2)+' Hz',eb<1e-4);
+  add('Sound: Crab pulse spacing','33.39 ms ± 0.05%',(trainPeriod(tc)*1000).toFixed(3)+' ms',ec<5e-4);
+  const rs=readStore('{"v":1,"best":2000,"plays":3}'),rb=readStore('junk');
+  add('Saved score is read safely (capped, junk ignored)','1000 / 0',`${rs.best} / ${rb.best}`,rs.best===1000&&rb.best===0);
+  return rows}
+return{CAT,LEVELS,period,hms,genSurvey,classify,halfWidth,findPts,periodPts,genFast,fastWindow,snapPeak,pulseTrain,readStore,checks,stamp,RATE,SHIFT,L,SITE}})();
+</script>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY='gp-pulsar';
+let store;try{store=PS.readStore(localStorage.getItem(KEY))}catch(e){store=PS.readStore(null)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const cv=$('chart'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+const GAP=28;
+// game state
+const G={r:0,score:0,pts:[],mode:'find',sv:null,fast:null,wrong:0,hint:false,shown:false,found:false,stacked:false,
+  ox:0,oxT:0,head:0,writing:false,marks:[],mk:[null,null],gaps:1,cur:{on:false,d:0,s:300,t:0},seed:0,fp:0};
+const LV=PS.LEVELS;
+
+// ---- paper ----
+let paper=null;
+function makePaper(){const o=document.createElement('canvas');o.width=o.height=220;const p=o.getContext('2d');
+  p.fillStyle='#e9e0c6';p.fillRect(0,0,220,220);const R=(()=>{let s=9;return()=>(s=(s*16807)%2147483647)/2147483647})();
+  for(let i=0;i<1400;i++){p.fillStyle=R()<.5?`rgba(120,100,60,${.05+R()*.08})`:`rgba(255,250,235,${.1+R()*.15})`;p.fillRect(R()*220,R()*220,1+R()*1.4,1+R()*1.4)}
+  p.lineWidth=.6;for(let i=0;i<70;i++){p.strokeStyle=`rgba(110,90,50,${.04+R()*.06})`;p.beginPath();const x=R()*220,y=R()*220;p.moveTo(x,y);p.quadraticCurveTo(x+R()*14-7,y+R()*14-7,x+R()*24-12,y+R()*24-12);p.stroke()}
+  paper=cx.createPattern(o,'repeat')}
+function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2.5,window.devicePixelRatio||1);W=Math.max(200,Math.round(r.width));H=Math.round(r.height);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);makePaper();G.ox=G.oxT=clampOx(G.oxT);draw()}
+const pps=()=>W/PS.L;                      // px per star-second in the strip view
+const dayX=d=>d*(W+GAP);
+const worldW=()=>G.sv?G.sv.days.length*(W+GAP)-GAP:W;
+const clampOx=x=>Math.max(0,Math.min(Math.max(0,worldW()-W),x));
+// vertical mapping: units of noise from -4 to +16
+const U0=-4,U1=16;
+function uy(u,top,h){const pt=top+6,pb=top+h-20;const c=Math.max(U0-0.3,Math.min(U1+0.3,u));return pb-(c-U0)/(U1-U0)*(pb-pt)}
+function sheet(x,top,w,h){cx.save();cx.beginPath();cx.rect(x,top,w,h);cx.clip();cx.translate(x-G.ox*0,top);cx.fillStyle=paper;cx.fillRect(0,0,w,h);cx.restore();
+  const gr=cx.createLinearGradient(0,top,0,top+h);gr.addColorStop(0,'rgba(60,40,10,.22)');gr.addColorStop(.08,'rgba(0,0,0,0)');gr.addColorStop(.9,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(60,40,10,.25)');
+  cx.fillStyle=gr;cx.fillRect(x,top,w,h)}
+function hgrid(x,top,w,h){cx.lineWidth=1;for(let u=-4;u<=16;u+=2){const y=Math.round(uy(u,top,h))+.5;cx.strokeStyle=u%10===0?'rgba(40,120,100,.45)':'rgba(40,120,100,.18)';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+w,y);cx.stroke()}}
+const clk=s=>{s=((s%86400)+86400)%86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`};
+function drawDayStrip(d,x,top,h,w,showStamp){const sv=G.sv,k=w/PS.L;sheet(x,top,w,h);hgrid(x,top,w,h);
+  // time lines: every 15 s faint, every minute stronger with a GMT label
+  const T=sv.T[d];cx.font='600 10.5px "IBM Plex Sans",system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='alphabetic';
+  const minPx=60*k,lab=minPx<44?2:1;
+  for(let m=Math.ceil(T/60)*60;;m+=60){const s=(m-T)/PS.RATE;if(s>PS.L)break;const X=Math.round(x+s*k)+.5;
+    cx.strokeStyle='rgba(40,120,100,.42)';cx.beginPath();cx.moveTo(X,top+4);cx.lineTo(X,top+h-18);cx.stroke();
+    if(h>60&&Math.round(m/60)%lab===0){cx.fillStyle='rgba(40,60,55,.85)';cx.fillText(clk(m),X,top+h-6)}
+    if(15*k>=7){cx.strokeStyle='rgba(40,120,100,.15)';for(let q=1;q<4;q++){const X2=Math.round(X+q*15*k/PS.RATE);if(X2<x+w){cx.beginPath();cx.moveTo(X2,top+4);cx.lineTo(X2,top+h-18);cx.stroke()}}}}
+  if(showStamp){cx.save();cx.translate(x+10,top+(h>120?22:14));cx.rotate(-0.045);cx.font=`700 ${h>120?15:12}px "Saira Condensed","Arial Narrow",sans-serif`;
+    const t=`DAY ${d+1} · ${PS.stamp(sv.dates[d])} · GMT`;const tw=cx.measureText(t).width;cx.strokeStyle='rgba(106,52,150,.7)';cx.lineWidth=1.4;cx.strokeRect(-4,-(h>120?14:11),tw+8,h>120?19:15);
+    cx.fillStyle='rgba(106,52,150,.78)';cx.textAlign='left';cx.fillText(t,0,0);cx.restore()}}
+function trace(arr,dt,x,top,h,k,upto,x0,x1){const i0=Math.max(0,Math.floor((x0-x)/k/dt)-1),i1=Math.min(arr.length-1,Math.ceil((Math.min(x1,upto)-x)/k/dt)+1);
+  if(i1<=i0)return null;cx.strokeStyle='rgba(28,32,110,.85)';cx.lineWidth=1;cx.lineJoin='round';cx.beginPath();
+  for(let i=i0;i<=i1;i++){const X=x+i*dt*k,Y=uy(arr[i],top,h);i===i0?cx.moveTo(X,Y):cx.lineTo(X,Y)}cx.stroke();return{X:x+i1*dt*k,Y:uy(arr[i1],top,h)}}
+function pen(X,Y,top,h){cx.save();cx.strokeStyle='rgba(200,205,215,.9)';cx.lineWidth=2;cx.beginPath();cx.moveTo(X+34,top+h*.5);cx.lineTo(X+2,Y);cx.stroke();
+  cx.fillStyle='#d8dde6';cx.fillRect(X+30,top,8,h);cx.fillStyle='#c0392b';cx.beginPath();cx.arc(X+1,Y,3.2,0,6.283);cx.fill();cx.restore()}
+function band(x0,x1,top,h,col){cx.fillStyle=col;cx.fillRect(x0,top,x1-x0,h)}
+
+function draw(){if(!W)return;cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#0a0d12';cx.fillRect(0,0,W,H);
+  if(!G.sv)return;
+  if(G.mode==='fast'||G.mode==='result'&&G.fast){drawFast();return}
+  const sv=G.sv,n=sv.days.length;
+  if(G.stacked){const rh=H/n;for(let d=0;d<n;d++){const top=d*rh;drawDayStrip(d,0,top+1,rh-2,W,true);trace(sv.days[d],sv.dt,0,top+1,rh-2,W/PS.L,1e9,0,W);
+      if(G.found||G.shown)band((sv.sp-PS.halfWidth(sv))*W/PS.L,(sv.sp+PS.halfWidth(sv))*W/PS.L,top+1,rh-2,'rgba(232,196,106,.22)')}
+    drawMarks(true);drawCursor(true);return}
+  const k=pps(),headS=G.head;let penAt=null;
+  for(let d=0;d<n;d++){const x=dayX(d)-G.ox;if(x>W||x+W<0)continue;drawDayStrip(d,x,0,H,W,true);
+    const upto=x+Math.max(0,Math.min(PS.L,headS-d*PS.L))*k;
+    if(headS>d*PS.L){const e=trace(sv.days[d],sv.dt,x,0,H,k,upto,0,W);if(G.writing&&headS<(d+1)*PS.L&&e)penAt=e}
+    if(G.found||G.shown){const hw=PS.halfWidth(sv);band(x+(sv.sp-hw)*k,x+(sv.sp+hw)*k,0,H,'rgba(232,196,106,.2)')}
+    if(d<n-1){cx.fillStyle='#0a0d12';cx.fillRect(x+W,0,GAP,H);cx.strokeStyle='#2a3444';cx.setLineDash([3,5]);cx.beginPath();cx.moveTo(x+W+GAP/2,6);cx.lineTo(x+W+GAP/2,H-6);cx.stroke();cx.setLineDash([])}}
+  if(penAt)pen(penAt.X,penAt.Y,0,H);
+  drawMarks(false);drawCursor(false)}
+function drawMarks(stk){const now=performance.now();G.marks=G.marks.filter(m=>now-m.t<1800);
+  for(const m of G.marks){const a=1-Math.max(0,(now-m.t-900)/900);let X,Y;
+    if(stk){const rh=H/G.sv.days.length;X=m.s*W/PS.L;Y=m.d*rh+rh*.35}else{X=dayX(m.d)-G.ox+m.s*pps();Y=H*.3}
+    cx.save();cx.globalAlpha=Math.max(0,a);cx.strokeStyle=m.ok?'#1f8f5f':'#d33a2c';cx.lineWidth=3;cx.beginPath();
+    if(m.ok){cx.arc(X,Y,16,0,6.283)}else{cx.moveTo(X-9,Y-9);cx.lineTo(X+9,Y+9);cx.moveTo(X+9,Y-9);cx.lineTo(X-9,Y+9)}cx.stroke();cx.restore()}}
+function drawCursor(stk){if(!G.cur.on||document.activeElement!==cv)return;let X,top=0,h=H;
+  if(G.mode==='fast'){X=G.cur.s/G.fast.Tw*W}else if(stk){const rh=H/G.sv.days.length;X=G.cur.s*W/PS.L;top=G.cur.d*rh;h=rh}else X=dayX(G.cur.d)-G.ox+G.cur.s*pps();
+  cx.strokeStyle='rgba(0,140,220,.9)';cx.lineWidth=2;cx.setLineDash([6,4]);cx.beginPath();cx.moveTo(X,top+2);cx.lineTo(X,top+h-2);cx.stroke();cx.setLineDash([])}
+
+// ---- fast chart drawing ----
+function drawFast(){const f=G.fast;sheet(0,0,W,H);hgrid(0,0,W,H);const k=W/f.Tw;
+  const maj=k>=34?(f.Tw>5?1:0.5):(f.Tw>5?2:0.5),mn=maj/(maj===2?4:5);cx.font='600 10.5px "IBM Plex Sans",system-ui,sans-serif';cx.textAlign='center';
+  for(let t=0;t<=f.Tw+1e-9;t+=mn){const X=Math.round(t*k)+.5,isM=Math.abs(t/maj-Math.round(t/maj))<1e-6;cx.strokeStyle=isM?'rgba(40,120,100,.42)':'rgba(40,120,100,.15)';
+    cx.beginPath();cx.moveTo(X,4);cx.lineTo(X,H-18);cx.stroke();if(isM&&t>0&&t<f.Tw-0.1){cx.fillStyle='rgba(40,60,55,.85)';cx.fillText((Math.round(t*10)/10)+' s',X,H-6)}}
+  cx.save();cx.font='700 14px "Saira Condensed","Arial Narrow",sans-serif';const t=G.r===PS.LEVELS.length-1?`FAST CHART · ${PS.stamp(G.sv.dates[G.sv.dates.length-1])}`:'FAST CHART · SIMULATED';
+  const tw=cx.measureText(t).width;cx.translate(W-tw-14,50);cx.rotate(-0.045);cx.strokeStyle='rgba(106,52,150,.7)';cx.lineWidth=1.4;cx.strokeRect(-4,-13,tw+8,18);cx.fillStyle='rgba(106,52,150,.78)';cx.textAlign='left';cx.fillText(t,0,0);cx.restore();
+  // fast chart uses a taller scale: peaks up to ~10 units
+  const upto=G.head*k;const e=trace(f.y,f.dt,0,0,H,k,upto,0,W);if(G.writing&&e)pen(e.X,e.Y,0,H);
+  for(let j=0;j<2;j++){const m=G.mk[j];if(m==null)continue;const X=m*f.dt*k;cx.strokeStyle='#c0392b';cx.lineWidth=2;cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X,28);cx.lineTo(X,H-18);cx.stroke();cx.setLineDash([]);
+    cx.fillStyle='#c0392b';cx.beginPath();cx.arc(X,16,12,0,6.283);cx.fill();cx.fillStyle='#fff';cx.font='700 14px "Saira Condensed",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(j?'B':'A',X,17);cx.textBaseline='alphabetic'}
+  if(G.mk[0]!=null&&G.mk[1]!=null){const a=Math.min(G.mk[0],G.mk[1])*f.dt*k,b=Math.max(G.mk[0],G.mk[1])*f.dt*k;cx.fillStyle='rgba(192,57,43,.08)';cx.fillRect(a,28,b-a,H-46)}
+  if(G.mode==='result'){let c0=f.centers.filter(c=>c<f.Tw);cx.fillStyle='rgba(31,143,95,.9)';for(const c of c0){cx.beginPath();cx.moveTo(c*k,H-20);cx.lineTo(c*k-5,H-28);cx.lineTo(c*k+5,H-28);cx.fill()}}
+  drawCursor(false)}
+
+// ---- animation loop ----
+let raf=0,last=0;
+function loop(t){raf=0;const dt=last?Math.min(0.05,(t-last)/1000):0.016;last=t;let more=false;
+  if(G.writing){if(G.mode==='fast'){G.head+=dt*G.fast.Tw/1.4;if(G.head>=G.fast.Tw){G.head=G.fast.Tw;G.writing=false;afterFastWritten()}else more=true}
+    else{G.head+=dt*PS.L/1.5;const n=G.sv.days.length;if(G.head>=n*PS.L){G.head=n*PS.L;G.writing=false;afterWritten()}else{const d=Math.min(n-1,Math.floor(G.head/PS.L));const hx=dayX(d)+(G.head-d*PS.L)*pps();G.ox=G.oxT=clampOx(hx-W*.82);more=true}}}
+  if(Math.abs(G.oxT-G.ox)>0.5){G.ox+=(G.oxT-G.ox)*Math.min(1,dt*9);more=true}else G.ox=G.oxT;
+  if(G.marks.length)more=true;
+  draw();if(more)kick();else last=0}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+function led(on){$('led').classList.toggle('on',on)}
+
+// ---- rounds ----
+function hud(){$('hRound').textContent=`${Math.min(G.r+1,LV.length)} / ${LV.length}`;$('hScore').textContent=G.score;$('hBest').textContent=store.best?store.best:'–'}
+function steps(n){[1,2,3].forEach(i=>{const e=$('st'+i);e.className=i<n?'done':i===n?'on':''})}
+function msg(h){$('msg').innerHTML=h}
+function show(id,on){$(id).hidden=!on}
+function startRound(){const lv=LV[G.r];G.seed=(Date.now()%100000)*7+G.r*131;G.sv=PS.genSurvey(lv,G.seed);G.fast=null;
+  Object.assign(G,{mode:'find',wrong:0,hint:false,shown:false,found:false,stacked:false,mk:[null,null],gaps:1,fp:0,marks:[]});
+  G.cur={on:false,d:0,s:300,t:0};
+  steps(1);show('ctlFind',true);show('ctlZoom',false);show('ctlFast',false);show('res',false);$('bHint').disabled=false;$('bShow').disabled=false;$('bHint').textContent='Hint';
+  $('plate').textContent=`81.5 MHz survey · round ${G.r+1} · simulated`;
+  const chips=$('chips');chips.innerHTML='';for(let d=0;d<lv.days;d++){const b=document.createElement('button');b.type='button';b.textContent='Day '+(d+1);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>goDay(d));chips.appendChild(b)}
+  msg(G.r===0?'The pen is writing two evenings of the survey. Somewhere in the noise is a patch of <b>scruff</b> that comes back in the same place each day. <b>Tap it.</b>'
+    :`Round ${G.r+1}: ${lv.days} days, ${['','','more interference','a twinkling radio galaxy too','a weaker signal','the weakest yet'][G.r+1]||'harder'}. Find the scruff that sits in the <b>same place every day</b>.`);
+  hud();G.head=0;G.ox=G.oxT=0;
+  if(RM){G.head=lv.days*PS.L;G.writing=false;afterWritten()}else{G.writing=true;led(true);kick()}
+  cv.setAttribute('aria-label',`Paper chart, ${lv.days} days of the survey. Tap the scruff.`);draw()}
+function afterWritten(){led(false);G.oxT=clampOx(0);if(RM)G.ox=G.oxT;chipState();kick()}
+function chipState(){const d=Math.round(G.oxT/(W+GAP));[...$('chips').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(!G.stacked&&i===d)))}
+function goDay(d){G.stacked=false;G.oxT=clampOx(dayX(d));if(RM)G.ox=G.oxT;chipState();kick()}
+function tapFind(d,s){const sv=G.sv;if(G.found||G.shown)return;
+  if(!G.stacked&&G.writing&&d*PS.L+s>G.head)return;
+  const tolS=(G.stacked?14:12)/(W/PS.L);const k=PS.classify(sv,d,s,tolS);
+  if(k==='pulsar'){G.found=true;G.marks.push({d,s:sv.sp,t:performance.now(),ok:true});foundIt();return}
+  G.wrong++;G.marks.push({d,s,t:performance.now(),ok:false});
+  const why={spark:'That is a <span class="no">spark</span>: man-made interference makes tall, needle-sharp spikes.',
+    trap:'Close, it looks regular, but it is <span class="no">on clock time</span>: compare the days, it sits at the same GMT and so slides along the star-time paper.',
+    scint:'That rounded hill is a <span class="no">twinkling radio galaxy</span>, the survey\'s real target. Not the scruff.',
+    none:'Just <span class="no">receiver noise</span> there.'}[k];
+  msg(`${why} Try again (${Math.max(20,100-30*G.wrong-(G.hint?30:0))} points left).`);kick()}
+function foundIt(){G.fp=PS.findPts(G.wrong,G.hint,false);G.score+=G.fp;hud();G.writing=false;G.head=G.sv.days.length*PS.L;led(false);
+  msg(`<span class="ok">Found it!</span> +${G.fp}. That scruff sits at the same star time on every strip, so it is out among the stars. Now do what Bell and Hewish did: <b>run the chart faster</b>.`);
+  show('ctlFind',false);show('ctlZoom',true);steps(2);kick();$('bZoom').focus({preventScroll:true})}
+function showMe(){if(G.found||G.shown)return;G.shown=true;G.fp=0;G.writing=false;G.head=G.sv.days.length*PS.L;led(false);
+  const d=G.stacked?0:Math.round(G.oxT/(W+GAP));G.oxT=clampOx(dayX(d));
+  msg('Here it is, the gold band: a patch of uneven flicks in the same place each day. No points for this one. Now <b>run the chart faster</b>.');
+  show('ctlFind',false);show('ctlZoom',true);steps(2);kick()}
+function hint(){if(G.hint){G.stacked=!G.stacked;$('bHint').textContent=G.stacked?'One day at a time':'Stack the days';chipState();draw();return}
+  G.hint=true;G.stacked=true;$('bHint').textContent='One day at a time';chipState();
+  msg('Hint (−30): the days are now <b>stacked</b>, one strip above another, like laying the charts side by side. A real sky source lines up in a column. Tap it.');draw()}
+function startFast(){const P=G.sv.P;G.fast=PS.genFast(P,G.seed+5);G.mode='fast';G.mk=[null,null];G.gaps=1;$('gN').textContent='1';$('bCheck').disabled=true;$('readout').textContent='';
+  show('ctlZoom',false);show('ctlFast',true);steps(3);
+  msg('The fast recorder: each flick is now a separate pulse. <b>Tap a pulse for marker A, then a later pulse for B</b> (markers jump to the nearest peak; drag to move them). Then set how many <b>gaps</b> lie between them. Missing pulses still count as gaps.');
+  cv.setAttribute('aria-label','Fast chart showing separate pulses. Place markers A and B on two pulses.');
+  G.head=0;if(RM){G.head=G.fast.Tw;afterFastWritten()}else{G.writing=true;led(true);kick()}}
+function afterFastWritten(){led(false);draw()}
+function measured(){const f=G.fast;if(G.mk[0]==null||G.mk[1]==null)return null;return Math.abs(G.mk[1]-G.mk[0])*f.dt/G.gaps}
+function readout(){const m=measured(),f=G.fast;$('bCheck').disabled=!(m>0);
+  $('readout').innerHTML=m>0?`A to B: <b>${(Math.abs(G.mk[1]-G.mk[0])*f.dt).toFixed(3)} s</b> ÷ ${G.gaps} gap${G.gaps>1?'s':''} = <b>${m.toFixed(3)} s</b> per pulse`:(G.mk[0]==null?'Tap a pulse to place marker A.':'Now tap a later pulse for marker B.')}
+function placeMarker(i){const f=G.fast,win=Math.round(f.n/40);i=PS.snapPeak(f.y,i,win);
+  if(G.mk[0]==null)G.mk[0]=i;else if(G.mk[1]==null)G.mk[1]=i;else{const j=Math.abs(i-G.mk[0])<Math.abs(i-G.mk[1])?0:1;G.mk[j]=i}
+  if(G.mk[0]!=null&&G.mk[1]!=null&&G.mk[0]===G.mk[1])G.mk[1]=null;readout();draw()}
+function checkPeriod(){const m=measured();if(!(m>0))return;const P=G.sv.P,pp=PS.periodPts(m,P),err=Math.abs(m-P)/P*100;G.score+=pp;G.pts.push([LV[G.r].psr,G.fp,pp]);hud();
+  G.mode='result';show('ctlFast',false);draw();const c=PS.CAT[LV[G.r].psr],last=G.r===LV.length-1;
+  $('res').innerHTML=`<p class="big">${esc(c.nick)} = PSR ${esc(LV[G.r].psr)}</p>
+    <p>You measured <b>${m.toFixed(3)} s</b>. The ATNF catalogue gives <b>${P.toFixed(5)} s</b>: you were ${err<0.01?'spot on':(err<1?'only ':'')+err.toFixed(2)+'% off'}. +${pp} points (green marks show the true pulse times).</p>
+    <p>${esc(c.line)}${G.r===LV.length-1?' On 28 November 1967 the real fast recording of CP 1919 showed pulses one and a third seconds apart, just like this.':''}</p>
+    <div class="row"><button type="button" class="go" id="bNext">${last?'See my score':'Next round ▸'}</button><button type="button" id="bHear">Hear it</button></div>`;
+  show('res',true);msg(pp>=80?'<span class="ok">Lovely measuring.</span>':pp>=40?'Good. Spreading A and B over more pulses makes it more exact.':'Count the gaps again: missing pulses still count. Spreading A and B wide helps.');
+  $('bNext').addEventListener('click',next);$('bHear').addEventListener('click',()=>play(LV[G.r].psr));$('bNext').focus({preventScroll:true})}
+function next(){if(G.r<LV.length-1){G.r++;startRound();$('chart').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});return}finish()}
+function finish(){stopSound();const newBest=G.score>store.best;store.plays++;if(newBest)store.best=G.score;save();hud();steps(4);G.mode='done';
+  $('res').innerHTML=`<p class="big">${G.score} / 1000${newBest?' · new best!':''}</p>
+    <div class="tally"><span><b>Pulsar</b></span><span><b>Find</b></span><span><b>Period</b></span>${G.pts.map(p=>`<span>PSR ${esc(p[0])}</span><span>${p[1]}</span><span>${p[2]}</span>`).join('')}</div>
+    <p>Bell read about 96 feet of this paper every day, by eye. Try again: every game draws new charts.</p><div class="row"><button type="button" class="go" id="bAgain">Play again</button></div>`;
+  show('res',true);msg('All five rounds done.');$('bAgain').addEventListener('click',restart)}
+function restart(){G.r=0;G.score=0;G.pts=[];startRound()}
+
+// ---- pointer input ----
+let pd=null;
+function local(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function toDayS(x,y){if(G.stacked){const n=G.sv.days.length,d=Math.max(0,Math.min(n-1,Math.floor(y/(H/n))));return{d,s:x/W*PS.L}}
+  const wx=x+G.ox,d=Math.floor(wx/(W+GAP)),s=(wx-dayX(d))/pps();if(d<0||d>=G.sv.days.length||s<0||s>PS.L)return null;return{d,s}}
+cv.addEventListener('pointerdown',e=>{if(!G.sv)return;const p=local(e);pd={x:p.x,y:p.y,ox:G.oxT,drag:false,mk:-1,id:e.pointerId};
+  if(G.mode==='fast'&&!G.writing){const k=W/G.fast.Tw;for(let j=0;j<2;j++)if(G.mk[j]!=null&&Math.abs(G.mk[j]*G.fast.dt*k-p.x)<22)pd.mk=j}
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!pd)return;const p=local(e),dx=p.x-pd.x;
+  if(G.mode==='fast'&&pd.mk>=0){pd.drag=true;G.mk[pd.mk]=Math.max(0,Math.min(G.fast.n-1,Math.round(p.x/W*G.fast.n)));draw();return}
+  if(G.mode==='find'&&!G.stacked&&!G.writing&&(pd.drag||Math.abs(dx)>8)){pd.drag=true;G.oxT=G.ox=clampOx(pd.ox-dx);draw()}});
+cv.addEventListener('pointerup',e=>{if(!pd)return;const p=local(e),was=pd;pd=null;
+  if(G.mode==='fast'){if(G.writing)return;if(was.mk>=0&&was.drag){G.mk[was.mk]=PS.snapPeak(G.fast.y,G.mk[was.mk],Math.round(G.fast.n/40));if(G.mk[0]===G.mk[1])G.mk[1]=null;readout();draw();return}
+    placeMarker(Math.round(p.x/W*G.fast.n));return}
+  if(was.drag){const d=Math.round(G.oxT/(W+GAP));G.oxT=clampOx(dayX(d));if(RM)G.ox=G.oxT;chipState();kick();return}
+  if(G.mode==='find'){const q=toDayS(p.x,p.y);if(q)tapFind(q.d,q.s)}});
+cv.addEventListener('pointercancel',()=>{pd=null});
+// keyboard: a cursor line, arrows move it, Enter taps
+cv.addEventListener('keydown',e=>{if(!G.sv)return;const big=e.shiftKey;
+  if(G.mode==='fast'){const f=G.fast;if(!G.cur.on){G.cur.on=true;G.cur.s=f.Tw/2}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){G.cur.s=Math.max(0,Math.min(f.Tw,G.cur.s+(e.key==='ArrowLeft'?-1:1)*(big?0.5:0.05)*Math.max(1,f.Tw/6)));e.preventDefault();draw()}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!G.writing)placeMarker(Math.round(G.cur.s/f.dt))}return}
+  if(G.mode!=='find')return;const n=G.sv.days.length;G.cur.on=true;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){G.cur.s=Math.max(0,Math.min(PS.L,G.cur.s+(e.key==='ArrowLeft'?-1:1)*(big?60:10)));e.preventDefault()}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){G.cur.d=Math.max(0,Math.min(n-1,G.cur.d+(e.key==='ArrowUp'?-1:1)));e.preventDefault()}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();tapFind(G.cur.d,G.cur.s);return}else return;
+  if(!G.stacked){G.oxT=clampOx(dayX(G.cur.d));chipState()}kick()});
+cv.addEventListener('blur',()=>draw());
+
+$('bHint').addEventListener('click',hint);$('bShow').addEventListener('click',showMe);$('bZoom').addEventListener('click',startFast);
+$('gMinus').addEventListener('click',()=>{G.gaps=Math.max(1,G.gaps-1);$('gN').textContent=G.gaps;readout()});
+$('gPlus').addEventListener('click',()=>{G.gaps=Math.min(30,G.gaps+1);$('gN').textContent=G.gaps;readout()});
+$('bCheck').addEventListener('click',checkPeriod);
+$('bRestart').addEventListener('click',restart);
+$('bClear').addEventListener('click',()=>{store={v:1,best:0,plays:0};try{localStorage.removeItem(KEY)}catch(e){}hud()});
+
+// ---- Listen: Web Audio, created only on the first tap ----
+const AUD={ctx:null,src:null,gain:null,cur:null,t0:0};
+const LISTEN=['B1919+21','B0329+54','B0950+08','B0833-45','B0531+21','J0437-4715','B1937+21'];
+const pb=$('pbtns');
+for(const k of LISTEN){const c=PS.CAT[k],P=PS.period(k),b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed','false');
+  const rate=1/P;b.innerHTML=`<b>${esc(k.replace('-','−'))}</b><small>${esc(c.nick)} · ${esc(c.show)} · ${rate<20?rate.toFixed(rate<2?2:1)+' ticks/s':Math.round(rate)+' Hz hum'}</small>`;
+  b.addEventListener('click',()=>AUD.cur===k?stopSound():play(k));pb.appendChild(b)}
+function play(k){try{if(!AUD.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('beamTxt').textContent='This browser cannot play sound.';return}AUD.ctx=new AC();AUD.gain=AUD.ctx.createGain();AUD.gain.connect(AUD.ctx.destination)}
+  const ctx=AUD.ctx;if(ctx.state==='suspended')ctx.resume();stopSound(true);
+  const tr=PS.pulseTrain(PS.period(k),ctx.sampleRate,k.length*31),buf=ctx.createBuffer(1,tr.N,ctx.sampleRate);buf.getChannelData(0).set(tr.x);
+  const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.connect(AUD.gain);const now=ctx.currentTime;AUD.gain.gain.cancelScheduledValues(now);AUD.gain.gain.setValueAtTime(0,now);AUD.gain.gain.linearRampToValueAtTime(0.32,now+0.08);
+  src.start(now);AUD.src=src;AUD.cur=k;AUD.t0=performance.now()}catch(e){$('beamTxt').textContent='Sound could not start here.';return}
+  const P=PS.period(k),c=PS.CAT[k];[...pb.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));$('bStop').disabled=false;
+  $('beamTxt').innerHTML=`<b>PSR ${esc(k.replace('-','−'))}</b><br>${P>=0.05?`one beam flash every ${P<1?(P*1000).toFixed(0)+' ms':P.toFixed(3)+' s'}`:`${Math.round(1/P)} turns a second: a hum`}`;beamKick()}
+function stopSound(keep){if(AUD.src){const s=AUD.src,ctx=AUD.ctx,now=ctx.currentTime;try{AUD.gain.gain.cancelScheduledValues(now);AUD.gain.gain.setValueAtTime(AUD.gain.gain.value,now);AUD.gain.gain.linearRampToValueAtTime(0,now+0.06);s.stop(now+0.08)}catch(e){}AUD.src=null}
+  if(keep===true)return;AUD.cur=null;[...pb.children].forEach(b=>b.setAttribute('aria-pressed','false'));$('bStop').disabled=true;$('beamTxt').textContent='Tap a pulsar to hear it.';drawBeam(0)}
+$('bStop').addEventListener('click',()=>stopSound());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()});
+// the lighthouse: a beam turning once per period (slow ones only; fast ones glow)
+const bc=$('beamC'),bx=bc.getContext('2d');let braf=0;
+function drawBeam(t){const s=180;bx.clearRect(0,0,s,s);const c=s/2;const g=bx.createRadialGradient(c,c,4,c,c,c);g.addColorStop(0,'#1b2440');g.addColorStop(1,'#070a12');bx.fillStyle=g;bx.beginPath();bx.arc(c,c,c-2,0,6.283);bx.fill();
+  const k=AUD.cur;if(k){const P=PS.period(k);if(P>=0.2&&!RM){const a=((t-AUD.t0)/1000/P)*6.283;for(const s2 of[0,Math.PI]){bx.save();bx.translate(c,c);bx.rotate(a+s2);const gr=bx.createLinearGradient(0,0,c,0);gr.addColorStop(0,'rgba(158,231,255,.85)');gr.addColorStop(1,'rgba(158,231,255,0)');
+        bx.fillStyle=gr;bx.beginPath();bx.moveTo(0,0);bx.arc(0,0,c-4,-0.16,0.16);bx.closePath();bx.fill();bx.restore()}
+      const ph=(((t-AUD.t0)/1000/P)%1),fl=Math.max(0,1-Math.min(ph,1-ph)*14);bx.strokeStyle=`rgba(232,196,106,${0.15+0.85*fl})`;bx.lineWidth=4;bx.beginPath();bx.arc(c,c,c-3,0,6.283);bx.stroke()}
+    else{const gg=bx.createRadialGradient(c,c,6,c,c,c-6);gg.addColorStop(0,'rgba(158,231,255,.55)');gg.addColorStop(1,'rgba(158,231,255,0)');bx.fillStyle=gg;bx.beginPath();bx.arc(c,c,c-6,0,6.283);bx.fill()}}
+  bx.fillStyle='#fff6d6';bx.beginPath();bx.arc(c,c,7,0,6.283);bx.fill();bx.shadowBlur=0}
+function beamKick(){if(braf)return;const f=t=>{braf=0;drawBeam(t);if(AUD.cur&&!RM)braf=requestAnimationFrame(f)};braf=requestAnimationFrame(f)}
+drawBeam(0);
+
+// ---- checks ----
+const audioAtLoad=AUD.ctx===null;
+function runChecks(){const tb=document.querySelector('#pulsarchk tbody');let rows;try{rows=PS.checks()}catch(e){rows=[['Checks ran','no errors',String(e),false]]}
+  rows.push(['Sound is off until you tap','no AudioContext at load',audioAtLoad?'none created':'created early',audioAtLoad]);
+  const de=document.documentElement,ov=de.scrollWidth-de.clientWidth;rows.push(['No sideways scroll at this width','0 px',ov+' px',ov<=1]);
+  const small=[...document.querySelectorAll('.stage button,.listen button')].filter(b=>b.offsetParent!==null&&b.getBoundingClientRect().height<43.5).map(b=>b.id||b.textContent.trim().slice(0,12));
+  rows.push(['Visible buttons are at least 44 px tall','all',small.length?'small: '+small.join(', '):'all',!small.length]);
+  rows.push(['Chart canvas is drawn at screen sharpness','width × pixel ratio',`${cv.width} px for ${W} × ${DPR}`,Math.abs(cv.width-Math.round(W*DPR))<=1]);
+  let keys=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^gp-pulsar/.test(k))keys.push(k)}}catch(e){}
+  rows.push(['Storage: only the one gp-pulsar key','gp-pulsar or nothing',keys.length?keys.join(', '):'nothing yet',keys.every(k=>k===KEY)]);
+  const hosts=new Set(performance.getEntriesByType('resource').map(r=>{try{return new URL(r.name).host}catch(e){return''}}));
+  const odd=[...hosts].filter(h=>h&&h!==location.host&&!/^fonts\.(googleapis|gstatic)\.com$/.test(h));
+  rows.push(['Network: nothing but the page fonts','no other hosts',odd.length?odd.join(', '):'none',!odd.length]);
+  tb.innerHTML=rows.map(([c,e,v,p])=>`<tr><td>${esc(c)}</td><td>${esc(e)}</td><td class="${p?'ok':'bad'}">${p?'✓':'✗'} ${esc(v)}</td></tr>`).join('')}
+
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();runChecks()},150)});
+size();hud();startRound();setTimeout(runChecks,400);
+})();
+</script>
+<p class="gt" style="max-width:1200px;margin:6px auto 0;padding:10px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:1px solid #1f2a38;font:400 13px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#8a97a8"><a href="about.html" style="color:#74c7ff">About Golapada</a> · <a href="about.html#privacy" style="color:#74c7ff">Privacy</a> · <a href="https://github.com/jarvisss007/SPACE-PRODUCT/issues/new?template=mistake.yml&amp;page=pulsar.html&amp;title=Mistake%20on%20pulsar.html" rel="noopener" style="color:#74c7ff">Report a mistake on this page</a></p>
+<script>try{const k='golapada-seen',f=(location.pathname.split('/').pop()||'index.html').replace('.hi.html','.html'),a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(f)){a.push(f);localStorage.setItem(k,JSON.stringify(a.slice(-300)))}}catch(e){}</script>
+
+<style>.ga-install{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:80;font:600 14px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8c46a;color:#1b1404;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}.ga-install[hidden]{display:none}.ga-install:focus-visible{outline:2px solid #74c7ff;outline-offset:2px}.ga-update{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:81;font:600 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;background:#74c7ff;color:#04121f;border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;max-width:calc(100vw - 28px)}.ga-update[hidden]{display:none}.ga-update:focus-visible{outline:2px solid #e8c46a;outline-offset:2px}@media print{.ga-install,.ga-update{display:none}}</style>
+<button type="button" class="ga-install" id="gaInstall" hidden>Install Golapada</button>
+<button type="button" class="ga-update" id="gaUpdate" hidden onclick="location.reload()">New version of Golapada · tap to refresh</button>
+<script>
+(()=>{if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // a new release: the new service worker takes over, and a bar offers to reload so the app never stays on an old page
+  const had=!!navigator.serviceWorker.controller;let shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const u=document.getElementById('gaUpdate');if(u)u.hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
+let ev=null;const b=document.getElementById('gaInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;b.hidden=true;ev.prompt();try{await ev.userChoice}catch(e){}ev=null});addEventListener('appinstalled',()=>{b.hidden=true})})();
+</script>
+</html>

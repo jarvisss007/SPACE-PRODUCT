@@ -38,6 +38,9 @@ PAGES = [
     ("cosmic-calendar.html", "Cosmic Calendar", None),
     ("time-capsule.html", "Time capsule", None),
     ("sundial.html", "Sundial", None),
+    ("science-mission.html", "Science Mission", None),
+    ("pulsar.html", "Find the Pulsar", None),
+    ("window.html", "Astronaut's Window", None),
     ("earth-from-above.html", "Earth", "DgLUJmgCAWUQ5pQsEG9Afj"),
     ("satellite-watch.html", "Live satellites", "HRrym68cV7YcEbuycixy2p"),
     ("space-weather.html", "Space weather", "JPono7cjiSTiPThfrCKzXm"),
@@ -125,7 +128,7 @@ NAV_GROUPS = [
     ("Today", [("me.html", "My Space"), ("weather-outdoors.html", "Weather and outdoors"), ("weekly.html", "This week"),
                ("facts.html", "Space in numbers"), ("passport.html", "Sky Passport"), ("riddle.html", "Sky Riddle"), ("sky-games.html", "Sky Games"),
                ("postcard.html", "Sky Postcard"), ("moon-diary.html", "Moon Diary"), ("sky-music.html", "Sky Music"), ("light-mail.html", "Light Mail"), ("sundial.html", "Make a sundial"), ("time-capsule.html", "Sky Time Capsule"), ("cosmic-calendar.html", "The Cosmic Calendar"), ("sky-year.html", "Your Sky Year")]),
-    ("Night sky", [("tonight.html", "Tonight's sky"), ("sky-guide.html", "Sky Guide"), ("stars.html", "Connect the stars"), ("my-sky.html", "Draw your own constellation"),
+    ("Night sky", [("tonight.html", "Tonight's sky"), ("sky-guide.html", "Sky Guide"), ("science-mission.html", "Science Mission"), ("window.html", "Astronaut's Window"), ("stars.html", "Connect the stars"), ("my-sky.html", "Draw your own constellation"),
                    ("satellite-watch.html", "Live satellites"), ("meteor-showers.html", "Meteor showers"),
                    ("eclipse-lab.html", "Eclipses"), ("comets.html", "Comets"), ("telescope-lab.html", "Telescopes")]),
     ("Live Earth", [("earth-from-above.html", "Earth from above"), ("live-earth.html", "Quakes, fires, rivers, sea"),
@@ -141,7 +144,7 @@ NAV_GROUPS = [
                  ("voyager-now.html", "Voyager now"), ("milky-way-atlas.html", "Milky Way atlas"),
                  ("exoplanet-explorer.html", "Exoplanets"), ("black-holes.html", "Black holes"),
                  ("spacecraft-archive.html", "Every mission")]),
-    ("Discoveries", [("aryabhata-lab.html", "Aryabhata"), ("discoveries.html", "Do what they did"),
+    ("Discoveries", [("aryabhata-lab.html", "Aryabhata"), ("discoveries.html", "Do what they did"), ("pulsar.html", "Find the Pulsar"),
                      ("indian-astronomy-vedas.html", "Indian astronomy and the Vedas"), ("nalanda.html", "Nalanda"),
                      ("old-records.html", "Old books, ancient numbers")]),
     ("You", [("my-year.html", "Your Year in the Sky"), ("astrology.html", "Space birthday and kundli"), ("personality.html", "Know yourself")]),
@@ -361,6 +364,9 @@ RELATED = {
     "sky-year.html": ["eclipse-lab.html", "meteor-showers.html", "moon-diary.html"],
     "cosmic-calendar.html": ["light-mail.html", "asteroid-watch.html", "aryabhata-lab.html"],
     "time-capsule.html": ["moon-diary.html", "meteor-showers.html", "eclipse-lab.html"],
+    "science-mission.html": ["meteor-showers.html", "tonight.html", "sky-guide.html"],
+    "pulsar.html": ["eht-lab.html", "discoveries.html", "sky-music.html"],
+    "window.html": ["sky-guide.html", "satellite-watch.html", "iss-life.html"],
     "sundial.html": ["eratosthenes.html", "indian-astronomy.html", "tonight.html"],
     "tonight.html": ["stars.html", "satellite-watch.html", "meteor-showers.html"],
     "stars.html": ["tonight.html", "indian-astronomy.html", "meteor-showers.html"],
@@ -784,6 +790,8 @@ def build() -> None:
     sat_tle = json.dumps(_pick, ensure_ascii=False, separators=(",", ":"))
     _s0 = _sw.index("function sunECI(")
     sat_sun = _sw[_s0:_sw.index("\n", _sw.index("function sunlit(", _s0))]
+    # Astronaut's Window: Satellite Watch's coastlines (Natural Earth 1:110m land), so there is one copy
+    sat_land = re.search(r"^const LAND=(\[.*?\]);\s*$", _sw, re.M).group(1)
     for fname in [f for f, _, _ in PAGES] + hindi:
         src = (HERE / fname).read_text(encoding="utf-8")
         hi = fname.replace(".html", ".hi.html")
@@ -856,8 +864,10 @@ def build() -> None:
         if fname == "star-party.html":  # Star Party Kit: the Kundli Lab's Moon and the panchang engine (phases, new Moons, the Sun's height)
             src = (src.replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))
-        if fname in ("sky-guide.html", "sky-games.html"):  # Sky Guide and Sky Games: a few bright satellites from Satellite Watch
+        if fname in ("sky-guide.html", "sky-games.html", "window.html"):  # Sky Guide, Sky Games, Astronaut's Window: bright satellites from Satellite Watch
             src = src.replace("/*golapada-tle*/null", sat_tle, 1).replace("/*golapada-satsun*/", sat_sun, 1)
+        if fname == "window.html":  # Astronaut's Window: and Satellite Watch's land outlines for its map
+            src = src.replace("/*golapada-land*/null", sat_land, 1)
         if fname == "moon-diary.html":  # Moon Diary: the Kundli Lab's Moon and the panchang engine (new Moons, tithi, sunrise)
             src = (src.replace("/*golapada-moon*/", moon_js, 1)
                    .replace("/*golapada-panchang*/", (HERE / "tools" / "panchang_core.js").read_text(encoding="utf-8"), 1))

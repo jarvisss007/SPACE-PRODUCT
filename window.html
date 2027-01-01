@@ -1,0 +1,517 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Astronaut's Window</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: where the Space Station is right now and what its window looks down on (the experience, first),
+   when it is next above your horizon, then a zoom out to Voyager 1's distance (the Pale Blue Dot).
+   Science, sources and checks are folded at the bottom. Everything is worked out on the phone; stores nothing. Dark only. */
+:root{color-scheme:dark;--void:#04060b;--panel:#0b1017;--panel2:#121a25;--line:#1f2a38;--ink:#e7edf3;--dim:#8a97a8;--met:#9ee7ff;--gold:#e8c46a;--ok:#5fd6a0;--bad:#ff6b5e;
+  --display:"Saira Condensed","Arial Narrow","Helvetica Neue",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+html{background:var(--void)}body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0;background:transparent}*{box-sizing:border-box}
+.wrap{max-width:1040px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,7vw,64px);line-height:.95;margin:4px 0 8px;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,32px);margin:0 0 8px;text-transform:uppercase;line-height:1.05}
+h3{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+p{margin:0 0 10px;max-width:76ch;color:#c3ccd6}a{color:var(--met)}
+.sub{color:var(--dim);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.note{font-size:13px;color:#aeb9c6;border-left:3px solid var(--gold);padding:6px 10px;background:#0e141d;border-radius:0 4px 4px 0;margin:10px 0 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--dim);min-width:0}
+select,input{font:15px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+input[type=range]{padding:0;accent-color:var(--met)}
+button{font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel2);border:1px solid #33445a;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.go{border-color:var(--gold);color:#1a1206;background:var(--gold)}button:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--met);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+td.ok{color:var(--ok)}td.bad{color:var(--bad)}td.mid{color:var(--gold)}.tablewrap{overflow-x:auto}
+footer{font-size:12.5px;color:var(--dim);line-height:1.6}
+details.gx>summary{cursor:pointer;font:700 19px var(--display);text-transform:uppercase;color:#74c7ff;list-style:none;min-height:44px;display:flex;align-items:center}
+details.gx>summary::-webkit-details-marker{display:none}
+details.gx>summary::before{content:"▸\00a0";color:var(--gold)}details.gx[open]>summary::before{content:"▾\00a0"}
+details.opt>summary{cursor:pointer;font:600 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);min-height:44px;display:flex;align-items:center;list-style:none}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary::before{content:"+\00a0";color:var(--met)}details.opt[open]>summary::before{content:"−\00a0"}
+
+/* the night behind the page */
+.skybg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#0d1a33 0,#04060b 60%)}
+.skybg i{position:absolute;inset:0;animation:tw 6s ease-in-out infinite alternate}
+.skybg i:nth-child(1){background-image:radial-gradient(circle at 23px 41px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 141px 17px,#cfe3ff 0 .8px,transparent 1.4px),radial-gradient(circle at 88px 133px,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 177px 96px,#ffe9c4 0 .8px,transparent 1.4px);background-size:211px 197px;opacity:.5}
+.skybg i:nth-child(2){background-image:radial-gradient(circle at 61px 29px,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 211px 77px,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 131px 201px,#ffe9c4 0 .9px,transparent 1.5px);background-size:263px 241px;animation-duration:8s;animation-delay:-3s;opacity:.35}
+@keyframes tw{from{opacity:.12}to{opacity:.6}}
+
+/* the window */
+.hero{background:linear-gradient(180deg,#0c1a31 0%,#0b1017 70%);border-color:#2a3a55;padding:18px}
+.live{display:flex;align-items:center;gap:8px;font:600 12.5px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--ok);margin-bottom:6px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s ease-in-out infinite}
+.live.off{color:var(--gold)}.live.off i{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+@keyframes pulse{50%{opacity:.35}}
+.where{font:700 clamp(28px,5.6vw,46px)/1.02 var(--display);text-transform:uppercase;color:#fff;margin:0 0 6px;overflow-wrap:anywhere}
+.where em{font-style:normal;color:var(--met)}
+.near{font-size:15.5px;color:#dbe3ec;margin:0 0 14px}
+.view{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:720px){.view{grid-template-columns:minmax(0,1fr)}}
+.port{position:relative;width:100%;max-width:360px;margin:0 auto}
+#win{display:block;width:100%;height:auto;aspect-ratio:1}
+.porttag{text-align:center;font:600 12.5px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.facts div{background:#0d1521cc;border:1px solid var(--line);border-radius:6px;padding:9px 11px;min-width:0}
+.facts dt{font:600 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.facts dd{margin:2px 0 0;font:700 22px/1.15 var(--display);color:var(--ink);overflow-wrap:anywhere}
+.facts dd small{display:block;font:400 12.5px/1.35 var(--body);color:#aeb9c6;margin-top:2px}
+.facts div.w{grid-column:1/-1}
+.mapbox{margin-top:16px;position:relative}
+#map{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:6px;border:1px solid #22324a;background:#061321;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:12.5px;color:#aeb9c6}
+.legend li{display:flex;align-items:center;gap:6px}.legend b{display:inline-block;width:18px;height:3px;border-radius:2px}
+.age{margin:10px 0 0;font-size:13px;color:var(--dim)}.age.warn{color:var(--gold)}
+.clock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.clock output{font:600 15px var(--display);letter-spacing:.06em;color:var(--met);min-width:8ch;text-align:right}
+
+/* passes */
+.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:720px){.passes{grid-template-columns:minmax(0,1fr)}}
+.pass{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.pass .pn{font:600 12.5px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pass .pt{font:700 clamp(24px,4.6vw,32px)/1.05 var(--display);color:#fff;margin:4px 0 2px;overflow-wrap:anywhere}
+.pass .pd{font-size:14px;color:#c3ccd6;margin:0 0 8px}
+.tag{display:inline-block;margin:2px 0 4px;font:600 12.5px var(--display);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid #33445a;color:#c3ccd6}
+.tag.vis{border-color:var(--ok);color:var(--ok)}.tag.day{border-color:#5d6f86;color:#aeb9c6}
+
+/* pale blue dot */
+.pbd{background:#000;border-color:#1a2230}
+#pbd{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:6px;background:#000}
+@media (max-width:520px){#pbd{aspect-ratio:4/5}}
+.pbdline{font-size:16px;color:#e2e8ef;margin:12px 0 0;min-height:3em}
+.steps{margin:10px 0 0;padding-left:20px;font-size:13.5px;color:#aeb9c6}.steps li{margin:3px 0}.steps li.on{color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.skybg i{opacity:.4}}
+</style>
+
+<div class="skybg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Golapada · Look down · Astronaut's Window</div>
+  <h1>Astronaut's Window</h1>
+  <p>Where is the International Space Station right now, and what would you see if you pressed your face to its window? Astronauts such as Chris Hadfield, Don Pettit and Sunita Williams have spent hours photographing the Earth from up there. Here is their view, worked out live on your phone.</p>
+</header>
+
+<main>
+<section class="card hero" aria-labelledby="now-h">
+  <h2 id="now-h" class="vh">The Space Station right now</h2>
+  <div class="live" id="liveTag"><i></i><span id="liveTxt">Live</span></div>
+  <p class="where" id="where">Finding the Station…</p>
+  <p class="near" id="near"></p>
+  <div class="view">
+    <div class="port">
+      <canvas id="win" width="360" height="360" role="img" aria-label="The view straight down from the Space Station"></canvas>
+      <div class="porttag" id="portTag">Looking straight down · direction of travel ↑</div>
+    </div>
+    <dl class="facts" id="facts">
+      <div><dt>Height</dt><dd id="fH">–</dd></div>
+      <div><dt>Speed</dt><dd id="fV">–</dd></div>
+      <div><dt>One lap of Earth</dt><dd id="fP">–</dd></div>
+      <div><dt>On board</dt><dd id="fS">–</dd></div>
+      <div class="w"><dt>Sunrises</dt><dd id="fR">–</dd></div>
+      <div class="w"><dt>The window sees</dt><dd id="fHz">–</dd></div>
+    </dl>
+  </div>
+  <div class="mapbox">
+    <canvas id="map" width="1000" height="500" role="img" aria-label="World map with the Space Station, its path and the line between day and night"></canvas>
+    <ul class="legend">
+      <li><b style="background:#9ee7ff"></b>Next 90 minutes</li>
+      <li><b style="background:#5d6f86"></b>Last 90 minutes</li>
+      <li><b style="background:#e8c46a"></b>Day–night line</li>
+      <li><b style="background:#ffffff66;height:8px;width:8px;border-radius:50%;border:1px solid #fff"></b>What the window can see</li>
+    </ul>
+  </div>
+  <details class="opt"><summary>Move the clock</summary>
+    <div class="clock"><label class="f">Minutes from now (up to one orbit each way)<input type="range" id="shift" min="-90" max="90" step="1" value="0"></label><output id="shiftOut" for="shift">now</output></div>
+    <div class="btns" style="margin-top:8px"><button type="button" id="bNow">Back to now</button></div>
+  </details>
+  <p class="age" id="age"></p>
+</section>
+
+<section class="card" aria-labelledby="pass-h">
+  <h2 id="pass-h">When is it over me?</h2>
+  <p class="sub">“Over your place” means the Station is above your horizon: anywhere inside the circle on the map, up to about 2,250 km away. Seeing it with your own eyes needs more: a dark sky for you while the Station is still in sunshine. <a href="sky-guide.html">Sky Guide</a> lists those visible passes.</p>
+  <label class="f">Your place<select id="city"></select></label>
+  <p class="sub" id="placeTxt" hidden></p>
+  <div class="passes">
+    <div class="pass" id="pA"><div class="pn">Over your place</div><div class="pt">–</div><p class="pd"></p></div>
+    <div class="pass" id="pB"><div class="pn">Over Ranebennur, India</div><div class="pt">–</div><p class="pd"></p></div>
+  </div>
+</section>
+
+<section class="card pbd" aria-labelledby="pbd-h">
+  <h2 id="pbd-h">Pale Blue Dot</h2>
+  <p>From the Station the Earth fills the window. Now keep going: out past the Moon, past the planets, to where Voyager 1 is today.</p>
+  <canvas id="pbd" width="800" height="500" role="img" aria-label="Zooming out from the Space Station to Voyager 1"></canvas>
+  <div class="btns" style="margin-top:10px"><button type="button" class="go" id="bZoom">Zoom out to Voyager 1</button></div>
+  <ol class="steps" id="steps"></ol>
+  <p class="pbdline" id="pbdLine" aria-live="polite"></p>
+</section>
+
+<details class="gx card"><summary>How it works, and sources</summary>
+  <h3>Where the Station is</h3>
+  <p>The Space Station's orbit is described by an “element set”: six numbers for the shape and tilt of the orbit at one moment, plus a drag term. The US Space Force publishes a fresh one every day or so, and CelesTrak shares it. Golapada's <a href="satellite-watch.html">Satellite Watch</a> fetches it daily; this page uses the same copy and moves the Station forward with SGP4, the standard model made for these element sets. It is good to a few kilometres for a few days, and drifts after that, mostly because the air drag at 420 km changes with the Sun's activity and the Station sometimes fires its engines.</p>
+  <h3>Speed, laps and sunrises</h3>
+  <p>The element set gives how many laps the Station makes a day (about 15.5), so one lap takes about 93 minutes. To stay up at that height it must move at about 7.66 km a second: √(GM/r), where GM is Earth's gravity constant and r the distance from Earth's centre. On every lap it passes once through Earth's shadow, so the crew sees about 15 or 16 sunrises and as many sunsets a day: one or the other roughly every 46 minutes.</p>
+  <h3>How far the window sees</h3>
+  <p>From a height h the horizon is a circle on the ground with radius R·arccos(R/(R+h)), where R is Earth's radius (6,371 km). At 420 km that is about 2,250 km. Anyone inside that circle has the Station above their horizon, though near the edge it is only just above it.</p>
+  <h3>Day and night</h3>
+  <p>The Sun's position comes from NOAA's solar calculator equations: where it is overhead right now (the sub-solar point), and from that, which half of the Earth is lit. The gold line is where the Sun is exactly on the horizon. Near the March and September equinoxes it runs from pole to pole.</p>
+  <h3>The window view</h3>
+  <p>The round picture is drawn, not photographed: the true land outlines and the true day and night below, seen straight down out to the horizon, with the direction of travel at the top. It cannot show clouds, which cover about two thirds of the Earth at any moment. At night the gold dots are big cities from this page's list, standing in for their lights. The place named at the top is the nearest from a list of about 130 cities and islands built for this page (coordinates rounded to about 0.1°), and the ocean names come from rough boxes drawn around each sea, so near a coast they can be off.</p>
+  <h3>Pale Blue Dot</h3>
+  <p>On 14 February 1990 Voyager 1, about 6 billion km from home, turned its camera back and photographed the Earth as a dot less than one pixel across in a band of scattered sunlight. Carl Sagan, who had asked NASA for the picture, wrote about it in his 1994 book <i>Pale Blue Dot</i>: everything any human has ever known happened on that speck. Voyager 1's distance today is worked out the same way as on <a href="voyager-now.html">Voyager Now</a>: 121 AU from the Sun on 25 August 2012, coasting outward at 17.043 km/s, in its published direction, with Earth's own position around the Sun from JPL's approximate orbital elements.</p>
+  <h3>Sources</h3>
+  <ul class="sub">
+    <li>Space Station element set: CelesTrak (celestrak.org), general-perturbations data from the US Space Force, fetched daily by <a href="satellite-watch.html">Satellite Watch</a>.</li>
+    <li>SGP4: F. R. Hoots and R. L. Roehrich, Spacetrack Report No. 3 (1980), as revised by D. A. Vallado, P. Crawford, R. Hujsak and T. S. Kelso, “Revisiting Spacetrack Report #3”, AIAA 2006-6753; Golapada's own copy in tools/lib/sats.js.</li>
+    <li>The Sun: NOAA Global Monitoring Laboratory solar calculator equations, after J. Meeus, <i>Astronomical Algorithms</i> (1998); the Earth's-shadow test from Satellite Watch.</li>
+    <li>Coastlines: Natural Earth 1:110m land (public domain), via world-atlas 2.0.2, the same outlines as Satellite Watch.</li>
+    <li>Voyager 1: NASA/JPL (Voyager mission pages), as summarised in the Wikipedia article “Voyager 1”: heliopause crossing on 25 August 2012 at 121 AU, speed 17.043 km/s, sky position 17.163 h and +12.44°. Earth's orbit: JPL “Approximate Positions of the Planets” (E. M. Standish).</li>
+    <li>The Pale Blue Dot photograph: NASA/JPL image PIA00452 (14 February 1990). Carl Sagan, <i>Pale Blue Dot: A Vision of the Human Future in Space</i> (Random House, 1994); the idea is paraphrased here, not quoted.</li>
+    <li>City and island positions: rounded coordinates compiled for this page from general atlases.</li>
+  </ul>
+  <p class="sub">Golapada runs no AI model: every number here is calculated in your browser from the published formulas above. An independent page, not affiliated with NASA, JPL, CelesTrak or any space agency.</p>
+</details>
+
+<details class="gx card"><summary>For experts: Checks</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Checks table" style="margin-top:8px"><table id="windowchk"><thead><tr><th>Check</th><th>Expected</th><th>This page</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Rows with fixed dates run the page's maths on fixed inputs; the others test the Station and the page as they are now. None needs the network.</p>
+</details>
+</main>
+
+<footer class="card">
+  <b>Kept on your phone:</b> nothing. The page reads the place saved in <a href="me.html">My Space</a>, if there is one, and never changes it. Sources are listed under “How it works”. See <a href="about.html">About</a>.
+</footer>
+</div>
+
+<script>
+// ---- the Space Station's orbit: Satellite Watch's daily element sets (written in at build time), SGP4 from tools/lib/sats.js ----
+const TLE=/*golapada-tle*/null;
+const SATSUN=(()=>{const RE=6378.137,D=Math.PI/180;/*golapada-satsun*/
+  return typeof sunECI==='function'&&typeof sunlit==='function'?{sunECI,sunlit}:null})();
+/*golapada-lib:sats*/
+// ---- the Sun (NOAA equations) ----
+/*golapada-lib:sun*/
+// ---- the saved place ----
+/*golapada-lib:place*/
+// ---- land outlines: Natural Earth 1:110m, from Satellite Watch at build time ([lon,lat,lon,lat,...] rings) ----
+const LAND=/*golapada-land*/null;
+</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),D=Math.PI/180,RE=6371.0,MU=398600.4418,AU=1.495978707e8,C=299792.458,nf=new Intl.NumberFormat('en-US');
+const LS0=(()=>{try{return Object.keys(localStorage).sort().join('|')}catch(e){return ''}})();
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap180=x=>((x+180)%360+360)%360-180;
+const ROWS=(Array.isArray(TLE)?TLE:[]).filter(r=>String(r[1]).slice(2,7)==='25544');
+const ISS=ROWS.length?gpSatParse(ROWS[0][0],ROWS[0][1],ROWS[0][2],ROWS[0][3]):null;
+if(ISS)Object.assign(ISS,{short:'ISS',long:'the International Space Station',m0:-1.8});
+const RINGS=Array.isArray(LAND)?LAND:[];
+const PERIOD=ISS?1440/ISS.revs:92.9;  // minutes per lap, from the element set's mean motion
+
+// ---- places: big cities and lonely islands, for "nearest to the point below" (rounded to ~0.1°) ----
+const CITY=[['Delhi',28.6,77.2,'India'],['Mumbai',19.1,72.9,'India'],['Bengaluru',13.0,77.6,'India'],['Kolkata',22.6,88.4,'India'],['Chennai',13.1,80.3,'India'],['Ranebennur',14.6,75.6,'India'],['Karachi',24.9,67.0,'Pakistan'],['Lahore',31.5,74.3,'Pakistan'],['Dhaka',23.8,90.4,'Bangladesh'],['Kathmandu',27.7,85.3,'Nepal'],['Colombo',6.9,79.9,'Sri Lanka'],['Malé',4.2,73.5,'Maldives'],['Kabul',34.5,69.2,'Afghanistan'],['Tehran',35.7,51.4,'Iran'],['Baghdad',33.3,44.4,'Iraq'],['Riyadh',24.7,46.7,'Saudi Arabia'],['Dubai',25.2,55.3,'UAE'],['Muscat',23.6,58.4,'Oman'],['Aden',12.8,45.0,'Yemen'],['Istanbul',41.0,29.0,'Türkiye'],['Tashkent',41.3,69.3,'Uzbekistan'],['Almaty',43.2,76.9,'Kazakhstan'],['Astana',51.2,71.4,'Kazakhstan'],['Ulaanbaatar',47.9,106.9,'Mongolia'],['Beijing',39.9,116.4,'China'],['Shanghai',31.2,121.5,'China'],['Chengdu',30.7,104.1,'China'],['Urumqi',43.8,87.6,'China'],['Lhasa',29.7,91.1,'China'],['Hong Kong',22.3,114.2,'China'],['Seoul',37.6,127.0,'South Korea'],['Tokyo',35.7,139.7,'Japan'],['Sapporo',43.1,141.4,'Japan'],['Vladivostok',43.1,131.9,'Russia'],['Irkutsk',52.3,104.3,'Russia'],['Novosibirsk',55.0,82.9,'Russia'],['Moscow',55.8,37.6,'Russia'],['Manila',14.6,121.0,'Philippines'],['Hanoi',21.0,105.8,'Vietnam'],['Bangkok',13.8,100.5,'Thailand'],['Yangon',16.8,96.2,'Myanmar'],['Kuala Lumpur',3.1,101.7,'Malaysia'],['Singapore',1.3,103.8,'Singapore'],['Jakarta',-6.2,106.8,'Indonesia'],['Makassar',-5.1,119.4,'Indonesia'],['Jayapura',-2.5,140.7,'Indonesia'],['Port Moresby',-9.4,147.2,'Papua New Guinea'],['Darwin',-12.5,130.8,'Australia'],['Perth',-31.95,115.9,'Australia'],['Adelaide',-34.9,138.6,'Australia'],['Alice Springs',-23.7,133.9,'Australia'],['Sydney',-33.9,151.2,'Australia'],['Brisbane',-27.5,153.0,'Australia'],['Melbourne',-37.8,145.0,'Australia'],['Hobart',-42.9,147.3,'Australia'],['Auckland',-36.8,174.8,'New Zealand'],['Christchurch',-43.5,172.6,'New Zealand'],['Nouméa',-22.3,166.5,'New Caledonia'],['Suva',-18.1,178.4,'Fiji'],['Apia',-13.8,-171.8,'Samoa'],['Papeete',-17.5,-149.6,'Tahiti, French Polynesia'],['Adamstown',-25.1,-130.1,'Pitcairn Islands'],['Hanga Roa',-27.15,-109.4,'Easter Island, Chile'],['Honolulu',21.3,-157.9,'Hawaii, USA'],['Hagåtña',13.5,144.8,'Guam'],['Majuro',7.1,171.4,'Marshall Islands'],['Tarawa',1.4,173.0,'Kiribati'],['Puerto Ayora',-0.7,-90.3,'Galápagos, Ecuador'],['Moscow',55.8,37.6,'Russia'],['Kyiv',50.5,30.5,'Ukraine'],['Warsaw',52.2,21.0,'Poland'],['Berlin',52.5,13.4,'Germany'],['Paris',48.9,2.35,'France'],['London',51.5,-0.1,'UK'],['Madrid',40.4,-3.7,'Spain'],['Lisbon',38.7,-9.1,'Portugal'],['Rome',41.9,12.5,'Italy'],['Athens',38.0,23.7,'Greece'],['Vienna',48.2,16.4,'Austria'],['Reykjavík',64.1,-21.9,'Iceland'],['Ponta Delgada',37.7,-25.7,'Azores, Portugal'],['Las Palmas',28.1,-15.4,'Canary Islands, Spain'],['Praia',14.9,-23.5,'Cape Verde'],['Jamestown',-15.9,-5.7,'St Helena'],['Edinburgh of the Seven Seas',-37.1,-12.3,'Tristan da Cunha'],['Hamilton',32.3,-64.8,'Bermuda'],['Cairo',30.0,31.2,'Egypt'],['Khartoum',15.6,32.5,'Sudan'],['Addis Ababa',9.0,38.7,'Ethiopia'],['Mogadishu',2.0,45.3,'Somalia'],['Nairobi',-1.3,36.8,'Kenya'],['Dar es Salaam',-6.8,39.3,'Tanzania'],['Kinshasa',-4.3,15.3,'DR Congo'],['Lagos',6.5,3.4,'Nigeria'],['Kano',12.0,8.5,'Nigeria'],['Accra',5.6,-0.2,'Ghana'],['Dakar',14.7,-17.5,'Senegal'],['Bamako',12.6,-8.0,'Mali'],['Algiers',36.8,3.1,'Algeria'],['Tamanrasset',22.8,5.5,'Algeria'],['Tripoli',32.9,13.2,'Libya'],['Casablanca',33.6,-7.6,'Morocco'],['Luanda',-8.8,13.2,'Angola'],['Windhoek',-22.6,17.1,'Namibia'],['Johannesburg',-26.2,28.0,'South Africa'],['Cape Town',-33.9,18.4,'South Africa'],['Lusaka',-15.4,28.3,'Zambia'],['Maputo',-25.97,32.6,'Mozambique'],['Antananarivo',-18.9,47.5,'Madagascar'],['Port Louis',-20.2,57.5,'Mauritius'],['Victoria',-4.6,55.5,'Seychelles'],['Port-aux-Français',-49.35,70.2,'Kerguelen Islands'],['Mashhad',36.3,59.6,'Iran'],['Isfahan',32.65,51.7,'Iran'],['Shiraz',29.6,52.5,'Iran'],['Kerman',30.3,57.1,'Iran'],['Zahedan',29.5,60.9,'Iran'],['Quetta',30.2,67.0,'Pakistan'],['Herat',34.35,62.2,'Afghanistan'],['Kandahar',31.6,65.7,'Afghanistan'],['Ashgabat',37.95,58.4,'Turkmenistan'],['Baku',40.4,49.9,'Azerbaijan'],['Tbilisi',41.7,44.8,'Georgia'],['Ankara',39.9,32.9,'Türkiye'],['Damascus',33.5,36.3,'Syria'],['Amman',31.95,35.9,'Jordan'],['Jeddah',21.5,39.2,'Saudi Arabia'],['Sana’a',15.4,44.2,'Yemen'],['Salalah',17.0,54.1,'Oman'],['Aqtobe',50.3,57.2,'Kazakhstan'],['Volgograd',48.7,44.5,'Russia'],['Omsk',55.0,73.4,'Russia'],['Chita',52.0,113.5,'Russia'],['Khabarovsk',48.5,135.1,'Russia'],['Kashgar',39.5,76.0,'China'],['Lanzhou',36.1,103.8,'China'],['Harbin',45.8,126.6,'China'],['Kunming',25.0,102.7,'China'],['Wuhan',30.6,114.3,'China'],['Nagpur',21.1,79.1,'India'],['Jaipur',26.9,75.8,'India'],['Guwahati',26.1,91.7,'India'],['Ho Chi Minh City',10.8,106.7,'Vietnam'],['Davao',7.1,125.6,'Philippines'],['Medan',3.6,98.7,'Indonesia'],['Balikpapan',-1.3,116.8,'Indonesia'],['Broome',-17.95,122.2,'Australia'],['Kalgoorlie',-30.75,121.5,'Australia'],['Mount Isa',-20.7,139.5,'Australia'],['Townsville',-19.3,146.8,'Australia'],['Carnarvon',-24.9,113.7,'Australia'],['N’Djamena',12.1,15.0,'Chad'],['Niamey',13.5,2.1,'Niger'],['Agadez',17.0,8.0,'Niger'],['Timbuktu',16.8,-3.0,'Mali'],['Nouakchott',18.1,-16.0,'Mauritania'],['Kufra',24.2,23.3,'Libya'],['Aswan',24.1,32.9,'Egypt'],['Juba',4.85,31.6,'South Sudan'],['Bangui',4.4,18.6,'Central African Republic'],['Kisangani',0.5,25.2,'DR Congo'],['Lubumbashi',-11.7,27.5,'DR Congo'],['Harare',-17.8,31.05,'Zimbabwe'],['Gaborone',-24.65,25.9,'Botswana'],['Maun',-20.0,23.4,'Botswana'],['Durban',-29.9,31.0,'South Africa'],['Libreville',0.4,9.45,'Gabon'],['Abidjan',5.35,-4.0,'Côte d’Ivoire'],['Tindouf',27.7,-8.1,'Algeria'],['Salt Lake City',40.8,-111.9,'USA'],['Phoenix',33.45,-112.1,'USA'],['Dallas',32.8,-96.8,'USA'],['Kansas City',39.1,-94.6,'USA'],['Atlanta',33.75,-84.4,'USA'],['Minneapolis',44.98,-93.3,'USA'],['Billings',45.8,-108.5,'USA'],['Calgary',51.05,-114.1,'Canada'],['Halifax',44.65,-63.6,'Canada'],['Monterrey',25.7,-100.3,'Mexico'],['Chihuahua',28.6,-106.1,'Mexico'],['Guatemala City',14.6,-90.5,'Guatemala'],['Santo Domingo',18.5,-69.9,'Dominican Republic'],['Cuiabá',-15.6,-56.1,'Brazil'],['Belém',-1.45,-48.5,'Brazil'],['Porto Velho',-8.8,-63.9,'Brazil'],['Salvador',-12.97,-38.5,'Brazil'],['Porto Alegre',-30.0,-51.2,'Brazil'],['Iquitos',-3.75,-73.25,'Peru'],['Asunción',-25.3,-57.6,'Paraguay'],['Córdoba',-31.4,-64.2,'Argentina'],['Antofagasta',-23.65,-70.4,'Chile'],['Comodoro Rivadavia',-45.9,-67.5,'Argentina'],['Bahía Blanca',-38.7,-62.3,'Argentina'],['Georgetown',6.8,-58.2,'Guyana'],['Kraków',50.06,19.9,'Poland'],['Bucharest',44.4,26.1,'Romania'],['Belgrade',44.8,20.5,'Serbia'],['Munich',48.1,11.6,'Germany'],['Marseille',43.3,5.4,'France'],['Seville',37.4,-6.0,'Spain'],['Dublin',53.35,-6.3,'Ireland'],['Kharkiv',50.0,36.2,'Ukraine'],['New York',40.7,-74.0,'USA'],['Washington',38.9,-77.0,'USA'],['Miami',25.8,-80.2,'USA'],['Chicago',41.9,-87.6,'USA'],['Houston',29.8,-95.4,'USA'],['Denver',39.7,-105.0,'USA'],['Los Angeles',34.05,-118.2,'USA'],['Riverside',33.95,-117.4,'USA'],['San Francisco',37.8,-122.4,'USA'],['Seattle',47.6,-122.3,'USA'],['Anchorage',61.2,-149.9,'Alaska, USA'],['Toronto',43.7,-79.4,'Canada'],['Montreal',45.5,-73.6,'Canada'],['Vancouver',49.3,-123.1,'Canada'],['Winnipeg',49.9,-97.1,'Canada'],['St John\u2019s',47.6,-52.7,'Canada'],['Mexico City',19.4,-99.1,'Mexico'],['Havana',23.1,-82.4,'Cuba'],['Panama City',9.0,-79.5,'Panama'],['Bogotá',4.7,-74.1,'Colombia'],['Caracas',10.5,-66.9,'Venezuela'],['Quito',-0.2,-78.5,'Ecuador'],['Lima',-12.0,-77.0,'Peru'],['Manaus',-3.1,-60.0,'Brazil'],['Brasília',-15.8,-47.9,'Brazil'],['Recife',-8.05,-34.9,'Brazil'],['Rio de Janeiro',-22.9,-43.2,'Brazil'],['São Paulo',-23.55,-46.6,'Brazil'],['La Paz',-16.5,-68.1,'Bolivia'],['Santiago',-33.45,-70.7,'Chile'],['Buenos Aires',-34.6,-58.4,'Argentina'],['Montevideo',-34.9,-56.2,'Uruguay'],['Puerto Montt',-41.5,-72.9,'Chile'],['Stanley',-51.7,-57.85,'Falkland Islands'],['Ushuaia',-54.8,-68.3,'Argentina']].filter((c,i,a)=>a.findIndex(d=>d[0]===c[0])===i);
+
+// ---- which sea or ocean: rough boxes [name, lat min, lat max, lon min, lon max], tried in order, only over water ----
+const SEAS=[['the Great Lakes',41,49.5,-92.5,-76],['Lake Victoria',-3.1,0.6,31.5,34.9],['Lake Baikal',51.4,56,103.5,110],['the Caspian Sea',36.5,47.2,46.5,54.8],['the Black Sea',40.8,46.8,27.3,41.9],
+  ['the Mediterranean Sea',30,46,-5.6,36.3],['the Red Sea',12.5,30,32,43.5],['the Gulf of Aden',10.5,15.5,43,51.5],['the Persian Gulf',23.5,30.5,47.5,56.5],['the Gulf of Mexico',18.5,31,-98,-81],
+  ['the Caribbean Sea',9,22,-85,-60],['the Caribbean Sea',15,22,-89,-85],['the Gulf of California',23,31.8,-115,-107.5],['Hudson Bay',51,64,-95,-77],['the North Sea',51,61,-4,9],['the Baltic Sea',53,66,10,30],
+  ['the Arabian Sea',5,25.6,50,77],['the Bay of Bengal',5,23,78,95],['the Andaman Sea',5,17,95,99],['the South China Sea',0,23,105,121],['the Yellow Sea',33,41,119,127],['the East China Sea',25,33,119,130],
+  ['the Sea of Japan',34,52,127,142],['the Sea of Okhotsk',43,60,135,160],['the Java Sea',-8,-3,106,119],['the Arafura and Timor Seas',-14,-8,123,141],['the Gulf of Carpentaria',-17.5,-10.5,135,142],
+  ['the Coral Sea',-30,-9,145,165],['the Tasman Sea',-47,-30,147,173],['the Great Australian Bight',-40,-31,115,140],['the Mozambique Channel',-26,-11,34,45],['the Gulf of Guinea',-5,6.5,-10,10]];
+// the Pacific's eastern edge (the American coast, then Cape Horn), [lat, lon], interpolated
+const PAC_E=[[70,-160],[60,-140],[50,-127],[40,-124.5],[30,-116],[23,-110],[20,-105.5],[15,-93],[12,-86],[9,-79],[7,-78],[0,-80.5],[-10,-78.5],[-20,-70.5],[-30,-71.8],[-40,-74],[-50,-75.5],[-56,-67],[-90,-67]];
+function pacEast(lat){for(let i=1;i<PAC_E.length;i++){const a=PAC_E[i-1],b=PAC_E[i];if(lat<=a[0]&&lat>=b[0])return a[1]+(b[1]-a[1])*(a[0]-lat)/(a[0]-b[0])}return -67}
+function waterName(lat,lon){lon=wrap180(lon);
+  for(const s of SEAS)if(lat>=s[1]&&lat<=s[2]&&lon>=s[3]&&lon<=s[4])return s[0];
+  if(lat<-60)return 'the Southern Ocean';if(lat>66)return 'the Arctic Ocean';
+  if(lon>=20&&lon<147){if(lat<-8||(lon<100&&lat<30))return 'the Indian Ocean';if(lon<100)return 'an inland sea';if(lon<127&&lat<23)return 'the seas of South-East Asia';return 'the Pacific Ocean'}
+  if(lon>=147||lon<pacEast(lat))return 'the Pacific Ocean';
+  return 'the Atlantic Ocean'}
+// over land? even-odd test over every land ring
+function onLand(lat,lon){let inside=false;lon=wrap180(lon);
+  for(const r of RINGS){for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){const xi=r[i],yi=r[i+1],xj=r[j],yj=r[j+1];
+    if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside}}return inside}
+// great-circle distance in km (spherical Earth, R = 6,371 km)
+function gc(a1,o1,a2,o2){const s=Math.sin((a2-a1)*D/2)**2+Math.cos(a1*D)*Math.cos(a2*D)*Math.sin((o2-o1)*D/2)**2;return 2*RE*Math.asin(Math.min(1,Math.sqrt(s)))}
+const CONT={Asia:'India Pakistan Bangladesh Nepal Sri Lanka Maldives Afghanistan Iran Iraq Saudi Arabia UAE Oman Yemen Türkiye Uzbekistan Kazakhstan Mongolia China South Korea Japan Philippines Vietnam Thailand Myanmar Malaysia Singapore Indonesia Turkmenistan Azerbaijan Georgia Syria Jordan',
+  Europe:'Ukraine Poland Germany France UK Spain Portugal Italy Greece Austria Iceland Romania Serbia Ireland',Africa:'Egypt Sudan Ethiopia Somalia Kenya Tanzania DR Congo Nigeria Ghana Senegal Mali Algeria Libya Morocco Angola Namibia South Africa Zambia Mozambique Madagascar Chad Niger Mauritania South Sudan Central African Republic Zimbabwe Botswana Gabon Côte d\u2019Ivoire',
+  'North America':'USA Canada Mexico Cuba Panama Guatemala Dominican Republic','South America':'Colombia Venezuela Ecuador Peru Brazil Bolivia Chile Argentina Uruguay Paraguay Guyana',Australia:'Australia'};
+const contOf=(c,lat,lon)=>{if(c==='Russia')return lon<60?'Europe':'Asia';for(const k in CONT)if((' '+CONT[k]+' ').includes(' '+c+' '))return k;return ''};
+function nearest(lat,lon){let b=null,bd=1e9;for(const c of CITY){const d=gc(lat,lon,c[1],c[2]);if(d<bd){bd=d;b=c}}return {c:b,d:bd}}
+
+// ---- vectors on the Earth (x toward 0° lon on the equator, z to the north pole) ----
+const uv=(lat,lon)=>[Math.cos(lat*D)*Math.cos(lon*D),Math.cos(lat*D)*Math.sin(lon*D),Math.sin(lat*D)];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+// the sub-solar point: where the Sun is straight overhead (NOAA declination and equation of time)
+function subsolar(ms){const s=sunAt(ms),utcMin=((ms%864e5)+864e5)%864e5/6e4;return {lat:s.dec,lon:wrap180((720-utcMin-s.eot)/4)}}
+const sunElAt=(S,lat,lon)=>Math.asin(clamp(dot(uv(lat,lon),S),-1,1))/D;
+// the horizon: angular radius of the circle the Station can see from height h
+const horizAng=h=>Math.acos(RE/(RE+h));
+// the point at angular distance c (rad) and bearing az (rad) from lat,lon
+function dest(lat,lon,c,az){const p=lat*D,l=lat*D,la=Math.asin(Math.sin(p)*Math.cos(c)+Math.cos(p)*Math.sin(c)*Math.cos(az));
+  return [la/D,lon+Math.atan2(Math.sin(az)*Math.sin(c)*Math.cos(p),Math.cos(c)-Math.sin(p)*Math.sin(la))/D]}
+function bearing(a1,o1,a2,o2){const y=Math.sin((o2-o1)*D)*Math.cos(a2*D),x=Math.cos(a1*D)*Math.sin(a2*D)-Math.sin(a1*D)*Math.cos(a2*D)*Math.cos((o2-o1)*D);return Math.atan2(y,x)}
+// the Station's state at ms
+function state(ms){if(!ISS)return null;const g=gpSatGeo(ISS,ms),pv=gpSatProp(ISS,ms);if(!g||!pv)return null;
+  const lit=SATSUN?SATSUN.sunlit({x:pv.r[0],y:pv.r[1],z:pv.r[2]},SATSUN.sunECI(new Date(ms))):null;
+  return {lat:g.lat,lon:g.lon,h:g.h,v:Math.hypot(...pv.v),r:Math.hypot(...pv.r),lit}}
+// next sunrise or sunset on board (change in the shadow test), within one lap
+function nextLightChange(ms,lit){if(lit==null)return null;let a=ms,step=20000;
+  for(let t=ms+step;t<=ms+PERIOD*6e4+step;t+=step){const s=state(t);if(s&&s.lit!==lit){let lo=t-step,hi=t;for(let k=0;k<12;k++){const m=(lo+hi)/2,q=state(m);if(q&&q.lit===lit)lo=m;else hi=m}return hi}a=t}return null}
+// times the Station is above a place's horizon (elevation > 0), between t0 and t1
+function overPasses(lat,lon,t0,t1){if(!ISS)return [];const site=gpSatSite(lat,lon),el=t=>{const l=gpSatLook(ISS,t,lat,lon,site);return l?l.el:-90},out=[],step=20000;
+  const edge=(a,b,up)=>{for(let k=0;k<12;k++){const m=(a+b)/2;if((el(m)>0)===up)b=m;else a=m}return b};
+  let prev=el(t0),cur=prev>0?{start:t0,max:prev,tmax:t0,cut:true}:null;
+  for(let t=t0+step;t<=t1;t+=step){const e=el(t);
+    if(e>0&&!cur)cur={start:edge(t-step,t,true),max:e,tmax:t};
+    if(cur&&e>cur.max){cur.max=e;cur.tmax=t}
+    if(e<=0&&cur){cur.end=edge(t-step,t,false);out.push(cur);cur=null}prev=e}
+  if(cur){cur.end=t1;out.push(cur)}return out}
+// could it be seen during that pass? (dark for the watcher: Sun below −6°; the Station in sunshine)
+function passLight(p,lat,lon){if(!SATSUN)return '?';let day=0,shade=0,vis=0;
+  for(let t=p.start;t<=p.end;t+=30000){const se=gpSatSunEl(t,lat,lon,SATSUN.sunECI);if(se>-6){day++;continue}const s=state(t);if(s&&s.lit)vis++;else shade++}
+  return vis?'vis':day&&!shade?'day':shade&&!day?'shade':'day'}
+
+// ---- your place ----
+const LA='America/Los_Angeles',IN='Asia/Kolkata';
+const PLACES=[['Riverside',33.95,-117.4,LA],['Los Angeles',34.05,-118.24,LA],['San Francisco',37.77,-122.42,LA],['Seattle',47.61,-122.33,LA],['Denver',39.74,-104.99,'America/Denver'],['Chicago',41.88,-87.63,'America/Chicago'],['Houston',29.76,-95.37,'America/Chicago'],['New York',40.71,-74.01,'America/New_York'],['Toronto',43.65,-79.38,'America/Toronto'],['Mexico City',19.43,-99.13,'America/Mexico_City'],['São Paulo',-23.55,-46.63,'America/Sao_Paulo'],['London',51.51,-0.13,'Europe/London'],['Paris',48.86,2.35,'Europe/Paris'],['Lagos',6.52,3.38,'Africa/Lagos'],['Nairobi',-1.29,36.82,'Africa/Nairobi'],['Cairo',30.04,31.24,'Africa/Cairo'],['Dubai',25.2,55.27,'Asia/Dubai'],['Delhi',28.61,77.21,IN],['Mumbai',19.08,72.88,IN],['Bengaluru',12.97,77.59,IN],['Chennai',13.08,80.27,IN],['Kolkata',22.57,88.36,IN],['Hyderabad',17.39,78.49,IN],['Ranebennur',14.62,75.62,IN],['Singapore',1.35,103.82,'Asia/Singapore'],['Beijing',39.9,116.4,'Asia/Shanghai'],['Tokyo',35.68,139.69,'Asia/Tokyo'],['Sydney',-33.87,151.21,'Australia/Sydney']];
+const RNB=['Ranebennur',14.62,75.62,IN];
+const ST=gpStartPlace(PLACES,gpSavedPlace());if(ST.row)PLACES.push(ST.row);
+const OWN=ST.row?PLACES.length-1:-1,START=OWN>=0?OWN:ST.i>=0?ST.i:0;
+$('city').innerHTML=PLACES.map((c,i)=>`<option value="${i}">${i===OWN?'Your saved place: ':''}${gpEsc(c[0])}</option>`).join('');$('city').value=String(START);
+if(ST.from){$('placeTxt').innerHTML=gpPlaceLine(PLACES[START][0],ST.from);$('placeTxt').hidden=false}
+const place=()=>{const c=PLACES[+$('city').value]||PLACES[0];return {n:String(c[0]),lat:+c[1],lon:+c[2],tz:gpOkTZ(c[3])?c[3]:gpPhoneTZ()}};
+
+// ---- time formatting ----
+const fmtT=(ms,tz,wd)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:wd?'short':undefined,hour:'numeric',minute:'2-digit'}).format(new Date(ms));
+const tzName=(ms,tz)=>{try{return new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(new Date(ms)).find(p=>p.type==='timeZoneName').value}catch(e){return tz}};
+const dur=m=>m<1?'under a minute':m<60?`${Math.round(m)} min`:`${Math.floor(m/60)} h ${String(Math.round(m%60)).padStart(2,'0')} min`;
+const dateUTC=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';
+
+// ---- canvases ----
+function fit(cv,w,h){const dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*dpr),H=Math.round(h*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return g}
+let offset=0;const now=()=>Date.now()+offset*6e4;
+
+// the world map: land drawn once per size, night drawn once a minute, the rest each update
+let landCv=null,landW=0,nightCv=null,nightAt=-1e15,trackAt=-1e15,track=[];
+function drawLand(w,h){landCv=document.createElement('canvas');const dpr=Math.min(2,window.devicePixelRatio||1);landCv.width=Math.round(w*dpr);landCv.height=Math.round(h*dpr);landW=w;
+  const g=landCv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const X=l=>(l+180)/360*w,Y=a=>(90-a)/180*h;
+  const sea=g.createLinearGradient(0,0,0,h);sea.addColorStop(0,'#071628');sea.addColorStop(.5,'#0a2038');sea.addColorStop(1,'#071628');g.fillStyle=sea;g.fillRect(0,0,w,h);
+  g.strokeStyle='#ffffff10';g.lineWidth=1;for(let l=-150;l<180;l+=30){g.beginPath();g.moveTo(X(l),0);g.lineTo(X(l),h);g.stroke()}for(let a=-60;a<=60;a+=30){g.beginPath();g.moveTo(0,Y(a));g.lineTo(w,Y(a));g.stroke()}
+  g.fillStyle='#24405a';g.strokeStyle='#3c6184';g.lineWidth=.6;g.beginPath();
+  for(const r of RINGS){for(let i=0;i<r.length;i+=2){const x=X(r[i]),y=Y(r[i+1]);i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()}g.fill('evenodd');g.stroke()}
+function drawNight(ms){const W=360,H=180;nightCv=nightCv||document.createElement('canvas');nightCv.width=W;nightCv.height=H;const g=nightCv.getContext('2d'),img=g.createImageData(W,H),S=uv(subsolar(ms).lat,subsolar(ms).lon);
+  for(let y=0;y<H;y++){const lat=90-(y+.5),cl=Math.cos(lat*D),sl=Math.sin(lat*D);for(let x=0;x<W;x++){const lon=-180+(x+.5)*360/W,e=Math.asin(clamp(cl*Math.cos(lon*D)*S[0]+cl*Math.sin(lon*D)*S[1]+sl*S[2],-1,1))/D;
+    const a=e>0?0:e<-12?.66:(-e/12)*.66,k=(y*W+x)*4;img.data[k]=1;img.data[k+1]=3;img.data[k+2]=14;img.data[k+3]=Math.round(a*255)}}
+  g.putImageData(img,0,0);nightAt=ms}
+// an unwrapped line of [lat,lon], drawn at −360, 0 and +360 so it crosses the map's edges cleanly
+function unwrapLine(pts){const o=[];let prev=null;for(const p of pts){let l=p[1];if(prev!=null){while(l-prev>180)l-=360;while(l-prev<-180)l+=360}o.push([p[0],l]);prev=l}return o}
+function strokeWrapped(g,pts,X,Y,w){for(const off of [-360,0,360]){g.beginPath();pts.forEach((p,i)=>{const x=X(p[1]+off),y=Y(p[0]);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}}
+function drawMap(ms,st){const cv=$('map'),w=cv.clientWidth||cv.parentNode.clientWidth||340,h=w/2,g=fit(cv,w,h),X=l=>(l+180)/360*w,Y=a=>(90-a)/180*h;
+  if(!landCv||landW!==w)drawLand(w,h);g.drawImage(landCv,0,0,w,h);
+  if(Math.abs(ms-nightAt)>60000)drawNight(ms);g.imageSmoothingEnabled=true;g.drawImage(nightCv,0,0,w,h);
+  // the day-night line: where the Sun's height is zero
+  const ss=subsolar(ms),dec=Math.abs(ss.lat)<0.01?0.01*(ss.lat<0?-1:1):ss.lat,term=[];
+  for(let l=-180;l<=180;l+=2)term.push([Math.atan(-Math.cos((l-ss.lon)*D)/Math.tan(dec*D))/D,l]);
+  g.strokeStyle='#e8c46acc';g.lineWidth=1.4;g.setLineDash([5,4]);g.beginPath();term.forEach((p,i)=>{i?g.lineTo(X(p[1]),Y(p[0])):g.moveTo(X(p[1]),Y(p[0]))});g.stroke();g.setLineDash([]);
+  // the Sun overhead
+  const sx=X(ss.lon),sy=Y(ss.lat),sg=g.createRadialGradient(sx,sy,0,sx,sy,14);sg.addColorStop(0,'#fff6c8');sg.addColorStop(.35,'#ffd45acc');sg.addColorStop(1,'#ffd45a00');g.fillStyle=sg;g.beginPath();g.arc(sx,sy,14,0,7);g.fill();
+  if(!st)return;
+  // the track, last and next 90 minutes
+  if(Math.abs(ms-trackAt)>20000){track=[];for(let t=ms-90*6e4;t<=ms+90*6e4;t+=30000){const q=gpSatGeo(ISS,t);if(q)track.push([q.lat,q.lon,t])}trackAt=ms}
+  const past=unwrapLine(track.filter(p=>p[2]<=ms).concat([[st.lat,st.lon]])),next=unwrapLine([[st.lat,st.lon]].concat(track.filter(p=>p[2]>ms)));
+  g.lineWidth=2;g.strokeStyle='#5d6f86';g.setLineDash([4,4]);strokeWrapped(g,past,X,Y,w);g.setLineDash([]);
+  g.strokeStyle='#9ee7ff';g.lineWidth=2.2;strokeWrapped(g,next,X,Y,w);
+  // the horizon circle
+  const rho=horizAng(st.h),hz=[];for(let a=0;a<=360;a+=4)hz.push(dest(st.lat,st.lon,rho,a*D));const hzu=unwrapLine(hz);
+  for(const off of [-360,0,360]){g.beginPath();hzu.forEach((p,i)=>{const x=X(p[1]+off),y=Y(p[0]);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.fillStyle='#ffffff14';g.fill();g.strokeStyle='#ffffffaa';g.lineWidth=1.2;g.stroke()}
+  // places
+  const P=place(),mark=(lat,lon,col,name,right)=>{const x=X(lon),y=Y(lat);g.fillStyle=col;g.beginPath();g.arc(x,y,3.5,0,7);g.fill();g.strokeStyle='#04060b';g.lineWidth=1;g.stroke();
+    g.font=`600 ${w<500?11:13}px "Saira Condensed",sans-serif`;g.textAlign=right?'right':'left';g.fillStyle='#04060bcc';const tx=x+(right?-7:7);g.fillText(name,tx+1,y+4+1);g.fillStyle=col;g.fillText(name,tx,y+4);g.textAlign='left'};
+  mark(P.lat,P.lon,'#9ee7ff',P.n.toUpperCase(),P.lon>120);if(Math.abs(P.lat-RNB[1])>0.2||Math.abs(P.lon-RNB[2])>0.2)mark(RNB[1],RNB[2],'#e8c46a','RANEBENNUR',false);
+  // the Station
+  const ix=X(st.lon),iy=Y(st.lat),ig=g.createRadialGradient(ix,iy,0,ix,iy,16);ig.addColorStop(0,'#ffffff');ig.addColorStop(.3,'#9ee7ffcc');ig.addColorStop(1,'#9ee7ff00');g.fillStyle=ig;g.beginPath();g.arc(ix,iy,16,0,7);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(ix,iy,4,0,7);g.fill();g.font=`700 ${w<500?12:14}px "Saira Condensed",sans-serif`;g.fillStyle='#fff';g.textAlign=ix>w-40?'right':'left';g.fillText('ISS',ix+(ix>w-40?-9:9),iy-8);g.textAlign='left'}
+
+// the window: straight down, out to the horizon, direction of travel up
+let LANDV=null;
+function landVectors(){LANDV=RINGS.map(r=>{const a=new Float32Array(r.length/2*3);for(let i=0,k=0;i<r.length;i+=2,k+=3){const v=uv(r[i+1],r[i]);a[k]=v[0];a[k+1]=v[1];a[k+2]=v[2]}return a})}
+let shadeCv=null;
+function drawWindow(ms,st){const cv=$('win'),box=cv.parentNode.clientWidth||300,w=Math.min(360,box),g=fit(cv,w,w),c=w/2,R=w/2-14,Rg=R*0.9;
+  g.clearRect(0,0,w,w);
+  if(!st){g.fillStyle='#0b1017';g.beginPath();g.arc(c,c,R,0,7);g.fill();return}
+  if(!LANDV)landVectors();
+  const rho=horizAng(st.h),P=uv(st.lat,st.lon),fl=st.lat*D,ol=st.lon*D,N=[-Math.sin(fl)*Math.cos(ol),-Math.sin(fl)*Math.sin(ol),Math.cos(fl)],E=[-Math.sin(ol),Math.cos(ol),0];
+  const q=gpSatGeo(ISS,ms+10000),hd=q?bearing(st.lat,st.lon,q.lat,q.lon):0;
+  const ss=subsolar(ms),S=uv(ss.lat,ss.lon),below=sunElAt(S,st.lat,st.lon);
+  // space, then the round Earth below
+  g.save();g.beginPath();g.arc(c,c,R,0,7);g.clip();g.fillStyle='#01030a';g.fillRect(0,0,w,w);
+  const sea=g.createRadialGradient(c,c,0,c,c,Rg);sea.addColorStop(0,'#1d5b93');sea.addColorStop(.75,'#17497a');sea.addColorStop(1,'#123a63');g.fillStyle=sea;g.beginPath();g.arc(c,c,Rg,0,7);g.fill();
+  // land, projected: angle from the point below becomes distance from the centre
+  const proj=(x,y,z)=>{const cz=x*P[0]+y*P[1]+z*P[2],n=x*N[0]+y*N[1]+z*N[2],e=x*E[0]+y*E[1]+z*E[2];let ca=Math.atan2(Math.hypot(n,e),cz);ca=Math.min(ca,1.05);const az=Math.atan2(e,n)-hd,r=ca/rho*Rg;return [c+r*Math.sin(az),c-r*Math.cos(az)]};
+  g.save();g.beginPath();g.arc(c,c,Rg,0,7);g.clip();
+  const lg=g.createRadialGradient(c,c*0.8,0,c,c,Rg);lg.addColorStop(0,'#7d8a55');lg.addColorStop(.6,'#6a7449');lg.addColorStop(1,'#56603f');g.fillStyle=lg;g.beginPath();
+  for(const a of LANDV){let any=false;for(let k=0;k<a.length;k+=3)if(a[k]*P[0]+a[k+1]*P[1]+a[k+2]*P[2]>0.5){any=true;break}if(!any)continue;
+    for(let k=0;k<a.length;k+=3){const p=proj(a[k],a[k+1],a[k+2]);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.closePath()}
+  g.fill('evenodd');g.strokeStyle='#c9d3a066';g.lineWidth=.8;g.stroke();
+  // night, pixel by pixel on a small canvas: the Sun's height at each point seen
+  const M=110;shadeCv=shadeCv||document.createElement('canvas');shadeCv.width=M;shadeCv.height=M;const sg=shadeCv.getContext('2d'),img=sg.createImageData(M,M);
+  for(let y=0;y<M;y++)for(let x=0;x<M;x++){const px=(x+.5)/M*2-1,py=(y+.5)/M*2-1,r=Math.hypot(px,py);if(r>1.02)continue;const ca=r*rho,az=Math.atan2(px,-py)+hd,sc=Math.sin(ca),cc=Math.cos(ca),cz=Math.cos(az),sz=Math.sin(az);
+    const v0=cc*P[0]+sc*(cz*N[0]+sz*E[0]),v1=cc*P[1]+sc*(cz*N[1]+sz*E[1]),v2=cc*P[2]+sc*(cz*N[2]+sz*E[2]),e=Math.asin(clamp(v0*S[0]+v1*S[1]+v2*S[2],-1,1))/D,k=(y*M+x)*4;
+    if(e>4)continue;if(e>-6){const t=(4-e)/10;img.data[k]=40;img.data[k+1]=18;img.data[k+2]=30;img.data[k+3]=Math.round(t*150)}else{img.data[k]=2;img.data[k+1]=5;img.data[k+2]=16;img.data[k+3]=Math.round(Math.min(1,.6+(-6-e)/20)*205)}}
+  sg.putImageData(img,0,0);g.imageSmoothingEnabled=true;g.drawImage(shadeCv,c-Rg,c-Rg,2*Rg,2*Rg);
+  g.strokeStyle='#8fa0b833';g.lineWidth=.7;g.stroke();
+  // city lights at night (gold dots standing in for them)
+  for(const ct of CITY){const v=uv(ct[1],ct[2]);if(dot(v,P)<Math.cos(rho))continue;if(sunElAt(S,ct[1],ct[2])>-4)continue;const p=proj(v[0],v[1],v[2]),gl=g.createRadialGradient(p[0],p[1],0,p[0],p[1],7);gl.addColorStop(0,'#ffe7a8');gl.addColorStop(.3,'#ffc96a99');gl.addColorStop(1,'#ffc96a00');g.fillStyle=gl;g.beginPath();g.arc(p[0],p[1],7,0,7);g.fill()}
+  g.restore();
+  // the thin blue air at the horizon
+  const air=g.createRadialGradient(c,c,Rg*0.94,c,c,Rg*1.08);air.addColorStop(0,'#5fb4ff00');air.addColorStop(.45,below>-10?'#7cc8ffcc':'#2a5a9a88');air.addColorStop(1,'#5fb4ff00');g.fillStyle=air;g.beginPath();g.arc(c,c,Rg*1.08,0,7);g.fill();
+  g.restore();
+  // the window frame
+  g.lineWidth=14;g.strokeStyle='#1b2431';g.beginPath();g.arc(c,c,R+7,0,7);g.stroke();g.lineWidth=2;g.strokeStyle='#3a4a60';g.beginPath();g.arc(c,c,R,0,7);g.stroke();g.beginPath();g.arc(c,c,R+13,0,7);g.strokeStyle='#2a3646';g.stroke();
+  g.fillStyle='#46566e';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.beginPath();g.arc(c+(R+7)*Math.cos(a),c+(R+7)*Math.sin(a),2.2,0,7);g.fill()}
+  // the point straight below and the travel arrow
+  g.strokeStyle='#ffffffb0';g.lineWidth=1.2;g.beginPath();g.moveTo(c-8,c);g.lineTo(c+8,c);g.moveTo(c,c-8);g.lineTo(c,c+8);g.stroke();
+  g.fillStyle='#9ee7ff';g.beginPath();g.moveTo(c,c-Rg+6);g.lineTo(c-6,c-Rg+16);g.lineTo(c+6,c-Rg+16);g.closePath();g.fill()}
+
+// ---- the live panel ----
+let LAST=null,NC=null;
+function update(){const ms=now(),st=state(ms);LAST={ms,st};
+  $('liveTag').classList.toggle('off',offset!==0);$('liveTxt').textContent=offset===0?'Live':`${offset>0?'+':'−'}${Math.abs(offset)} min from now`;
+  if(!st){$('where').textContent='No orbit data in this copy';$('near').textContent='The Station\u2019s element set is written in when the site is built; this copy has none.';drawMap(ms,null);drawWindow(ms,null);return}
+  const land=onLand(st.lat,st.lon),nb=nearest(st.lat,st.lon),ss=subsolar(ms),below=sunElAt(uv(ss.lat,ss.lon),st.lat,st.lon);
+  const dn=below>0?'day':below>-6?'twilight':'night';
+  $('where').innerHTML=land?`Over <em>${gpEsc(nb.c[3])}</em> · ${dn} below`:`Over <em>${gpEsc(waterName(st.lat,st.lon))}</em> · ${dn} below`;
+  const ll=`${Math.abs(st.lat).toFixed(1)}° ${st.lat>=0?'N':'S'}, ${Math.abs(st.lon).toFixed(1)}° ${st.lon>=0?'E':'W'}`;
+  $('near').innerHTML=land&&nb.d<300?`Near ${gpEsc(nb.c[0])}, ${gpEsc(nb.c[3])} (${nf.format(Math.round(nb.d/10)*10)} km) · ${ll}`:`Nearest big city or island on this page's list: ${gpEsc(nb.c[0])}, ${gpEsc(nb.c[3])}, ${nf.format(Math.round(nb.d/10)*10)} km away · ${ll}`;
+  if(land&&nb.d>=300){const ct=contOf(nb.c[3],st.lat,st.lon);$('where').innerHTML=`Over ${ct?`<em>${gpEsc(ct)}</em>`:'land'} · ${dn} below`}
+  $('fH').innerHTML=`${Math.round(st.h)} km<small>above the ground</small>`;
+  $('fV').innerHTML=`${st.v.toFixed(2)} km/s<small>${nf.format(Math.round(st.v*3600/100)*100)} km an hour</small>`;
+  $('fP').innerHTML=`${PERIOD.toFixed(1)} min<small>${(1440/PERIOD).toFixed(1)} laps a day</small>`;
+  if(!NC||NC.lit!==st.lit||!NC.t||NC.t<ms||NC.t-ms>PERIOD*6e4)NC={lit:st.lit,t:nextLightChange(ms,st.lit)};const nc=NC.t;
+  $('fS').innerHTML=st.lit==null?'–':`${st.lit?'Sunshine':'Night'}<small>${nc?`${st.lit?'sunset':'sunrise'} in ${dur((nc-ms)/6e4)}`:''}</small>`;
+  $('fR').innerHTML=`15 or 16 a day<small>one lap is one day and one night, so a sunrise or a sunset comes about every ${Math.round(PERIOD/2)} minutes</small>`;
+  const rk=RE*horizAng(st.h);$('fHz').innerHTML=`${nf.format(Math.round(rk/10)*10)} km each way<small>to the horizon; a circle ${nf.format(Math.round(2*rk/100)*100)} km across</small>`;
+  $('portTag').textContent=`Looking straight down · ${dn} below · travel ↑`;
+  $('win').setAttribute('aria-label',`The view straight down from the Space Station: ${land?'land':'sea'}, ${dn} below.`);
+  $('map').setAttribute('aria-label',`World map: the Space Station is at ${ll}, over ${land?'land':waterName(st.lat,st.lon)}.`);
+  drawWindow(ms,st);drawMap(ms,st)}
+
+// ---- element-set age ----
+function showAge(){if(!ISS){$('age').textContent='No orbit data in this copy of the page.';return}const days=(Date.now()-ISS.epoch)/864e5;
+  $('age').textContent=`Orbit data (element set) from ${dateUTC(ISS.epoch)}, ${days<1?`${Math.round(days*24)} hours`:`${days.toFixed(1)} days`} old: accurate to a few km for a few days${days>7?'. This copy is older than that, so the position may be off by hundreds of km.':'.'}`;
+  $('age').classList.toggle('warn',days>7)}
+
+// ---- passes over your place and Ranebennur ----
+function passCard(id,p0){const el=$(id),P=p0,t0=Date.now();const L=overPasses(P.lat,P.lon,t0,t0+72*36e5).filter(p=>p.end>t0);
+  const pt=el.querySelector('.pt'),pd=el.querySelector('.pd');
+  if(!ISS){pt.textContent='–';pd.textContent='No orbit data.';return}
+  if(!L.length){pt.textContent='Not in the next 3 days';pd.textContent='';return}
+  const p=L[0],tz=P.tz,live=p.start<=t0,light=passLight(p,P.lat,P.lon);
+  pt.textContent=live?'Right now':`${fmtT(p.start,tz,true)} ${tzName(p.start,tz)}`;
+  const inH=(p.start-t0)/6e4;
+  pd.innerHTML=`${live?`Above the horizon until ${fmtT(p.end,tz)}`:`In ${dur(inH)}; above the horizon for ${dur((p.end-p.start)/6e4)}`}, at most ${Math.round(p.max)}° up (90° is overhead). `+
+    `Then ${L.length-1} more time${L.length===2?'':'s'} in the next 3 days.<br>`+
+    (light==='vis'?`<span class="tag vis">Dark sky, sunlit Station</span><br>Part of this pass could be seen with your eyes if the sky is clear and the Station high enough: <a href="sky-guide.html">check Sky Guide</a>.`:
+     light==='shade'?`<span class="tag">Station in Earth's shadow</span><br>Dark for you, but the Station is unlit: not visible.`:`<span class="tag day">Daylight for you</span><br>Too bright to see it.`)}
+function passes(){passCard('pA',place());passCard('pB',{n:'Ranebennur',lat:RNB[1],lon:RNB[2],tz:IN})}
+$('city').onchange=()=>{passes();update()};
+
+// ---- move the clock ----
+$('shift').oninput=()=>{offset=+$('shift').value;$('shiftOut').textContent=offset===0?'now':`${offset>0?'+':'−'}${Math.abs(offset)} min`;update()};
+$('bNow').onclick=()=>{offset=0;$('shift').value='0';$('shiftOut').textContent='now';update()};
+
+// ---- Pale Blue Dot: zoom out from the Station to Voyager 1 ----
+// Voyager 1: 121 AU from the Sun on 25 Aug 2012, 17.043 km/s outward, toward RA 17.163 h, Dec +12.44° (NASA/JPL); Earth from JPL's approximate elements
+const EE=[[1.00000018,0.01673163,-0.00054346,100.46691572,102.93005885,-5.11260389],[-0.00000003,-0.00003661,-0.01337178,35999.37306329,0.31795260,-0.24123856]];
+function earthXYZ(ms){const jd=ms/864e5+2440587.5,T=(jd-2451545)/36525,[a,e,I,L,wb,O]=EE[0].map((v,i)=>v+EE[1][i]*T);const M=((L-wb)%360+540)%360-180,es=e/D;let E=M+es*Math.sin(M*D);for(let k=0;k<20;k++)E+=(M-(E-es*Math.sin(E*D)))/(1-e*Math.cos(E*D));
+  const w=wb-O,xp=a*(Math.cos(E*D)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E*D),cw=Math.cos(w*D),sw=Math.sin(w*D),cO=Math.cos(O*D),sO=Math.sin(O*D),cI=Math.cos(I*D),sI=Math.sin(I*D);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,sw*sI*xp+cw*sI*yp]}
+const V1=(()=>{const RA=17.163*15*D,DE=12.44*D,EPS=23.4393*D,q=[Math.cos(DE)*Math.cos(RA),Math.cos(DE)*Math.sin(RA),Math.sin(DE)];return {t0:Date.UTC(2012,7,25),r0:121,v:17.043,u:[q[0],q[1]*Math.cos(EPS)+q[2]*Math.sin(EPS),-q[1]*Math.sin(EPS)+q[2]*Math.cos(EPS)]}})();
+const v1Sun=ms=>V1.r0+V1.v*(ms-V1.t0)/1000/AU;
+const v1Earth=ms=>{const r=v1Sun(ms),e=earthXYZ(ms);return Math.hypot(r*V1.u[0]-e[0],r*V1.u[1]-e[1],r*V1.u[2]-e[2])};
+const lightTime=km=>{const s=km/C;return s<1?`${s.toFixed(3)} s`:s<60?`${s.toFixed(1)} s`:s<3600?`${(s/60).toFixed(1)} min`:`${(s/3600).toFixed(1)} hours`};
+const fmtKm=km=>km<1e6?`${nf.format(Math.round(km))} km`:km<1e9?`${(km/1e6).toFixed(km<1e7?2:1)} million km`:`${(km/1e9).toFixed(1)} billion km`;
+const VKM=v1Earth(Date.now())*AU;
+const STOPS=[[6371+420,'The Space Station, 420 km up: the Earth fills the window'],[6371+35786,'Weather satellites, 35,786 km up: the whole round Earth'],[384400,'The Moon, 384,400 km: Earth is a small marble'],[AU,'The Sun\u2019s distance, 150 million km: Earth is a point of light'],
+  [6.06e9,'Where Voyager 1 took the Pale Blue Dot photo in 1990, about 6 billion km'],[VKM,`Voyager 1 today: ${fmtKm(VKM)}, light takes ${lightTime(VKM)} to get there`]];
+$('steps').innerHTML=STOPS.map((s,i)=>`<li id="st${i}">${gpEsc(s[1])}</li>`).join('');
+const STARS=(()=>{let s=20261231;const r=()=>(s=(s*16807)%2147483647)/2147483647;return Array.from({length:160},()=>[r(),r(),r()])})();
+let pbdT=0,pbdRun=0;
+function drawPBD(f){const cv=$('pbd'),w=cv.clientWidth||340,h=cv.clientHeight||w*0.62,g=fit(cv,w,h),cx=w*0.5,cy=h*0.52;
+  // distance: from the Station to Voyager 1, evenly in the logarithm
+  const d0=6371+420,d1=VKM,d=Math.exp(Math.log(d0)+(Math.log(d1)-Math.log(d0))*f),fov=60*D,k=(h/2)/Math.tan(fov/2),rpx=(a)=>Math.tan(Math.min(a,1.5))*k;
+  g.fillStyle='#000';g.fillRect(0,0,w,h);
+  for(const s of STARS){g.fillStyle=`rgba(255,255,255,${(.25+s[2]*.6)*Math.min(1,f*4+.2)})`;g.fillRect(s[0]*w,s[1]*h,s[2]>.85?1.5:1,s[2]>.85?1.5:1)}
+  // the band of scattered sunlight, as in the 1990 photo, fading in at the end
+  if(f>0.75){const a=(f-0.75)/0.25,bg=g.createLinearGradient(-40,0,40,0);bg.addColorStop(0,'rgba(180,120,80,0)');bg.addColorStop(.5,`rgba(200,140,95,${.28*a})`);bg.addColorStop(1,'rgba(180,120,80,0)');g.save();g.translate(cx,cy);g.rotate(-0.08);g.fillStyle=bg;g.fillRect(-40,-h,80,2*h);g.restore()}
+  // the Moon, 384,400 km from Earth, off to one side
+  const mo=Math.atan(384400/d),mx=cx+Math.tan(Math.min(mo,1.5))*k*0.7,my=cy-Math.tan(Math.min(mo,1.5))*k*0.35,mr=Math.max(0.6,rpx(Math.asin(Math.min(1,1737/Math.max(d,1737)))));
+  if(mx<w+mr&&f<0.7){g.fillStyle=`rgba(200,200,205,${f<0.55?1:(0.7-f)/0.15})`;g.beginPath();g.arc(mx,my,mr,0,7);g.fill()}
+  // the Earth: its true size at this distance, never less than one pixel
+  const ar=Math.asin(Math.min(1,RE/d)),er=rpx(ar),ecy=cy+Math.max(0,Math.min(er,w*3)-h*0.3);
+  if(er>1.2){const eR=Math.min(er,w*3),eg=er>w*0.6?g.createRadialGradient(cx,ecy,0,cx,ecy,eR):g.createRadialGradient(cx-eR*0.35,ecy-eR*0.35,eR*0.1,cx,ecy,eR);if(er>w*0.6){eg.addColorStop(0,'#123f6e');eg.addColorStop(.9,'#1d5b93');eg.addColorStop(.985,'#3f8fd6');eg.addColorStop(1,'#a9dcff')}else{eg.addColorStop(0,'#8fd0ff');eg.addColorStop(.5,'#2f76c4');eg.addColorStop(1,'#0c2c58')}g.fillStyle=eg;g.beginPath();g.arc(cx,ecy,Math.min(er,w*3),0,7);g.fill();
+    if(er>6&&er<w){g.fillStyle='rgba(0,0,10,.55)';g.beginPath();g.arc(cx+er*0.25,ecy+er*0.1,Math.min(er,w*3),0,7);g.fill()}
+    const at=g.createRadialGradient(cx,ecy,Math.min(er,w*3)*0.96,cx,ecy,Math.min(er,w*3)*1.06);at.addColorStop(0,'#7cc8ff00');at.addColorStop(.4,'#7cc8ffaa');at.addColorStop(1,'#7cc8ff00');g.fillStyle=at;g.beginPath();g.arc(cx,ecy,Math.min(er,w*3)*1.06,0,7);g.fill()}
+  else{g.fillStyle='#a9d4ff';g.fillRect(Math.round(cx)-1,Math.round(cy)-1,2,2);if(f>0.55){g.strokeStyle=`rgba(158,231,255,${Math.min(.8,(f-.55)*3)})`;g.lineWidth=1;g.beginPath();g.arc(cx,cy,14,0,7);g.stroke()}}
+  // labels
+  let si=0;for(let i=0;i<STOPS.length;i++)if(d>=STOPS[i][0]*0.999)si=i;
+  g.font=`700 ${w<420?20:26}px "Saira Condensed",sans-serif`;g.fillStyle='#fff';g.textAlign='left';g.fillText(fmtKm(d),14,32);
+  g.font=`500 ${w<420?12:13}px "IBM Plex Sans",sans-serif`;g.fillStyle='#aeb9c6';g.fillText(`from Earth's centre · light takes ${lightTime(d)}`,14,52);
+  if(f>=0.999){g.font=`600 ${w<420?12:13}px "Saira Condensed",sans-serif`;g.fillStyle='#9ee7ff';g.textAlign='center';g.fillText('EARTH',cx,cy+30);g.textAlign='left'}
+  document.querySelectorAll('#steps li').forEach((li,i)=>li.classList.toggle('on',i<=si));return si}
+const PBD_END=`That one dot is Earth, as Voyager 1 would see it today: about ${(2*RE/VKM*206265).toFixed(2)} arcseconds across, far smaller than this pixel. Carl Sagan's point, in his 1994 book <i>Pale Blue Dot</i>: every person, every history and every border we have ever known sits on that speck, so we had better look after it and each other.`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('bZoom').onclick=()=>{cancelAnimationFrame(pbdRun);$('pbdLine').innerHTML='';
+  if(reduce){pbdT=1;drawPBD(1);$('pbdLine').innerHTML=PBD_END;$('bZoom').textContent='Back to the Station';$('bZoom').onclick=back;return}
+  const t0=performance.now(),T=11000,step=ts=>{const x=Math.min(1,(ts-t0)/T),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;pbdT=e;drawPBD(e);if(x<1)pbdRun=requestAnimationFrame(step);else{$('pbdLine').innerHTML=PBD_END;$('bZoom').textContent='Back to the Station';$('bZoom').onclick=back}};pbdRun=requestAnimationFrame(step)};
+const zoom=$('bZoom').onclick,back=()=>{cancelAnimationFrame(pbdRun);pbdT=0;drawPBD(0);$('pbdLine').innerHTML='';$('bZoom').textContent='Zoom out to Voyager 1';$('bZoom').onclick=zoom};
+
+// ---- checks ----
+function checks(){const tb=document.querySelector('#windowchk tbody'),rows=[],ok=(c,e,r,p)=>rows.push([c,e,r,p===true?'ok':p==='mid'?'mid':'bad']);
+  const t=Date.now(),st=state(t);
+  gpSatChecks(ok,ROWS,ISS?[ISS]:[],SATSUN);
+  ok('The Station\u2019s height now, from SGP4','370–440 km',st?`${st.h.toFixed(1)} km`:'no orbit',!!st&&st.h>=370&&st.h<=440);
+  ok('One lap, from the element set\u2019s mean motion','90–94 min',ISS?`${PERIOD.toFixed(2)} min (${ISS.revs.toFixed(4)} laps a day)`:'no orbit',!!ISS&&PERIOD>=90&&PERIOD<=94);
+  const vv=st?Math.sqrt(MU/st.r):0;
+  ok('Speed now: SGP4 velocity, and √(GM/r) for a circle at that distance','7.6–7.7 km/s, the two within 1%',st?`${st.v.toFixed(3)} and ${vv.toFixed(3)} km/s`:'no orbit',!!st&&st.v>=7.6&&st.v<=7.7&&Math.abs(st.v-vv)/vv<0.01);
+  const h420=RE*horizAng(420);ok('Horizon radius R·arccos(R/(R+h)) at h = 420 km','2,200–2,300 km (about 2,250)',`${h420.toFixed(0)} km`,h420>2200&&h420<2300);
+  const eq=sunAt(Date.UTC(2026,2,20,14,46));ok('Sun at the March 2026 equinox (20 Mar, 14:46 UTC): declination, so the day\u2013night line runs pole to pole','0° ± 0.05°',`${eq.dec.toFixed(3)}°`,Math.abs(eq.dec)<0.05);
+  const so=sunAt(Date.UTC(2026,5,21,8,24));ok('Sun at the June 2026 solstice (21 Jun, 08:24 UTC): overhead latitude','23.43–23.45° N (the Tropic of Cancer)',`${so.dec.toFixed(3)}°`,so.dec>23.43&&so.dec<23.45);
+  const ssn=subsolar(Date.UTC(2026,2,20,12));ok('Sun overhead at 12:00 UTC on 20 Mar 2026: longitude (the equation of time is about −7.5 min)','1.5°–2.2° E',`${ssn.lon.toFixed(2)}°`,ssn.lon>1.5&&ssn.lon<2.2);
+  let ag=NaN;if(SATSUN){const tt=Date.UTC(2026,9,1,6),se=SATSUN.sunECI(new Date(tt)),g=gpSatGmst(tt),ef=[se[0]*Math.cos(g)+se[1]*Math.sin(g),-se[0]*Math.sin(g)+se[1]*Math.cos(g),se[2]],n=Math.hypot(...ef),s2=subsolar(tt);ag=Math.acos(clamp(dot(ef.map(x=>x/n),uv(s2.lat,s2.lon)),-1,1))/D}
+  ok('Two Suns agree: NOAA sub-solar point vs Satellite Watch\u2019s shadow-test Sun (1 Oct 2026)','within 0.3°',isFinite(ag)?`${ag.toFixed(3)}°`:'no shadow-test Sun',ag<0.3);
+  const LT=[['Bengaluru',12.97,77.59,true],['Ranebennur',14.62,75.62,true],['mid-Pacific',0,-150,false],['mid-Atlantic',30,-40,false],['Sahara',23,10,true],['Indian Ocean',-30,80,false]],lr=LT.map(x=>onLand(x[1],x[2])===x[3]);
+  ok('Land or sea, from the coastlines','Bengaluru, Ranebennur, Sahara land; mid-Pacific, mid-Atlantic, Indian Ocean sea',RINGS.length?LT.map((x,i)=>`${x[0]} ${lr[i]?'✓':'✗'}`).join(', '):'no coastlines in this copy',RINGS.length>50&&lr.every(Boolean));
+  const WT=[[-30,80,'the Indian Ocean'],[0,-150,'the Pacific Ocean'],[-20,-20,'the Atlantic Ocean'],[15,65,'the Arabian Sea'],[15,88,'the Bay of Bengal'],[35,18,'the Mediterranean Sea'],[10,-90,'the Pacific Ocean'],[-45,-60,'the Atlantic Ocean']],wr=WT.map(x=>waterName(x[0],x[1])===x[2]);
+  ok('Sea names at eight test points','all eight named correctly',`${wr.filter(Boolean).length} of 8${wr.every(Boolean)?'':': '+WT.filter((x,i)=>!wr[i]).map(x=>waterName(x[0],x[1])).join(', ')}`,wr.every(Boolean));
+  const ld=gc(51.51,-0.13,28.61,77.21);ok('Great-circle distance London–Delhi','6,700–6,750 km',`${ld.toFixed(0)} km`,ld>6700&&ld<6750);
+  // equator crossings shift west by the Earth's turn in one lap
+  let sh=NaN;if(ISS){const cr=[];let p=gpSatGeo(ISS,t);for(let s=t+20000;s<t+200*6e4&&cr.length<2;s+=20000){const q=gpSatGeo(ISS,s);if(p&&q&&p.lat<0&&q.lat>=0)cr.push(p.lon+(q.lon-p.lon+(q.lon-p.lon>180?-360:q.lon-p.lon<-180?360:0))*(-p.lat/(q.lat-p.lat)));p=q}if(cr.length===2)sh=wrap180(cr[0]-cr[1])}
+  const shx=360*PERIOD/1436.07;ok('Next two northbound equator crossings: shift west','the Earth\u2019s turn in one lap, about 23°, plus a little (22.5–24.5°)',isFinite(sh)?`${sh.toFixed(2)}° (Earth turns ${shx.toFixed(2)}°)`:'no orbit',sh>22.5&&sh<24.5);
+  const PR=ISS?overPasses(33.95,-117.4,t,t+864e5):[],prOk=PR.every(p=>p.start<p.end&&p.max>0&&p.max<=90&&(p.end-p.start)/6e4<=13);
+  ok('Times above Riverside\u2019s horizon in the next 24 hours','2–8, each under 13 minutes, rising then setting',`${PR.length}: ${PR.map(p=>Math.round((p.end-p.start)/6e4)+' min').join(', ')}`,PR.length>=2&&PR.length<=8&&prOk);
+  const vn=v1Earth(Date.UTC(2026,10,15));ok('Voyager 1 from Earth in mid-November 2026','173.02 AU (NASA/JPL) ± 0.3',`${vn.toFixed(2)} AU`,Math.abs(vn-173.02)<0.3);
+  const arc=2*RE/VKM*206265;ok('Earth\u2019s size seen from Voyager 1 today','under 0.2 arcseconds: far below one pixel',`${arc.toFixed(3)}″ from ${fmtKm(VKM)}`,arc<0.2&&arc>0.05);
+  const days=ISS?(t-ISS.epoch)/864e5:NaN;ok('Age of the orbit data','under 7 days for km accuracy',isFinite(days)?`${days.toFixed(1)} days`:'none',isFinite(days)&&days>-1?(days<7?true:'mid'):false);
+  const sw=document.documentElement.scrollWidth,cw=document.documentElement.clientWidth;ok('No sideways scrolling at this screen width','page width ≤ screen width',`${sw} ≤ ${cw} px`,sw<=cw+1);
+  const mp=$('map'),wn=$('win');ok('Map and window drawn','both canvases have a size',`map ${mp.width}×${mp.height}, window ${wn.width}×${wn.height}`,mp.width>100&&wn.width>100);
+  const LS1=(()=>{try{return Object.keys(localStorage).sort().join('|')}catch(e){return ''}})();ok('Stores nothing','no browser storage added by this page',LS1===LS0?'unchanged':`changed: ${LS1}`,LS1===LS0);
+  tb.innerHTML=rows.map(r=>`<tr><td>${gpEsc(r[0])}</td><td>${gpEsc(r[1])}</td><td class="${r[3]}">${gpEsc(r[2])}</td></tr>`).join('');tb.querySelectorAll('td.bad').forEach(td=>td.parentNode.classList.add('bad'))}
+
+// ---- start ----
+showAge();update();passes();drawPBD(0);checks();
+let tick=0;setInterval(()=>{if(document.hidden)return;tick++;update();if(tick%60===0){showAge();passes()}},1000);
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{landW=0;update();drawPBD(pbdT)},150)});
+})();
+</script>

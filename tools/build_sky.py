@@ -38,6 +38,8 @@ def stars_from_bsc(raw):
         line = line.ljust(197)
         if not line[75:77].strip() or not line[102:107].strip():
             continue  # a few entries (novae, galaxies) have no position or magnitude
+        if line[0:4].strip() == "5958":
+            continue  # T CrB: the catalogue keeps its 1946 outburst brightness (mag 2); it is normally about mag 10
         ra = (int(line[75:77]) + int(line[77:79]) / 60 + float(line[79:83]) / 3600) * 15
         dec = int(line[84:86]) + int(line[86:88]) / 60 + int(line[88:90]) / 3600
         if line[83] == "-":
